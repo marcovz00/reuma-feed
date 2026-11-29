@@ -379,7 +379,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
     return r;
   }
   async function esearch(term, { retmax = 20, retstart = 0, reldate = 0 } = {}) {
-    const j = await (await eu(`esearch.fcgi?db=pubmed&retmode=json&sort=pub_date&retmax=${retmax}&retstart=${retstart}${reldate ? `&datetype=edat&reldate=${reldate}` : ''}&term=${encodeURIComponent(term)}`)).json();
+    const j = await (await eu(`esearch.fcgi?db=pubmed&retmode=json&retmax=${retmax}&retstart=${retstart}${reldate ? `&datetype=edat&reldate=${reldate}` : ''}&term=${encodeURIComponent(term)}`)).json();
     return { count: +(j.esearchresult?.count || 0), ids: j.esearchresult?.idlist || [] };
   }
   const cap = (x) => x.charAt(0) + x.slice(1).toLowerCase();
