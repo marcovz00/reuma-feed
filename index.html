@@ -307,7 +307,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
 
   <section class="page" data-page="authors" aria-label="Autori"><div class="wrap" id="v-authors-page">
     <form class="tools" id="au-form" autocomplete="off" role="search">
-      <div class="field"><svg class="ico"><use href="#i-search"/></svg><input id="au-q" type="search" enterkeyhint="search" placeholder="Cognome di un autore" aria-label="Cerca un autore"><button class="go" type="submit">Cerca</button></div>
+      <div class="field"><svg class="ico"><use href="#i-search"/></svg><input id="au-q" type="search" enterkeyhint="search" placeholder="Cognome, ORCID…" aria-label="Cerca un autore"><button class="go" type="submit">Cerca</button></div>
     </form>
     <div id="au-follow"></div>
     <div id="au-res"></div>
@@ -673,9 +673,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   function renderAuthorSearch() {
     const el = $('#au-res'), A = S.au;
     if (!A) {
-      el.innerHTML = `<div class="help"><p>Scrivi il cognome di un autore, anche solo l'inizio (<b>Dejac</b>): vedi tutti i suoi articoli su PubMed, dal più recente. Se il cognome corrisponde a più persone, scegli quella giusta dall'affiliazione e dal numero di articoli.</p>
-        <p>Funzionano anche <b>Dejaco C</b>, <b>Dejaco, Christian</b> e l'<b>ORCID</b>.</p>
-        <p>Con <b>Segui</b> i nuovi articoli di un autore compaiono nel Feed, anche quando escono su riviste che non sono tra le fonti.</p></div>`;
+      el.innerHTML = '';
       return;
     }
     if (A.error) { el.innerHTML = `<p class="err">${esc(A.error)}</p>`; return; }
