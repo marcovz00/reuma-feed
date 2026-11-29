@@ -1,7 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#ff4a1c"/>
-  <circle cx="148" cy="164" r="30" fill="#fff"/>
-  <rect x="208" y="140" width="176" height="48" rx="24" fill="#fff"/>
-  <rect x="118" y="232" width="276" height="48" rx="24" fill="#fff" opacity=".92"/>
-  <rect x="118" y="324" width="196" height="48" rx="24" fill="#fff" opacity=".78"/>
+<defs>
+  <radialGradient id="a"><stop offset="0" stop-color="#fcffa4"/><stop offset=".16" stop-color="#f6d746"/><stop offset=".34" stop-color="#fca50a"/><stop offset=".52" stop-color="#ed6925"/><stop offset=".7" stop-color="#bc3754" stop-opacity=".8"/><stop offset=".86" stop-color="#6a176e" stop-opacity=".45"/><stop offset="1" stop-color="#6a176e" stop-opacity="0"/></radialGradient>
+  <radialGradient id="b"><stop offset="0" stop-color="#f98e3a"/><stop offset=".3" stop-color="#e2553a"/><stop offset=".58" stop-color="#bc3754" stop-opacity=".75"/><stop offset=".82" stop-color="#6a176e" stop-opacity=".4"/><stop offset="1" stop-color="#6a176e" stop-opacity="0"/></radialGradient>
+  <radialGradient id="bg" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#2a0f45"/><stop offset="1" stop-color="#150a26"/></radialGradient>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<g>
+  <circle cx="109.6" cy="298" r="100.8" fill="url(#b)"/>
+  <circle cx="256" cy="240.4" r="129.6" fill="url(#a)"/>
+  <circle cx="402.4" cy="298" r="100.8" fill="url(#b)"/>
+</g>
 </svg>

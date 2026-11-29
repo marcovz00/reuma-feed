@@ -5,6 +5,7 @@ App per il telefono con gli aggiornamenti più importanti in reumatologia.
 - **Feed automatico (codice, senza AI).** `scripts/fetch.mjs` gira su GitHub Actions ogni 6 ore: legge le riviste da PubMed, le linee guida EULAR/ACR, le notizie e i podcast via RSS, assegna la priorità con regole fisse e scrive `data/feed.json`.
 - **Riepilogo settimanale (Claude).** Ogni lunedì Claude sceglie le notizie principali e scrive `data/digest.json` in italiano, seguendo `DIGEST.md`.
 - **App.** `index.html` è una web app installabile (schermata Home), funziona anche offline con l'ultimo feed scaricato. Pubblicata con GitHub Pages.
+- **Design.** Idea della termografia: i colori caldi compaiono solo dove una cosa conta (barretta a margine in base al punteggio di `rank()`, "In evidenza", testata della settimana con una macchia per notizia). Font in `fonts/` (Newsreader e Schibsted Grotesk, licenza OFL), serviti dall'app stessa così funzionano anche offline.
 
 ## Modificare le fonti
 

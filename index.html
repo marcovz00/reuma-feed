@@ -6,204 +6,360 @@
 <title>Reuma Feed</title>
 <meta name="description" content="Gli aggiornamenti più importanti in reumatologia: riviste, linee guida, notizie e podcast.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#120d0b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#130a1c" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Reuma Feed">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Sofia+Sans+Condensed:wght@800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* VOICE: clinico e calmo, come il sommario di una rivista letto tra un turno e l'altro
-   IDEA: l'indice stampato di un fascicolo: righe fitte, fonte in neretto, filetti sottili
-   PICTURE: la lista stessa; in "Settimana" un blocco vermiglio pieno con le date
-   COLOUR and TYPE: bianco, nero, vermiglio #ff4a1c; di notte vermiglio su #120d0b; Sofia Sans Condensed 800 + Instrument Sans
-   LAYOUT: una colonna fino a 720px, testata e schede fisse in alto, righe separate da filetti */
-:root{--bg:#fff;--ink:#111;--mute:#5f5a57;--line:#e7e2de;--soft:#f6f3f1;--acc:#ff4a1c;--acc-ink:#c42d07;--on-acc:#fff;
-  --head:"Sofia Sans Condensed","Arial Narrow",system-ui,sans-serif;--body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root{--bg:#120d0b;--ink:#f3ece8;--mute:#a89e98;--line:#2c2421;--soft:#1d1613;--acc:#ff5a2e;--acc-ink:#ff7a52;--on-acc:#120d0b}}
+/* IDEA: termografia. In reumatologia il "caldo" è l'infiammazione; qui è l'importanza.
+   I colori della scala termica (viola, cremisi, arancio, ambra) compaiono solo dove una cosa conta:
+   la barretta a margine degli articoli, "In evidenza", i nuovi, la testata della settimana.
+   Tutto il resto è inchiostro e grigio.
+   TYPE: Newsreader (serif) per ciò che si legge — titoli, riepilogo; Schibsted Grotesk per ciò che si usa.
+   LAYOUT: una colonna fino a 720px, testata compatta in alto, schede in basso a portata di pollice. */
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/newsreader-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/newsreader-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/schibsted-grotesk-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/schibsted-grotesk-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  --bg:#fff;--surf:#f4f1f7;--line:#e7e1ec;--ink:#1f1428;--mute:#6a6076;--acc:#b52f55;--on-acc:#fff;
+  /* scala termica: dal tiepido al caldissimo */
+  --h1:#8e2a78;--h2:#c8364c;--h3:#e8581e;--h4:#f39a0b;
+  --mast:#170b29;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--gut:max(18px,env(safe-area-inset-left,0px));
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#130a1c;--surf:#1e1429;--line:#2f2240;--ink:#f3edf7;--mute:#a99cb7;--acc:#ff8a5c;--on-acc:#1a0d22;
+  --h1:#b23b88;--h2:#e8524c;--h3:#f8812a;--h4:#fcc540;--mast:#1d0d33;
+}}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);-webkit-tap-highlight-color:transparent;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 button,input,select{font:inherit;color:inherit}
-.wrap{max-width:720px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
-header{flex:none;z-index:5;background:var(--bg);padding-top:var(--st);border-bottom:1px solid var(--line)}
-.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:14px}
-h1{font:800 clamp(34px,9vw,46px)/1 var(--head);margin:0;letter-spacing:-.01em}
-h1 span{color:var(--acc)}
-.stat{margin:4px 0 0;color:var(--mute);font-size:13px}
-.icon-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;cursor:pointer;flex:none}
-.icon-btn svg{width:20px;height:20px}
-.icon-btn.spin svg{animation:spin 1s linear infinite}
+svg{flex:none}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding-inline:var(--gut)}
+[hidden]{display:none!important}
+
+/* ---------- testata ---------- */
+.hd{flex:none;z-index:5;background:var(--bg);padding-top:var(--st);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:12px;min-height:62px;padding-block:8px}
+.brand{flex:1;display:flex;align-items:center;gap:11px}
+.brand img{width:34px;height:34px;border-radius:9px;flex:none;box-shadow:0 0 0 1px var(--line)}
+h1{font:600 24px/1.05 var(--serif);letter-spacing:-.015em;margin:0}
+.stat{margin:2px 0 0;font-size:12.5px;line-height:1.3;color:var(--mute)}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:0;background:var(--surf);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
+.icon-btn .ico{width:20px;height:20px}
+.icon-btn.spin .ico{animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-nav{display:flex;margin-top:10px;position:relative}
-nav button{flex:1;min-height:44px;border:0;background:none;font-weight:600;cursor:pointer;color:var(--mute);transition:color .2s}
-nav button[aria-selected=true]{color:var(--ink)}
-.ind{position:absolute;left:0;bottom:0;width:25%;height:3px;border-radius:2px 2px 0 0;background:var(--acc);will-change:transform}
-nav .n{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:10px;background:var(--acc);color:var(--on-acc);font-size:12px;line-height:20px}
-/* le tre sezioni affiancate: si scorre a destra e sinistra, ognuna ha il suo scroll verticale */
+.install{display:flex;gap:10px;align-items:center;margin:0 0 10px;padding:10px 6px 10px 14px;border-radius:14px;background:var(--surf);font-size:14px;line-height:1.4}
+.install p{margin:0;flex:1}
+.install button{flex:none;min-height:40px;padding:0 10px;border:0;background:none;color:var(--acc);font-weight:600;cursor:pointer}
+
+/* ---------- sezioni affiancate: si scorre a destra e sinistra ---------- */
 .pages{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
 .pages::-webkit-scrollbar{display:none}
-.page{flex:0 0 100%;height:100%;overflow-y:auto;overscroll-behavior-y:contain;scroll-snap-align:start;scroll-snap-stop:always;padding-bottom:calc(40px + var(--sb))}
-.tools{padding:14px 0 6px;display:grid;gap:10px}
-.search{width:100%;min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft);font-size:16px}
-.search:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.chips{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding-bottom:2px}
+.page{flex:0 0 100%;height:100%;overflow-y:auto;overscroll-behavior-y:contain;scroll-snap-align:start;scroll-snap-stop:always;padding-bottom:36px}
+
+/* ---------- schede in basso ---------- */
+.tabbar{flex:none;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding-bottom:var(--sb)}
+.tabs{position:relative;display:flex;max-width:720px;margin:0 auto}
+.tabs button{flex:1;position:relative;display:grid;justify-items:center;align-content:center;gap:3px;min-height:58px;padding:6px 0 4px;border:0;background:none;color:var(--mute);font-size:12px;font-weight:500;cursor:pointer;transition:color .2s}
+.tabs button[aria-selected=true]{color:var(--ink);font-weight:600}
+.tabs button[aria-selected=true] .ico{stroke-width:2.2}
+.ind{position:absolute;left:0;top:-1px;width:25%;height:3px;display:flex;justify-content:center;will-change:transform;pointer-events:none}
+.ind::before{content:"";width:32px;height:3px;border-radius:0 0 3px 3px;background:var(--ink)}
+.n{position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--acc);color:var(--on-acc);font-size:11px;font-weight:700;line-height:18px;text-align:center;box-shadow:0 0 0 2px var(--bg)}
+
+/* ---------- strumenti del feed ---------- */
+.tools{padding:14px 0 6px;display:grid;gap:12px}
+.bar{display:flex;gap:8px}
+.field{flex:1;display:flex;align-items:center;gap:8px;min-height:46px;padding:0 4px 0 13px;border-radius:14px;background:var(--surf);border:1.5px solid transparent;transition:border-color .15s,background .15s}
+.field:focus-within{border-color:var(--ink);background:var(--bg)}
+.field .ico{width:19px;height:19px;color:var(--mute)}
+.field input{flex:1;min-height:43px;border:0;background:none;padding:0;font-size:16px;outline:none}
+.field input::placeholder{color:var(--mute);opacity:1}
+.srcbtn{display:inline-flex;align-items:center;gap:7px;min-height:46px;padding:0 14px 0 12px;border:0;border-radius:14px;background:var(--surf);font-size:15px;font-weight:600;cursor:pointer}
+.srcbtn .ico{width:20px;height:20px}
+.badge{font-size:12px;font-weight:700;line-height:20px;padding:0 7px;border-radius:10px;background:var(--ink);color:var(--bg)}
+.chips{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:calc(var(--gut) * -1);padding:0 var(--gut) 2px}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;min-height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-select{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px;width:100%}
-.count{color:var(--mute);font-size:13px;margin:6px 0 0}
-.it{padding:16px 0;border-bottom:1px solid var(--line)}
-.meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13px;color:var(--mute)}
+.chip{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 15px;border-radius:19px;border:1px solid var(--line);background:var(--bg);font-size:14.5px;font-weight:500;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip[data-kind=evidenza]::before{content:"";width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 40% 40%,var(--h4),var(--h3) 45%,var(--h2))}
+.chip.only{border-color:var(--acc);color:var(--acc);font-weight:600;padding-right:10px}
+.chip.only .ico{width:16px;height:16px;stroke-width:2.2}
+.count{margin:0;font-size:13px;color:var(--mute)}
+
+/* ---------- righe ---------- */
+.it{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}
+.it>*{grid-column:1/-1}
+.it>.meta{grid-column:1;grid-row:1}
+.save{grid-column:2!important;grid-row:1;display:grid;place-items:center;width:40px;height:40px;margin:-11px -10px -11px 6px;border:0;border-radius:50%;background:none;color:var(--mute);cursor:pointer}
+.save .ico{width:21px;height:21px}
+.save[aria-pressed=true]{color:var(--acc)}
+.save[aria-pressed=true] .ico{fill:currentColor}
+/* barretta termica a margine: più è calda, più l'elemento conta */
+[data-h]{--hc:var(--h1)}
+[data-h="2"]{--hc:var(--h2)}[data-h="3"]{--hc:var(--h3)}[data-h="4"]{--hc:var(--h4)}
+[data-h]::before{content:"";position:absolute;left:-12px;top:19px;bottom:19px;width:4px;border-radius:2px;background:var(--hc)}
+[data-h="3"]::before,[data-h="4"]::before{box-shadow:0 0 10px 0 var(--hc)}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;font-size:13px;line-height:1.4;color:var(--mute)}
 .meta b{color:var(--ink);font-weight:600}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--acc);display:inline-block}
-.it h3,.wk h3{font:600 17px/1.35 var(--body);margin:6px 0 4px;text-wrap:pretty}
+.new{width:8px;height:8px;border-radius:50%;background:var(--h3);box-shadow:0 0 0 3px color-mix(in srgb,var(--h3) 25%,transparent)}
+.it h3{font:500 18.5px/1.3 var(--serif);letter-spacing:-.005em;margin:5px 0 5px;text-wrap:pretty}
 .it h3 a,.wk h3 a{text-decoration:none}
-.it h3 a:hover,.wk h3 a:hover{text-decoration:underline}
 .it.read h3{color:var(--mute)}
-.au{margin:0;font-size:13px;color:var(--mute)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.tag{font-size:12px;line-height:22px;padding:0 8px;border-radius:6px;background:var(--soft);color:var(--ink);white-space:nowrap}
-.tag-hi{background:var(--acc);color:var(--on-acc);font-weight:600}
-.tag-au{background:none;box-shadow:inset 0 0 0 1px var(--acc);color:var(--acc-ink);font-weight:600}
-.aff{margin:2px 0 0;font-size:12px;color:var(--mute);line-height:1.35}
-.chk{display:flex;align-items:center;gap:10px;min-height:40px;font-size:15px;cursor:pointer}
-.chk input{width:22px;height:22px;margin:0;accent-color:var(--acc)}
-.lab{margin:14px 0 8px;font-size:13px;font-weight:600;color:var(--mute)}
-.flw{display:flex;flex-wrap:wrap;gap:8px}
-.fchip{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:19px;overflow:hidden}
-.fchip button{min-height:38px;border:0;background:none;cursor:pointer;font-size:15px;padding:0 6px 0 14px}
-.fchip button+button{padding:0 12px 0 6px;color:var(--mute);font-size:18px}
-.au-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:18px 0 10px;border-bottom:1px solid var(--line)}
-.au-head h2{font:800 30px/1.05 var(--head);margin:0}
-.au-head .btn-p[aria-pressed=true]{background:none;color:var(--acc-ink);box-shadow:inset 0 0 0 1px var(--acc)}
-.help{color:var(--mute);font-size:15px}
-.cands{list-style:none;margin:0;padding:0}
-.cands button{display:grid;gap:2px;width:100%;text-align:left;padding:14px 0;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer;font-size:16px}
-.cands b{font-weight:600}
-.cands span{font-size:13px;color:var(--mute);line-height:1.35}
-.cands small{font-size:12px;color:var(--acc-ink);font-weight:600}
-.back{border:0;background:none;color:var(--acc-ink);font-weight:600;cursor:pointer;min-height:40px;padding:0;margin-top:8px;font-size:15px}
-.help b{color:var(--ink);font-weight:600}
-.sum{margin-top:10px;padding:12px 14px;background:var(--soft);border-radius:12px;font-size:15px;line-height:1.55}
-.sum audio{width:100%;margin-top:10px}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.acts button,.acts a{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px;display:inline-flex;align-items:center;text-decoration:none;gap:6px}
-.acts .save[aria-pressed=true]{border-color:var(--acc);color:var(--acc-ink);font-weight:600}
-.more{display:block;width:100%;min-height:48px;margin:16px 0;border:1px solid var(--line);border-radius:12px;background:var(--soft);cursor:pointer;font-weight:600}
-.mast{margin:16px calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0;padding:22px max(16px,env(safe-area-inset-left,0px)) 24px;background:var(--acc);color:var(--on-acc)}
-.mast .k{margin:0;font-size:14px;font-weight:600}
-.mast h2{font:800 clamp(34px,9vw,48px)/1.02 var(--head);margin:6px 0 10px;text-wrap:balance}
-.mast p{margin:0;max-width:62ch}
-.mast .by{margin-top:12px;font-size:13px;opacity:.85}
+.au{margin:0;font-size:13.5px;line-height:1.4;color:var(--mute)}
+.aff{margin:3px 0 0;font-size:12.5px;line-height:1.35;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.tag{font-size:12px;line-height:22px;padding:0 8px;border-radius:6px;background:var(--surf);font-weight:500;white-space:nowrap}
+.tag-hi{background:linear-gradient(90deg,#8e2a78,#c4314b);color:#fff;font-weight:600}
+.tag-au{background:none;box-shadow:inset 0 0 0 1px var(--acc);color:var(--acc);font-weight:600}
+.sum{margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--surf);font-size:15px;line-height:1.6}
+.sum p{margin:0 0 .65em}
+.sum p:last-of-type{margin-bottom:0}
+.sum b{font-weight:650}
+.sum .none{color:var(--mute)}
+.sum audio{display:block;width:100%;margin-top:12px}
+.acts{display:flex;align-items:center;gap:2px;margin:6px -10px -8px}
+.act{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 10px;border:0;border-radius:21px;background:none;color:var(--mute);font-size:14px;font-weight:500;text-decoration:none;cursor:pointer}
+.act .ico{width:18px;height:18px;stroke-width:1.9;transition:transform .2s}
+.act[aria-expanded=true] .ico{transform:rotate(180deg)}
+.more{display:block;width:100%;min-height:48px;margin:20px 0;border:1px solid var(--line);border-radius:14px;background:none;font-weight:600;cursor:pointer}
+.err{padding:24px 0;color:var(--acc)}
+
+/* ---------- la settimana: testata termica ---------- */
+.mast{position:relative;isolation:isolate;overflow:hidden;margin:0 calc(var(--gut) * -1);padding:156px var(--gut) 28px;background:var(--mast);color:#f6eefa}
+.thermo{position:absolute;left:0;right:0;top:0;height:230px;z-index:-1;overflow:hidden}
+.thermo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,var(--mast) 94%)}
+/* ogni macchia è una notizia della settimana: più è importante, più è grande e calda */
+.thermo i{--s:1;position:absolute;left:var(--x);top:var(--y);width:calc(var(--r) * var(--s) * 2%);aspect-ratio:1;translate:-50% -50%;border-radius:50%;mix-blend-mode:screen}
+.thermo .k4{background:radial-gradient(closest-side,#fcffa4,#f6d746 14%,#fca50a 30%,#ed6925 46%,rgb(188 55 84 / .75) 63%,rgb(106 23 110 / .45) 80%,transparent)}
+.thermo .k3{background:radial-gradient(closest-side,#fcd25a,#fca50a 18%,#ed6925 36%,rgb(188 55 84 / .7) 58%,rgb(106 23 110 / .4) 78%,transparent)}
+.thermo .k2{background:radial-gradient(closest-side,#f9893a,#e45a33 26%,rgb(188 55 84 / .65) 50%,rgb(106 23 110 / .38) 74%,transparent)}
+.thermo .k1{background:radial-gradient(closest-side,#d6464a,rgb(166 45 94 / .7) 35%,rgb(106 23 110 / .35) 68%,transparent)}
+.mast .k{margin:0;font-size:14px;font-weight:600;color:#f4c4a4}
+.mast h2{font:500 clamp(40px,11.5vw,60px)/.98 var(--serif);letter-spacing:-.025em;margin:6px 0 16px;text-wrap:balance}
+.mast p{margin:0;max-width:60ch;font-size:16px;line-height:1.55;color:#e8ddf0}
+.mast .by{margin-top:16px;font-size:13px;color:#b9a9c8}
 .wk{list-style:none;margin:0;padding:0}
-.wk li{padding:18px 0;border-bottom:1px solid var(--line)}
-.wk p{margin:6px 0 0;font-size:15px}
-.wk .why b{color:var(--acc-ink)}
-.wk .orig{color:var(--mute);font-size:13px}
-details.arch{margin:20px 0;border-top:1px solid var(--line)}
-details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
-.empty{padding:40px 0;text-align:left}
-.empty h2{font:800 32px/1.05 var(--head);margin:0 0 8px}
-.empty p{color:var(--mute);max-width:52ch}
-.btn-p{min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}
-.pick{border:1px solid var(--line);border-radius:12px;padding:0 14px}
-.pick[open]{padding-bottom:10px}
-.pick summary{justify-content:space-between;gap:10px;list-style:none}
-.pick summary::-webkit-details-marker{display:none}
-.pick summary::after{content:"";width:9px;height:9px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-3px);transition:transform .2s}
-.pick[open] summary::after{transform:rotate(-135deg) translateY(-3px)}
-.pick .bar{display:flex;gap:8px;margin:2px 0 6px}
-.pick .bar button{min-height:34px;padding:0 12px;border-radius:17px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px}
-.src{list-style:none;padding:0;margin:0;font-size:15px}
-.src .g{padding:12px 0 2px;font-size:13px;font-weight:600;color:var(--mute)}
-.src label{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer}
-.src input{width:22px;height:22px;flex:none;accent-color:var(--acc);margin:0}
+.wk li{position:relative;padding:22px 0;border-bottom:1px solid var(--line)}
+.wk li[data-h]::before{top:26px;bottom:26px}
+.wk h3{font:600 21.5px/1.22 var(--serif);letter-spacing:-.01em;margin:8px 0 10px;text-wrap:pretty}
+.wk p{margin:0}
+.why{font-size:16px;line-height:1.5;margin-bottom:8px!important}
+.why b{font-weight:650}
+.wk .s{font-size:15px;line-height:1.6}
+.wk .orig{margin-top:10px;font:400 14.5px/1.4 var(--serif);color:var(--mute)}
+.why,.wk .s,.wk .orig,.sum p{max-width:66ch}
+details.arch{margin:26px 0 0}
+details.arch>summary{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 16px;border-radius:14px;background:var(--surf);font-weight:600;cursor:pointer;list-style:none}
+details.arch>summary::-webkit-details-marker{display:none}
+details.arch>summary .ico{width:18px;height:18px;transition:transform .2s}
+details.arch[open]>summary .ico{transform:rotate(180deg)}
+.arch-w{margin-top:26px}
+.mini{position:relative;isolation:isolate;overflow:hidden;min-height:96px;padding:46px 16px 14px;border-radius:16px;background:var(--mast);color:#f6eefa}
+.mini .thermo{height:100%}
+.mini .thermo i{--s:.62}
+.mini h3{margin:0;font:500 26px/1.05 var(--serif);letter-spacing:-.015em}
+.arch-w>.au{margin:12px 0 0}
+
+/* ---------- autori ---------- */
+.go{min-height:38px;padding:0 14px;border:0;border-radius:11px;background:var(--ink);color:var(--bg);font-weight:600;font-size:14.5px;cursor:pointer}
+.switch{display:flex;align-items:center;gap:12px;min-height:44px;font-size:15px;cursor:pointer}
+.switch input{appearance:none;-webkit-appearance:none;flex:none;position:relative;width:44px;height:26px;margin:0;border-radius:13px;background:var(--line);cursor:pointer;transition:background .2s}
+.switch input::before{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0 / .25);transition:transform .2s}
+.switch input:checked{background:var(--ink)}
+.switch input:checked::before{transform:translateX(18px);background:var(--bg)}
+.lab{margin:0;font-size:13px;font-weight:600;color:var(--mute)}
+.follow{margin:8px 0 6px;padding:14px 0 16px;border-block:1px solid var(--line)}
+.follow .note{margin:10px 0 0;font-size:13px;color:var(--mute)}
+.flw{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.fchip{display:inline-flex;align-items:center;border-radius:19px;background:var(--surf)}
+.fchip button{min-height:38px;border:0;background:none;cursor:pointer;font-size:14.5px;font-weight:500;padding:0 4px 0 14px}
+.fchip small{color:var(--mute);font-weight:400}
+.fchip button+button{display:grid;place-items:center;width:38px;padding:0;color:var(--mute)}
+.fchip .ico{width:16px;height:16px;stroke-width:2.2}
+.help{color:var(--mute);font-size:15px;line-height:1.55;max-width:56ch}
+.help p{margin:14px 0 0}
+.help b{color:var(--ink);font-weight:600}
+.au-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:20px 0 12px;border-bottom:1px solid var(--line)}
+.au-head h2{font:500 30px/1.05 var(--serif);letter-spacing:-.015em;margin:0 0 4px}
+.btn-p{flex:none;min-height:44px;padding:0 20px;border-radius:22px;border:0;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;cursor:pointer}
+.btn-p[aria-pressed=true]{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin-top:6px;padding:0;border:0;background:none;color:var(--acc);font-weight:600;font-size:15px;cursor:pointer}
+.back .ico{width:18px;height:18px;stroke-width:2.2}
+.cands{list-style:none;margin:0;padding:0}
+.cands button{display:grid;gap:3px;width:100%;padding:15px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer}
+.cands b{font:600 18px/1.25 var(--serif)}
+.cands span{font-size:13px;line-height:1.4;color:var(--mute)}
+.cands small{font-size:12.5px;font-weight:600;color:var(--acc)}
+
+/* ---------- vuoti ---------- */
+.empty{padding:44px 0}
+.empty h2{font:500 32px/1.08 var(--serif);letter-spacing:-.015em;margin:0 0 10px}
+.empty p{margin:0 0 18px;color:var(--mute);max-width:46ch}
+
+/* ---------- foglio delle fonti ---------- */
+dialog.sheet{width:100%;max-width:720px;max-height:min(88dvh,760px);margin:auto auto 0;padding:0;border:0;border-radius:24px 24px 0 0;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog.sheet::backdrop{background:rgb(19 8 28 / .5)}
+@media (prefers-color-scheme:dark){dialog.sheet{--bg:#1e1429;--surf:#2b1f3a;--line:#3a2c4c}}
+dialog.sheet[open]{animation:up .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet-in{padding:6px var(--gut) calc(24px + var(--sb))}
+.sheet-hd{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 calc(var(--gut) * -1);padding:12px var(--gut) 10px;background:var(--bg)}
+.sheet-hd h2{margin:0;font:500 28px/1.1 var(--serif);letter-spacing:-.015em}
+select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--surf);font-size:16px}
+.sheet-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:22px}
+.mini-btns{display:flex;gap:4px}
+.mini-btns button{min-height:36px;padding:0 12px;border:0;border-radius:18px;background:var(--surf);font-size:14px;font-weight:500;cursor:pointer}
+.src{list-style:none;margin:4px 0 0;padding:0;font-size:15px}
+.src .g{padding:16px 0 2px;font-size:13px;font-weight:600;color:var(--mute)}
+.src label{display:flex;align-items:center;gap:12px;min-height:50px;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.src input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--ink)}
 .src .nm{flex:1;line-height:1.3}
-.src small{display:block;color:var(--mute);font-size:12px}
-.src .ko{color:var(--acc-ink)}
-.src .r{color:var(--mute);font-size:13px;flex:none;text-align:right}
-.foot{color:var(--mute);font-size:13px;margin:24px 0}
-.install{display:flex;gap:12px;align-items:center;margin:0 0 10px;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:14px}
-.install p{margin:0;flex:1}
-.install button{flex:none;min-height:36px;border:0;background:none;color:var(--acc-ink);font-weight:600;cursor:pointer}
-.err{padding:24px 0;color:var(--acc-ink)}
-[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){.icon-btn.spin svg{animation:none}}
+.src small{display:block;font-size:12px;color:var(--mute)}
+.src .ko{color:var(--acc)}
+.src .r{flex:none;font-size:13px;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.legend{margin-top:26px;padding:16px;border-radius:16px;background:var(--surf)}
+.ramp{display:flex;gap:6px;align-items:center;margin:12px 0}
+.ramp i{width:4px;height:28px;border-radius:2px}
+.ramp i:nth-child(1){background:var(--h1)}.ramp i:nth-child(2){background:var(--h2)}
+.ramp i:nth-child(3){background:var(--h3);box-shadow:0 0 10px var(--h3)}.ramp i:nth-child(4){background:var(--h4);box-shadow:0 0 10px var(--h4)}
+.ramp span{margin-left:8px;font-size:13px;color:var(--mute)}
+.legend p{margin:0;font-size:14px;line-height:1.5}
+.foot{margin:18px 0 0;font-size:13px;line-height:1.5;color:var(--mute)}
+
+/* hover solo dove c'è un puntatore: sul telefono resterebbe acceso dopo il tocco */
+@media (hover:hover){
+  .save:hover,.act:hover{background:var(--surf);color:var(--ink)}
+  .it h3 a:hover,.wk h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  .chip:hover{border-color:var(--mute)}
+}
+@media (min-width:760px){
+  .mast{margin:20px 0 0;border-radius:24px;padding-inline:34px}
+  .thermo{height:250px}
+  dialog.sheet{margin:auto;border-radius:24px;max-height:82dvh}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before{transition:none!important;animation:none!important}
+}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <div class="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20.5 3.5v5h-5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="9.5" cy="17" r="2.3"/></symbol>
+  <symbol id="i-week" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6"/></symbol>
+  <symbol id="i-feed" viewBox="0 0 24 24"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c.6-3.8 3.6-6 7.5-6s6.9 2.2 7.5 6"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 24 24"><path d="M6.5 4.5c0-.6.4-1 1-1h9c.6 0 1 .4 1 1v15.8l-5.5-3.9-5.5 3.9z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.8v12.4c0 .6.6.9 1.1.6l9.6-6.2c.4-.3.4-.9 0-1.2L9.1 5.2c-.5-.3-1.1 0-1.1.6z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+</svg>
+
+<header class="hd">
+  <div class="wrap top">
+    <div class="brand">
+      <img src="icons/icon.svg" alt="" width="34" height="34">
       <div>
-        <h1>Reuma<span>Feed</span></h1>
+        <h1>Reuma Feed</h1>
         <p class="stat" id="stat">Caricamento…</p>
       </div>
-      <button class="icon-btn" id="refresh" aria-label="Aggiorna">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
-      </button>
     </div>
-    <nav role="tablist">
-      <button role="tab" data-tab="week" aria-selected="false">Settimana</button>
-      <button role="tab" data-tab="feed" aria-selected="false">Feed<span class="n" id="n-new" hidden></span></button>
-      <button role="tab" data-tab="authors" aria-selected="false">Autori</button>
-      <button role="tab" data-tab="saved" aria-selected="false">Salvati</button>
-      <span class="ind" id="ind"></span>
-    </nav>
+    <button class="icon-btn" id="refresh" aria-label="Aggiorna"><svg class="ico"><use href="#i-refresh"/></svg></button>
+  </div>
+  <div class="wrap">
     <div class="install" id="install" hidden>
       <p id="install-txt"></p>
       <button id="install-go" hidden>Installa</button>
-      <button id="install-x" aria-label="Chiudi">Chiudi</button>
+      <button id="install-x">Chiudi</button>
     </div>
   </div>
 </header>
 
 <main class="pages" id="pages">
-  <section class="page" data-page="week"><div class="wrap" id="v-week"></div></section>
+  <section class="page" data-page="week" aria-label="Settimana"><div class="wrap" id="v-week"></div></section>
 
-  <section class="page" data-page="feed"><div class="wrap" id="v-feed">
+  <section class="page" data-page="feed" aria-label="Feed"><div class="wrap" id="v-feed">
     <div class="tools">
-      <input class="search" id="q" type="search" placeholder="Cerca: lupus, JAK, gotta, PMR…" autocomplete="off" aria-label="Cerca nel feed">
+      <div class="bar">
+        <label class="field"><svg class="ico"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Cerca: lupus, JAK, PMR…" autocomplete="off" aria-label="Cerca nel feed"></label>
+        <button class="srcbtn" id="open-src" type="button" aria-haspopup="dialog"><svg class="ico"><use href="#i-sliders"/></svg>Fonti<span class="badge" id="src-badge" hidden></span></button>
+      </div>
       <div class="chips" id="kinds"></div>
-      <select id="src" aria-label="Mostra una sola fonte"><option value="">Tutte le fonti</option></select>
-      <details class="pick" id="pick">
-        <summary><span id="pick-sum">Fonti incluse</span></summary>
-        <div class="bar"><button type="button" data-all="1">Includi tutte</button><button type="button" data-all="0">Nessuna</button></div>
-        <ul class="src" id="sources"></ul>
-        <p class="foot">Le fonti escluse spariscono dal feed solo su questo telefono; il riepilogo della settimana continua a considerarle tutte. Il feed si aggiorna da solo ogni 6 ore. Riviste tramite PubMed; "In evidenza" segue regole fisse: linee guida e raccomandazioni, trial randomizzati e di fase 3, meta-analisi, notizie regolatorie. La newsletter Autoimmune Drug Development Report non si lascia leggere dallo script: la controlla Claude per il riepilogo settimanale.</p>
-      </details>
       <p class="count" id="count"></p>
     </div>
     <div id="list"></div>
     <button class="more" id="more" hidden>Mostra altri</button>
   </div></section>
 
-  <section class="page" data-page="authors"><div class="wrap" id="v-authors-page">
-    <form class="tools" id="au-form" autocomplete="off">
-      <input class="search" id="au-q" type="search" enterkeyhint="search" placeholder="Cognome, anche solo l'inizio: Dejac…" aria-label="Cerca un autore">
-      <label class="chk"><input type="checkbox" id="au-rheum" checked> Solo articoli di reumatologia</label>
-      <button class="btn-p" type="submit">Cerca su PubMed</button>
+  <section class="page" data-page="authors" aria-label="Autori"><div class="wrap" id="v-authors-page">
+    <form class="tools" id="au-form" autocomplete="off" role="search">
+      <div class="field"><svg class="ico"><use href="#i-search"/></svg><input id="au-q" type="search" enterkeyhint="search" placeholder="Cognome di un autore" aria-label="Cerca un autore"><button class="go" type="submit">Cerca</button></div>
+      <label class="switch"><input type="checkbox" id="au-rheum" checked>Solo articoli di reumatologia</label>
     </form>
     <div id="au-follow"></div>
     <div id="au-res"></div>
   </div></section>
 
-  <section class="page" data-page="saved"><div class="wrap" id="v-saved"></div></section>
+  <section class="page" data-page="saved" aria-label="Salvati"><div class="wrap" id="v-saved"></div></section>
 </main>
+
+<nav class="tabbar" aria-label="Sezioni">
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="week" aria-selected="false"><svg class="ico"><use href="#i-week"/></svg>Settimana</button>
+    <button role="tab" data-tab="feed" aria-selected="false"><svg class="ico"><use href="#i-feed"/></svg>Feed<span class="n" id="n-new" hidden></span></button>
+    <button role="tab" data-tab="authors" aria-selected="false"><svg class="ico"><use href="#i-person"/></svg>Autori</button>
+    <button role="tab" data-tab="saved" aria-selected="false"><svg class="ico"><use href="#i-mark"/></svg>Salvati</button>
+    <span class="ind" id="ind"></span>
+  </div>
+</nav>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-t">
+  <div class="sheet-in">
+    <div class="sheet-hd"><h2 id="sheet-t">Fonti</h2><button class="icon-btn" type="button" data-close aria-label="Chiudi"><svg class="ico"><use href="#i-x"/></svg></button></div>
+    <label class="lab" for="src">Mostra una sola fonte</label>
+    <select id="src"><option value="">Tutte le fonti incluse</option></select>
+    <div class="sheet-row"><p class="lab" id="pick-sum">Fonti incluse</p><div class="mini-btns"><button type="button" data-all="1">Tutte</button><button type="button" data-all="0">Nessuna</button></div></div>
+    <ul class="src" id="sources"></ul>
+    <div class="legend">
+      <p class="lab">Quanto conta</p>
+      <div class="ramp" aria-hidden="true"><i></i><i></i><i></i><i></i><span>dal meno al più importante</span></div>
+      <p>La barretta accanto a un articolo segue regole fisse: linee guida e raccomandazioni, trial randomizzati e di fase 3, meta-analisi, notizie regolatorie. Più è calda, più l'articolo conta; dal rosso in su è anche "In evidenza".</p>
+    </div>
+    <p class="foot">Le fonti escluse spariscono dal feed solo su questo telefono; il riepilogo della settimana continua a considerarle tutte. Il feed si aggiorna da solo ogni 6 ore, le riviste arrivano da PubMed. La newsletter Autoimmune Drug Development Report non si lascia leggere dallo script: la controlla Claude per il riepilogo settimanale.</p>
+  </div>
+</dialog>
 
 <script>
 {
   const $ = (s) => document.querySelector(s);
-  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // alcuni titoli e autori arrivano con entità HTML (M&#xfc;ller): le decodifica prima di mostrarli
+  const dec = (s) => String(s ?? '')
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d))
+    .replace(/&(amp|lt|gt|quot|apos);/g, (_, n) => ({ amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" }[n]));
+  const esc = (s) => dec(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const https = (u) => (/^https:\/\//i.test(u || '') ? u : '');
-  const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const norm = (s) => dec(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const ico = (id) => `<svg class="ico" aria-hidden="true"><use href="#i-${id}"/></svg>`;
   const LS = {
     get(k, d) { try { const v = localStorage.getItem('rf_' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
     set(k, v) { try { localStorage.setItem('rf_' + k, JSON.stringify(v)); } catch {} },
@@ -232,22 +388,35 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
   const isNew = (it) => S.prevVisit && it.firstSeen > S.prevVisit && !S.read.has(it.id);
   const link = (url, text) => (https(url) ? `<a href="${esc(url)}" target="_blank" rel="noopener" data-act="open">${esc(text)}</a>` : esc(text));
 
+  // Calore = importanza. Feed: dal punteggio delle regole fisse. Riepilogo: dal tipo di studio.
+  const heat = (it) => { const s = +it.score || 0; return s >= 6 ? 4 : s >= 5 ? 3 : s >= 4 ? 2 : s >= 2 ? 1 : 0; };
+  const tagHeat = (tags) => { const t = (tags || []).join(' '); return /Linea guida|Raccomandaz|Criteri/i.test(t) ? 4 : /RCT|Fase/i.test(t) ? 3 : /Meta|Regolat|Sicurezza/i.test(t) ? 2 : 1; };
+  const hAttr = (h) => (h ? ` data-h="${h}"` : '');
+
+  // Abstract strutturati ("Objectives: …") con l'etichetta in neretto
+  function abstract(text) {
+    return esc(text).split('\n').map((l) => l.trim()).filter(Boolean).map((l) => {
+      const m = l.match(/^([A-Z][^:.]{1,42}):\s+(.+)$/);
+      return m ? `<p><b>${m[1]}.</b> ${m[2]}</p>` : `<p>${l}</p>`;
+    }).join('');
+  }
+
   function row(it) {
-    const saved = !!S.saved[it.id], open = S.open.has(it.id);
-    const tags = [...new Set([...(it.highlight ? ['In evidenza'] : []), ...(it.tags || [])])];
-    const audio = https(it.audio);
-    return `<article class="it${S.read.has(it.id) ? ' read' : ''}" data-id="${esc(it.id)}">
-      <div class="meta">${isNew(it) ? '<span class="dot" title="Nuovo"></span>' : ''}<b>${esc(it.srcName)}</b><span>${esc(rel(it.date))}</span>${it.duration && dur(it.duration) ? `<span>${esc(dur(it.duration))}</span>` : ''}</div>
+    const saved = !!S.saved[it.id], open = S.open.has(it.id), pod = it.kind === 'podcast';
+    const tags = [...new Set([...(it.highlight ? ['In evidenza'] : []), ...(it.tags || [])])].filter((t) => !(pod && t === 'Podcast'));
+    const audio = https(it.audio), d = it.duration && dur(it.duration), pm = https(it.pubmed) && it.url !== it.pubmed;
+    return `<article class="it${S.read.has(it.id) ? ' read' : ''}"${hAttr(heat(it))} data-id="${esc(it.id)}">
+      <div class="meta">${isNew(it) ? '<span class="new" role="img" aria-label="Nuovo"></span>' : ''}<b>${esc(it.srcName)}</b><span>${esc(rel(it.date))}</span>${d ? `<span>${esc(d)}</span>` : ''}</div>
+      <button class="save" data-act="save" aria-pressed="${saved}" aria-label="Salva" title="${saved ? 'Salvato: tocca per togliere' : 'Salva'}">${ico('mark')}</button>
       <h3>${link(it.url || it.pubmed, it.title)}</h3>
       ${it.authors ? `<p class="au">${esc(it.authors)}</p>` : ''}
       ${it.aff ? `<p class="aff">${esc(it.aff)}</p>` : ''}
       ${tags.length || it.followed?.length ? `<div class="tags">${(it.followed || []).map((a) => `<span class="tag tag-au">${esc(a)}</span>`).join('')}${tags.map((t) => `<span class="tag${t === 'In evidenza' ? ' tag-hi' : ''}">${esc(t)}</span>`).join('')}</div>` : ''}
-      ${open ? `<div class="sum">${it.summary ? esc(it.summary).replace(/\n/g, '<br>') : '<i>Nessun testo disponibile.</i>'}${audio ? `<audio controls preload="none" src="${esc(audio)}"></audio>` : ''}</div>` : ''}
-      <div class="acts">
-        ${it.summary || audio ? `<button data-act="toggle" aria-expanded="${open}">${open ? 'Chiudi' : it.kind === 'podcast' ? 'Ascolta' : 'Abstract'}</button>` : ''}
-        ${https(it.pubmed) && it.url !== it.pubmed ? `<a href="${esc(it.pubmed)}" target="_blank" rel="noopener" data-act="open">PubMed</a>` : ''}
-        <button class="save" data-act="save" aria-pressed="${saved}">${saved ? 'Salvato' : 'Salva'}</button>
-      </div>
+      ${open ? `<div class="sum">${it.summary ? abstract(it.summary) : '<p class="none">Nessun testo disponibile.</p>'}${audio ? `<audio controls preload="none" src="${esc(audio)}"></audio>` : ''}</div>` : ''}
+      ${it.summary || audio || pm ? `<div class="acts">
+        ${it.summary || audio ? `<button class="act" data-act="toggle" aria-expanded="${open}">${ico(pod && audio && !open ? 'play' : 'chev')}<span>${open ? 'Chiudi' : pod ? 'Ascolta' : 'Abstract'}</span></button>` : ''}
+        ${pm ? `<a class="act" href="${esc(it.pubmed)}" target="_blank" rel="noopener" data-act="open">PubMed</a>` : ''}
+      </div>` : ''}
     </article>`;
   }
 
@@ -267,14 +436,17 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
   }
 
   function renderFeed() {
-    $('#kinds').innerHTML = KINDS.filter(([k]) => k !== 'autori' || S.authors.length).map(([k, l]) => `<button class="chip" data-kind="${k}" aria-pressed="${S.kind === k}">${l}</button>`).join('');
+    const only = S.src && S.feed?.sources.find((s) => s.id === S.src);
+    $('#kinds').innerHTML = (only ? `<button class="chip only" type="button" data-clear-src aria-label="Solo ${esc(only.name)}: mostra tutte le fonti">Solo ${esc(only.short || only.name)}${ico('x')}</button>` : '')
+      + KINDS.filter(([k]) => k !== 'autori' || S.authors.length).map(([k, l]) => `<button class="chip" type="button" data-kind="${k}" aria-pressed="${S.kind === k}">${l}</button>`).join('');
     if (!S.feed) return;
     if (S.kind === 'autori' && !S.authors.length) S.kind = 'tutto';
     const all = S.items.filter(match);
     const shown = all.slice(0, S.limit);
     $('#count').textContent = all.length ? `${all.length} ${all.length === 1 ? 'elemento' : 'elementi'}` : '';
     const none = S.feed.sources.every((s) => S.off.has(s.id));
-    $('#list').innerHTML = shown.length ? shown.map(row).join('') : `<div class="empty"><p>${none ? 'Nessuna fonte inclusa: scegline almeno una qui sopra.' : 'Niente da mostrare con questi filtri.'}</p></div>`;
+    $('#list').innerHTML = shown.length ? shown.map(row).join('')
+      : `<div class="empty"><h2>${none ? 'Nessuna fonte inclusa' : 'Niente da mostrare'}</h2><p>${none ? 'Apri Fonti e scegline almeno una.' : 'Nessun elemento con questi filtri. Prova un\'altra parola o torna a Tutto.'}</p>${none ? '<button class="btn-p" type="button" data-open-src>Scegli le fonti</button>' : ''}</div>`;
     $('#more').hidden = all.length <= S.limit;
   }
 
@@ -285,7 +457,9 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
     if (S.off.has(S.src)) S.src = '';
     const on = list.filter((s) => !S.off.has(s.id));
     $('#src').innerHTML = '<option value="">Tutte le fonti incluse</option>' + on.map((s) => `<option value="${esc(s.id)}"${S.src === s.id ? ' selected' : ''}>${esc(s.name)}</option>`).join('');
-    $('#pick-sum').textContent = on.length === list.length ? `Fonti incluse: tutte (${list.length})` : `Fonti incluse: ${on.length} di ${list.length}`;
+    $('#pick-sum').textContent = on.length === list.length ? `Incluse: tutte (${list.length})` : `Incluse: ${on.length} di ${list.length}`;
+    $('#src-badge').hidden = on.length === list.length;
+    $('#src-badge').textContent = `${on.length}/${list.length}`;
     const inFeed = {};
     for (const it of S.feed.items) inFeed[it.src] = (inFeed[it.src] || 0) + 1;
     let g = '';
@@ -304,31 +478,47 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
     const from = { day: 'numeric', ...(f.getMonth() !== t.getMonth() || !sameYear ? { month: 'long' } : {}), ...(sameYear ? {} : { year: 'numeric' }) };
     return `${f.toLocaleDateString('it-IT', from)} – ${t.toLocaleDateString('it-IT', o)}`;
   }
+  // La termografia della settimana: una macchia per notizia, in fila come le articolazioni di una mano.
+  // Le più importanti sono più grandi e più calde; la posizione dipende dall'id, quindi resta uguale a ogni apertura.
+  const hashNum = (s) => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+  function thermo(items) {
+    const n = (items || []).length || 1;
+    return (items || []).map((x, i) => {
+      const h = hashNum(x.id || x.title), k = tagHeat(x.tags);
+      const cx = ((i + .5) / n) * 100 + ((h % 9) - 4) * (8 / n);
+      const cy = 30 + (h >>> 4) % 30 + Math.sin(((i + .5) / n) * Math.PI) * -10;
+      const r = (4.6 + k * 1.5 + ((h >>> 9) % 10) / 5) * Math.sqrt(10 / Math.max(n, 4)); // raggio in % della larghezza
+      return `<i class="k${k}" style="--x:${cx.toFixed(1)}%;--y:${cy.toFixed(0)}%;--r:${r.toFixed(2)}"></i>`;
+    }).join('');
+  }
   function weekItems(items) {
-    return `<ul class="wk">${(items || []).map((x) => `<li>
+    return `<ul class="wk">${(items || []).map((x) => `<li${hAttr(tagHeat(x.tags))}>
       <div class="meta"><b>${esc(x.source)}</b>${(x.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
       <h3>${link(x.url, x.title)}</h3>
       ${x.why ? `<p class="why"><b>Perché conta.</b> ${esc(x.why)}</p>` : ''}
-      ${x.summary ? `<p>${esc(x.summary)}</p>` : ''}
+      ${x.summary ? `<p class="s">${esc(x.summary)}</p>` : ''}
       ${x.original ? `<p class="orig">${esc(x.original)}</p>` : ''}
     </li>`).join('')}</ul>`;
   }
   function renderWeek() {
     const d = S.digest, el = $('#v-week');
     if (!d?.items?.length) {
-      el.innerHTML = `<div class="empty"><h2>La settimana in reumatologia</h2><p>Ogni lunedì mattina Claude sceglie le notizie più importanti della settimana dal feed e le riassume in italiano. Il riepilogo apparirà qui.</p><button class="btn-p" data-go="feed">Vai al feed</button></div>`;
+      el.innerHTML = `<div class="empty"><h2>La settimana in reumatologia</h2><p>Ogni lunedì mattina Claude sceglie dal feed le notizie più importanti della settimana e le riassume in italiano. Il riepilogo comparirà qui.</p><button class="btn-p" data-go="feed">Vai al feed</button></div>`;
       return;
     }
-    el.innerHTML = `<div class="mast"><p class="k">La settimana in reumatologia</p><h2>${esc(period(d.period))}</h2>${d.intro ? `<p>${esc(d.intro)}</p>` : ''}<p class="by">Selezione e riassunti di Claude · ${d.items.length} ${d.items.length === 1 ? 'notizia' : 'notizie'}</p></div>
+    const n = d.items.length;
+    el.innerHTML = `<header class="mast"><div class="thermo" aria-hidden="true">${thermo(d.items)}</div>
+        <p class="k">La settimana in reumatologia</p><h2>${esc(period(d.period))}</h2>${d.intro ? `<p>${esc(d.intro)}</p>` : ''}
+        <p class="by">${n} ${n === 1 ? 'notizia scelta e riassunta' : 'notizie scelte e riassunte'} da Claude</p></header>
       ${weekItems(d.items)}
-      ${(d.archive || []).length ? `<details class="arch"><summary>Settimane precedenti</summary>${d.archive.map((a) => `<h3 style="font:800 26px/1.1 var(--head);margin:18px 0 0">${esc(period(a.period))}</h3>${a.intro ? `<p class="au">${esc(a.intro)}</p>` : ''}${weekItems(a.items)}`).join('')}</details>` : ''}`;
+      ${(d.archive || []).length ? `<details class="arch"><summary>Settimane precedenti${ico('chev')}</summary>${d.archive.map((a) => `<section class="arch-w"><div class="mini"><div class="thermo" aria-hidden="true">${thermo(a.items)}</div><h3>${esc(period(a.period))}</h3></div>${a.intro ? `<p class="au">${esc(a.intro)}</p>` : ''}${weekItems(a.items)}</section>`).join('')}</details>` : ''}`;
   }
 
   function renderSaved() {
     const items = Object.values(S.saved).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
     $('#v-saved').innerHTML = items.length
-      ? `<p class="count" style="margin-top:14px">${items.length} ${items.length === 1 ? 'salvato' : 'salvati'} su questo telefono</p>${items.map(row).join('')}`
-      : '<div class="empty"><h2>Niente di salvato</h2><p>Tocca "Salva" su un articolo per ritrovarlo qui, anche quando esce dal feed.</p></div>';
+      ? `<div class="tools"><p class="count">${items.length} ${items.length === 1 ? 'salvato' : 'salvati'} su questo telefono</p></div>${items.map(row).join('')}`
+      : `<div class="empty"><h2>Niente di salvato</h2><p>Tocca Salva su un articolo per ritrovarlo qui, anche quando esce dal feed.</p><button class="btn-p" data-go="feed">Vai al feed</button></div>`;
   }
 
   function renderStat() {
@@ -336,7 +526,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
     const t = new Date(S.feed.generatedAt);
     const when = rel(t.toISOString()) === 'oggi' ? 'oggi alle ' + t.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }) : rel(t.toISOString());
     const nNew = S.items.filter((it) => !S.off.has(it.src) && isNew(it)).length;
-    $('#stat').textContent = `Aggiornato ${when}` + (nNew ? ` · ${nNew} nuovi` : '');
+    $('#stat').textContent = `Aggiornato ${when}` + (nNew ? `, ${nNew} ${nNew === 1 ? 'nuovo' : 'nuovi'}` : '');
     $('#n-new').hidden = !nNew;
     $('#n-new').textContent = nNew > 99 ? '99+' : nNew;
   }
@@ -347,7 +537,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function markTab(t) {
     S.tab = t; LS.set('tab', t);
-    for (const b of document.querySelectorAll('nav button')) b.setAttribute('aria-selected', b.dataset.tab === t);
+    for (const b of document.querySelectorAll('.tabs [data-tab]')) b.setAttribute('aria-selected', b.dataset.tab === t);
   }
   function setTab(t, smooth = true) {
     const i = PAGES.indexOf(t);
@@ -368,7 +558,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
   const ro = new ResizeObserver(() => { pagesEl.scrollLeft = Math.max(0, PAGES.indexOf(S.tab)) * pagesEl.clientWidth; });
   ro.observe(pagesEl);
   document.addEventListener('keydown', (e) => {
-    if (e.target.closest('input, select, textarea, audio') || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+    if ($('#sheet').open || e.target.closest('input, select, textarea, audio') || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
     const t = PAGES[PAGES.indexOf(S.tab) + (e.key === 'ArrowRight' ? 1 : -1)];
     if (t) { e.preventDefault(); setTab(t); }
   });
@@ -429,7 +619,6 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
     const order = new Map(ids.map((id, i) => ['pmid:' + id, i]));
     return arts.sort((x, y) => (order.get(x.id) ?? 0) - (order.get(y.id) ?? 0));
   }
-  // "Dejaco C" (cognome + iniziali), "Dejaco, Christian" (nome completo) oppure un ORCID
   // Accetta: cognome anche incompleto ("Dejac"), cognome e iniziali ("Dejaco C"), "Cognome, Nome" oppure un ORCID.
   // Su PubMed le virgolette cercano il nome esatto e l'asterisco (dopo almeno 4 caratteri) tutte le varianti.
   const trunc = (x, field) => (x.length >= 4 ? `"${x}*"[${field}]` : /\s/.test(x) ? `"${x}"[${field}]` : `${x}[${field}]`);
@@ -495,31 +684,31 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
   function renderFollow() {
     const n = (label) => S.auItems.filter((i) => i.followed?.includes(label)).length;
     $('#au-follow').innerHTML = S.authors.length
-      ? `<p class="lab">Autori che segui · i loro articoli degli ultimi 4 mesi sono nel Feed</p><div class="flw">${S.authors.map((a, i) => `<span class="fchip"><button type="button" data-au-show="${i}">${esc(a.label)} <small>(${n(a.label)})</small></button><button type="button" data-au-del="${i}" aria-label="Smetti di seguire ${esc(a.label)}">×</button></span>`).join('')}</div>`
+      ? `<div class="follow"><p class="lab">Autori che segui</p><div class="flw">${S.authors.map((a, i) => `<span class="fchip"><button type="button" data-au-show="${i}">${esc(a.label)} <small>${n(a.label)}</small></button><button type="button" data-au-del="${i}" aria-label="Smetti di seguire ${esc(a.label)}">${ico('x')}</button></span>`).join('')}</div><p class="note">I loro articoli degli ultimi 4 mesi compaiono nel Feed.</p></div>`
       : '';
   }
   function renderAuthorSearch() {
     const el = $('#au-res'), A = S.au;
     if (!A) {
-      el.innerHTML = `<div class="help"><p>Cerca un autore per vedere tutti i suoi articoli su PubMed, dal più recente.</p>
-        <p>Basta il cognome, anche solo l'inizio (<b>Dejac</b>): se corrisponde a più persone ti chiedo quale intendi, con affiliazione e numero di articoli. Puoi anche scrivere <b>Dejaco C</b>, <b>Dejaco, Christian</b> o l'<b>ORCID</b>.</p>
-        <p>Con <b>Segui</b> i suoi nuovi articoli compaiono nel Feed, anche se escono su riviste che non sono tra le fonti.</p></div>`;
+      el.innerHTML = `<div class="help"><p>Scrivi il cognome di un autore, anche solo l'inizio (<b>Dejac</b>): vedi tutti i suoi articoli su PubMed, dal più recente. Se il cognome corrisponde a più persone, scegli quella giusta dall'affiliazione e dal numero di articoli.</p>
+        <p>Funzionano anche <b>Dejaco C</b>, <b>Dejaco, Christian</b> e l'<b>ORCID</b>.</p>
+        <p>Con <b>Segui</b> i nuovi articoli di un autore compaiono nel Feed, anche quando escono su riviste che non sono tra le fonti.</p></div>`;
       return;
     }
     if (A.error) { el.innerHTML = `<p class="err">${esc(A.error)}</p>`; return; }
     if (A.picking) {
       if (A.loading) { el.innerHTML = `<div class="au-head"><div><h2>${esc(A.query)}</h2><p class="count">Cerco gli autori…</p></div></div>`; return; }
       el.innerHTML = A.cands.length
-        ? `<div class="au-head"><div><h2>Quale autore?</h2><p class="count">${A.cands.length} ${A.cands.length === 1 ? 'autore' : 'autori'} per «${esc(A.query)}»${A.rheum ? ' · solo reumatologia' : ''}</p></div></div>
-          <ul class="cands">${A.cands.map((c, i) => `<li><button type="button" data-au-pick="${i}"><b>${esc(c.spec.label)}</b><span>${esc(c.aff ? (c.aff.length > 150 ? c.aff.slice(0, 150) + '…' : c.aff) : 'Affiliazione non indicata')}</span><small>${c.n} ${c.n === 1 ? 'articolo recente' : 'articoli recenti'}${c.orcid ? ' · ORCID' : ''}</small></button></li>`).join('')}</ul>
+        ? `<div class="au-head"><div><h2>Quale autore?</h2><p class="count">${A.cands.length} ${A.cands.length === 1 ? 'autore' : 'autori'} per «${esc(A.query)}»${A.rheum ? ', solo reumatologia' : ''}</p></div></div>
+          <ul class="cands">${A.cands.map((c, i) => `<li><button type="button" data-au-pick="${i}"><b>${esc(c.spec.label)}</b><span>${esc(c.aff ? (c.aff.length > 150 ? c.aff.slice(0, 150) + '…' : c.aff) : 'Affiliazione non indicata')}</span><small>${c.n} ${c.n === 1 ? 'articolo recente' : 'articoli recenti'}${c.orcid ? ', con ORCID' : ''}</small></button></li>`).join('')}</ul>
           <p class="help">Elenco ricavato dai 100 articoli più recenti. Se non vedi chi cerchi, scrivi anche il nome: «Cognome, Nome».</p>`
-        : `<div class="empty"><p>Nessun autore trovato per «${esc(A.query)}». Controlla il cognome${A.rheum ? ' o togli il filtro reumatologia' : ''}.</p></div>`;
+        : `<div class="empty"><h2>Nessun autore</h2><p>Nessun autore trovato per «${esc(A.query)}». Controlla il cognome${A.rheum ? ' o togli il filtro reumatologia' : ''}.</p></div>`;
       return;
     }
     const followed = S.authors.some((a) => a.term === A.spec.term && !!a.rheum === A.rheum);
-    el.innerHTML = `<div class="au-head"><div><h2>${esc(A.spec.label)}</h2><p class="count">${A.loading && !A.results.length ? 'Ricerca in corso…' : `${A.count.toLocaleString('it-IT')} ${A.count === 1 ? 'articolo' : 'articoli'} su PubMed${A.rheum ? ' · solo reumatologia' : ''}`}</p></div>
+    el.innerHTML = `${A.from ? `<button type="button" class="back" data-au-back>${ico('left')}Altri autori per «${esc(A.from.query)}»</button>` : ''}
+      <div class="au-head"><div><h2>${esc(A.spec.label)}</h2><p class="count">${A.loading && !A.results.length ? 'Ricerca in corso…' : `${A.count.toLocaleString('it-IT')} ${A.count === 1 ? 'articolo' : 'articoli'} su PubMed${A.rheum ? ', solo reumatologia' : ''}`}</p></div>
       ${A.count || followed ? `<button type="button" class="btn-p" data-au-follow aria-pressed="${followed}">${followed ? 'Segui già' : 'Segui'}</button>` : ''}</div>
-      ${A.from ? `<button type="button" class="back" data-au-back>← Altri autori per «${esc(A.from.query)}»</button>` : ''}
       ${A.results.length ? A.results.map(row).join('') : A.loading ? '' : '<div class="empty"><p>Nessun articolo trovato. Prova con il nome completo (Cognome, Nome) o togli il filtro reumatologia.</p></div>'}
       ${A.results.length < A.count ? `<button class="more" type="button" data-au-more>${A.loading ? 'Caricamento…' : 'Mostra altri'}</button>` : ''}`;
   }
@@ -621,7 +810,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
     if (d.status === 'fulfilled') S.digest = d.value;
     if (!S.feed) {
       $('#stat').textContent = 'Feed non disponibile';
-      $('#list').innerHTML = '<p class="err">Non riesco a caricare il feed. Controlla la connessione e tocca il pulsante di aggiornamento.</p>';
+      $('#list').innerHTML = '<p class="err">Il feed non si è caricato. Controlla la connessione e tocca Aggiorna in alto a destra.</p>';
     }
     rebuild();
     renderStat(); renderSources(); renderFollow();
@@ -632,19 +821,37 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
     updateFollowed(force);
   }
 
+  // ---------- foglio delle fonti ----------
+  const sheet = $('#sheet');
+  const openSheet = () => { if (sheet.showModal) sheet.showModal(); else sheet.setAttribute('open', ''); };
+  sheet.addEventListener('click', (e) => {
+    if (e.target === sheet || e.target.closest('[data-close]')) return sheet.close ? sheet.close() : sheet.removeAttribute('open');
+    const b = e.target.closest('[data-all]'); if (!b || !S.feed) return;
+    S.off = new Set(b.dataset.all === '1' ? [] : S.feed.sources.map((s) => s.id));
+    sourcesChanged();
+  });
+  $('#open-src').addEventListener('click', openSheet);
+
   document.addEventListener('click', (e) => {
     const tab = e.target.closest('[data-tab]'); if (tab) return setTab(tab.dataset.tab);
     const go = e.target.closest('[data-go]'); if (go) return setTab(go.dataset.go);
+    if (e.target.closest('[data-open-src]')) return openSheet();
+    if (e.target.closest('[data-clear-src]')) { S.src = ''; S.limit = 40; renderSources(); return renderFeed(); }
     const chip = e.target.closest('[data-kind]');
     if (chip) { S.kind = chip.dataset.kind; S.limit = 40; LS.set('kind', S.kind); return renderFeed(); }
     const act = e.target.closest('[data-act]'); if (!act) return;
     const art = act.closest('[data-id]'); if (!art) return;
     const id = art.dataset.id;
-    const it = S.items.find((x) => x.id === id) || S.au?.results.find((x) => x.id === id) || S.saved[id];
+    const it = S.items.find((x) => x.id === id) || S.au?.results?.find((x) => x.id === id) || S.saved[id];
     if (!it) return;
-    if (act.dataset.act === 'open') { S.read.add(id); LS.set('read', [...S.read].slice(-3000)); art.classList.add('read'); art.querySelector('.dot')?.remove(); renderStat(); return; }
+    if (act.dataset.act === 'open') { S.read.add(id); LS.set('read', [...S.read].slice(-3000)); art.classList.add('read'); art.querySelector('.new')?.remove(); renderStat(); return; }
     e.preventDefault();
-    if (act.dataset.act === 'toggle') { S.open.has(id) ? S.open.delete(id) : S.open.add(id); art.outerHTML = row(it); }
+    if (act.dataset.act === 'toggle') {
+      S.open.has(id) ? S.open.delete(id) : S.open.add(id);
+      const next = Object.assign(document.createElement('template'), { innerHTML: row(it) }).content.firstElementChild;
+      art.replaceWith(next);
+      next.querySelector('[data-act="toggle"]')?.focus({ preventScroll: true }); // la tastiera resta sullo stesso pulsante
+    }
     if (act.dataset.act === 'save') {
       if (S.saved[id]) delete S.saved[id]; else S.saved[id] = it;
       LS.set('saved', S.saved);
@@ -667,11 +874,6 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
     e.target.checked ? S.off.delete(id) : S.off.add(id);
     sourcesChanged();
   });
-  $('#pick').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-all]'); if (!b || !S.feed) return;
-    S.off = new Set(b.dataset.all === '1' ? [] : S.feed.sources.map((s) => s.id));
-    sourcesChanged();
-  });
   $('#more').addEventListener('click', () => { S.limit += 40; renderFeed(); });
   $('#refresh').addEventListener('click', () => load(true));
   document.addEventListener('visibilitychange', () => { if (!document.hidden && S.feed && Date.now() - Date.parse(S.feed.generatedAt) > 6 * 36e5) load(); });
@@ -684,7 +886,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
     $('#install-txt').textContent = text; $('#install-go').hidden = !canPrompt; $('#install').hidden = false;
   }
   addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; showInstall("Installa Reuma Feed sulla schermata Home per aprirlo come un'app.", true); });
-  if (/iphone|ipad|ipod/i.test(navigator.userAgent)) showInstall('Per averla come app: tocca Condividi e poi "Aggiungi alla schermata Home".', false);
+  if (/iphone|ipad|ipod/i.test(navigator.userAgent)) showInstall('Per averla come app: tocca Condividi, poi "Aggiungi alla schermata Home".', false);
   $('#install-go').addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice.catch(() => {}); deferred = null; $('#install').hidden = true; });
   $('#install-x').addEventListener('click', () => { LS.set('hideInstall', true); $('#install').hidden = true; });
 

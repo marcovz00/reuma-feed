@@ -1,6 +1,9 @@
 // Service worker: app utilizzabile anche offline con l'ultimo feed scaricato.
-const CACHE = 'reuma-feed-v1';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon.svg'];
+const CACHE = 'reuma-feed-v2';
+const SHELL = [
+  './', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon.svg',
+  './fonts/newsreader-latin.woff2', './fonts/schibsted-grotesk-latin.woff2',
+];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).catch(() => {}));
