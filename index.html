@@ -142,8 +142,8 @@ h1{font:600 24px/1.05 var(--serif);letter-spacing:-.015em;margin:0}
 .err{padding:24px 0;color:var(--acc)}
 
 /* ---------- la settimana: testata termica ---------- */
-.mast{position:relative;isolation:isolate;overflow:hidden;margin:0 calc(var(--gut) * -1);padding:156px var(--gut) 28px;background:var(--mast);color:#f6eefa}
-.thermo{position:absolute;left:0;right:0;top:0;height:230px;z-index:-1;overflow:hidden}
+.mast{position:relative;isolation:isolate;overflow:hidden;margin:0 calc(var(--gut) * -1);padding:118px var(--gut) 26px;background:var(--mast);color:#f6eefa}
+.thermo{position:absolute;left:0;right:0;top:0;height:190px;z-index:-1;overflow:hidden}
 .thermo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,var(--mast) 94%)}
 /* ogni macchia è una notizia della settimana: più è importante, più è grande e calda */
 .thermo i{--s:1;position:absolute;left:var(--x);top:var(--y);width:calc(var(--r) * var(--s) * 2%);aspect-ratio:1;translate:-50% -50%;border-radius:50%;mix-blend-mode:screen}
@@ -151,10 +151,11 @@ h1{font:600 24px/1.05 var(--serif);letter-spacing:-.015em;margin:0}
 .thermo .k3{background:radial-gradient(closest-side,#fcd25a,#fca50a 18%,#ed6925 36%,rgb(188 55 84 / .7) 58%,rgb(106 23 110 / .4) 78%,transparent)}
 .thermo .k2{background:radial-gradient(closest-side,#f9893a,#e45a33 26%,rgb(188 55 84 / .65) 50%,rgb(106 23 110 / .38) 74%,transparent)}
 .thermo .k1{background:radial-gradient(closest-side,#d6464a,rgb(166 45 94 / .7) 35%,rgb(106 23 110 / .35) 68%,transparent)}
-.mast .k{margin:0;font-size:14px;font-weight:600;color:#f4c4a4}
-.mast h2{font:500 clamp(40px,11.5vw,60px)/.98 var(--serif);letter-spacing:-.025em;margin:6px 0 16px;text-wrap:balance}
-.mast p{margin:0;max-width:60ch;font-size:16px;line-height:1.55;color:#e8ddf0}
-.mast .by{margin-top:16px;font-size:13px;color:#b9a9c8}
+.mast .k{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;font-weight:650;letter-spacing:.01em;color:#f4c4a4}
+.mast .k .cnt{font-weight:500;color:#c9b8d8;padding:3px 10px;border-radius:999px;background:rgb(255 255 255 / .08)}
+.mast h2{font:500 clamp(30px,8.6vw,54px)/1.04 var(--serif);letter-spacing:-.02em;margin:10px 0 14px}
+.nw{white-space:nowrap}
+.mast p{margin:0;max-width:54ch;font-size:15.5px;line-height:1.55;color:#e3d7ee;padding-top:14px;border-top:1px solid rgb(255 255 255 / .12)}
 .wk{list-style:none;margin:0;padding:0}
 .wk li{position:relative;padding:22px 0;border-bottom:1px solid var(--line)}
 .wk li[data-h]::before{top:26px;bottom:26px}
@@ -250,8 +251,9 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   .chip:hover{border-color:var(--mute)}
 }
 @media (min-width:760px){
-  .mast{margin:20px 0 0;border-radius:24px;padding-inline:34px}
-  .thermo{height:250px}
+  .mast{margin:20px 0 0;border-radius:24px;padding:150px 34px 30px}
+  .thermo{height:240px}
+  .mast p{font-size:16.5px}
   dialog.sheet{margin:auto;border-radius:24px;max-height:82dvh}
 }
 @media (prefers-reduced-motion:reduce){
@@ -295,7 +297,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
 </header>
 
 <main class="pages" id="pages">
-  <section class="page" data-page="week" aria-label="Settimana"><div class="wrap" id="v-week"></div></section>
+  <section class="page" data-page="week" aria-label="Highlights"><div class="wrap" id="v-week"></div></section>
 
   <section class="page" data-page="feed" aria-label="Feed"><div class="wrap" id="v-feed">
     <div class="tools">
@@ -324,7 +326,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
 
 <nav class="tabbar" aria-label="Sezioni">
   <div class="tabs" role="tablist">
-    <button role="tab" data-tab="week" aria-selected="false"><svg class="ico"><use href="#i-week"/></svg>Settimana</button>
+    <button role="tab" data-tab="week" aria-selected="false"><svg class="ico"><use href="#i-week"/></svg>Highlights</button>
     <button role="tab" data-tab="feed" aria-selected="false"><svg class="ico"><use href="#i-feed"/></svg>Feed<span class="n" id="n-new" hidden></span></button>
     <button role="tab" data-tab="authors" aria-selected="false"><svg class="ico"><use href="#i-person"/></svg>Autori</button>
     <button role="tab" data-tab="saved" aria-selected="false"><svg class="ico"><use href="#i-mark"/></svg>Salvati</button>
@@ -344,7 +346,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       <div class="ramp" aria-hidden="true"><i></i><i></i><i></i><i></i><span>dal meno al più importante</span></div>
       <p>La barretta accanto a un articolo segue regole fisse: linee guida e raccomandazioni, trial randomizzati e di fase 3, meta-analisi, notizie regolatorie. Più è calda, più l'articolo conta; dal rosso in su è anche "In evidenza".</p>
     </div>
-    <p class="foot">Le fonti escluse spariscono dal feed solo su questo telefono; il riepilogo della settimana continua a considerarle tutte. Il feed si aggiorna da solo ogni 6 ore, le riviste arrivano da PubMed. La newsletter Autoimmune Drug Development Report non si lascia leggere dallo script: la controlla Claude per il riepilogo settimanale.</p>
+    <p class="foot">Le fonti escluse spariscono dal feed solo su questo telefono; gli Highlights continuano a considerarle tutte. Il feed si aggiorna da solo ogni 6 ore, le riviste arrivano da PubMed. La newsletter Autoimmune Drug Development Report non si lascia leggere dallo script: la controlla Claude quando prepara gli Highlights.</p>
   </div>
 </dialog>
 
@@ -364,7 +366,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     get(k, d) { try { const v = localStorage.getItem('rf_' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
     set(k, v) { try { localStorage.setItem('rf_' + k, JSON.stringify(v)); } catch {} },
   };
-  const KINDS = [['tutto', 'Tutto'], ['evidenza', 'In evidenza'], ['rivista', 'Riviste'], ['lineeguida', 'Linee guida'], ['notizia', 'Notizie'], ['podcast', 'Podcast'], ['autori', 'Autori seguiti']];
+  const KINDS = [['tutto', 'Tutto'], ['evidenza', 'In evidenza'], ['rivista', 'Riviste'], ['lineeguida', 'Linee guida'], ['rct', 'RCT'], ['podcast', 'Podcast'], ['autori', 'Autori seguiti']];
   const S = {
     feed: null, digest: null, tab: LS.get('tab', null), kind: LS.get('kind', 'tutto'), src: '', q: '', limit: 40,
     saved: LS.get('saved', {}), read: new Set(LS.get('read', [])), prevVisit: LS.get('lastVisit', null), open: new Set(),
@@ -425,7 +427,8 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     const k = S.kind;
     if (k === 'evidenza' && !it.highlight) return false;
     if (k === 'lineeguida' && !(it.kind === 'lineeguida' || (it.tags || []).includes('Linea guida'))) return false;
-    if (['rivista', 'notizia', 'podcast'].includes(k) && it.kind !== k) return false;
+    if (k === 'rct' && !((it.tags || []).includes('RCT') || (it.types || []).some((t) => /randomized controlled trial/i.test(t)))) return false;
+    if (['rivista', 'podcast'].includes(k) && it.kind !== k) return false;
     if (k === 'autori' && !it.followed?.length) return false;
     if (S.src && it.src !== S.src) return false;
     if (S.q) {
@@ -438,6 +441,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   function renderFeed() {
     const only = S.src && S.feed?.sources.find((s) => s.id === S.src);
     $('#kinds').innerHTML = (only ? `<button class="chip only" type="button" data-clear-src aria-label="Solo ${esc(only.name)}: mostra tutte le fonti">Solo ${esc(only.short || only.name)}${ico('x')}</button>` : '')
+      + (KINDS.some(([k]) => k === S.kind) ? '' : ((S.kind = 'tutto'), ''))
       + KINDS.filter(([k]) => k !== 'autori' || S.authors.length).map(([k, l]) => `<button class="chip" type="button" data-kind="${k}" aria-pressed="${S.kind === k}">${l}</button>`).join('');
     if (!S.feed) return;
     if (S.kind === 'autori' && !S.authors.length) S.kind = 'tutto';
@@ -470,13 +474,16 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     }).join('');
   }
 
-  function period(p) {
+  // Periodo come titolo: "9–29 novembre" e l'anno vanno a capo solo tra un blocco e l'altro, mai a metà
+  function periodHTML(p) {
     if (!p?.from || !p?.to) return 'Questa settimana';
     const f = new Date(p.from), t = new Date(p.to);
-    const o = { day: 'numeric', month: 'long', year: 'numeric' };
+    const nw = (x) => `<span class="nw">${esc(x)}</span>`;
+    const month = (d) => d.toLocaleDateString('it-IT', { month: 'long' });
+    if (f.getFullYear() === t.getFullYear() && f.getMonth() === t.getMonth())
+      return `${nw(`${f.getDate()}–${t.getDate()} ${month(t)}`)} ${nw(String(t.getFullYear()))}`;
     const sameYear = f.getFullYear() === t.getFullYear();
-    const from = { day: 'numeric', ...(f.getMonth() !== t.getMonth() || !sameYear ? { month: 'long' } : {}), ...(sameYear ? {} : { year: 'numeric' }) };
-    return `${f.toLocaleDateString('it-IT', from)} – ${t.toLocaleDateString('it-IT', o)}`;
+    return `${nw(`${f.getDate()} ${month(f)}${sameYear ? '' : ' ' + f.getFullYear()} –`)} ${nw(`${t.getDate()} ${month(t)} ${t.getFullYear()}`)}`;
   }
   // La termografia della settimana: una macchia per notizia, in fila come le articolazioni di una mano.
   // Le più importanti sono più grandi e più calde; la posizione dipende dall'id, quindi resta uguale a ogni apertura.
@@ -503,15 +510,15 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   function renderWeek() {
     const d = S.digest, el = $('#v-week');
     if (!d?.items?.length) {
-      el.innerHTML = `<div class="empty"><h2>La settimana in reumatologia</h2><p>Ogni lunedì mattina Claude sceglie dal feed le notizie più importanti della settimana e le riassume in italiano. Il riepilogo comparirà qui.</p><button class="btn-p" data-go="feed">Vai al feed</button></div>`;
+      el.innerHTML = `<div class="empty"><h2>Highlights</h2><p>Ogni lunedì mattina le notizie più importanti della settimana, riassunte in italiano. I prossimi compariranno qui.</p><button class="btn-p" data-go="feed">Vai al feed</button></div>`;
       return;
     }
     const n = d.items.length;
     el.innerHTML = `<header class="mast"><div class="thermo" aria-hidden="true">${thermo(d.items)}</div>
-        <p class="k">La settimana in reumatologia</p><h2>${esc(period(d.period))}</h2>${d.intro ? `<p>${esc(d.intro)}</p>` : ''}
-        <p class="by">${n} ${n === 1 ? 'notizia scelta e riassunta' : 'notizie scelte e riassunte'} da Claude</p></header>
+        <div class="k"><span>Highlights</span><span class="cnt">${n} ${n === 1 ? 'notizia' : 'notizie'}</span></div>
+        <h2>${periodHTML(d.period)}</h2>${d.intro ? `<p>${esc(d.intro)}</p>` : ''}</header>
       ${weekItems(d.items)}
-      ${(d.archive || []).length ? `<details class="arch"><summary>Settimane precedenti${ico('chev')}</summary>${d.archive.map((a) => `<section class="arch-w"><div class="mini"><div class="thermo" aria-hidden="true">${thermo(a.items)}</div><h3>${esc(period(a.period))}</h3></div>${a.intro ? `<p class="au">${esc(a.intro)}</p>` : ''}${weekItems(a.items)}</section>`).join('')}</details>` : ''}`;
+      ${(d.archive || []).length ? `<details class="arch"><summary>Highlights precedenti${ico('chev')}</summary>${d.archive.map((a) => `<section class="arch-w"><div class="mini"><div class="thermo" aria-hidden="true">${thermo(a.items)}</div><h3>${periodHTML(a.period)}</h3></div>${a.intro ? `<p class="au">${esc(a.intro)}</p>` : ''}${weekItems(a.items)}</section>`).join('')}</details>` : ''}`;
   }
 
   function renderSaved() {
