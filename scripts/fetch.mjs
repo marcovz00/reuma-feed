@@ -12,7 +12,7 @@ const MAX_ITEMS = 700;
 const MAX_PER_RSS = 40;
 const HIGHLIGHT = 4;      // punteggio minimo per "In evidenza"
 const EUTILS = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/';
-const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36 reuma-feed/1.0';
+const UA = 'reuma-feed/1.0 (lettore di feed personale; +https://github.com/marcovz00/reuma-feed)';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -31,6 +31,7 @@ async function get(url, { json = false, tries = 3 } = {}) {
       return json ? await res.json() : await res.text();
     } catch (e) {
       last = e;
+      if (/HTTP (40[134]|410)/.test(e.message)) break; // pagina assente o accesso negato: inutile riprovare
       await sleep(1500 * (i + 1));
     } finally {
       clearTimeout(timer);
@@ -83,7 +84,11 @@ function rank(title, types = [], weight = 0) {
   const P = types.map((t) => t.toLowerCase());
   const tags = new Set();
   let s = weight;
-  if (P.some((t) => t.includes('guideline') || t.includes('consensus')) || /\b(recommendations?|guidelines?|points to consider|classification criteria|consensus statement)\b/.test(T)) { s += 5; tags.add('Linea guida'); }
+  // titoli che parlano di linee guida senza esserlo (studi che le "informano", survey Delphi, database…)
+  const aboutGuideline =
+    /\b(recommendations?|guidelines?|points to consider|classification criteria|consensus statement)\b/.test(T) &&
+    !/\b(inform(s|ing)?|delphi|surveys?|database|cluster|adherence|implementation|uptake|concordance|validation)\b/.test(T);
+  if (P.some((t) => t.includes('guideline') || t.includes('consensus')) || aboutGuideline) { s += 5; tags.add('Linea guida'); }
   if (P.includes('randomized controlled trial') || /\brandomi[sz]ed\b|placebo-controlled/.test(T)) { s += 3; tags.add('RCT'); }
   if (P.includes('clinical trial, phase iii') || /\bphase (3|iii)\b/.test(T)) { s += 2; tags.add('Fase 3'); }
   if (P.includes('meta-analysis') || /meta-analys[ie]s/.test(T)) { s += 3; tags.add('Meta-analisi'); }
@@ -219,7 +224,26 @@ async function podcastUrl(src) {
   return hit.feedUrl;
 }
 
+// Siti senza feed (es. RheumNow): legge i link degli articoli dalla pagina pubblica delle notizie.
+async function fromHtml(src) {
+  const html = await get(src.html);
+  const re = new RegExp(src.linkPattern);
+  const seen = new Map();
+  for (const m of html.matchAll(/<a\b[^>]*href="([^"#?]+)"[^>]*>([\s\S]*?)<\/a>/gi)) {
+    const title = clean(m[2]);
+    if (!re.test(m[1]) || title.length < 20) continue;
+    const url = new URL(m[1], src.html).href;
+    if (!seen.has(url)) seen.set(url, title);
+  }
+  if (!seen.size) throw new Error('nessun articolo trovato nella pagina');
+  return [...seen].slice(0, MAX_PER_RSS).map(([url, title]) => {
+    const { score, tags } = rank(title, [], src.weight);
+    return { id: src.id + ':' + hash(url), src: src.id, srcName: src.short, kind: 'notizia', title, authors: '', journal: src.name, date: null, url, summary: '', types: [], tags, score };
+  });
+}
+
 async function fromRss(src, kind) {
+  if (src.html) return fromHtml(src);
   const url = kind === 'podcast' ? await podcastUrl(src) : src.url;
   const items = parseFeed(await get(url)).map((x) => rssItem(x, src, kind)).filter(Boolean);
   items.sort((a, b) => (b.date || '').localeCompare(a.date || ''));

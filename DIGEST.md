@@ -1,6 +1,7 @@
 # Istruzioni per il riepilogo settimanale (lo scrive Claude ogni lunedì)
 
 1. Leggi `data/feed.json`. Considera gli elementi con `date` o `firstSeen` negli ultimi 7 giorni.
+   Controlla anche, con WebFetch, la newsletter **Autoimmune Drug Development Report** (https://autoimmunedevreport.substack.com/feed): Substack non risponde allo script automatico, quindi la leggi tu. Se c'è un post degli ultimi 7 giorni, valutalo come gli altri (`source`: "Autoimmune Drug Dev", `id`: "adr:" + slug del post).
 2. Scegli **da 6 a 10** aggiornamenti davvero importanti per la reumatologia clinica. Priorità:
    - linee guida e raccomandazioni (EULAR, ACR, società nazionali), criteri di classificazione;
    - trial randomizzati di fase 3 e studi che possono cambiare la pratica;

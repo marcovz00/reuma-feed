@@ -16,9 +16,8 @@
     }
   ],
   "rss": [
-    { "id": "rheumnow", "name": "RheumNow", "short": "RheumNow", "url": "https://rheumnow.com/rss.xml" },
-    { "id": "mxp", "name": "Medical Xpress · Reumatologia", "short": "Medical Xpress", "url": "https://medicalxpress.com/rss-feed/rheumatology-news/" },
-    { "id": "adr", "name": "Autoimmune Drug Development Report", "short": "Autoimmune Drug Dev", "url": "https://autoimmunedevreport.substack.com/feed", "weight": 1 }
+    { "id": "rheumnow", "name": "RheumNow", "short": "RheumNow", "html": "https://rheumnow.com/news", "linkPattern": "^/news/[a-z0-9-]+$" },
+    { "id": "mxp", "name": "Medical Xpress · Reumatologia", "short": "Medical Xpress", "url": "https://medicalxpress.com/rss-feed/rheumatology-news/" }
   ],
   "podcasts": [
     { "id": "ebr", "name": "Evidence Based Rheumatology", "short": "EB Rheum", "url": "https://feed.podbean.com/msputman/feed.xml" },
