@@ -8,7 +8,7 @@
    - nuovi farmaci, nuove indicazioni, avvisi di sicurezza (EMA, AIFA, FDA);
    - meta-analisi solide, grandi coorti su outcome rilevanti;
    - al massimo 1-2 podcast o notizie, solo se aggiungono qualcosa.
-   Evita: errata, lettere, commenti, studi piccoli o solo preclinici (salvo scoperte notevoli). Non scegliere due elementi sullo stesso studio.
+   Evita: errata, lettere, commenti, studi piccoli o solo preclinici (salvo scoperte notevoli). Non scegliere due elementi sullo stesso studio, né elementi (stesso `id`) già presenti nel riepilogo precedente.
 3. Per ogni elemento scrivi in **italiano**, basandoti solo su titolo e abstract presenti nel feed (non inventare numeri o risultati che non ci sono):
    - `title`: titolo in italiano, chiaro, max ~110 caratteri;
    - `why`: una frase su perché conta per la pratica clinica;
