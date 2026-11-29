@@ -30,7 +30,9 @@ jobs:
         run: npm install --no-audit --no-fund
 
       - name: Raccogli aggiornamenti
-        run: node scripts/fetch.mjs
+        run: |
+          git pull --quiet origin main   # parte dall'ultimo feed salvato
+          node scripts/fetch.mjs
 
       - name: Salva il feed nel repository
         run: |
@@ -41,8 +43,11 @@ jobs:
             echo "Nessuna novità"
           else
             git commit -m "Aggiorna feed $(date -u +'%Y-%m-%d %H:%M')"
-            git pull --rebase origin main
-            git push
+            # se nel frattempo è arrivato un altro commit, tiene il feed appena generato
+            for i in 1 2 3; do
+              git pull --rebase -X theirs origin main && git push && break
+              sleep 5
+            done
           fi
 
       - name: Prepara il sito
