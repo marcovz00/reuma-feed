@@ -1,0 +1,28 @@
+{
+  "_info": "Fonti del feed. Per aggiungere una rivista: nuova voce in 'pubmed' con la sua abbreviazione PubMed [ta]. Per un sito o un podcast: voce in 'rss' o 'podcasts'.",
+  "pubmed": [
+    { "id": "ard", "name": "Annals of the Rheumatic Diseases", "short": "ARD", "query": "\"Ann Rheum Dis\"[ta]", "weight": 1 },
+    { "id": "ar", "name": "Arthritis & Rheumatology", "short": "A&R", "query": "\"Arthritis Rheumatol\"[ta]", "weight": 1 },
+    { "id": "lr", "name": "The Lancet Rheumatology", "short": "Lancet Rheumatol", "query": "\"Lancet Rheumatol\"[ta]", "weight": 1 },
+    { "id": "nrr", "name": "Nature Reviews Rheumatology", "short": "Nat Rev Rheumatol", "query": "\"Nat Rev Rheumatol\"[ta]", "weight": 0 },
+    { "id": "rheum", "name": "Rheumatology (Oxford)", "short": "Rheumatology", "query": "\"Rheumatology (Oxford)\"[ta]", "weight": 0 },
+    {
+      "id": "eular-acr",
+      "name": "Raccomandazioni e linee guida EULAR/ACR",
+      "short": "EULAR/ACR",
+      "query": "(EULAR[ti] OR \"American College of Rheumatology\"[ti] OR ACR[ti]) AND (recommendation*[ti] OR guideline*[ti] OR \"classification criteria\"[ti] OR \"points to consider\"[ti])",
+      "weight": 3,
+      "kind": "lineeguida"
+    }
+  ],
+  "rss": [
+    { "id": "rheumnow", "name": "RheumNow", "short": "RheumNow", "url": "https://rheumnow.com/rss.xml" },
+    { "id": "mxp", "name": "Medical Xpress · Reumatologia", "short": "Medical Xpress", "url": "https://medicalxpress.com/rss-feed/rheumatology-news/" }
+  ],
+  "podcasts": [
+    { "id": "ebr", "name": "Evidence Based Rheumatology", "short": "EB Rheum", "url": "https://feed.podbean.com/msputman/feed.xml" },
+    { "id": "acr-air", "name": "ACR on Air", "short": "ACR on Air", "search": "ACR on Air", "author": "American College of Rheumatology" },
+    { "id": "acr-journals", "name": "ACR Journals on Air", "short": "ACR Journals", "search": "ACR Journals on Air", "author": "American College of Rheumatology" },
+    { "id": "rheumnow-pod", "name": "RheumNow Podcast", "short": "RheumNow Pod", "search": "RheumNow Podcast", "author": "RheumNow" }
+  ]
+}

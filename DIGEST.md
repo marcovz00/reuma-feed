@@ -1,0 +1,31 @@
+# Istruzioni per il riepilogo settimanale (lo scrive Claude ogni lunedì)
+
+1. Leggi `data/feed.json`. Considera gli elementi con `date` o `firstSeen` negli ultimi 7 giorni.
+2. Scegli **da 6 a 10** aggiornamenti davvero importanti per la reumatologia clinica. Priorità:
+   - linee guida e raccomandazioni (EULAR, ACR, società nazionali), criteri di classificazione;
+   - trial randomizzati di fase 3 e studi che possono cambiare la pratica;
+   - nuovi farmaci, nuove indicazioni, avvisi di sicurezza (EMA, AIFA, FDA);
+   - meta-analisi solide, grandi coorti su outcome rilevanti;
+   - al massimo 1-2 podcast o notizie, solo se aggiungono qualcosa.
+   Evita: errata, lettere, commenti, studi piccoli o solo preclinici (salvo scoperte notevoli). Non scegliere due elementi sullo stesso studio.
+3. Per ogni elemento scrivi in **italiano**, basandoti solo su titolo e abstract presenti nel feed (non inventare numeri o risultati che non ci sono):
+   - `title`: titolo in italiano, chiaro, max ~110 caratteri;
+   - `why`: una frase su perché conta per la pratica clinica;
+   - `summary`: 2-4 frasi con disegno dello studio, popolazione, risultato principale (con i numeri solo se sono nell'abstract);
+   - `source`: il campo `srcName` dell'elemento; `url`: il campo `url`; `id`: il campo `id`; `tags`: i suoi `tags` (tradotti se serve, es. "Linea guida", "RCT", "Fase 3", "Meta-analisi");
+   - `original`: il titolo originale in inglese.
+4. Scrivi `intro`: 1-2 frasi in italiano sui temi principali della settimana.
+5. Aggiorna `data/digest.json` con questa struttura:
+
+```json
+{
+  "generatedAt": "2026-11-30T06:00:00Z",
+  "period": { "from": "2026-11-23", "to": "2026-11-29" },
+  "intro": "…",
+  "items": [ { "id": "", "title": "", "why": "", "summary": "", "source": "", "url": "", "tags": [], "original": "" } ],
+  "archive": [ { "period": {}, "intro": "", "items": [] } ]
+}
+```
+
+   Prima di sovrascrivere, sposta il riepilogo precedente (period, intro, items) in cima ad `archive`; tieni al massimo 8 settimane in archivio.
+6. Verifica che il JSON sia valido (`node -e "JSON.parse(require('fs').readFileSync('data/digest.json'))"`), poi commit con messaggio `Riepilogo settimanale <from>–<to>` e push su `main`. Il push fa ripartire la pubblicazione dell'app.

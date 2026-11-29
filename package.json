@@ -1,0 +1,11 @@
+{
+  "name": "reuma-feed",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch": "node scripts/fetch.mjs"
+  },
+  "dependencies": {
+    "fast-xml-parser": "5.12.1"
+  }
+}

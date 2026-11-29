@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reuma Feed</title>
+<meta name="description" content="Gli aggiornamenti più importanti in reumatologia: riviste, linee guida, notizie e podcast.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120d0b" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Reuma Feed">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Sofia+Sans+Condensed:wght@800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinico e calmo, come il sommario di una rivista letto tra un turno e l'altro
+   IDEA: l'indice stampato di un fascicolo: righe fitte, fonte in neretto, filetti sottili
+   PICTURE: la lista stessa; in "Settimana" un blocco vermiglio pieno con le date
+   COLOUR and TYPE: bianco, nero, vermiglio #ff4a1c; di notte vermiglio su #120d0b; Sofia Sans Condensed 800 + Instrument Sans
+   LAYOUT: una colonna fino a 720px, testata e schede fisse in alto, righe separate da filetti */
+:root{--bg:#fff;--ink:#111;--mute:#5f5a57;--line:#e7e2de;--soft:#f6f3f1;--acc:#ff4a1c;--acc-ink:#c42d07;--on-acc:#fff;
+  --head:"Sofia Sans Condensed","Arial Narrow",system-ui,sans-serif;--body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#120d0b;--ink:#f3ece8;--mute:#a89e98;--line:#2c2421;--soft:#1d1613;--acc:#ff5a2e;--acc-ink:#ff7a52;--on-acc:#120d0b}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:var(--st);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:14px}
+h1{font:800 clamp(34px,9vw,46px)/1 var(--head);margin:0;letter-spacing:-.01em}
+h1 span{color:var(--acc)}
+.stat{margin:4px 0 0;color:var(--mute);font-size:13px}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;cursor:pointer;flex:none}
+.icon-btn svg{width:20px;height:20px}
+.icon-btn.spin svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+nav{display:flex;gap:4px;margin-top:10px}
+nav button{flex:1;min-height:44px;border:0;background:none;border-bottom:3px solid transparent;font-weight:600;cursor:pointer;color:var(--mute)}
+nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
+nav .n{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:10px;background:var(--acc);color:var(--on-acc);font-size:12px;line-height:20px}
+main{padding-bottom:calc(40px + var(--sb))}
+.tools{padding:14px 0 6px;display:grid;gap:10px}
+.search{width:100%;min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft);font-size:16px}
+.search:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px;width:100%}
+.count{color:var(--mute);font-size:13px;margin:6px 0 0}
+.it{padding:16px 0;border-bottom:1px solid var(--line)}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13px;color:var(--mute)}
+.meta b{color:var(--ink);font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--acc);display:inline-block}
+.it h3,.wk h3{font:600 17px/1.35 var(--body);margin:6px 0 4px;text-wrap:pretty}
+.it h3 a,.wk h3 a{text-decoration:none}
+.it h3 a:hover,.wk h3 a:hover{text-decoration:underline}
+.it.read h3{color:var(--mute)}
+.au{margin:0;font-size:13px;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-size:12px;line-height:22px;padding:0 8px;border-radius:6px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.tag-hi{background:var(--acc);color:var(--on-acc);font-weight:600}
+.sum{margin-top:10px;padding:12px 14px;background:var(--soft);border-radius:12px;font-size:15px;line-height:1.55}
+.sum audio{width:100%;margin-top:10px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.acts button,.acts a{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px;display:inline-flex;align-items:center;text-decoration:none;gap:6px}
+.acts .save[aria-pressed=true]{border-color:var(--acc);color:var(--acc-ink);font-weight:600}
+.more{display:block;width:100%;min-height:48px;margin:16px 0;border:1px solid var(--line);border-radius:12px;background:var(--soft);cursor:pointer;font-weight:600}
+.mast{margin:16px calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0;padding:22px max(16px,env(safe-area-inset-left,0px)) 24px;background:var(--acc);color:var(--on-acc)}
+.mast .k{margin:0;font-size:14px;font-weight:600}
+.mast h2{font:800 clamp(34px,9vw,48px)/1.02 var(--head);margin:6px 0 10px;text-wrap:balance}
+.mast p{margin:0;max-width:62ch}
+.mast .by{margin-top:12px;font-size:13px;opacity:.85}
+.wk{list-style:none;margin:0;padding:0}
+.wk li{padding:18px 0;border-bottom:1px solid var(--line)}
+.wk p{margin:6px 0 0;font-size:15px}
+.wk .why b{color:var(--acc-ink)}
+.wk .orig{color:var(--mute);font-size:13px}
+details.arch{margin:20px 0;border-top:1px solid var(--line)}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.empty{padding:40px 0;text-align:left}
+.empty h2{font:800 32px/1.05 var(--head);margin:0 0 8px}
+.empty p{color:var(--mute);max-width:52ch}
+.btn-p{min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}
+.src{list-style:none;padding:0;margin:0 0 10px;font-size:14px}
+.src li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.src .ko{color:var(--acc-ink)}
+.src .r{color:var(--mute);text-align:right;flex:none}
+.foot{color:var(--mute);font-size:13px;margin:24px 0}
+.install{display:flex;gap:12px;align-items:center;margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:14px}
+.install p{margin:0;flex:1}
+.install button{flex:none;min-height:36px;border:0;background:none;color:var(--acc-ink);font-weight:600;cursor:pointer}
+.err{padding:24px 0;color:var(--acc-ink)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.icon-btn.spin svg{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Reuma<span>Feed</span></h1>
+        <p class="stat" id="stat">Caricamento…</p>
+      </div>
+      <button class="icon-btn" id="refresh" aria-label="Aggiorna">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+      </button>
+    </div>
+    <nav role="tablist">
+      <button role="tab" data-tab="week" aria-selected="false">Settimana</button>
+      <button role="tab" data-tab="feed" aria-selected="false">Feed<span class="n" id="n-new" hidden></span></button>
+      <button role="tab" data-tab="saved" aria-selected="false">Salvati</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="install" id="install" hidden>
+    <p id="install-txt"></p>
+    <button id="install-go" hidden>Installa</button>
+    <button id="install-x" aria-label="Chiudi">Chiudi</button>
+  </div>
+
+  <section id="v-week" hidden></section>
+
+  <section id="v-feed" hidden>
+    <div class="tools">
+      <input class="search" id="q" type="search" placeholder="Cerca: lupus, JAK, gotta, PMR…" autocomplete="off" aria-label="Cerca nel feed">
+      <div class="chips" id="kinds"></div>
+      <select id="src" aria-label="Fonte"><option value="">Tutte le fonti</option></select>
+      <p class="count" id="count"></p>
+    </div>
+    <div id="list"></div>
+    <button class="more" id="more" hidden>Mostra altri</button>
+    <details>
+      <summary>Fonti e stato</summary>
+      <ul class="src" id="sources"></ul>
+      <p class="foot">Il feed si aggiorna da solo ogni 6 ore. Riviste tramite PubMed; "In evidenza" segue regole fisse: linee guida e raccomandazioni, trial randomizzati e di fase 3, meta-analisi, notizie regolatorie.</p>
+    </details>
+  </section>
+
+  <section id="v-saved" hidden></section>
+</main>
+
+<script>
+{
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const https = (u) => (/^https:\/\//i.test(u || '') ? u : '');
+  const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const LS = {
+    get(k, d) { try { const v = localStorage.getItem('rf_' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+    set(k, v) { try { localStorage.setItem('rf_' + k, JSON.stringify(v)); } catch {} },
+  };
+  const KINDS = [['tutto', 'Tutto'], ['evidenza', 'In evidenza'], ['rivista', 'Riviste'], ['lineeguida', 'Linee guida'], ['notizia', 'Notizie'], ['podcast', 'Podcast']];
+  const S = {
+    feed: null, digest: null, tab: LS.get('tab', null), kind: LS.get('kind', 'tutto'), src: '', q: '', limit: 40,
+    saved: LS.get('saved', {}), read: new Set(LS.get('read', [])), prevVisit: LS.get('lastVisit', null), open: new Set(),
+  };
+
+  const DAY = 864e5;
+  function rel(iso) {
+    const d = new Date(iso); if (isNaN(d)) return '';
+    const days = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(d).setHours(0, 0, 0, 0)) / DAY);
+    if (days <= 0) return 'oggi';
+    if (days === 1) return 'ieri';
+    if (days < 7) return days + ' giorni fa';
+    return d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short' });
+  }
+  const dur = (s) => { const p = String(s).split(':').map(Number); if (p.some(isNaN)) return ''; const sec = p.reduce((a, b) => a * 60 + b, 0); return sec >= 60 ? Math.round(sec / 60) + ' min' : ''; };
+  const isNew = (it) => S.prevVisit && it.firstSeen > S.prevVisit && !S.read.has(it.id);
+  const link = (url, text) => (https(url) ? `<a href="${esc(url)}" target="_blank" rel="noopener" data-act="open">${esc(text)}</a>` : esc(text));
+
+  function row(it) {
+    const saved = !!S.saved[it.id], open = S.open.has(it.id);
+    const tags = [...new Set([...(it.highlight ? ['In evidenza'] : []), ...(it.tags || [])])];
+    const audio = https(it.audio);
+    return `<article class="it${S.read.has(it.id) ? ' read' : ''}" data-id="${esc(it.id)}">
+      <div class="meta">${isNew(it) ? '<span class="dot" title="Nuovo"></span>' : ''}<b>${esc(it.srcName)}</b><span>${esc(rel(it.date))}</span>${it.duration && dur(it.duration) ? `<span>${esc(dur(it.duration))}</span>` : ''}</div>
+      <h3>${link(it.url || it.pubmed, it.title)}</h3>
+      ${it.authors ? `<p class="au">${esc(it.authors)}</p>` : ''}
+      ${tags.length ? `<div class="tags">${tags.map((t) => `<span class="tag${t === 'In evidenza' ? ' tag-hi' : ''}">${esc(t)}</span>`).join('')}</div>` : ''}
+      ${open ? `<div class="sum">${it.summary ? esc(it.summary).replace(/\n/g, '<br>') : '<i>Nessun testo disponibile.</i>'}${audio ? `<audio controls preload="none" src="${esc(audio)}"></audio>` : ''}</div>` : ''}
+      <div class="acts">
+        ${it.summary || audio ? `<button data-act="toggle" aria-expanded="${open}">${open ? 'Chiudi' : it.kind === 'podcast' ? 'Ascolta' : 'Abstract'}</button>` : ''}
+        ${https(it.pubmed) && it.url !== it.pubmed ? `<a href="${esc(it.pubmed)}" target="_blank" rel="noopener" data-act="open">PubMed</a>` : ''}
+        <button class="save" data-act="save" aria-pressed="${saved}">${saved ? 'Salvato' : 'Salva'}</button>
+      </div>
+    </article>`;
+  }
+
+  function match(it) {
+    const k = S.kind;
+    if (k === 'evidenza' && !it.highlight) return false;
+    if (k === 'lineeguida' && !(it.kind === 'lineeguida' || (it.tags || []).includes('Linea guida'))) return false;
+    if (['rivista', 'notizia', 'podcast'].includes(k) && it.kind !== k) return false;
+    if (S.src && it.src !== S.src) return false;
+    if (S.q) {
+      const hay = norm([it.title, it.summary, it.authors, it.journal, it.srcName, ...(it.tags || [])].join(' '));
+      return norm(S.q).split(/\s+/).every((w) => hay.includes(w));
+    }
+    return true;
+  }
+
+  function renderFeed() {
+    $('#kinds').innerHTML = KINDS.map(([k, l]) => `<button class="chip" data-kind="${k}" aria-pressed="${S.kind === k}">${l}</button>`).join('');
+    if (!S.feed) return;
+    const all = S.feed.items.filter(match);
+    const shown = all.slice(0, S.limit);
+    $('#count').textContent = all.length ? `${all.length} ${all.length === 1 ? 'elemento' : 'elementi'}` : '';
+    $('#list').innerHTML = shown.length ? shown.map(row).join('') : '<div class="empty"><p>Niente da mostrare con questi filtri.</p></div>';
+    $('#more').hidden = all.length <= S.limit;
+  }
+
+  function renderSources() {
+    if (!S.feed) return;
+    const groups = ['Riviste', 'Linee guida', 'Notizie', 'Podcast'];
+    const list = [...S.feed.sources].sort((a, b) => groups.indexOf(a.group) - groups.indexOf(b.group));
+    $('#src').innerHTML = '<option value="">Tutte le fonti</option>' + list.map((s) => `<option value="${esc(s.id)}"${S.src === s.id ? ' selected' : ''}>${esc(s.name)}</option>`).join('');
+    $('#sources').innerHTML = list.map((s) => `<li><span>${esc(s.name)}<br><small class="${s.ok ? '' : 'ko'}">${s.ok ? esc(s.group) : 'Non raggiungibile: ' + esc(s.error)}</small></span><span class="r">${s.ok ? esc(s.count) + ' nuovi' : '—'}</span></li>`).join('');
+  }
+
+  function period(p) {
+    if (!p?.from || !p?.to) return 'Questa settimana';
+    const f = new Date(p.from), t = new Date(p.to);
+    const o = { day: 'numeric', month: 'long' };
+    return `${f.toLocaleDateString('it-IT', { day: 'numeric', ...(f.getMonth() !== t.getMonth() ? { month: 'long' } : {}) })} – ${t.toLocaleDateString('it-IT', o)}`;
+  }
+  function weekItems(items) {
+    return `<ul class="wk">${(items || []).map((x) => `<li>
+      <div class="meta"><b>${esc(x.source)}</b>${(x.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+      <h3>${link(x.url, x.title)}</h3>
+      ${x.why ? `<p class="why"><b>Perché conta.</b> ${esc(x.why)}</p>` : ''}
+      ${x.summary ? `<p>${esc(x.summary)}</p>` : ''}
+      ${x.original ? `<p class="orig">${esc(x.original)}</p>` : ''}
+    </li>`).join('')}</ul>`;
+  }
+  function renderWeek() {
+    const d = S.digest, el = $('#v-week');
+    if (!d?.items?.length) {
+      el.innerHTML = `<div class="empty"><h2>La settimana in reumatologia</h2><p>Ogni lunedì mattina Claude sceglie le notizie più importanti della settimana dal feed e le riassume in italiano. Il riepilogo apparirà qui.</p><button class="btn-p" data-go="feed">Vai al feed</button></div>`;
+      return;
+    }
+    el.innerHTML = `<div class="mast"><p class="k">La settimana in reumatologia</p><h2>${esc(period(d.period))}</h2>${d.intro ? `<p>${esc(d.intro)}</p>` : ''}<p class="by">Selezione e riassunti di Claude · ${d.items.length} ${d.items.length === 1 ? 'notizia' : 'notizie'}</p></div>
+      ${weekItems(d.items)}
+      ${(d.archive || []).length ? `<details class="arch"><summary>Settimane precedenti</summary>${d.archive.map((a) => `<h3 style="font:800 26px/1.1 var(--head);margin:18px 0 0">${esc(period(a.period))}</h3>${a.intro ? `<p class="au">${esc(a.intro)}</p>` : ''}${weekItems(a.items)}`).join('')}</details>` : ''}`;
+  }
+
+  function renderSaved() {
+    const items = Object.values(S.saved).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    $('#v-saved').innerHTML = items.length
+      ? `<p class="count" style="margin-top:14px">${items.length} ${items.length === 1 ? 'salvato' : 'salvati'} su questo telefono</p>${items.map(row).join('')}`
+      : '<div class="empty"><h2>Niente di salvato</h2><p>Tocca "Salva" su un articolo per ritrovarlo qui, anche quando esce dal feed.</p></div>';
+  }
+
+  function renderStat() {
+    if (!S.feed) return;
+    const t = new Date(S.feed.generatedAt);
+    const when = rel(t.toISOString()) === 'oggi' ? 'oggi alle ' + t.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }) : rel(t.toISOString());
+    const nNew = S.feed.items.filter(isNew).length;
+    $('#stat').textContent = `Aggiornato ${when}` + (nNew ? ` · ${nNew} nuovi` : '');
+    $('#n-new').hidden = !nNew;
+    $('#n-new').textContent = nNew > 99 ? '99+' : nNew;
+  }
+
+  function setTab(t) {
+    S.tab = t; LS.set('tab', t);
+    for (const b of document.querySelectorAll('nav button')) b.setAttribute('aria-selected', b.dataset.tab === t);
+    for (const v of ['week', 'feed', 'saved']) $('#v-' + v).hidden = v !== t;
+    if (t === 'week') renderWeek();
+    if (t === 'feed') renderFeed();
+    if (t === 'saved') renderSaved();
+    scrollTo({ top: 0 });
+  }
+  const rerender = () => (S.tab === 'saved' ? renderSaved() : renderFeed());
+
+  async function getJson(path) {
+    const r = await fetch(path + '?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }
+  async function load() {
+    $('#refresh').classList.add('spin');
+    const [f, d] = await Promise.allSettled([getJson('data/feed.json'), getJson('data/digest.json')]);
+    $('#refresh').classList.remove('spin');
+    if (f.status === 'fulfilled' && Array.isArray(f.value.items)) S.feed = f.value;
+    if (d.status === 'fulfilled') S.digest = d.value;
+    if (!S.feed) {
+      $('#stat').textContent = 'Feed non disponibile';
+      $('#list').innerHTML = '<p class="err">Non riesco a caricare il feed. Controlla la connessione e tocca il pulsante di aggiornamento.</p>';
+    }
+    renderStat(); renderSources();
+    if (!S.tab) S.tab = S.digest?.items?.length ? 'week' : 'feed';
+    setTab(S.tab);
+    if (S.feed) LS.set('lastVisit', new Date().toISOString()); // i "nuovi" di questa sessione restano quelli calcolati all'apertura
+  }
+
+  document.addEventListener('click', (e) => {
+    const tab = e.target.closest('[data-tab]'); if (tab) return setTab(tab.dataset.tab);
+    const go = e.target.closest('[data-go]'); if (go) return setTab(go.dataset.go);
+    const chip = e.target.closest('[data-kind]');
+    if (chip) { S.kind = chip.dataset.kind; S.limit = 40; LS.set('kind', S.kind); return renderFeed(); }
+    const act = e.target.closest('[data-act]'); if (!act) return;
+    const art = act.closest('[data-id]'); if (!art) return;
+    const id = art.dataset.id;
+    const it = S.feed?.items.find((x) => x.id === id) || S.saved[id];
+    if (!it) return;
+    if (act.dataset.act === 'open') { S.read.add(id); LS.set('read', [...S.read].slice(-3000)); art.classList.add('read'); art.querySelector('.dot')?.remove(); renderStat(); return; }
+    e.preventDefault();
+    if (act.dataset.act === 'toggle') { S.open.has(id) ? S.open.delete(id) : S.open.add(id); art.outerHTML = row(it); }
+    if (act.dataset.act === 'save') {
+      if (S.saved[id]) delete S.saved[id]; else S.saved[id] = it;
+      LS.set('saved', S.saved);
+      S.tab === 'saved' ? renderSaved() : (art.outerHTML = row(it));
+    }
+  });
+  let qt;
+  $('#q').addEventListener('input', (e) => { clearTimeout(qt); qt = setTimeout(() => { S.q = e.target.value.trim(); S.limit = 40; renderFeed(); }, 150); });
+  $('#src').addEventListener('change', (e) => { S.src = e.target.value; S.limit = 40; renderFeed(); });
+  $('#more').addEventListener('click', () => { S.limit += 40; renderFeed(); });
+  $('#refresh').addEventListener('click', load);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && S.feed && Date.now() - Date.parse(S.feed.generatedAt) > 6 * 36e5) load(); });
+
+  // Invito ad aggiungere l'app alla schermata Home
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  let deferred = null;
+  function showInstall(text, canPrompt) {
+    if (standalone || LS.get('hideInstall', false)) return;
+    $('#install-txt').textContent = text; $('#install-go').hidden = !canPrompt; $('#install').hidden = false;
+  }
+  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; showInstall("Installa Reuma Feed sulla schermata Home per aprirlo come un'app.", true); });
+  if (/iphone|ipad|ipod/i.test(navigator.userAgent)) showInstall('Per averla come app: tocca Condividi e poi "Aggiungi alla schermata Home".', false);
+  $('#install-go').addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice.catch(() => {}); deferred = null; $('#install').hidden = true; });
+  $('#install-x').addEventListener('click', () => { LS.set('hideInstall', true); $('#install').hidden = true; });
+
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  renderFeed();
+  load();
+}
+</script>
+</body>
+</html>
