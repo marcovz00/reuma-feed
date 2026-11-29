@@ -541,7 +541,9 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
       const same = [...groups.values()].filter((h) => h.first && h.last === g.last && plain(h.first).startsWith(g.init.toLowerCase()));
       if (same.length === 1) { same[0].n += g.n; same[0].aff ||= g.aff; same[0].orcid ||= g.orcid; groups.delete(g.key); }
     }
-    return [...groups.values()].sort((a, b) => b.n - a.n).slice(0, 15).map((g) => ({
+    // chi ha esattamente il cognome scritto viene prima di chi lo ha solo come inizio (Rossi prima di Rossini)
+    const exact = (g) => (g.last === spec.last ? 0 : 1);
+    return [...groups.values()].sort((a, b) => exact(a) - exact(b) || b.n - a.n).slice(0, 15).map((g) => ({
       ...g,
       spec: g.first
         ? { kind: 'fau', last: g.last, fore: plain(g.first), label: `${g.lastRaw}, ${g.first}`, term: trunc(`${g.lastRaw}, ${g.first}`, 'fau') }
