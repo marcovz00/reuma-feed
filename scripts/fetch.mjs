@@ -97,7 +97,7 @@ function rank(title, types = [], weight = 0) {
   if (/\b(eular|acr)\b/.test(T)) s += 1;
   if (P.includes('review') && !tags.size) tags.add('Review');
   if (P.some((t) => /editorial|comment|letter|news/.test(t))) s -= 3;
-  if (/^(correction|erratum|corrigendum|retraction|reply|response to)/.test(T)) s -= 6;
+  if (/^(correction|erratum|corrigendum|retraction|reply|response to|volume index|issue information|table of contents|masthead)/.test(T)) s -= 6;
   return { score: s, tags: [...tags] };
 }
 
@@ -155,7 +155,7 @@ function pubmedItem(a, src) {
     date: h ? isoDate(txt(h.Year), txt(h.Month), txt(h.Day)) : null,
     url: doi ? 'https://doi.org/' + doi : `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`,
     pubmed: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`,
-    summary: clean(abstract, 1400),
+    summary: clean(abstract, 3000),
     types,
     tags,
     score,

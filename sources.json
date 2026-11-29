@@ -11,7 +11,7 @@
       "name": "Raccomandazioni e linee guida EULAR/ACR",
       "short": "EULAR/ACR",
       "query": "(EULAR[ti] OR \"American College of Rheumatology\"[ti] OR ACR[ti]) AND (recommendation*[ti] OR guideline*[ti] OR \"classification criteria\"[ti] OR \"points to consider\"[ti])",
-      "weight": 3,
+      "weight": 1,
       "kind": "lineeguida"
     }
   ],
