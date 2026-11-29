@@ -84,6 +84,12 @@ select{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius
 .au-head h2{font:800 30px/1.05 var(--head);margin:0}
 .au-head .btn-p[aria-pressed=true]{background:none;color:var(--acc-ink);box-shadow:inset 0 0 0 1px var(--acc)}
 .help{color:var(--mute);font-size:15px}
+.cands{list-style:none;margin:0;padding:0}
+.cands button{display:grid;gap:2px;width:100%;text-align:left;padding:14px 0;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer;font-size:16px}
+.cands b{font-weight:600}
+.cands span{font-size:13px;color:var(--mute);line-height:1.35}
+.cands small{font-size:12px;color:var(--acc-ink);font-weight:600}
+.back{border:0;background:none;color:var(--acc-ink);font-weight:600;cursor:pointer;min-height:40px;padding:0;margin-top:8px;font-size:15px}
 .help b{color:var(--ink);font-weight:600}
 .sum{margin-top:10px;padding:12px 14px;background:var(--soft);border-radius:12px;font-size:15px;line-height:1.55}
 .sum audio{width:100%;margin-top:10px}
@@ -181,7 +187,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 
   <section class="page" data-page="authors"><div class="wrap" id="v-authors-page">
     <form class="tools" id="au-form" autocomplete="off">
-      <input class="search" id="au-q" type="search" enterkeyhint="search" placeholder="Dejaco C · Dejaco, Christian · ORCID" aria-label="Cerca un autore">
+      <input class="search" id="au-q" type="search" enterkeyhint="search" placeholder="Cognome, anche solo l'inizio: Dejac…" aria-label="Cerca un autore">
       <label class="chk"><input type="checkbox" id="au-rheum" checked> Solo articoli di reumatologia</label>
       <button class="btn-p" type="submit">Cerca su PubMed</button>
     </form>
@@ -392,6 +398,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
       const authors = [...a.querySelectorAll('AuthorList > Author')].map((au) => ({
         name: t(au, 'CollectiveName') || [t(au, 'LastName'), t(au, 'Initials')].filter(Boolean).join(' '),
         last: plain(t(au, 'LastName')), init: t(au, 'Initials').toUpperCase(), fore: plain(t(au, 'ForeName')),
+        lastRaw: t(au, 'LastName'), foreRaw: t(au, 'ForeName'),
         orcid: t(au, 'Identifier[Source="ORCID"]').replace(/^.*?(\d{4}-\d{4}-\d{4}-\d{3}[\dX]).*$/i, '$1').toUpperCase(),
         aff: t(au, 'AffiliationInfo > Affiliation'),
       }));
@@ -421,22 +428,28 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
     return arts.sort((x, y) => (order.get(x.id) ?? 0) - (order.get(y.id) ?? 0));
   }
   // "Dejaco C" (cognome + iniziali), "Dejaco, Christian" (nome completo) oppure un ORCID
+  // Accetta: cognome anche incompleto ("Dejac"), cognome e iniziali ("Dejaco C"), "Cognome, Nome" oppure un ORCID.
+  // Su PubMed le virgolette cercano il nome esatto e l'asterisco (dopo almeno 4 caratteri) tutte le varianti.
+  const trunc = (x, field) => (x.length >= 4 ? `"${x}*"[${field}]` : /\s/.test(x) ? `"${x}"[${field}]` : `${x}[${field}]`);
   function parseAuthor(input) {
-    const s = input.replace(/["\[\]()]/g, ' ').replace(/\s+/g, ' ').trim();
+    const s = input.replace(/["\[\]()*]/g, ' ').replace(/\s+/g, ' ').trim();
     const orcid = s.match(/\d{4}-\d{4}-\d{4}-\d{3}[\dX]/i);
     if (orcid) { const o = orcid[0].toUpperCase(); return { kind: 'orcid', orcid: o, label: 'ORCID ' + o, term: `${o}[auid]` }; }
     if (s.includes(',')) {
-      const [last, fore] = s.split(',').map((x) => x.trim());
-      return { kind: 'fau', last: plain(last), fore: plain(fore), label: fore ? `${last}, ${fore}` : last, term: fore ? `"${last}, ${fore}"[fau]` : `"${last}"[au]` };
+      const [last, fore = ''] = s.split(',').map((x) => x.trim());
+      if (fore) return { kind: 'fau', last: plain(last), fore: plain(fore), label: `${last}, ${fore}`, term: trunc(`${last}, ${fore}`, 'fau') };
+      return { kind: 'prefix', last: plain(last), label: last, term: trunc(last, 'au') };
     }
-    const m = s.match(/^(.+?)\s+([A-Za-z]{1,3})$/);
-    if (m) { const init = m[2].toUpperCase(); return { kind: 'au', last: plain(m[1]), init, label: `${m[1]} ${init}`, term: `"${m[1]} ${init}"[au]` }; }
-    return { kind: 'au', last: plain(s), init: '', label: s, term: `"${s}"[au]` };
+    // iniziali: ultima parola di 1-2 lettere, oppure di 3 lettere scritta in maiuscolo ("Smolen JS")
+    const m = s.match(/^(.+?)\s+([A-Za-z]{1,2}|[A-Z]{3})$/);
+    if (m) { const init = m[2].toUpperCase(); return { kind: 'au', last: plain(m[1]), init, label: `${m[1]} ${init}`, term: trunc(`${m[1]} ${init}`, 'au') }; }
+    return { kind: 'prefix', last: plain(s), label: s, term: trunc(s, 'au') };
   }
   const authorTerm = (a) => (a.rheum ? `(${a.term} AND ${RHEUM})` : a.term);
   const isAuthor = (f, x) =>
     f.kind === 'orcid' ? x.orcid === f.orcid
     : f.kind === 'fau' ? x.last === f.last && (!f.fore || x.fore.startsWith(f.fore))
+    : f.kind === 'prefix' ? x.last.startsWith(f.last)
     : x.last === f.last && (!f.init || x.init.startsWith(f.init));
   // affiliazione dell'autore cercato: aiuta a distinguere gli omonimi
   function withAff(items, f) {
@@ -487,19 +500,72 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
     const el = $('#au-res'), A = S.au;
     if (!A) {
       el.innerHTML = `<div class="help"><p>Cerca un autore per vedere tutti i suoi articoli su PubMed, dal più recente.</p>
-        <p><b>Dejaco C</b> cognome e iniziali, come su PubMed · <b>Dejaco, Christian</b> nome completo, più preciso · <b>0000-0002-…</b> l'ORCID, che identifica una sola persona.</p>
+        <p>Basta il cognome, anche solo l'inizio (<b>Dejac</b>): se corrisponde a più persone ti chiedo quale intendi, con affiliazione e numero di articoli. Puoi anche scrivere <b>Dejaco C</b>, <b>Dejaco, Christian</b> o l'<b>ORCID</b>.</p>
         <p>Con <b>Segui</b> i suoi nuovi articoli compaiono nel Feed, anche se escono su riviste che non sono tra le fonti.</p></div>`;
       return;
     }
     if (A.error) { el.innerHTML = `<p class="err">${esc(A.error)}</p>`; return; }
+    if (A.picking) {
+      if (A.loading) { el.innerHTML = `<div class="au-head"><div><h2>${esc(A.query)}</h2><p class="count">Cerco gli autori…</p></div></div>`; return; }
+      el.innerHTML = A.cands.length
+        ? `<div class="au-head"><div><h2>Quale autore?</h2><p class="count">${A.cands.length} ${A.cands.length === 1 ? 'autore' : 'autori'} per «${esc(A.query)}»${A.rheum ? ' · solo reumatologia' : ''}</p></div></div>
+          <ul class="cands">${A.cands.map((c, i) => `<li><button type="button" data-au-pick="${i}"><b>${esc(c.spec.label)}</b><span>${esc(c.aff ? (c.aff.length > 150 ? c.aff.slice(0, 150) + '…' : c.aff) : 'Affiliazione non indicata')}</span><small>${c.n} ${c.n === 1 ? 'articolo recente' : 'articoli recenti'}${c.orcid ? ' · ORCID' : ''}</small></button></li>`).join('')}</ul>
+          <p class="help">Elenco ricavato dai 100 articoli più recenti. Se non vedi chi cerchi, scrivi anche il nome: «Cognome, Nome».</p>`
+        : `<div class="empty"><p>Nessun autore trovato per «${esc(A.query)}». Controlla il cognome${A.rheum ? ' o togli il filtro reumatologia' : ''}.</p></div>`;
+      return;
+    }
     const followed = S.authors.some((a) => a.term === A.spec.term && !!a.rheum === A.rheum);
     el.innerHTML = `<div class="au-head"><div><h2>${esc(A.spec.label)}</h2><p class="count">${A.loading && !A.results.length ? 'Ricerca in corso…' : `${A.count.toLocaleString('it-IT')} ${A.count === 1 ? 'articolo' : 'articoli'} su PubMed${A.rheum ? ' · solo reumatologia' : ''}`}</p></div>
       ${A.count || followed ? `<button type="button" class="btn-p" data-au-follow aria-pressed="${followed}">${followed ? 'Segui già' : 'Segui'}</button>` : ''}</div>
+      ${A.from ? `<button type="button" class="back" data-au-back>← Altri autori per «${esc(A.from.query)}»</button>` : ''}
       ${A.results.length ? A.results.map(row).join('') : A.loading ? '' : '<div class="empty"><p>Nessun articolo trovato. Prova con il nome completo (Cognome, Nome) o togli il filtro reumatologia.</p></div>'}
       ${A.results.length < A.count ? `<button class="more" type="button" data-au-more>${A.loading ? 'Caricamento…' : 'Mostra altri'}</button>` : ''}`;
   }
-  async function searchAuthor(spec, rheum, more = false) {
-    if (!more) S.au = { spec, rheum, count: 0, results: [], loading: true };
+  // Raggruppa gli autori che corrispondono alla ricerca nei 100 articoli più recenti
+  function candidates(arts, spec) {
+    const groups = new Map();
+    for (const a of arts) for (const x of a.authorList || []) {
+      if (!x.last || !isAuthor(spec, x)) continue;
+      const first = (x.foreRaw.split(/\s+/)[0] || '').replace(/\./g, '');
+      const full = first.length > 1;
+      const key = x.last + '|' + (full ? plain(first) : 'i:' + (x.init[0] || ''));
+      let g = groups.get(key);
+      if (!g) groups.set(key, (g = { key, last: x.last, lastRaw: x.lastRaw, first: full ? first : '', init: x.init[0] || '', foreRaw: x.foreRaw, n: 0, aff: '', orcid: '' }));
+      g.n++;
+      if (!g.aff && x.aff) g.aff = x.aff;            // gli articoli arrivano dal più recente
+      if (!g.orcid && x.orcid) g.orcid = x.orcid;
+      if (x.foreRaw.length > g.foreRaw.length) g.foreRaw = x.foreRaw;
+    }
+    // chi compare solo con l'iniziale si unisce all'unico nome completo compatibile, se c'è
+    for (const g of [...groups.values()].filter((g) => !g.first)) {
+      const same = [...groups.values()].filter((h) => h.first && h.last === g.last && plain(h.first).startsWith(g.init.toLowerCase()));
+      if (same.length === 1) { same[0].n += g.n; same[0].aff ||= g.aff; same[0].orcid ||= g.orcid; groups.delete(g.key); }
+    }
+    return [...groups.values()].sort((a, b) => b.n - a.n).slice(0, 15).map((g) => ({
+      ...g,
+      spec: g.first
+        ? { kind: 'fau', last: g.last, fore: plain(g.first), label: `${g.lastRaw}, ${g.first}`, term: trunc(`${g.lastRaw}, ${g.first}`, 'fau') }
+        : { kind: 'au', last: g.last, init: g.init, label: `${g.lastRaw} ${g.init}`, term: trunc(`${g.lastRaw} ${g.init}`, 'au') },
+    }));
+  }
+  async function findAuthor(query, rheum) {
+    const spec = parseAuthor(query);
+    if (spec.kind === 'orcid') return searchAuthor(spec, rheum);
+    const A = (S.au = { picking: true, query, spec, rheum, cands: [], loading: true, results: [] });
+    renderAuthorSearch();
+    try {
+      const { ids } = await esearch(authorTerm({ ...spec, rheum }), { retmax: 100 });
+      const cands = candidates(await efetch(ids), spec);
+      if (S.au !== A) return;
+      A.cands = cands; A.loading = false;
+      if (cands.length === 1) return searchAuthor(cands[0].spec, rheum);
+    } catch (e) {
+      if (S.au === A) { A.loading = false; A.error = 'Non riesco a contattare PubMed: ' + e.message + '. Riprova tra poco.'; }
+    }
+    if (S.au === A) renderAuthorSearch();
+  }
+  async function searchAuthor(spec, rheum, more = false, from = null) {
+    if (!more) S.au = { spec, rheum, count: 0, results: [], loading: true, from };
     const A = S.au;
     A.loading = true; renderAuthorSearch();
     try {
@@ -517,10 +583,13 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
     e.preventDefault();
     const q = $('#au-q').value.trim(); if (q.length < 2) return;
     $('#au-q').blur();
-    searchAuthor(parseAuthor(q), $('#au-rheum').checked);
+    findAuthor(q, $('#au-rheum').checked);
   });
   $('#v-authors-page').addEventListener('click', (e) => {
     if (e.target.closest('[data-au-more]')) { if (!S.au.loading) searchAuthor(S.au.spec, S.au.rheum, true); return; }
+    const pick = e.target.closest('[data-au-pick]');
+    if (pick) { const P = S.au; searchAuthor(P.cands[+pick.dataset.auPick].spec, P.rheum, false, P); $('#v-authors-page').closest('.page').scrollTo({ top: 0 }); return; }
+    if (e.target.closest('[data-au-back]')) { S.au = S.au.from; renderAuthorSearch(); return; }
     if (e.target.closest('[data-au-follow]')) {
       const { spec, rheum } = S.au;
       const i = S.authors.findIndex((a) => a.term === spec.term && !!a.rheum === rheum);
