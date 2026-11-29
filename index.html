@@ -27,12 +27,12 @@
   --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root{--bg:#120d0b;--ink:#f3ece8;--mute:#a89e98;--line:#2c2421;--soft:#1d1613;--acc:#ff5a2e;--acc-ink:#ff7a52;--on-acc:#120d0b}}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:130px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);-webkit-tap-highlight-color:transparent;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 a{color:inherit}
 button,input,select{font:inherit;color:inherit}
 .wrap{max-width:720px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
-header{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:var(--st);border-bottom:1px solid var(--line)}
+header{flex:none;z-index:5;background:var(--bg);padding-top:var(--st);border-bottom:1px solid var(--line)}
 .top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:14px}
 h1{font:800 clamp(34px,9vw,46px)/1 var(--head);margin:0;letter-spacing:-.01em}
 h1 span{color:var(--acc)}
@@ -41,15 +41,19 @@ h1 span{color:var(--acc)}
 .icon-btn svg{width:20px;height:20px}
 .icon-btn.spin svg{animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-nav{display:flex;gap:4px;margin-top:10px}
-nav button{flex:1;min-height:44px;border:0;background:none;border-bottom:3px solid transparent;font-weight:600;cursor:pointer;color:var(--mute)}
-nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
+nav{display:flex;margin-top:10px;position:relative}
+nav button{flex:1;min-height:44px;border:0;background:none;font-weight:600;cursor:pointer;color:var(--mute);transition:color .2s}
+nav button[aria-selected=true]{color:var(--ink)}
+.ind{position:absolute;left:0;bottom:0;width:33.334%;height:3px;border-radius:2px 2px 0 0;background:var(--acc);will-change:transform}
 nav .n{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:10px;background:var(--acc);color:var(--on-acc);font-size:12px;line-height:20px}
-main{padding-bottom:calc(40px + var(--sb))}
+/* le tre sezioni affiancate: si scorre a destra e sinistra, ognuna ha il suo scroll verticale */
+.pages{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.pages::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;height:100%;overflow-y:auto;overscroll-behavior-y:contain;scroll-snap-align:start;scroll-snap-stop:always;padding-bottom:calc(40px + var(--sb))}
 .tools{padding:14px 0 6px;display:grid;gap:10px}
 .search{width:100%;min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft);font-size:16px}
 .search:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding-bottom:2px}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;min-height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -89,12 +93,24 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 .empty h2{font:800 32px/1.05 var(--head);margin:0 0 8px}
 .empty p{color:var(--mute);max-width:52ch}
 .btn-p{min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}
-.src{list-style:none;padding:0;margin:0 0 10px;font-size:14px}
-.src li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.pick{border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.pick[open]{padding-bottom:10px}
+.pick summary{justify-content:space-between;gap:10px;list-style:none}
+.pick summary::-webkit-details-marker{display:none}
+.pick summary::after{content:"";width:9px;height:9px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+.pick[open] summary::after{transform:rotate(-135deg) translateY(-3px)}
+.pick .bar{display:flex;gap:8px;margin:2px 0 6px}
+.pick .bar button{min-height:34px;padding:0 12px;border-radius:17px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px}
+.src{list-style:none;padding:0;margin:0;font-size:15px}
+.src .g{padding:12px 0 2px;font-size:13px;font-weight:600;color:var(--mute)}
+.src label{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.src input{width:22px;height:22px;flex:none;accent-color:var(--acc);margin:0}
+.src .nm{flex:1;line-height:1.3}
+.src small{display:block;color:var(--mute);font-size:12px}
 .src .ko{color:var(--acc-ink)}
-.src .r{color:var(--mute);text-align:right;flex:none}
+.src .r{color:var(--mute);font-size:13px;flex:none;text-align:right}
 .foot{color:var(--mute);font-size:13px;margin:24px 0}
-.install{display:flex;gap:12px;align-items:center;margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:14px}
+.install{display:flex;gap:12px;align-items:center;margin:0 0 10px;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:14px}
 .install p{margin:0;flex:1}
 .install button{flex:none;min-height:36px;border:0;background:none;color:var(--acc-ink);font-weight:600;cursor:pointer}
 .err{padding:24px 0;color:var(--acc-ink)}
@@ -118,36 +134,37 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
       <button role="tab" data-tab="week" aria-selected="false">Settimana</button>
       <button role="tab" data-tab="feed" aria-selected="false">Feed<span class="n" id="n-new" hidden></span></button>
       <button role="tab" data-tab="saved" aria-selected="false">Salvati</button>
+      <span class="ind" id="ind"></span>
     </nav>
+    <div class="install" id="install" hidden>
+      <p id="install-txt"></p>
+      <button id="install-go" hidden>Installa</button>
+      <button id="install-x" aria-label="Chiudi">Chiudi</button>
+    </div>
   </div>
 </header>
 
-<main class="wrap">
-  <div class="install" id="install" hidden>
-    <p id="install-txt"></p>
-    <button id="install-go" hidden>Installa</button>
-    <button id="install-x" aria-label="Chiudi">Chiudi</button>
-  </div>
+<main class="pages" id="pages">
+  <section class="page" data-page="week"><div class="wrap" id="v-week"></div></section>
 
-  <section id="v-week" hidden></section>
-
-  <section id="v-feed" hidden>
+  <section class="page" data-page="feed"><div class="wrap" id="v-feed">
     <div class="tools">
       <input class="search" id="q" type="search" placeholder="Cerca: lupus, JAK, gotta, PMR…" autocomplete="off" aria-label="Cerca nel feed">
       <div class="chips" id="kinds"></div>
-      <select id="src" aria-label="Fonte"><option value="">Tutte le fonti</option></select>
+      <select id="src" aria-label="Mostra una sola fonte"><option value="">Tutte le fonti</option></select>
+      <details class="pick" id="pick">
+        <summary><span id="pick-sum">Fonti incluse</span></summary>
+        <div class="bar"><button type="button" data-all="1">Includi tutte</button><button type="button" data-all="0">Nessuna</button></div>
+        <ul class="src" id="sources"></ul>
+        <p class="foot">Le fonti escluse spariscono dal feed solo su questo telefono; il riepilogo della settimana continua a considerarle tutte. Il feed si aggiorna da solo ogni 6 ore. Riviste tramite PubMed; "In evidenza" segue regole fisse: linee guida e raccomandazioni, trial randomizzati e di fase 3, meta-analisi, notizie regolatorie. La newsletter Autoimmune Drug Development Report non si lascia leggere dallo script: la controlla Claude per il riepilogo settimanale.</p>
+      </details>
       <p class="count" id="count"></p>
     </div>
     <div id="list"></div>
     <button class="more" id="more" hidden>Mostra altri</button>
-    <details>
-      <summary>Fonti e stato</summary>
-      <ul class="src" id="sources"></ul>
-      <p class="foot">Il feed si aggiorna da solo ogni 6 ore. Riviste tramite PubMed; "In evidenza" segue regole fisse: linee guida e raccomandazioni, trial randomizzati e di fase 3, meta-analisi, notizie regolatorie. La newsletter Autoimmune Drug Development Report non si lascia leggere dallo script: la controlla Claude per il riepilogo settimanale.</p>
-    </details>
-  </section>
+  </div></section>
 
-  <section id="v-saved" hidden></section>
+  <section class="page" data-page="saved"><div class="wrap" id="v-saved"></div></section>
 </main>
 
 <script>
@@ -164,6 +181,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
   const S = {
     feed: null, digest: null, tab: LS.get('tab', null), kind: LS.get('kind', 'tutto'), src: '', q: '', limit: 40,
     saved: LS.get('saved', {}), read: new Set(LS.get('read', [])), prevVisit: LS.get('lastVisit', null), open: new Set(),
+    off: new Set(LS.get('srcOff', [])), // fonti escluse dal feed
   };
 
   const DAY = 864e5;
@@ -198,6 +216,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
   }
 
   function match(it) {
+    if (S.off.has(it.src)) return false;
     const k = S.kind;
     if (k === 'evidenza' && !it.highlight) return false;
     if (k === 'lineeguida' && !(it.kind === 'lineeguida' || (it.tags || []).includes('Linea guida'))) return false;
@@ -216,7 +235,8 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
     const all = S.feed.items.filter(match);
     const shown = all.slice(0, S.limit);
     $('#count').textContent = all.length ? `${all.length} ${all.length === 1 ? 'elemento' : 'elementi'}` : '';
-    $('#list').innerHTML = shown.length ? shown.map(row).join('') : '<div class="empty"><p>Niente da mostrare con questi filtri.</p></div>';
+    const none = S.feed.sources.every((s) => S.off.has(s.id));
+    $('#list').innerHTML = shown.length ? shown.map(row).join('') : `<div class="empty"><p>${none ? 'Nessuna fonte inclusa: scegline almeno una qui sopra.' : 'Niente da mostrare con questi filtri.'}</p></div>`;
     $('#more').hidden = all.length <= S.limit;
   }
 
@@ -224,8 +244,18 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
     if (!S.feed) return;
     const groups = ['Riviste', 'Linee guida', 'Notizie', 'Podcast'];
     const list = [...S.feed.sources].sort((a, b) => groups.indexOf(a.group) - groups.indexOf(b.group));
-    $('#src').innerHTML = '<option value="">Tutte le fonti</option>' + list.map((s) => `<option value="${esc(s.id)}"${S.src === s.id ? ' selected' : ''}>${esc(s.name)}</option>`).join('');
-    $('#sources').innerHTML = list.map((s) => `<li><span>${esc(s.name)}<br><small class="${s.ok ? '' : 'ko'}">${s.ok ? esc(s.group) : 'Non raggiungibile: ' + esc(s.error)}</small></span><span class="r">${s.ok ? esc(s.count) + ' nuovi' : '—'}</span></li>`).join('');
+    if (S.off.has(S.src)) S.src = '';
+    const on = list.filter((s) => !S.off.has(s.id));
+    $('#src').innerHTML = '<option value="">Tutte le fonti incluse</option>' + on.map((s) => `<option value="${esc(s.id)}"${S.src === s.id ? ' selected' : ''}>${esc(s.name)}</option>`).join('');
+    $('#pick-sum').textContent = on.length === list.length ? `Fonti incluse: tutte (${list.length})` : `Fonti incluse: ${on.length} di ${list.length}`;
+    const inFeed = {};
+    for (const it of S.feed.items) inFeed[it.src] = (inFeed[it.src] || 0) + 1;
+    let g = '';
+    $('#sources').innerHTML = list.map((s) => {
+      const head = s.group !== g ? `<li class="g">${esc((g = s.group))}</li>` : '';
+      const status = s.ok ? '' : `<small class="ko">Non raggiungibile: ${esc(s.error)}</small>`;
+      return `${head}<li><label><input type="checkbox" data-src="${esc(s.id)}"${S.off.has(s.id) ? '' : ' checked'}><span class="nm">${esc(s.name)}${status}</span><span class="r">${inFeed[s.id] || 0}</span></label></li>`;
+    }).join('');
   }
 
   function period(p) {
@@ -265,22 +295,43 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
     if (!S.feed) return;
     const t = new Date(S.feed.generatedAt);
     const when = rel(t.toISOString()) === 'oggi' ? 'oggi alle ' + t.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }) : rel(t.toISOString());
-    const nNew = S.feed.items.filter(isNew).length;
+    const nNew = S.feed.items.filter((it) => !S.off.has(it.src) && isNew(it)).length;
     $('#stat').textContent = `Aggiornato ${when}` + (nNew ? ` · ${nNew} nuovi` : '');
     $('#n-new').hidden = !nNew;
     $('#n-new').textContent = nNew > 99 ? '99+' : nNew;
   }
 
-  function setTab(t) {
+  // Sezioni affiancate: si passa dall'una all'altra scorrendo a destra/sinistra o toccando le schede.
+  const PAGES = ['week', 'feed', 'saved'];
+  const pagesEl = $('#pages');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function markTab(t) {
     S.tab = t; LS.set('tab', t);
     for (const b of document.querySelectorAll('nav button')) b.setAttribute('aria-selected', b.dataset.tab === t);
-    for (const v of ['week', 'feed', 'saved']) $('#v-' + v).hidden = v !== t;
-    if (t === 'week') renderWeek();
-    if (t === 'feed') renderFeed();
-    if (t === 'saved') renderSaved();
-    scrollTo({ top: 0 });
   }
-  const rerender = () => (S.tab === 'saved' ? renderSaved() : renderFeed());
+  function setTab(t, smooth = true) {
+    const i = PAGES.indexOf(t);
+    if (i < 0) return;
+    const page = pagesEl.children[i];
+    // toccare la scheda già aperta riporta in cima
+    if (smooth && t === S.tab && Math.abs(pagesEl.scrollLeft - i * pagesEl.clientWidth) < 4) page.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    markTab(t);
+    pagesEl.scrollTo({ left: i * pagesEl.clientWidth, behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  }
+  let settle;
+  pagesEl.addEventListener('scroll', () => {
+    const w = pagesEl.clientWidth || 1;
+    $('#ind').style.transform = `translateX(${(pagesEl.scrollLeft / w) * 100}%)`;
+    clearTimeout(settle);
+    settle = setTimeout(() => { const t = PAGES[Math.round(pagesEl.scrollLeft / w)]; if (t && t !== S.tab) markTab(t); }, 90);
+  }, { passive: true });
+  const ro = new ResizeObserver(() => { pagesEl.scrollLeft = Math.max(0, PAGES.indexOf(S.tab)) * pagesEl.clientWidth; });
+  ro.observe(pagesEl);
+  document.addEventListener('keydown', (e) => {
+    if (e.target.closest('input, select, textarea, audio') || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+    const t = PAGES[PAGES.indexOf(S.tab) + (e.key === 'ArrowRight' ? 1 : -1)];
+    if (t) { e.preventDefault(); setTab(t); }
+  });
 
   async function getJson(path) {
     const r = await fetch(path + '?t=' + Date.now(), { cache: 'no-store' });
@@ -298,8 +349,9 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
       $('#list').innerHTML = '<p class="err">Non riesco a caricare il feed. Controlla la connessione e tocca il pulsante di aggiornamento.</p>';
     }
     renderStat(); renderSources();
-    if (!S.tab) S.tab = S.digest?.items?.length ? 'week' : 'feed';
-    setTab(S.tab);
+    if (!PAGES.includes(S.tab)) S.tab = S.digest?.items?.length ? 'week' : 'feed';
+    renderWeek(); renderFeed(); renderSaved();
+    setTab(S.tab, false);
     if (S.feed) LS.set('lastVisit', new Date().toISOString()); // i "nuovi" di questa sessione restano quelli calcolati all'apertura
   }
 
@@ -319,12 +371,30 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
     if (act.dataset.act === 'save') {
       if (S.saved[id]) delete S.saved[id]; else S.saved[id] = it;
       LS.set('saved', S.saved);
-      S.tab === 'saved' ? renderSaved() : (art.outerHTML = row(it));
+      const inSaved = !!art.closest('#v-saved');
+      if (!inSaved) art.outerHTML = row(it);
+      else document.querySelector(`#list [data-id="${CSS.escape(id)}"]`)?.replaceWith(Object.assign(document.createElement('template'), { innerHTML: row(it) }).content);
+      renderSaved();
     }
   });
   let qt;
   $('#q').addEventListener('input', (e) => { clearTimeout(qt); qt = setTimeout(() => { S.q = e.target.value.trim(); S.limit = 40; renderFeed(); }, 150); });
   $('#src').addEventListener('change', (e) => { S.src = e.target.value; S.limit = 40; renderFeed(); });
+  function sourcesChanged() {
+    LS.set('srcOff', [...S.off]);
+    S.limit = 40;
+    renderSources(); renderFeed(); renderStat();
+  }
+  $('#sources').addEventListener('change', (e) => {
+    const id = e.target.dataset.src; if (!id) return;
+    e.target.checked ? S.off.delete(id) : S.off.add(id);
+    sourcesChanged();
+  });
+  $('#pick').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-all]'); if (!b || !S.feed) return;
+    S.off = new Set(b.dataset.all === '1' ? [] : S.feed.sources.map((s) => s.id));
+    sourcesChanged();
+  });
   $('#more').addEventListener('click', () => { S.limit += 40; renderFeed(); });
   $('#refresh').addEventListener('click', load);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && S.feed && Date.now() - Date.parse(S.feed.generatedAt) > 6 * 36e5) load(); });
