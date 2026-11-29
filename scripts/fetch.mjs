@@ -155,7 +155,7 @@ function pubmedItem(a, src) {
     date: h ? isoDate(txt(h.Year), txt(h.Month), txt(h.Day)) : null,
     url: doi ? 'https://doi.org/' + doi : `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`,
     pubmed: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`,
-    summary: clean(abstract, 3000),
+    summary: clean(abstract, 5000),
     types,
     tags,
     score,
