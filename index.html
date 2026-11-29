@@ -226,7 +226,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
     if (days <= 0) return 'oggi';
     if (days === 1) return 'ieri';
     if (days < 7) return days + ' giorni fa';
-    return d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short' });
+    return d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' });
   }
   const dur = (s) => { const p = String(s).split(':').map(Number); if (p.some(isNaN)) return ''; const sec = p.reduce((a, b) => a * 60 + b, 0); return sec >= 60 ? Math.round(sec / 60) + ' min' : ''; };
   const isNew = (it) => S.prevVisit && it.firstSeen > S.prevVisit && !S.read.has(it.id);
@@ -299,8 +299,10 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
   function period(p) {
     if (!p?.from || !p?.to) return 'Questa settimana';
     const f = new Date(p.from), t = new Date(p.to);
-    const o = { day: 'numeric', month: 'long' };
-    return `${f.toLocaleDateString('it-IT', { day: 'numeric', ...(f.getMonth() !== t.getMonth() ? { month: 'long' } : {}) })} – ${t.toLocaleDateString('it-IT', o)}`;
+    const o = { day: 'numeric', month: 'long', year: 'numeric' };
+    const sameYear = f.getFullYear() === t.getFullYear();
+    const from = { day: 'numeric', ...(f.getMonth() !== t.getMonth() || !sameYear ? { month: 'long' } : {}), ...(sameYear ? {} : { year: 'numeric' }) };
+    return `${f.toLocaleDateString('it-IT', from)} – ${t.toLocaleDateString('it-IT', o)}`;
   }
   function weekItems(items) {
     return `<ul class="wk">${(items || []).map((x) => `<li>
