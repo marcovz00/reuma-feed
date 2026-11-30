@@ -38,7 +38,9 @@
   --blue:#2d5bd7;--red:#d7312a;
   --serif:"Spectral",Georgia,"Times New Roman",serif;
   --sans:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--gut:max(18px,env(safe-area-inset-left,0px));
+  /* bordi del telefono: nell'app Android li passa il sistema (--safe-area-inset-*), nel browser env() */
+  --st:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--sb:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px));
+  --gut:max(18px,var(--safe-area-inset-left,env(safe-area-inset-left,0px)));
 }
 @media (prefers-color-scheme:dark){:root{
   --bg:#121726;--surf:#1b2235;--line:#283049;--ink:#e9edf6;--ink2:#c3cadb;--mute:#9aa3b8;--acc:#8aa8ff;--on-acc:#121726;
@@ -364,6 +366,9 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   const https = (u) => (/^https:\/\//i.test(u || '') ? u : '');
   const norm = (s) => dec(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const ico = (id) => `<svg class="ico" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+  // App per Android (Capacitor): l'interfaccia è dentro l'app, i dati arrivano sempre dal sito
+  const NATIVE = !!window.Capacitor?.isNativePlatform?.();
+  const SITE = 'https://marcovz00.github.io/reuma-feed/';
   const LS = {
     get(k, d) { try { const v = localStorage.getItem('rf_' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
     set(k, v) { try { localStorage.setItem('rf_' + k, JSON.stringify(v)); } catch {} },
@@ -1089,9 +1094,28 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   });
 
   async function getJson(path) {
+    if (NATIVE) return getJsonNative(path);
     const r = await fetch(path + '?t=' + Date.now(), { cache: 'no-store' });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     return r.json();
+  }
+  // Nell'app: scarica dal sito e tiene una copia, così senza rete si legge l'ultimo feed scaricato
+  async function getJsonNative(path) {
+    const url = SITE + path;
+    let cache = null;
+    try { cache = await caches.open('rw-data'); } catch {}
+    try {
+      const r = await fetch(url + '?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const text = await r.text();
+      const data = JSON.parse(text);
+      cache?.put(url, new Response(text, { headers: { 'content-type': 'application/json' } })).catch(() => {});
+      return data;
+    } catch (e) {
+      const saved = await cache?.match(url).catch(() => null);
+      if (saved) return saved.json();
+      throw e;
+    }
   }
   async function load(force = false) {
     const [f, d] = await Promise.allSettled([getJson('data/feed.json'), getJson('data/digest.json')]);
@@ -1215,19 +1239,130 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   pagesEl.addEventListener('touchcancel', endPull);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && S.feed && Date.now() - Date.parse(S.feed.generatedAt) > 6 * 36e5) load(); });
 
-  // Invito ad aggiungere l'app alla schermata Home
+  // Avvisi in alto: invito a installare l'app, nuova versione, dati importati
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-  let deferred = null;
-  function showInstall(text, canPrompt) {
-    if (standalone || LS.get('hideInstall', false)) return;
-    $('#install-txt').textContent = text; $('#install-go').hidden = !canPrompt; $('#install').hidden = false;
+  const ANDROID = /android/i.test(navigator.userAgent);
+  let deferred = null, bannerGo = null, bannerKey = null;
+  function banner(text, { go = '', onGo = null, key = null } = {}) {
+    if (key && LS.get(key, false)) return;
+    $('#install-txt').textContent = text;
+    $('#install-go').textContent = go; $('#install-go').hidden = !go;
+    bannerGo = onGo; bannerKey = key; $('#install').hidden = false;
   }
-  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; showInstall("Installa RheumWeek sulla schermata Home per aprirlo come un'app.", true); });
-  if (/iphone|ipad|ipod/i.test(navigator.userAgent)) showInstall('Per averla come app: tocca Condividi, poi "Aggiungi alla schermata Home".', false);
-  $('#install-go').addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice.catch(() => {}); deferred = null; $('#install').hidden = true; });
-  $('#install-x').addEventListener('click', () => { LS.set('hideInstall', true); $('#install').hidden = true; });
+  $('#install-go').addEventListener('click', () => bannerGo?.());
+  $('#install-x').addEventListener('click', () => { if (bannerKey) LS.set(bannerKey, true); $('#install').hidden = true; });
 
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if (NATIVE) nativeApp();
+  else {
+    if (ANDROID) {
+      // su Android c'è l'app vera: la pagina di download spiega come installarla e come portarci i salvati
+      banner("RheumWeek ora è un'app per Android: si scarica da qui e si aggiorna da sola.", { go: 'Scarica', key: 'hideApk', onGo: () => { location.href = 'scarica.html'; } });
+    } else if (!standalone) {
+      addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault(); deferred = e;
+        banner("Installa RheumWeek sulla schermata Home per aprirlo come un'app.", { go: 'Installa', key: 'hideInstall', onGo: async () => {
+          if (!deferred) return; deferred.prompt(); await deferred.userChoice.catch(() => {}); deferred = null; $('#install').hidden = true;
+        } });
+      });
+      if (/iphone|ipad|ipod/i.test(navigator.userAgent)) banner('Per averla come app: tocca Condividi, poi "Aggiungi alla schermata Home".', { key: 'hideInstall' });
+    }
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+
+  // ---------- App per Android ----------
+  async function nativeApp() {
+    const C = window.Capacitor;
+    const LU = C.registerPlugin('LiveUpdate'), App = C.registerPlugin('App'), Browser = C.registerPlugin('Browser');
+    // conferma che questa versione dell'interfaccia funziona (se non arriva entro 10 s, l'app torna a quella
+    // dell'APK); se è appena successo, il pacchetto che non è partito non si riprova
+    let rd = null;
+    try { rd = await LU.ready(); } catch {}
+    if (rd?.rollback && rd.previousBundleId) LS.set('badBundles', [...LS.get('badBundles', []), rd.previousBundleId].slice(-20));
+
+    // articoli, PubMed e podcast si aprono nel browser interno dell'app
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href]');
+      if (!a || !/^https?:/i.test(a.href) || new URL(a.href).origin === location.origin) return;
+      e.preventDefault();
+      Browser.open({ url: a.href }).catch(() => { location.href = a.href; });
+    }, true);
+
+    // tasto Indietro: chiude il pannello aperto, altrimenti manda l'app in secondo piano
+    App.addListener('backButton', () => {
+      const sh = $('#sheet');
+      if (sh.open || sh.hasAttribute('open')) { if (sh.close) sh.close(); else sh.removeAttribute('open'); return; }
+      App.minimizeApp();
+    });
+
+    // salvati e autori portati dal sito (pagina scarica.html → rheumweek://importa?d=…)
+    const onUrl = (url) => { if (url && /^rheumweek:\/\/importa/i.test(url)) importData(url); };
+    App.addListener('appUrlOpen', (e) => onUrl(e.url));
+    App.getLaunchUrl().then((r) => onUrl(r?.url)).catch(() => {});
+    const done = LS.get('importDone', null);
+    if (done) { localStorage.removeItem('rf_importDone'); banner(done); }
+
+    // Aggiornamenti: l'interfaccia arriva da sola dal sito (pacchetto app/<id>.zip) e si applica alla
+    // riapertura; l'APK cambia solo di rado, e allora compare un avviso per scaricarlo.
+    let local = null;
+    try { local = await (await fetch('bundle.json', { cache: 'no-store' })).json(); } catch {}
+    let staged = false, hiddenAt = 0, lastCheck = 0;
+    try { // interfaccia nuova già scaricata ma non ancora applicata?
+      const [c, n] = await Promise.all([LU.getCurrentBundle(), LU.getNextBundle()]);
+      staged = !!n?.bundleId && n.bundleId !== c?.bundleId;
+    } catch {}
+    async function checkUpdates() {
+      lastCheck = Date.now();
+      try {
+        const r = await (await fetch(SITE + 'app/bundle.json?t=' + Date.now(), { cache: 'no-store' })).json();
+        console.log('[RW] interfaccia in uso', local?.id, '— sul sito', r.id);
+        if (r.id && local?.id && r.id !== local.id && !LS.get('badBundles', []).includes(r.id)) {
+          const { bundleIds = [] } = await LU.getBundles();
+          if (!bundleIds.includes(r.id)) await LU.downloadBundle({ url: SITE + 'app/' + r.file, bundleId: r.id, checksum: r.sha256 });
+          await LU.setNextBundle({ bundleId: r.id });
+          staged = true;
+          console.log('[RW] interfaccia nuova pronta, si applica alla riapertura', r.id);
+        }
+      } catch (e) { console.warn('Aggiornamento interfaccia non riuscito', e); }
+      try {
+        const [a, info] = await Promise.all([fetch(SITE + 'app/android.json?t=' + Date.now(), { cache: 'no-store' }).then((x) => x.json()), App.getInfo()]);
+        if (+a.versionCode > +info.build && $('#install').hidden) { // non copre un altro avviso già aperto
+          banner(`È pronta la versione ${a.versionName} dell'app: scaricala e installala sopra quella che hai.`, { go: 'Scarica', key: 'skipApk' + a.versionCode, onGo: () => { location.href = a.url; } });
+        }
+      } catch {}
+    }
+    checkUpdates();
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { hiddenAt = Date.now(); return; }
+      // l'interfaccia nuova si applica quando si torna all'app dopo un po' (non mentre si legge un articolo)
+      if (staged && hiddenAt && Date.now() - hiddenAt > 10 * 60e3) LU.reload();
+      else if (Date.now() - lastCheck > 6 * 36e5) checkUpdates();
+    });
+  }
+
+  async function importData(url) {
+    try {
+      const d = new URL(url).searchParams.get('d');
+      const tag = d ? d.length + ':' + d.slice(-48) : '';
+      if (!d || LS.get('importedTag', '') === tag) return;
+      const bin = Uint8Array.from(atob(d.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+      const x = JSON.parse(await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+      const key = (a) => (a.kind === 'orcid' ? 'o:' + a.orcid : 'n:' + norm(a.label || ''));
+      const authors = LS.get('authors', []), have = new Set(authors.map(key));
+      for (const a of x.authors || []) if (!have.has(key(a))) { authors.push(a); have.add(key(a)); }
+      LS.set('saved', { ...(x.saved || {}), ...LS.get('saved', {}) });
+      LS.set('authors', authors);
+      LS.set('read', [...new Set([...(x.read || []), ...LS.get('read', [])])].slice(-3000));
+      if (x.srcOff && localStorage.getItem('rf_srcOff') == null) LS.set('srcOff', x.srcOff);
+      LS.set('importedTag', tag);
+      const ns = Object.keys(x.saved || {}).length, na = (x.authors || []).length;
+      LS.set('importDone', `Fatto: ${ns} ${ns === 1 ? 'articolo salvato' : 'articoli salvati'} e ${na} ${na === 1 ? 'autore seguito' : 'autori seguiti'} portati dal sito.`);
+      location.reload();
+    } catch (e) {
+      console.warn(e);
+      banner('Non sono riuscito a portare i dati dal sito: riprova dalla pagina di download.');
+    }
+  }
+
   renderFeed();
   load();
 }

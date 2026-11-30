@@ -1,0 +1,146 @@
+name: App Android
+
+# Costruisce l'app per Android (APK da scaricare dal sito + AAB per il Play Store).
+# Parte da sola quando cambia la parte nativa (cartella app/). Le modifiche all'interfaccia
+# (index.html) NON richiedono un APK nuovo: arrivano alle app già installate con gli aggiornamenti
+# automatici pubblicati dal workflow del sito.
+
+on:
+  push:
+    branches: [main, app-android]
+    paths: ["app/**", ".github/workflows/android.yml"]
+  workflow_dispatch:
+    inputs:
+      prova:
+        description: "Prova l'app su un emulatore Android (screenshot negli artifact)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      signed: ${{ steps.key.outputs.signed }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Installa Capacitor
+        working-directory: app
+        run: npm ci --no-audit --no-fund
+
+      - name: Prepara interfaccia e progetto Android
+        working-directory: app
+        run: npm run sync
+
+      - name: Chiave di firma
+        id: key
+        env:
+          KS: ${{ secrets.RW_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KS" ]; then
+            echo "$KS" | base64 -d > "$RUNNER_TEMP/rw.jks"
+            echo "RW_KEYSTORE_FILE=$RUNNER_TEMP/rw.jks" >> "$GITHUB_ENV"
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Manca la chiave di firma (secret RW_KEYSTORE_BASE64): costruisco solo una versione di prova, non pubblicabile."
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Costruisci APK e AAB
+        working-directory: app/android
+        env:
+          RW_KEYSTORE_PASSWORD: ${{ secrets.RW_KEYSTORE_PASSWORD }}
+          RW_KEY_ALIAS: ${{ secrets.RW_KEY_ALIAS }}
+          RW_KEY_PASSWORD: ${{ secrets.RW_KEYSTORE_PASSWORD }}
+        run: |
+          V="-PversionCode=${{ github.run_number }} -PversionName=1.0.${{ github.run_number }}"
+          mkdir -p ../../out
+          if [ -n "$RW_KEYSTORE_FILE" ]; then
+            ./gradlew --no-daemon assembleRelease bundleRelease $V
+            cp app/build/outputs/apk/release/app-release.apk ../../out/RheumWeek.apk
+            cp app/build/outputs/bundle/release/app-release.aab ../../out/RheumWeek-playstore.aab
+          else
+            ./gradlew --no-daemon assembleDebug $V
+            cp app/build/outputs/apk/debug/app-debug.apk ../../out/RheumWeek.apk
+          fi
+          ls -la ../../out
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: rheumweek-android
+          path: out/
+          retention-days: 90
+
+  # Prova su emulatore: si apre l'app, si fanno screenshot (chiaro, scuro, Feed) e si salva il log.
+  test:
+    needs: build
+    if: github.ref != 'refs/heads/main' || inputs.prova
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/download-artifact@v5
+        with:
+          name: rheumweek-android
+          path: out
+
+      - name: Abilita la virtualizzazione
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash app/scripts/smoke-test.sh out/RheumWeek.apk shots
+
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: prova-emulatore
+          path: shots/
+
+  release:
+    needs: build
+    if: github.ref == 'refs/heads/main' && needs.build.outputs.signed == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/download-artifact@v5
+        with:
+          name: rheumweek-android
+          path: out
+
+      - name: Pubblica l'APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "android-v${{ github.run_number }}" out/RheumWeek.apk \
+            --title "RheumWeek per Android 1.0.${{ github.run_number }}" \
+            --notes "Si scarica da https://marcovz00.github.io/reuma-feed/scarica.html" \
+            --latest
+          # ripubblica il sito, così l'app vede la versione nuova (app/android.json)
+          gh workflow run update.yml --ref main

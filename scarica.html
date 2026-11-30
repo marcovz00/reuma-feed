@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scarica RheumWeek</title>
+<meta name="description" content="Scarica l'app RheumWeek per Android, o aggiungila alla schermata Home dell'iPhone.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121726" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+/* Stesso stile dell'app ("Margine"): pagina bianca, inchiostro blu scuro, Spectral per i titoli. */
+@font-face{font-family:"Spectral";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/spectral-latin-600.woff2) format("woff2")}
+@font-face{font-family:"Spectral";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/spectral-latin-500.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/atkinson-next-latin-v2.woff2) format("woff2")}
+:root{
+  --bg:#fff;--surf:#f3f5f9;--line:#e4e7ee;--ink:#1e2a4a;--ink2:#38415a;--mute:#5e6573;--acc:#2d5bd7;
+  --blue:#2d5bd7;--red:#d7312a;
+  --serif:"Spectral",Georgia,"Times New Roman",serif;
+  --sans:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#121726;--surf:#1b2235;--line:#283049;--ink:#e9edf6;--ink2:#c3cadb;--mute:#9aa3b8;--acc:#8aa8ff;
+  --blue:#7d9cff;--red:#ff6a5c;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+.wrap{max-width:620px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-left,0px)) calc(40px + env(safe-area-inset-bottom,0px))}
+a{color:var(--acc)}
+.brand{display:flex;align-items:center;gap:11px;margin:0 0 28px;text-decoration:none;color:inherit}
+.logo{width:30px;height:30px;flex:none}
+.logo path{fill:none;stroke-linecap:round}
+.logo .lb{stroke:var(--blue);stroke-width:4}
+.logo .lr{stroke:var(--red);stroke-width:5}
+.brand b{font:600 25px/1.05 var(--serif);letter-spacing:-.015em}
+h1{font:600 32px/1.1 var(--serif);letter-spacing:-.02em;margin:0 0 10px}
+.lead{color:var(--ink2);margin:0 0 30px;font-size:17px}
+/* ogni blocco ha la sua riga a matita nel margine, come le notizie nell'app */
+section{position:relative;padding:2px 0 2px 18px;margin:0 0 34px}
+section::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:2px;border-radius:2px;background:var(--blue)}
+section.main::before{width:4px;background:var(--red)}
+h2{font:600 22px/1.2 var(--serif);margin:0 0 6px}
+p{margin:0 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:25px;border:0;background:var(--ink);color:var(--bg);font:600 16px/1 var(--sans);text-decoration:none;cursor:pointer}
+.btn.sec{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.meta{color:var(--mute);font-size:14px;margin:10px 0 18px}
+ol{margin:0 0 12px;padding-left:22px}
+ol li{margin:0 0 8px}
+ol li::marker{font-family:var(--serif);font-weight:600;color:var(--mute)}
+.note{background:var(--surf);border-radius:14px;padding:12px 14px;font-size:15px;color:var(--ink2)}
+.done{color:var(--acc);font-weight:600}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="brand" href="./">
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path class="lb" d="M7 14H41"/><path class="lb" d="M7 25H41"/><path class="lr" d="M7 36H25"/></svg>
+    <b>RheumWeek</b>
+  </a>
+
+  <h1>Scarica l'app</h1>
+  <p class="lead">Le novità che contano in reumatologia, sempre in tasca. L'app si aggiorna da sola: le novità arrivano quando la riapri.</p>
+
+  <section class="main" id="android">
+    <h2>Android</h2>
+    <p>Si installa direttamente da qui, senza passare dal Play Store.</p>
+    <a class="btn" id="apk" href="https://github.com/marcovz00/reuma-feed/releases/latest/download/RheumWeek.apk">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>Scarica per Android
+    </a>
+    <p class="meta" id="apk-meta">File APK, circa 5 MB</p>
+    <ol>
+      <li>Tocca <b>Scarica per Android</b>. Se Chrome chiede conferma per il file, tocca <b>Scarica comunque</b>.</li>
+      <li>Apri il file scaricato. La prima volta Android chiede di consentire a Chrome di installare app: apri <b>Impostazioni</b>, attiva <b>Consenti da questa origine</b> e torna indietro.</li>
+      <li>Tocca <b>Installa</b>. Se Play Protect dice che l'app non è conosciuta, tocca <b>Altri dettagli → Installa comunque</b>: è normale per le app che non vengono dal Play Store.</li>
+    </ol>
+    <p class="note">Gli aggiornamenti arrivano da soli. Se un giorno servirà una versione nuova dell'app intera, sarà l'app stessa ad avvisarti.</p>
+  </section>
+
+  <section id="move" hidden>
+    <h2>Porta con te salvati e autori</h2>
+    <p id="move-txt"></p>
+    <p>Dopo aver installato l'app, tocca qui da questo telefono:</p>
+    <a class="btn sec" id="move-go" href="#">Porta i miei dati nell'app</a>
+    <p class="meta">Poi puoi togliere dalla schermata Home la vecchia icona aperta dal browser.</p>
+  </section>
+
+  <section id="iphone">
+    <h2>iPhone e iPad</h2>
+    <p>Per ora si usa dal sito, come un'app:</p>
+    <ol>
+      <li>Apri <a href="./">RheumWeek</a> in Safari.</li>
+      <li>Tocca <b>Condividi</b>, poi <b>Aggiungi alla schermata Home</b>.</li>
+    </ol>
+    <p class="meta">La versione per l'App Store arriverà più avanti.</p>
+  </section>
+
+  <section id="pc">
+    <h2>Dal computer</h2>
+    <p>Apri questa pagina dal telefono: <b>marcovz00.github.io/reuma-feed/scarica.html</b>. Oppure usa RheumWeek direttamente nel browser: <a href="./">apri RheumWeek</a>.</p>
+  </section>
+</div>
+
+<script>
+{
+  const ua = navigator.userAgent;
+  const android = /android/i.test(ua), ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const $ = (s) => document.querySelector(s);
+  // mette prima la sezione del telefono che si sta usando
+  if (ios) { $('#android').before($('#iphone')); $('#pc').hidden = true; }
+  else if (android) $('#pc').hidden = true;
+  if (ios) { $('#android').classList.remove('main'); $('#iphone').classList.add('main'); }
+
+  // versione e dimensione dell'APK più recente
+  fetch('app/android.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).then((a) => {
+    if (a.url) $('#apk').href = a.url;
+    const mb = a.size ? `, ${(a.size / 1048576).toFixed(1).replace('.', ',')} MB` : '';
+    if (a.versionName) $('#apk-meta').textContent = `Versione ${a.versionName}${mb}`;
+  }).catch(() => {});
+
+  // salvati, autori seguiti e articoli letti del sito → app (rheumweek://importa?d=…, compressi)
+  const get = (k, d) => { try { const v = localStorage.getItem('rf_' + k); return v == null ? d : JSON.parse(v); } catch { return d; } };
+  const data = { saved: get('saved', {}), authors: get('authors', []), read: get('read', []), srcOff: get('srcOff', null) };
+  const ns = Object.keys(data.saved).length, na = data.authors.length;
+  if (android && (ns || na)) {
+    $('#move').hidden = false;
+    const parts = [];
+    if (ns) parts.push(`${ns} ${ns === 1 ? 'articolo salvato' : 'articoli salvati'}`);
+    if (na) parts.push(`${na} ${na === 1 ? 'autore seguito' : 'autori seguiti'}`);
+    $('#move-txt').textContent = `Su questo telefono, nel browser, hai ${parts.join(' e ')}. L'app non li vede da sola: si portano con un tocco.`;
+    const pack = async (d) => {
+      const gz = await new Response(new Blob([JSON.stringify(d)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();
+      let bin = '';
+      for (const b of new Uint8Array(gz)) bin += String.fromCharCode(b);
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    };
+    $('#move-go').addEventListener('click', async (e) => {
+      e.preventDefault();
+      let d = await pack(data);
+      if (d.length > 300000) d = await pack({ ...data, read: [] }); // troppo lungo: gli articoli letti restano qui
+      location.href = 'rheumweek://importa?d=' + d;
+    });
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo RheumWeek: tre righe dritte, due blu e una rossa corta -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M33.6,40.8L74.4,40.8" android:strokeColor="#2D5BD7" android:strokeWidth="4.8" android:strokeLineCap="round"/>
+    <path android:pathData="M33.6,54.0L74.4,54.0" android:strokeColor="#2D5BD7" android:strokeWidth="4.8" android:strokeLineCap="round"/>
+    <path android:pathData="M33.6,67.2L55.2,67.2" android:strokeColor="#D7312A" android:strokeWidth="6.0" android:strokeLineCap="round"/>
+</vector>
