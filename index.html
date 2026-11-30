@@ -372,7 +372,8 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     authors: LS.get('authors', []),       // autori seguiti
     yearOpen: new Set(), yearWeeks: {}, yearLoading: new Set(), archYears: [], // anni passati dell'archivio
     auItems: (LS.get('auCache', null) || {}).items || [],
-    items: [],                            // feed + articoli degli autori seguiti
+    items: [],                            // feed + mesi precedenti caricati + articoli degli autori seguiti
+    old: [], monthsIn: new Set(), monthBusy: false, monthErr: false, // mesi precedenti (data/feed-AAAA-MM.json)
     au: null,                             // ricerca in corso nella scheda Autori
   };
 
@@ -446,11 +447,35 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     if (S.kind === 'autori' && !S.authors.length) S.kind = 'tutto';
     const all = S.items.filter(match);
     const shown = all.slice(0, S.limit);
-    $('#count').textContent = all.length ? `${all.length} ${all.length === 1 ? 'elemento' : 'elementi'}` : '';
+    const first = S.items.at(-1)?.date;
+    $('#count').textContent = all.length ? `${all.length} ${all.length === 1 ? 'elemento' : 'elementi'}${first ? ' da ' + monthName(first.slice(0, 7)) : ''}` : '';
     const none = S.feed.sources.every((s) => S.off.has(s.id));
     $('#list').innerHTML = shown.length ? shown.map(row).join('')
       : `<div class="empty"><h2>${none ? 'Nessuna fonte inclusa' : 'Niente da mostrare'}</h2><p>${none ? 'Apri Fonti e scegline almeno una.' : 'Nessun elemento con questi filtri. Prova un\'altra parola o torna a Tutto.'}</p>${none ? '<button class="btn-p" type="button" data-open-src>Scegli le fonti</button>' : ''}</div>`;
-    $('#more').hidden = all.length <= S.limit;
+    // in fondo: altri elementi già scaricati, poi i mesi precedenti
+    const rest = restMonths(), more = $('#more');
+    more.hidden = all.length <= S.limit && !rest.length;
+    more.disabled = S.monthBusy;
+    more.textContent = all.length > S.limit ? 'Mostra altri'
+      : S.monthBusy ? 'Caricamento…'
+      : S.monthErr ? 'Non caricato: tocca per riprovare'
+      : filtering() ? `Cerca anche nei mesi precedenti, fino a ${monthName(rest.at(-1)?.m)}`
+      : `Mostra ${monthName(rest[0]?.m)}`;
+  }
+  const monthName = (m) => (m ? new Date(m + '-15T12:00:00Z').toLocaleDateString('it-IT', { month: 'long', year: 'numeric' }) : '');
+  const restMonths = () => (S.feed?.months || []).filter((x) => !S.monthsIn.has(x.m));
+  const filtering = () => !!(S.q || S.src || S.kind !== 'tutto');
+  async function loadMonths(list) {
+    S.monthBusy = true; S.monthErr = false; renderFeed();
+    try {
+      for (const { m } of list) {
+        const d = await getJson(`data/feed-${m}.json`);
+        S.old.push(...(d.items || []));
+        S.monthsIn.add(m);
+      }
+    } catch { S.monthErr = true; }
+    S.monthBusy = false;
+    rebuild();
   }
 
   function renderSources() {
@@ -706,12 +731,13 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
 
   // Feed = feed del sito + articoli recenti degli autori seguiti (marcati con il loro nome)
   function rebuild() {
-    const base = S.feed?.items || [];
+    const seen = new Set();
+    const base = [...(S.feed?.items || []), ...S.old].filter((i) => !seen.has(i.id) && seen.add(i.id));
     for (const it of base) it.followed = undefined;
     const byId = new Map(base.map((i) => [i.id, i]));
     const extra = [];
     for (const a of S.auItems) { const ex = byId.get(a.id); if (ex) ex.followed = a.followed; else extra.push(a); }
-    S.items = extra.length ? [...base, ...extra].sort((x, y) => (y.date || '').localeCompare(x.date || '')) : base;
+    S.items = extra.length || S.old.length ? [...base, ...extra].sort((x, y) => (y.date || '').localeCompare(x.date || '')) : base;
   }
   async function updateFollowed(force) {
     if (!S.authors.length) { if (S.auItems.length) { S.auItems = []; LS.set('auCache', null); rebuild(); renderFeed(); renderStat(); } return; }
@@ -921,7 +947,13 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     e.target.checked ? S.off.delete(id) : S.off.add(id);
     sourcesChanged();
   });
-  $('#more').addEventListener('click', () => { S.limit += 40; renderFeed(); });
+  $('#more').addEventListener('click', async () => {
+    if (S.items.filter(match).length > S.limit) { S.limit += 40; return renderFeed(); }
+    const rest = restMonths();
+    if (!rest.length || S.monthBusy) return;
+    await loadMonths(filtering() ? rest : rest.slice(0, 1)); // con un filtro o una ricerca: tutti i mesi insieme
+    S.limit += 40; renderFeed(); renderStat();
+  });
   // Aggiorna trascinando verso il basso quando si è in cima a una sezione
   const ptr = $('#ptr');
   let y0 = null, x0 = 0, pull = 0, busy = false;

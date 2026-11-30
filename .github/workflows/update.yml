@@ -6,6 +6,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      backfill_days:
+        description: "Recupera il passato: quanti giorni indietro (0 = giro normale)"
+        required: false
+        default: "0"
 
 permissions:
   contents: write
@@ -33,12 +38,14 @@ jobs:
         run: |
           git pull --quiet origin main   # parte dall'ultimo feed salvato
           node scripts/fetch.mjs
+        env:
+          BACKFILL_DAYS: ${{ github.event.inputs.backfill_days || '0' }}
 
       - name: Salva il feed nel repository
         run: |
           git config user.name "reuma-feed bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/feed.json
+          git add -A data/   # feed.json e i mesi precedenti data/feed-AAAA-MM.json
           if git diff --cached --quiet; then
             echo "Nessuna novità"
           else

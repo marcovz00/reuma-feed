@@ -1,14 +1,18 @@
 // Raccoglie gli aggiornamenti dalle fonti in sources.json e scrive data/feed.json.
 // Gira su GitHub Actions ogni 6 ore. Nessuna AI: solo PubMed, RSS e regole fisse.
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, readdir, rm } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { XMLParser } from 'fast-xml-parser';
 
 const ROOT = new URL('..', import.meta.url);
 const OUT = new URL('data/feed.json', ROOT);
 const PUBMED_DAYS = 21;   // finestra di ricerca su PubMed a ogni giro
-const KEEP_DAYS = 90;     // quanto restano gli elementi nel feed
-const MAX_ITEMS = 700;
+const KEEP_DAYS = 90;     // quanto restano gli elementi in data/feed.json
+const MAX_ITEMS = 1000;
+const ARCHIVE_MONTHS = 24; // poi passano nei file mensili data/feed-AAAA-MM.json, tenuti per 2 anni
+// Recupero una tantum del passato (Actions → "Aggiorna feed e pubblica" → backfill_days):
+// cerca su PubMed per finestre mensili e tiene tutti gli episodi dei podcast nel periodo.
+const BACKFILL_DAYS = Math.max(0, parseInt(process.env.BACKFILL_DAYS || '0', 10) || 0);
 const MAX_PER_RSS = 40;
 const HIGHLIGHT = 4;      // punteggio minimo per "In evidenza"
 const EUTILS = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/';
@@ -102,10 +106,33 @@ function rank(title, types = [], weight = 0) {
 }
 
 // ---------- PubMed ----------
+const ymd = (d) => d.toISOString().slice(0, 10).replace(/-/g, '/');
+async function pubmedIds(src, range) {
+  const ids = [];
+  for (let start = 0; ; start += 1000) {
+    const when = range ? `&mindate=${range[0]}&maxdate=${range[1]}` : `&reldate=${PUBMED_DAYS}`;
+    const max = range ? 1000 : 150;
+    const es = await get(`${EUTILS}esearch.fcgi?db=pubmed&retmode=json&retmax=${max}&retstart=${start}&datetype=edat${when}&tool=reuma-feed&term=${encodeURIComponent(src.query)}`, { json: true });
+    const list = es?.esearchresult?.idlist ?? [];
+    ids.push(...list);
+    if (!range || list.length < max) return ids;
+    await sleep(400);
+  }
+}
+
 async function fromPubmed(src) {
-  const q = `${EUTILS}esearch.fcgi?db=pubmed&retmode=json&retmax=150&datetype=edat&reldate=${PUBMED_DAYS}&tool=reuma-feed&term=${encodeURIComponent(src.query)}`;
-  const es = await get(q, { json: true });
-  const ids = es?.esearchresult?.idlist ?? [];
+  let ids = [];
+  if (BACKFILL_DAYS) {
+    // finestre di un mese, dalla più vecchia a oggi
+    const end = new Date();
+    for (let a = new Date(end - BACKFILL_DAYS * 864e5); a < end; ) {
+      const b = new Date(Math.min(+end, Date.UTC(a.getUTCFullYear(), a.getUTCMonth() + 1, 1) - 864e5));
+      ids.push(...(await pubmedIds(src, [ymd(a), ymd(b)])));
+      a = new Date(+b + 864e5);
+      await sleep(400);
+    }
+    ids = [...new Set(ids)];
+  } else ids = await pubmedIds(src);
   const out = [];
   for (let i = 0; i < ids.length; i += 100) {
     await sleep(400);
@@ -247,6 +274,10 @@ async function fromRss(src, kind) {
   const url = kind === 'podcast' ? await podcastUrl(src) : src.url;
   const items = parseFeed(await get(url)).map((x) => rssItem(x, src, kind)).filter(Boolean);
   items.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  if (BACKFILL_DAYS) {
+    const from = new Date(Date.now() - BACKFILL_DAYS * 864e5).toISOString();
+    return items.filter((it, i) => (it.date ? it.date >= from : i < MAX_PER_RSS));
+  }
   return items.slice(0, MAX_PER_RSS);
 }
 
@@ -293,16 +324,46 @@ for (const { s, group, run } of jobs) {
 for (const it of prevById.values()) if (!byId.has(it.id)) byId.set(it.id, it);
 
 const cutoff = Date.now() - KEEP_DAYS * 864e5;
-const items = [...byId.values()]
+const all = [...byId.values()]
   .map((it) => {
-    const firstSeen = prevById.get(it.id)?.firstSeen ?? it.firstSeen ?? now;
+    // nel recupero del passato un articolo "arriva" quando è uscito, così non risulta nuovo
+    const firstSeen = prevById.get(it.id)?.firstSeen ?? it.firstSeen ?? (BACKFILL_DAYS && it.date && it.date < now ? it.date : now);
     const date = it.date ?? firstSeen;
     return { ...it, firstSeen, date, highlight: it.score >= HIGHLIGHT };
   })
-  .filter((it) => Date.parse(it.date) >= cutoff)
-  .sort((a, b) => b.date.localeCompare(a.date) || b.score - a.score)
-  .slice(0, MAX_ITEMS);
+  .sort((a, b) => b.date.localeCompare(a.date) || b.score - a.score);
+const items = all.filter((it) => Date.parse(it.date) >= cutoff).slice(0, MAX_ITEMS);
+const inFeed = new Set(items.map((it) => it.id));
 
-await mkdir(new URL('data/', ROOT), { recursive: true });
-await writeFile(OUT, JSON.stringify({ generatedAt: now, sources: status, items }));
-console.log(`Totale: ${items.length} elementi, ${items.filter((i) => i.highlight).length} in evidenza`);
+// ---------- archivio mensile: quello che esce dal feed ----------
+const DATA = new URL('data/', ROOT);
+await mkdir(DATA, { recursive: true });
+const d0 = new Date();
+const oldest = new Date(Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth() - ARCHIVE_MONTHS + 1, 1)).toISOString().slice(0, 7);
+const monthFile = (m) => new URL(`feed-${m}.json`, DATA);
+const leaving = new Map();
+for (const it of all) {
+  if (inFeed.has(it.id)) continue;
+  const m = it.date.slice(0, 7);
+  if (m < oldest) continue;
+  if (!leaving.has(m)) leaving.set(m, []);
+  leaving.get(m).push(it);
+}
+for (const [m, list] of leaving) {
+  let old = [];
+  try { old = JSON.parse(await readFile(monthFile(m), 'utf8')).items ?? []; } catch {}
+  const merged = new Map(old.map((it) => [it.id, it]));
+  for (const it of list) merged.set(it.id, { ...it, firstSeen: merged.get(it.id)?.firstSeen ?? it.firstSeen });
+  const out = [...merged.values()].sort((a, b) => b.date.localeCompare(a.date) || b.score - a.score);
+  await writeFile(monthFile(m), JSON.stringify({ month: m, items: out }));
+}
+const months = [];
+for (const f of (await readdir(DATA)).sort().reverse()) {
+  const m = f.match(/^feed-(\d{4}-\d{2})\.json$/)?.[1];
+  if (!m) continue;
+  if (m < oldest) { await rm(monthFile(m)); continue; }
+  try { months.push({ m, n: JSON.parse(await readFile(monthFile(m), 'utf8')).items.length }); } catch {}
+}
+
+await writeFile(OUT, JSON.stringify({ generatedAt: now, sources: status, months, items }));
+console.log(`Totale: ${items.length} elementi, ${items.filter((i) => i.highlight).length} in evidenza; archivio: ${months.map((x) => `${x.m} (${x.n})`).join(', ') || 'vuoto'}`);
