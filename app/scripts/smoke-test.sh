@@ -6,6 +6,9 @@ APK="$1"; OUT="$2"; PKG=io.github.marcovz00.rheumweek
 mkdir -p "$OUT"
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
 
+# aspetta che l'emulatore sia in rete (a volte il Wi-Fi simulato parte senza internet)
+for i in $(seq 1 30); do adb shell ping -c 1 -W 2 marcovz00.github.io >/dev/null 2>&1 && break; sleep 3; done
+adb shell ping -c 1 -W 2 marcovz00.github.io > "$OUT/rete.txt" 2>&1 || echo "rete assente" >> "$OUT/rete.txt"
 adb install -r "$APK" || exit 1
 adb logcat -c
 adb shell am start -W -n "$PKG/.MainActivity"
