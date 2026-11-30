@@ -1,134 +1,272 @@
 {
- "generatedAt": "2026-11-29T08:16:46.348536Z",
- "period": {
-  "from": "2026-11-09",
-  "to": "2026-11-29"
- },
- "intro": "Prima edizione, che copre le ultime tre settimane: nuove linee guida su malattia IgG4-correlata, lupus e interstiziopatie, un trial di fase 3 non conclusivo per upadacitinib nella Takayasu e dati a un anno su tirzepatide nell'artrite psoriasica.",
- "items": [
-  {
-   "id": "pmid:43003101",
-   "title": "Malattia IgG4-correlata: nuove linee guida internazionali sul trattamento",
-   "why": "Sono le prime linee guida dedicate alla terapia dal consensus del 2015 e tengono conto dei due trial di fase 3 pubblicati di recente.",
-   "summary": "Un gruppo di 62 persone da 15 paesi (52 medici, pazienti e un caregiver) ha formulato 28 indicazioni terapeutiche partendo da una revisione sistematica; il consenso (oltre l'80%) è stato raggiunto su 22. Molte indicazioni si basano ancora su evidenze di basso livello e il documento elenca le lacune da colmare con la ricerca.",
-   "source": "Lancet Rheumatol",
-   "url": "https://doi.org/10.1016/S2665-9913(26)00312-7",
-   "tags": [
-    "Linea guida"
-   ],
-   "original": "The IgG4ward! Foundation guidelines on the treatment of IgG4-related disease."
+  "generatedAt": "2026-11-30T05:54:29Z",
+  "period": {
+    "from": "2026-11-23",
+    "to": "2026-11-29"
   },
-  {
-   "id": "pmid:43044624",
-   "title": "Upadacitinib nell'arterite di Takayasu: il trial di fase 3 SELECT-TAK non raggiunge l'endpoint primario",
-   "why": "È il primo trial di fase 3 di un JAK inibitore nella Takayasu: il risultato è favorevole sui numeri ma non conclusivo.",
-   "summary": "59 pazienti con malattia recidivante sono stati randomizzati a upadacitinib 15 mg o placebo, con riduzione programmata dello steroide. Le recidive sono state il 37% contro il 62% (HR 0,52; IC 95% 0,24–1,12), ma senza raggiungere la soglia di significatività prespecificata. Il tempo mediano alla recidiva è stato di 107,9 contro 20,1 settimane. Non sono emersi nuovi segnali di sicurezza e gli autori chiedono ulteriori studi.",
-   "source": "Lancet Rheumatol",
-   "url": "https://doi.org/10.1016/S2665-9913(26)00254-7",
-   "tags": [
-    "RCT",
-    "Fase 3"
-   ],
-   "original": "Efficacy and safety of upadacitinib in Takayasu arteritis (SELECT-TAK): a multicentre, double-blind, randomised, placebo-controlled, phase 3 trial."
-  },
-  {
-   "id": "pmid:43012507",
-   "title": "Artrite psoriasica con obesità: ixekizumab più tirzepatide resta superiore a ixekizumab da solo a 52 settimane",
-   "why": "Il vantaggio dell'associazione tra biologico e farmaco anti-obesità nella PsA con comorbidità metaboliche si conferma a un anno.",
-   "summary": "Trial di fase 3b in aperto, 271 pazienti (TOGETHER-PsA). A 52 settimane ACR50 più calo di peso ≥10% è stato raggiunto dal 39,2% con l'associazione contro l'1,7%, l'ACR50 da solo dal 43,7% contro il 15,7%. Miglioramenti anche in MDA, DAPSA, esiti riferiti dai pazienti e parametri metabolici, senza nuovi problemi di sicurezza. Gli esiti a 52 settimane sono esplorativi.",
-   "source": "A&R",
-   "url": "https://doi.org/10.1002/art.70375",
-   "tags": [
-    "RCT",
-    "Fase 3b"
-   ],
-   "original": "Durable and Additive Disease Control at 52 Weeks With Ixekizumab Plus Tirzepatide Versus Ixekizumab Alone in Adults With Psoriatic Arthritis and Obesity or Overweight: Additional Results From a Randomized Clinical Trial."
-  },
-  {
-   "id": "pmid:43020872",
-   "title": "Lupus: aggiornate le linee guida latinoamericane GLADEL-PANLAR",
-   "why": "Spingono verso un uso più precoce di biologici e terapie mirate e verso una minore esposizione ai glucocorticoidi.",
-   "summary": "Aggiornano le raccomandazioni del 2018 con i farmaci approvati di recente e i nuovi trial randomizzati, organizzati in algoritmi per organo (nefrite, cute, apparato muscoloscheletrico). Confermano il treat-to-target: remissione o bassa attività come obiettivo, remissione sostenuta come risultato ottimale, con indicazioni adattate ai sistemi sanitari latinoamericani.",
-   "source": "Nat Rev Rheumatol",
-   "url": "https://doi.org/10.1038/s41584-026-01450-x",
-   "tags": [
-    "Linea guida"
-   ],
-   "original": "GLADEL-PANLAR clinical practice guidelines for the management of systemic lupus erythematosus: 2025 update."
-  },
-  {
-   "id": "pmid:43039021",
-   "title": "Linea guida BSR 2026 sull'interstiziopatia polmonare nelle malattie reumatiche autoimmuni sistemiche",
-   "why": "È il nuovo riferimento della British Society for Rheumatology per diagnosi e gestione della SARD-ILD.",
-   "summary": "Nel feed non è disponibile l'abstract: apri l'articolo per leggere le raccomandazioni.",
-   "source": "Rheumatology",
-   "url": "https://doi.org/10.1093/rheumatology/keag550",
-   "tags": [
-    "Linea guida"
-   ],
-   "original": "The 2026 BSR Guideline for the diagnosis and management of systemic autoimmune rheumatic disease associated interstitial lung disease (SARD-ILD)."
-  },
-  {
-   "id": "pmid:43081945",
-   "title": "LES in remissione: sospendere gli steroidi non aumenta le riacutizzazioni",
-   "why": "Sostiene la sospensione completa dei glucocorticoidi rispetto al mantenimento a basse dosi nei pazienti in remissione.",
-   "summary": "Studio osservazionale su 541 pazienti: 358 dei 480 andati in remissione hanno sospeso lo steroide. Il rischio di riacutizzazione è risultato simile a quello di chi proseguiva a basse dosi (HR 0,73; IC 95% 0,45–1,17), anche nell'analisi con propensity score. Dopo la sospensione rash, artrite o miosite, leucopenia e vasculite erano associati a un rischio maggiore di riacutizzazione.",
-   "source": "Rheumatology",
-   "url": "https://doi.org/10.1093/rheumatology/keag665",
-   "tags": [
-    "Coorte"
-   ],
-   "original": "Glucocorticoid discontinuation and flare risk in remitted systemic lupus erythematosus: a propensity score-matched cohort study."
-  },
-  {
-   "id": "pmid:43094050",
-   "title": "Artrite reumatoide: rischio cardiovascolare simile con inibitori dell'IL-6R e anti-TNF",
-   "why": "Un dato rassicurante su numeri ampi, che resta però incerto nei pazienti con malattia cardiovascolare già presente.",
-   "summary": "Coorte nazionale di 12.175 pazienti (4.053 trattamenti con inibitori dell'IL-6R, 11.478 con anti-TNF): HR per eventi cardiovascolari maggiori 1,10 (IC 95% 0,81–1,48). Nei pazienti con malattia cardiovascolare pregressa la stima è imprecisa (HR 1,67; 0,82–3,39) e compatibile con un aumento clinicamente rilevante; servono analisi con follow-up più lungo.",
-   "source": "Rheumatology",
-   "url": "https://doi.org/10.1093/rheumatology/keag663",
-   "tags": [
-    "Coorte"
-   ],
-   "original": "Major adverse cardiovascular events in interleukin-6 receptor inhibitors versus tumour necrosis factor inhibitors for rheumatoid arthritis: a national cohort study."
-  },
-  {
-   "id": "pmid:43000040",
-   "title": "Lupus attivo: obinutuzumab β migliora la risposta SRI-4 in un trial di fase 2",
-   "why": "Rafforza l'interesse per la deplezione dei linfociti B con un anti-CD20 di tipo II nel lupus attivo.",
-   "summary": "123 pazienti cinesi con LES attivo (SLEDAI-2K ≥8), in aggiunta alla terapia standard. Risposta SRI-4 a 12 settimane nel 52% contro il 34% con placebo (differenza 19 punti; p=0,022), eventi avversi gravi nel 20% contro il 23%. Trattandosi di fase 2 servono conferme e dati di sicurezza a lungo termine.",
-   "source": "Lancet Rheumatol",
-   "url": "https://doi.org/10.1016/S2665-9913(26)00315-2",
-   "tags": [
-    "RCT",
-    "Fase 2"
-   ],
-   "original": "Efficacy and safety of obinutuzumab β in patients with active systemic lupus erythematosus: a multicentre, randomised, double-blind, placebo-controlled, phase 2 trial."
-  },
-  {
-   "id": "pmid:43045565",
-   "title": "AR: ridurre i biologici con un modello predittivo non dà vantaggi (trial PATIO)",
-   "why": "Un modello che stima il rischio di riacutizzazione non migliora la riduzione dei bDMARD rispetto alla strategia guidata dall'attività di malattia.",
-   "summary": "Trial randomizzato pragmatico su 162 pazienti in bassa attività stabile, seguiti per 18 mesi. Le riacutizzazioni medie per paziente sono state 1,00 con il modello e 0,73 con la sola strategia guidata dall'attività (rate ratio 1,32; IC 95% 0,90–1,95), con riduzione dei dosaggi simile. Secondo gli autori i modelli predittivi vanno validati in modo prospettico prima di usarli in clinica.",
-   "source": "ARD",
-   "url": "https://doi.org/10.1016/j.ard.2026.10.3180",
-   "tags": [
-    "RCT"
-   ],
-   "original": "Prediction-aided tapering in rheumatoid arthritis patients treated with biOlogicals (PATIO): a randomised controlled trial."
-  },
-  {
-   "id": "pmid:43020703",
-   "title": "Vasculite primaria del SNC nel bambino: le prime raccomandazioni internazionali",
-   "why": "Definiscono per la prima volta remissione, recidiva e malattia refrattaria e introducono una nuova nomenclatura.",
-   "summary": "Panel di 42 esperti da 15 paesi con la metodologia EULAR: 83 enunciati in 7 ambiti. Tra le novità la terminologia «idiopatica/associata a malattia» al posto di «primaria/secondaria», criteri pediatrici per l'imaging della parete vasale, un modello di stratificazione del rischio e il sequenziamento genomico come test genetico preferito. Non esistono evidenze di livello 1: serve un registro prospettico internazionale.",
-   "source": "ARD",
-   "url": "https://doi.org/10.1016/j.ard.2026.09.018",
-   "tags": [
-    "Linea guida"
-   ],
-   "original": "ERN-RITA/PReS recommendations for the diagnosis, classification, monitoring, and treatment of childhood idiopathic (primary) angiitis of the central nervous system."
-  }
- ],
- "archive": []
+  "intro": "Settimana dominata dalle code dell'ACR 2026: confronti diretti tra biologici (bimekizumab contro risankizumab, rituximab contro azatioprina nella EGPA), nuove terapie per Sjögren e gonartrosi, e grandi coorti su zoster con JAK inibitori, rischio cardiovascolare nel lupus e gravidanza nella connettivite indifferenziata.",
+  "items": [
+    {
+      "id": "pmid:43009604",
+      "title": "Granulomatosi eosinofila con poliangioite: rituximab non è superiore all'azatioprina nel mantenimento della remissione",
+      "why": "Riguarda la scelta della terapia di mantenimento nella EGPA, dove il rituximab viene spesso preferito.",
+      "summary": "Research highlight di Nature Reviews Rheumatology su uno studio di confronto tra rituximab e azatioprina per mantenere la remissione nella EGPA: il rituximab non è risultato superiore. Il feed riporta solo il titolo; disegno, popolazione e numeri sono nell'articolo originale.",
+      "source": "Nat Rev Rheumatol",
+      "url": "https://doi.org/10.1038/s41584-026-01465-4",
+      "tags": [
+        "Vasculite"
+      ],
+      "original": "Rituximab not superior to azathioprine for EGPA remission maintenance."
+    },
+    {
+      "id": "mxp:94fe2846a333",
+      "title": "Artrite psoriasica: nel confronto diretto bimekizumab supera risankizumab",
+      "why": "È un confronto testa a testa tra due biologici già disponibili per la PsA e aiuta nella scelta del trattamento.",
+      "summary": "Studio presentato all'ACR Convergence 2026 di Orlando: bimekizumab ha migliorato l'artrite psoriasica in un numero maggiore di pazienti rispetto a risankizumab. La notizia non riporta numeri né il disegno dettagliato dello studio.",
+      "source": "Medical Xpress",
+      "url": "https://medicalxpress.com/news/2026-11-trial-reveals-immune-dampening-drug.html",
+      "tags": [
+        "Notizia",
+        "Confronto diretto"
+      ],
+      "original": "Head-to-head trial reveals better immune-dampening drug for psoriatic arthritis"
+    },
+    {
+      "id": "pmid:43009603",
+      "title": "Malattia di Sjögren: ianalumab riduce l'attività di malattia",
+      "why": "Lo Sjögren non ha ancora terapie mirate approvate: un risultato positivo può cambiare le opzioni disponibili.",
+      "summary": "Research highlight di Nature Reviews Rheumatology: ianalumab ha ridotto l'attività di malattia nella malattia di Sjögren. Il feed riporta solo il titolo; per disegno dello studio ed entità dell'effetto va consultato l'articolo.",
+      "source": "Nat Rev Rheumatol",
+      "url": "https://doi.org/10.1038/s41584-026-01466-3",
+      "tags": [
+        "Nuovo farmaco"
+      ],
+      "original": "Ianalumab reduces Sjögren disease activity."
+    },
+    {
+      "id": "pmid:43073351",
+      "title": "Artrosi del ginocchio: retatrutide riduce dolore e peso",
+      "why": "Conferma il ruolo dei nuovi farmaci incretinici come possibile terapia dell'artrosi nei pazienti con obesità.",
+      "summary": "Research highlight di Nature Reviews Rheumatology: il retatrutide ha ridotto sia il dolore da gonartrosi sia il peso corporeo. Il feed riporta solo il titolo; dati e disegno degli studi sono nell'articolo.",
+      "source": "Nat Rev Rheumatol",
+      "url": "https://doi.org/10.1038/s41584-026-01467-2",
+      "tags": [
+        "Artrosi",
+        "Obesità"
+      ],
+      "original": "Retatrutide reduces knee OA pain and weight."
+    },
+    {
+      "id": "pmid:43021635",
+      "title": "Artrite reumatoide: con i JAK inibitori il rischio di herpes zoster è circa doppio rispetto agli anti-TNF",
+      "why": "Dati nazionali su larga scala che rafforzano l'indicazione a valutare la vaccinazione anti-zoster prima di avviare un JAK inibitore.",
+      "summary": "Studio nazionale svedese (2014–2024) su 77.694 pazienti con AR e controlli della popolazione generale. L'incidenza di zoster è stata 0,6/1000 anni-persona nella popolazione, 1,5 nell'AR naïve ai b/tsDMARD, 2,0 con anti-TNF, 2,4 con altri biologici e 5,1 con JAK inibitori. Rispetto agli anti-TNF l'HR aggiustato è stato 1,9 (IC 95% 1,2–3,0) per i JAKi e 0,9 (0,6–1,3) per i biologici non anti-TNF.",
+      "source": "Rheumatology",
+      "url": "https://doi.org/10.1093/rheumatology/keag642",
+      "tags": [
+        "Coorte",
+        "Sicurezza"
+      ],
+      "original": "Herpes zoster in rheumatoid arthritis and in relation to biologic/targeted synthetic disease modifying anti-rheumatic drugs: a Swedish national study."
+    },
+    {
+      "id": "pmid:43094442",
+      "title": "Gravidanza nella connettivite indifferenziata: esiti e fattori predittivi nello studio italiano P-RHEUM.it",
+      "why": "Indica che complementemia bassa e coinvolgimento mucocutaneo, spesso sottovalutati, predicono gli esiti ostetrici avversi.",
+      "summary": "Coorte prospettica in 19 centri italiani (2018–2023), 175 gravidanze in 173 donne con UCTD. Riacutizzazioni lievi nel 13,1% delle gravidanze, esiti avversi nel 25,7%, nati vivi 95,7% (parti pretermine 14,8%). Le riacutizzazioni erano predette da fumo, anti-SSB/La e etnia non caucasica; gli esiti avversi da precedente parto pretermine, coinvolgimento mucocutaneo e complemento basso (HR 2,2 per entrambi).",
+      "source": "Rheumatology",
+      "url": "https://doi.org/10.1093/rheumatology/keag647",
+      "tags": [
+        "Coorte",
+        "Gravidanza"
+      ],
+      "original": "Pregnancy in undifferentiated connective tissue disease: maternal disease course and outcomes in the prospective multicentre P-RHEUM.it study."
+    },
+    {
+      "id": "pmid:43058980",
+      "title": "Lupus: l'eccesso di infarto è legato alla coronaropatia ostruttiva, non al MINOCA",
+      "why": "Sostiene una prevenzione cardiovascolare attiva dell'aterosclerosi coronarica nei pazienti con LES.",
+      "summary": "Coorte nazionale svedese con 3.894 pazienti con LES incidente e 38.168 controlli appaiati, follow-up mediano 7 anni. Il LES si associava a un rischio aumentato di infarto (HR 2,4; IC 95% 2,0–2,9) e di infarto con coronaropatia ostruttiva (HR 2,4), ma non di infarto con coronarie non ostruite (MINOCA; HR 0,9; IC 95% 0,4–2,2).",
+      "source": "Rheumatology",
+      "url": "https://doi.org/10.1093/rheumatology/keag657",
+      "tags": [
+        "Coorte",
+        "Rischio CV"
+      ],
+      "original": "Risk of myocardial infarction subtypes in systemic lupus erythematosus: a matched nationwide cohort study."
+    },
+    {
+      "id": "pmid:43020702",
+      "title": "Artrite reumatoide: validato un nuovo obiettivo terapeutico, la «bassa attività infiammatoria» (RALI)",
+      "why": "Propone un target treat-to-target meno influenzato da dolore e comorbidità rispetto alla remissione tradizionale.",
+      "summary": "Usando 3 trial (960 pazienti) e il registro VARA (3.423 pazienti) sono state definite soglie RALI sugli score modificati (M-DAS28 <1,4, M-SDAI ≤3, M-CDAI ≤2). La RALI era più frequente della remissione tradizionale (in VARA 44,0% vs 32,1% con DAS28), prediceva la progressione radiografica in modo simile ed era un predittore più forte di eventi cardiovascolari e mortalità.",
+      "source": "ARD",
+      "url": "https://doi.org/10.1016/j.ard.2026.10.3165",
+      "tags": [
+        "Validazione",
+        "Treat-to-target"
+      ],
+      "original": "Validation of rheumatoid arthritis low inflammatory activity: a novel clinical target quantifying inflammatory disease activity."
+    },
+    {
+      "id": "pmid:43081936",
+      "title": "Spondiloartrite assiale: antibiotici ripetuti nell'infanzia associati a un rischio doppio nei soggetti HLA-B27 positivi",
+      "why": "Suggerisce un possibile ruolo di infezioni o microbioma nell'esordio della axSpA, ipotesi da verificare.",
+      "summary": "Analisi UK Biobank su 10.528 adulti HLA-B27 positivi, 206 con axSpA. L'uso prolungato o ricorrente di antibiotici nell'infanzia/adolescenza si associava a odds doppie di axSpA (OR 2,02; IC 95% 1,42–2,89), con stime coerenti nelle analisi di sensibilità; in uno scenario sfavorevole di bias di ricordo l'associazione si attenuava (OR 1,42; 0,69–2,61). Gli autori chiedono di distinguere l'effetto degli antibiotici da quello delle infezioni.",
+      "source": "Rheumatology",
+      "url": "https://doi.org/10.1093/rheumatology/keag667",
+      "tags": [
+        "Coorte",
+        "Spondiloartrite"
+      ],
+      "original": "Association of self-reported long-term or recurrent childhood antibiotic use and axial spondyloarthritis among HLA-B27-positive individuals."
+    },
+    {
+      "id": "mxp:35994a565912",
+      "title": "Malattie infiammatorie intestinali: i FANS potrebbero essere sicuri in alcuni casi",
+      "why": "Il dolore muscoloscheletrico è frequente nelle IBD e nelle spondiloartriti enteropatiche, ma i FANS vengono spesso evitati per paura di riacutizzazioni.",
+      "summary": "Fino a metà degli adulti con IBD ha dolore muscoloscheletrico e i dati sulla sicurezza dei FANS sono contrastanti, tanto che le raccomandazioni dell'American College of Gastroenterology invitano alla cautela. Nuovi dati suggeriscono che in alcuni casi di IBD il loro uso possa essere sicuro; la notizia non riporta disegno né numeri dello studio.",
+      "source": "Medical Xpress",
+      "url": "https://medicalxpress.com/news/2026-11-nsaids-safe-ibd-cases.html",
+      "tags": [
+        "Notizia",
+        "Sicurezza"
+      ],
+      "original": "Use of NSAIDs may be safe in certain IBD cases, say new findings"
+    }
+  ],
+  "archive": [
+    {
+      "period": {
+        "from": "2026-11-09",
+        "to": "2026-11-29"
+      },
+      "intro": "Prima edizione, che copre le ultime tre settimane: nuove linee guida su malattia IgG4-correlata, lupus e interstiziopatie, un trial di fase 3 non conclusivo per upadacitinib nella Takayasu e dati a un anno su tirzepatide nell'artrite psoriasica.",
+      "items": [
+        {
+          "id": "pmid:43003101",
+          "title": "Malattia IgG4-correlata: nuove linee guida internazionali sul trattamento",
+          "why": "Sono le prime linee guida dedicate alla terapia dal consensus del 2015 e tengono conto dei due trial di fase 3 pubblicati di recente.",
+          "summary": "Un gruppo di 62 persone da 15 paesi (52 medici, pazienti e un caregiver) ha formulato 28 indicazioni terapeutiche partendo da una revisione sistematica; il consenso (oltre l'80%) è stato raggiunto su 22. Molte indicazioni si basano ancora su evidenze di basso livello e il documento elenca le lacune da colmare con la ricerca.",
+          "source": "Lancet Rheumatol",
+          "url": "https://doi.org/10.1016/S2665-9913(26)00312-7",
+          "tags": [
+            "Linea guida"
+          ],
+          "original": "The IgG4ward! Foundation guidelines on the treatment of IgG4-related disease."
+        },
+        {
+          "id": "pmid:43044624",
+          "title": "Upadacitinib nell'arterite di Takayasu: il trial di fase 3 SELECT-TAK non raggiunge l'endpoint primario",
+          "why": "È il primo trial di fase 3 di un JAK inibitore nella Takayasu: il risultato è favorevole sui numeri ma non conclusivo.",
+          "summary": "59 pazienti con malattia recidivante sono stati randomizzati a upadacitinib 15 mg o placebo, con riduzione programmata dello steroide. Le recidive sono state il 37% contro il 62% (HR 0,52; IC 95% 0,24–1,12), ma senza raggiungere la soglia di significatività prespecificata. Il tempo mediano alla recidiva è stato di 107,9 contro 20,1 settimane. Non sono emersi nuovi segnali di sicurezza e gli autori chiedono ulteriori studi.",
+          "source": "Lancet Rheumatol",
+          "url": "https://doi.org/10.1016/S2665-9913(26)00254-7",
+          "tags": [
+            "RCT",
+            "Fase 3"
+          ],
+          "original": "Efficacy and safety of upadacitinib in Takayasu arteritis (SELECT-TAK): a multicentre, double-blind, randomised, placebo-controlled, phase 3 trial."
+        },
+        {
+          "id": "pmid:43012507",
+          "title": "Artrite psoriasica con obesità: ixekizumab più tirzepatide resta superiore a ixekizumab da solo a 52 settimane",
+          "why": "Il vantaggio dell'associazione tra biologico e farmaco anti-obesità nella PsA con comorbidità metaboliche si conferma a un anno.",
+          "summary": "Trial di fase 3b in aperto, 271 pazienti (TOGETHER-PsA). A 52 settimane ACR50 più calo di peso ≥10% è stato raggiunto dal 39,2% con l'associazione contro l'1,7%, l'ACR50 da solo dal 43,7% contro il 15,7%. Miglioramenti anche in MDA, DAPSA, esiti riferiti dai pazienti e parametri metabolici, senza nuovi problemi di sicurezza. Gli esiti a 52 settimane sono esplorativi.",
+          "source": "A&R",
+          "url": "https://doi.org/10.1002/art.70375",
+          "tags": [
+            "RCT",
+            "Fase 3b"
+          ],
+          "original": "Durable and Additive Disease Control at 52 Weeks With Ixekizumab Plus Tirzepatide Versus Ixekizumab Alone in Adults With Psoriatic Arthritis and Obesity or Overweight: Additional Results From a Randomized Clinical Trial."
+        },
+        {
+          "id": "pmid:43020872",
+          "title": "Lupus: aggiornate le linee guida latinoamericane GLADEL-PANLAR",
+          "why": "Spingono verso un uso più precoce di biologici e terapie mirate e verso una minore esposizione ai glucocorticoidi.",
+          "summary": "Aggiornano le raccomandazioni del 2018 con i farmaci approvati di recente e i nuovi trial randomizzati, organizzati in algoritmi per organo (nefrite, cute, apparato muscoloscheletrico). Confermano il treat-to-target: remissione o bassa attività come obiettivo, remissione sostenuta come risultato ottimale, con indicazioni adattate ai sistemi sanitari latinoamericani.",
+          "source": "Nat Rev Rheumatol",
+          "url": "https://doi.org/10.1038/s41584-026-01450-x",
+          "tags": [
+            "Linea guida"
+          ],
+          "original": "GLADEL-PANLAR clinical practice guidelines for the management of systemic lupus erythematosus: 2025 update."
+        },
+        {
+          "id": "pmid:43039021",
+          "title": "Linea guida BSR 2026 sull'interstiziopatia polmonare nelle malattie reumatiche autoimmuni sistemiche",
+          "why": "È il nuovo riferimento della British Society for Rheumatology per diagnosi e gestione della SARD-ILD.",
+          "summary": "Nel feed non è disponibile l'abstract: apri l'articolo per leggere le raccomandazioni.",
+          "source": "Rheumatology",
+          "url": "https://doi.org/10.1093/rheumatology/keag550",
+          "tags": [
+            "Linea guida"
+          ],
+          "original": "The 2026 BSR Guideline for the diagnosis and management of systemic autoimmune rheumatic disease associated interstitial lung disease (SARD-ILD)."
+        },
+        {
+          "id": "pmid:43081945",
+          "title": "LES in remissione: sospendere gli steroidi non aumenta le riacutizzazioni",
+          "why": "Sostiene la sospensione completa dei glucocorticoidi rispetto al mantenimento a basse dosi nei pazienti in remissione.",
+          "summary": "Studio osservazionale su 541 pazienti: 358 dei 480 andati in remissione hanno sospeso lo steroide. Il rischio di riacutizzazione è risultato simile a quello di chi proseguiva a basse dosi (HR 0,73; IC 95% 0,45–1,17), anche nell'analisi con propensity score. Dopo la sospensione rash, artrite o miosite, leucopenia e vasculite erano associati a un rischio maggiore di riacutizzazione.",
+          "source": "Rheumatology",
+          "url": "https://doi.org/10.1093/rheumatology/keag665",
+          "tags": [
+            "Coorte"
+          ],
+          "original": "Glucocorticoid discontinuation and flare risk in remitted systemic lupus erythematosus: a propensity score-matched cohort study."
+        },
+        {
+          "id": "pmid:43094050",
+          "title": "Artrite reumatoide: rischio cardiovascolare simile con inibitori dell'IL-6R e anti-TNF",
+          "why": "Un dato rassicurante su numeri ampi, che resta però incerto nei pazienti con malattia cardiovascolare già presente.",
+          "summary": "Coorte nazionale di 12.175 pazienti (4.053 trattamenti con inibitori dell'IL-6R, 11.478 con anti-TNF): HR per eventi cardiovascolari maggiori 1,10 (IC 95% 0,81–1,48). Nei pazienti con malattia cardiovascolare pregressa la stima è imprecisa (HR 1,67; 0,82–3,39) e compatibile con un aumento clinicamente rilevante; servono analisi con follow-up più lungo.",
+          "source": "Rheumatology",
+          "url": "https://doi.org/10.1093/rheumatology/keag663",
+          "tags": [
+            "Coorte"
+          ],
+          "original": "Major adverse cardiovascular events in interleukin-6 receptor inhibitors versus tumour necrosis factor inhibitors for rheumatoid arthritis: a national cohort study."
+        },
+        {
+          "id": "pmid:43000040",
+          "title": "Lupus attivo: obinutuzumab β migliora la risposta SRI-4 in un trial di fase 2",
+          "why": "Rafforza l'interesse per la deplezione dei linfociti B con un anti-CD20 di tipo II nel lupus attivo.",
+          "summary": "123 pazienti cinesi con LES attivo (SLEDAI-2K ≥8), in aggiunta alla terapia standard. Risposta SRI-4 a 12 settimane nel 52% contro il 34% con placebo (differenza 19 punti; p=0,022), eventi avversi gravi nel 20% contro il 23%. Trattandosi di fase 2 servono conferme e dati di sicurezza a lungo termine.",
+          "source": "Lancet Rheumatol",
+          "url": "https://doi.org/10.1016/S2665-9913(26)00315-2",
+          "tags": [
+            "RCT",
+            "Fase 2"
+          ],
+          "original": "Efficacy and safety of obinutuzumab β in patients with active systemic lupus erythematosus: a multicentre, randomised, double-blind, placebo-controlled, phase 2 trial."
+        },
+        {
+          "id": "pmid:43045565",
+          "title": "AR: ridurre i biologici con un modello predittivo non dà vantaggi (trial PATIO)",
+          "why": "Un modello che stima il rischio di riacutizzazione non migliora la riduzione dei bDMARD rispetto alla strategia guidata dall'attività di malattia.",
+          "summary": "Trial randomizzato pragmatico su 162 pazienti in bassa attività stabile, seguiti per 18 mesi. Le riacutizzazioni medie per paziente sono state 1,00 con il modello e 0,73 con la sola strategia guidata dall'attività (rate ratio 1,32; IC 95% 0,90–1,95), con riduzione dei dosaggi simile. Secondo gli autori i modelli predittivi vanno validati in modo prospettico prima di usarli in clinica.",
+          "source": "ARD",
+          "url": "https://doi.org/10.1016/j.ard.2026.10.3180",
+          "tags": [
+            "RCT"
+          ],
+          "original": "Prediction-aided tapering in rheumatoid arthritis patients treated with biOlogicals (PATIO): a randomised controlled trial."
+        },
+        {
+          "id": "pmid:43020703",
+          "title": "Vasculite primaria del SNC nel bambino: le prime raccomandazioni internazionali",
+          "why": "Definiscono per la prima volta remissione, recidiva e malattia refrattaria e introducono una nuova nomenclatura.",
+          "summary": "Panel di 42 esperti da 15 paesi con la metodologia EULAR: 83 enunciati in 7 ambiti. Tra le novità la terminologia «idiopatica/associata a malattia» al posto di «primaria/secondaria», criteri pediatrici per l'imaging della parete vasale, un modello di stratificazione del rischio e il sequenziamento genomico come test genetico preferito. Non esistono evidenze di livello 1: serve un registro prospettico internazionale.",
+          "source": "ARD",
+          "url": "https://doi.org/10.1016/j.ard.2026.09.018",
+          "tags": [
+            "Linea guida"
+          ],
+          "original": "ERN-RITA/PReS recommendations for the diagnosis, classification, monitoring, and treatment of childhood idiopathic (primary) angiitis of the central nervous system."
+        }
+      ]
+    }
+  ]
 }
