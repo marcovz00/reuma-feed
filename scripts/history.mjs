@@ -141,7 +141,7 @@ function pubmedItem(a, src) {
 
 // ---------- storico ----------
 // anni da elaborare (si cambia qui e si ripubblica il file per rilanciare il workflow)
-const YEARS = (process.env.HIST_YEARS || '2019 2018 2017 2016 2015').split(/\s+/).filter(Boolean);
+const YEARS = (process.env.HIST_YEARS || '2014 2013 2012 2011 2010').split(/\s+/).filter(Boolean);
 const PER_WEEK = 24;
 const sources = JSON.parse(await readFile(new URL('sources.json', ROOT), 'utf8'));
 const day = (iso) => iso.slice(0, 10);
