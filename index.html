@@ -951,7 +951,10 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     if (S.items.filter(match).length > S.limit) { S.limit += 40; return renderFeed(); }
     const rest = restMonths();
     if (!rest.length || S.monthBusy) return;
-    await loadMonths(filtering() ? rest : rest.slice(0, 1)); // con un filtro o una ricerca: tutti i mesi insieme
+    // un mese alla volta (unendo i mesi quasi vuoti); con un filtro o una ricerca, tutti insieme
+    const pick = []; let n = 0;
+    for (const x of rest) { pick.push(x); if ((n += x.n) >= 40) break; }
+    await loadMonths(filtering() ? rest : pick);
     S.limit += 40; renderFeed(); renderStat();
   });
   // Aggiorna trascinando verso il basso quando si è in cima a una sezione
