@@ -9,7 +9,7 @@
 import { readFile, writeFile, mkdir, rm, readdir, cp, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { dirname, join, relative } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const APP = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -17,7 +17,7 @@ const ROOT = join(APP, '..');
 const WWW = join(APP, 'www');
 
 const args = process.argv.slice(2);
-const zipDir = args.includes('--zip') ? args[args.indexOf('--zip') + 1] : null;
+const zipDir = args.includes('--zip') ? resolve(args[args.indexOf('--zip') + 1]) : null; // percorso assoluto: zip lavora dentro www
 
 async function files(dir) {
   const out = [];
