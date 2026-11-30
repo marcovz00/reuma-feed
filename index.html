@@ -175,6 +175,12 @@ details.arch>summary::-webkit-details-marker{display:none}
 details.arch>summary .ico{width:18px;height:18px;transition:transform .2s}
 details.arch[open]>summary .ico{transform:rotate(180deg)}
 details.arch-w{margin-top:12px}
+details.arch-yd{margin-top:14px;border-top:1px solid var(--line)}
+details.arch-yd>summary{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 2px;cursor:pointer;list-style:none;font-weight:700;font-size:17px}
+details.arch-yd>summary::-webkit-details-marker{display:none}
+details.arch-yd>summary .cnt{font-weight:500;font-size:13px;color:var(--mute);margin-right:auto}
+details.arch-yd>summary .ico{width:18px;height:18px;transition:transform .2s}
+details.arch-yd[open]>summary .ico{transform:rotate(180deg)}
 .arch-y{margin:22px 0 2px;padding:0 2px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--mute)}
 details.arch-w>summary{display:block;list-style:none;cursor:pointer}
 details.arch-w>summary::-webkit-details-marker{display:none}
@@ -364,6 +370,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     saved: LS.get('saved', {}), read: new Set(LS.get('read', [])), prevVisit: LS.get('lastVisit', null), open: new Set(),
     off: new Set(LS.get('srcOff', [])), // fonti escluse dal feed
     authors: LS.get('authors', []),       // autori seguiti
+    yearOpen: new Set(), yearWeeks: {}, yearLoading: new Set(), archYears: [], // anni passati dell'archivio
     auItems: (LS.get('auCache', null) || {}).items || [],
     items: [],                            // feed + articoli degli autori seguiti
     au: null,                             // ricerca in corso nella scheda Autori
@@ -506,33 +513,61 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       <details class="arch" id="arch"${S.archOpen ? ' open' : ''}><summary>Highlights precedenti${ico('chev')}</summary><div id="arch-list">${S.archive ? archiveHTML() : '<p class="count">Caricamento…</p>'}</div></details>`;
     $('#arch').addEventListener('toggle', (e) => { S.archOpen = e.target.open; if (S.archOpen) loadArchive(); });
     if (S.archOpen) loadArchive();
+    if (S.archive) bindArchive();
   }
-  // Settimane precedenti: in data/archive.json, scaricato solo quando si apre la sezione
-  function archiveHTML() {
-    if (!S.archive.length) return '<p class="count">Nessun Highlights precedente.</p>';
+  // Settimane precedenti: l'anno in corso in data/archive.json, scaricato solo quando si apre la sezione;
+  // gli anni passati in data/archive-AAAA.json, scaricati solo quando si apre quell'anno
+  function weeksHTML(list, heads) {
     let year = '';
-    return S.archive.map((a) => {
+    return list.map((a) => {
       const n = a.items?.length || 0;
       const y = a.period.from.slice(0, 4);
-      const head = y !== year ? `<h4 class="arch-y">${esc(y)}</h4>` : '';
+      const head = heads && y !== year ? `<h4 class="arch-y">${esc(y)}</h4>` : '';
       year = y;
       return `${head}<details class="arch-w"><summary class="mini"><div class="thermo" aria-hidden="true">${thermo(a.items)}</div><span class="cnt">${n} ${n === 1 ? 'notizia' : 'notizie'}</span><h3>${periodHTML(a.period)}</h3></summary>
         ${a.intro ? `<p class="intro">${esc(a.intro)}</p>` : ''}${weekItems(a.items)}</details>`;
     }).join('');
   }
+  function archiveHTML() {
+    const shown = new Set(S.archive.map((a) => a.period.from.slice(0, 4)));
+    const older = (S.archYears || []).filter((x) => !shown.has(x.y));
+    if (!S.archive.length && !older.length) return '<p class="count">Nessun Highlights precedente.</p>';
+    return weeksHTML(S.archive, true) + older.map((x) => `<details class="arch-yd" data-y="${esc(x.y)}"${S.yearOpen.has(x.y) ? ' open' : ''}><summary><span>${esc(x.y)}</span><span class="cnt">${x.n} settimane</span>${ico('chev')}</summary>
+      <div class="arch-yl">${S.yearWeeks[x.y] ? weeksHTML(S.yearWeeks[x.y], false) : '<p class="count">Caricamento…</p>'}</div></details>`).join('');
+  }
+  function bindArchive() {
+    for (const d of document.querySelectorAll('details.arch-yd')) {
+      d.addEventListener('toggle', () => { const y = d.dataset.y; if (d.open) { S.yearOpen.add(y); loadYear(y); } else S.yearOpen.delete(y); });
+      if (d.open) loadYear(d.dataset.y);
+    }
+  }
+  async function loadYear(y) {
+    if (!S.yearWeeks[y]) {
+      if (S.yearLoading.has(y)) return;
+      S.yearLoading.add(y);
+      let weeks = [];
+      try { weeks = (await getJson(`data/archive-${y}.json`)).weeks || []; } catch {}
+      S.yearLoading.delete(y);
+      if (!weeks.length) return;
+      S.yearWeeks[y] = weeks.sort((a, b) => b.period.from.localeCompare(a.period.from));
+    }
+    const box = document.querySelector(`details.arch-yd[data-y="${y}"] .arch-yl`);
+    if (box && !box.querySelector('.arch-w')) box.innerHTML = weeksHTML(S.yearWeeks[y], false);
+  }
   async function loadArchive() {
     if (S.archive || S.archLoading) return;
     S.archLoading = true;
-    let weeks = [];
-    try { weeks = (await getJson('data/archive.json')).weeks || []; } catch {}
+    let data = {};
+    try { data = await getJson('data/archive.json'); } catch {}
     S.archLoading = false;
+    S.archYears = data.years || [];
     const seen = new Set();
     const cur = S.digest?.period?.from;
-    S.archive = [...(S.digest?.archive || []), ...weeks]
+    S.archive = [...(S.digest?.archive || []), ...(data.weeks || [])]
       .filter((a) => a?.period?.from && a.period.from !== cur && !seen.has(a.period.from + a.period.to) && seen.add(a.period.from + a.period.to))
       .sort((a, b) => b.period.from.localeCompare(a.period.from));
     const box = $('#arch-list');
-    if (box) box.innerHTML = archiveHTML();
+    if (box) { box.innerHTML = archiveHTML(); bindArchive(); }
   }
 
   function renderSaved() {

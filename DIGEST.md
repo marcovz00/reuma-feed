@@ -28,5 +28,5 @@
 ```
 
    `why` è solo la frase di spiegazione, senza etichette come "Perché conta".
-   Prima di sovrascrivere, sposta il riepilogo precedente (period, intro, items) in cima all'array `weeks` di `data/archive.json` (`{ "weeks": [ … ] }`, dal più recente al più vecchio, nessun limite). `digest.json` contiene solo la settimana corrente.
+   Prima di sovrascrivere, sposta il riepilogo precedente (period, intro, items) in cima all'array `weeks` di `data/archive.json` (`{ "weeks": [ … ], "years": [ … ] }`, dal più recente al più vecchio, nessun limite). Lascia intatta la chiave `years` e non toccare i file `data/archive-AAAA.json`: contengono gli anni passati. `digest.json` contiene solo la settimana corrente.
 6. Verifica che i due JSON siano validi (`node -e "for (const f of ['data/digest.json','data/archive.json']) JSON.parse(require('fs').readFileSync(f))"`), poi commit con messaggio `Riepilogo settimanale <from>–<to>` e push su `main`. Il push fa ripartire la pubblicazione dell'app.
