@@ -428,6 +428,159 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     </article>`;
   }
 
+  // ---------- ricerca nel feed: parole intere, sinonimi italiani, ordinata per pertinenza ----------
+  // Ogni voce: forme italiane o abbreviazioni → come compaiono negli articoli (in inglese)
+  const SYN = [
+    ['artrite reumatoide|ar', 'rheumatoid arthritis|ra'],
+    ['artrite psoriasica', 'psoriatic arthritis|psa'],
+    ['artrite idiopatica giovanile|aig', 'juvenile idiopathic arthritis|jia'],
+    ['lupus eritematoso sistemico|les|lupus', 'systemic lupus erythematosus|sle|lupus'],
+    ['nefrite lupica', 'lupus nephritis'],
+    ['sclerosi sistemica|sclerodermia|ssc', 'systemic sclerosis|scleroderma|ssc'],
+    ['spondiloartrite|spondiloartriti|spa|axspa', 'spondyloarthritis|spondyloarthropathy|spa|axspa'],
+    ['spondilite anchilosante', 'ankylosing spondylitis'],
+    ['polimialgia reumatica|polimialgia|pmr', 'polymyalgia rheumatica|pmr'],
+    ['arterite a cellule giganti|arterite gigantocellulare|arterite temporale|acg|gca', 'giant cell arteritis|temporal arteritis|gca'],
+    ['arterite di takayasu|takayasu', 'takayasu'],
+    ['vasculite|vasculiti', 'vasculitis|vasculitides'],
+    ['vasculite anca|vasculiti anca|aav', 'anca-associated vasculitis|anca associated vasculitis|aav'],
+    ['sindrome di sjogren|sjogren', 'sjogren'],
+    ['sindrome da antifosfolipidi|antifosfolipidi|saf|aps', 'antiphospholipid|aps'],
+    ['miosite|miositi', 'myositis'],
+    ['dermatomiosite', 'dermatomyositis'],
+    ['malattia di still', 'still disease|still\'s disease'],
+    ['malattia di behcet|behcet', 'behcet'],
+    ['gotta', 'gout'],
+    ['iperuricemia', 'hyperuricemia|hyperuricaemia'],
+    ['acido urico|uricemia', 'uric acid|urate'],
+    ['artrosi|osteoartrosi', 'osteoarthritis|oa'],
+    ['osteoporosi', 'osteoporosis'],
+    ['fibromialgia', 'fibromyalgia'],
+    ['interstiziopatia polmonare|interstiziopatia|ild', 'interstitial lung disease|ild'],
+    ['ipertensione polmonare', 'pulmonary hypertension|pulmonary arterial hypertension'],
+    ['linee guida|linea guida', 'guideline|guidelines|recommendation|recommendations'],
+    ['raccomandazioni', 'recommendations|recommendation|guideline|guidelines'],
+    ['gravidanza', 'pregnancy|pregnant'],
+    ['vaccino|vaccini|vaccinazione', 'vaccine|vaccines|vaccination'],
+    ['infezioni|infezione', 'infection|infections'],
+    ['tumore|tumori|cancro', 'cancer|malignancy|malignancies|tumour|tumor'],
+    ['rischio cardiovascolare', 'cardiovascular risk|cardiovascular'],
+    ['cardiovascolare|cardiovascolari', 'cardiovascular'],
+    ['farmaci biologici|biologici|biologico', 'biologic|biologics|biological|bdmard|bdmards'],
+    ['cortisone|steroidi|glucocorticoidi|corticosteroidi', 'glucocorticoid|glucocorticoids|corticosteroid|corticosteroids|prednisone|prednisolone|steroid|steroids'],
+    ['metotressato|metotrexato', 'methotrexate|mtx'],
+    ['anti-tnf|anti tnf', 'tnf inhibitor|tnf inhibitors|anti-tnf|tnfi'],
+    ['jak inibitori|inibitori jak', 'jak inhibitor|jak inhibitors|jaki'],
+    ['biosimilare|biosimilari', 'biosimilar|biosimilars'],
+    ['bambini|pediatrico|pediatrica', 'children|paediatric|pediatric|childhood|juvenile'],
+    ['uveite', 'uveitis'],
+    ['ecografia', 'ultrasound|ultrasonography'],
+    ['risonanza|risonanza magnetica|rmn', 'mri|magnetic resonance'],
+    ['linfoma|linfomi', 'lymphoma|lymphomas'],
+    ['nefrite', 'nephritis'],
+    ['polmone|polmonare|polmonite', 'lung|pulmonary|pneumonia'],
+    ['rene|renale|insufficienza renale', 'kidney|renal'],
+    ['cuore|cardiaco|cardiaca', 'heart|cardiac'],
+    ['pelle|cutaneo|cutanea', 'skin|cutaneous'],
+    ['osso|ossea|ossa', 'bone'],
+    ['frattura|fratture', 'fracture|fractures'],
+    ['densita ossea|mineralometria|densitometria', 'bone mineral density|bmd'],
+    ['condrocalcinosi|pseudogotta|cppd', 'calcium pyrophosphate|cppd|chondrocalcinosis'],
+    ['sopravvivenza', 'survival'],
+    ['mortalita', 'mortality|death'],
+    ['rischio', 'risk'],
+    ['terapia|terapie|trattamento|cura', 'therapy|treatment|treat'],
+    ['diagnosi', 'diagnosis|diagnostic'],
+    ['remissione', 'remission'],
+    ['riacutizzazione|riacutizzazioni|recidiva|recidive', 'flare|flares|relapse|relapses'],
+    ['sospensione|sospendere', 'discontinuation|withdrawal|tapering|stopping'],
+    ['dolore', 'pain'],
+    ['stanchezza|fatica|astenia', 'fatigue'],
+    ['depressione', 'depression'],
+    ['anziani|anziano', 'older|elderly'],
+    ['donne', 'women|female'],
+    ['sicurezza', 'safety'],
+    ['efficacia', 'efficacy|effectiveness'],
+    ['studio randomizzato|randomizzato|randomizzati', 'randomised|randomized|rct'],
+    ['meta-analisi|metanalisi', 'meta-analysis|meta-analyses'],
+    ['revisione sistematica', 'systematic review|systematic literature review'],
+    ['fumo', 'smoking|smokers'],
+    ['obesita', 'obesity|obese'],
+    ['dieta', 'diet|dietary'],
+    ['esercizio|attivita fisica', 'exercise|physical activity'],
+    ['intelligenza artificiale|ia', 'artificial intelligence|machine learning|ai'],
+    ['biomarcatori|biomarcatore', 'biomarker|biomarkers'],
+    ['genetica|genetico|geni', 'genetic|genetics|genes|genome'],
+    ['ulcere digitali', 'digital ulcers'],
+    ['sarcoidosi', 'sarcoidosis'],
+    ['malattia da igg4|igg4', 'igg4-related disease|igg4'],
+    ['febbre mediterranea familiare|fmf', 'familial mediterranean fever|fmf'],
+    ['malattie autoinfiammatorie|autoinfiammatoria|autoinfiammatorie', 'autoinflammatory'],
+    ['connettivite|connettiviti', 'connective tissue disease|connective tissue diseases|ctd'],
+    ['artrite settica', 'septic arthritis'],
+    ['lombalgia|mal di schiena', 'back pain|low back pain'],
+    ['tendinite|tendinopatia', 'tendinitis|tendinopathy|tendon'],
+  ].map(([a, b]) => [a.split('|'), b.split('|')]);
+  const STOP = new Set('e ed o di da del della dei degli delle in nel nella nei con per su tra fra il lo la i gli le un una uno a al alla ai agli alle che the of and or not in on for with to a an by from at vs versus'.split(' '));
+  const reEsc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  // le parole corte (ra, sle, jak) solo intere, le altre anche come inizio di parola (nephrit → nephritis)
+  const wordRe = (w) => new RegExp('(^|[^a-z0-9])' + reEsc(w) + (w.length <= 3 ? '\\d*(?![a-z0-9])' : ''));
+  function parseQuery(q) {
+    let rest = ' ' + norm(q).replace(/\[[^\]]*\]/g, ' ').replace(/[^a-z0-9\-' ]+/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+    const terms = [];
+    // prima le espressioni del dizionario, dalla più lunga
+    const forms = SYN.flatMap(([it, en]) => [...it, ...en].map((f) => [f, it, en])).sort((x, y) => y[0].length - x[0].length);
+    for (const [f, it, en] of forms) {
+      if (!rest.includes(' ' + f + ' ')) continue;
+      rest = rest.replace(' ' + f + ' ', ' ');
+      terms.push({ label: f, alts: [...new Set([f, ...en])] });
+    }
+    for (const w of rest.split(' ')) if (w && !STOP.has(w)) terms.push({ label: w, alts: [w] });
+    for (const t of terms) t.res = t.alts.map(wordRe);
+    return { phrase: norm(q).trim(), terms };
+  }
+  function hayOf(it) {
+    if (!it._hay || it._hay.src !== it.summary) {
+      it._hay = { src: it.summary, t: norm(it.title || ''), g: norm([...(it.tags || []), ...(it.types || [])].join(' ')), a: norm(it.authors || ''), j: norm([it.journal, it.srcName].join(' ')), s: norm(it.summary || '') };
+    }
+    return it._hay;
+  }
+  // punti per campo: titolo 10, autori 6, tag e tipo di articolo 5, rivista 3, testo 1-3 secondo quante volte compare
+  function relevance(it, Q) {
+    const h = hayOf(it);
+    let score = 0;
+    for (const t of Q.terms) {
+      let best = 0;
+      for (const re of t.res) {
+        if (re.test(h.t)) best = Math.max(best, 10);
+        else if (re.test(h.a)) best = Math.max(best, 6);
+        else if (re.test(h.g)) best = Math.max(best, 5);
+        else if (re.test(h.j)) best = Math.max(best, 3);
+        else if (re.test(h.s)) best = Math.max(best, Math.min(3, (h.s.match(new RegExp(re.source, 'g')) || []).length));
+      }
+      if (!best) return 0;               // tutte le parole devono comparire
+      score += best;
+    }
+    if (Q.terms.length > 1 && h.t.includes(Q.phrase)) score += 8; // l'espressione intera nel titolo
+    return score;
+  }
+  function search(list, q) {
+    const Q = parseQuery(q);
+    if (!Q.terms.length) return list;
+    return list.map((it) => [it, relevance(it, Q)]).filter((x) => x[1] > 0)
+      .sort((x, y) => y[1] - x[1] || (y[0].date || '').localeCompare(x[0].date || '')).map((x) => x[0]);
+  }
+  // per PubMed: le espressioni italiane del dizionario diventano inglesi (artrite reumatoide → rheumatoid arthritis)
+  function pmQuery(q) {
+    let out = q;
+    const forms = SYN.flatMap(([it, en]) => it.filter((f) => !en.includes(f)).map((f) => [f, en[0]])).sort((x, y) => y[0].length - x[0].length);
+    for (const [f, en] of forms) {
+      const re = new RegExp('(^|[^\\p{L}\\d])' + reEsc(f).replace(/o/g, '[oòóö]').replace(/e/g, '[eèé]') + '(?=$|[^\\p{L}\\d])', 'giu');
+      out = out.replace(re, (m, pre) => pre + en);
+    }
+    return out.replace(/\s+/g, ' ').trim();
+  }
+
   function match(it) {
     if (S.off.has(it.src)) return false;
     const k = S.kind;
@@ -437,12 +590,9 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     if (['rivista', 'podcast'].includes(k) && it.kind !== k) return false;
     if (k === 'autori' && !it.followed?.length) return false;
     if (S.src && it.src !== S.src) return false;
-    if (S.q) {
-      const hay = norm([it.title, it.summary, it.authors, it.journal, it.srcName, ...(it.tags || [])].join(' '));
-      return norm(S.q).split(/\s+/).every((w) => hay.includes(w));
-    }
     return true;
   }
+  const localResults = () => { const l = S.items.filter(match); return S.q ? search(l, S.q) : l; };
 
   function renderFeed() {
     const only = S.src && S.feed?.sources.find((s) => s.id === S.src);
@@ -451,7 +601,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       + KINDS.filter(([k]) => k !== 'autori' || S.authors.length).map(([k, l]) => `<button class="chip" type="button" data-kind="${k}" aria-pressed="${S.kind === k}">${l}</button>`).join('');
     if (!S.feed) return;
     if (S.kind === 'autori' && !S.authors.length) S.kind = 'tutto';
-    const all = S.items.filter(match);
+    const all = localResults();
     const P = S.pm, pmOn = pmShown(all.length);
     $('#scope').hidden = !P;
     if (P) $('#scope').innerHTML = `<button type="button" data-scope="feed" aria-pressed="${!pmOn}">Nel feed <small>${all.length.toLocaleString('it-IT')}</small></button>`
@@ -478,7 +628,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   function renderPubmed(P) {
     $('#kinds').innerHTML = [['relevance', 'Più pertinenti'], ['pub_date', 'Più recenti']]
       .map(([k, l]) => `<button class="chip" type="button" data-pmsort="${k}" aria-pressed="${P.sort === k}">${l}</button>`).join('');
-    $('#count').textContent = P.error ? '' : P.count == null ? 'Ricerca su PubMed…' : `${P.count.toLocaleString('it-IT')} ${P.count === 1 ? 'risultato' : 'risultati'} su PubMed`;
+    $('#count').textContent = P.error ? '' : P.count == null ? 'Ricerca su PubMed…' : `${P.count.toLocaleString('it-IT')} ${P.count === 1 ? 'risultato' : 'risultati'} su PubMed${P.term !== P.q ? ` per «${P.term}»` : ''}`;
     $('#list').innerHTML = P.error ? `<p class="err">${esc(P.error)}</p>`
       : P.results.length ? P.results.map(row).join('')
       : P.count === 0 ? '<div class="empty"><h2>Nessun risultato su PubMed</h2><p>PubMed cerca in inglese: prova per esempio «rheumatoid arthritis» invece di «artrite reumatoide». Puoi usare anche AND, OR e i campi di PubMed, come Smolen JS[au].</p></div>'
@@ -498,14 +648,14 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   }
   async function pmSearch(q, more = false) {
     if (!more) {
-      S.pm = { q, sort: S.pmSort, count: null, results: [], loading: false, error: '' };
+      S.pm = { q, term: pmQuery(q), sort: S.pmSort, count: null, results: [], loading: false, error: '' };
       if (S.pmView === false) S.pmView = null; // per una nuova ricerca torna automatico: senza risultati nel feed mostra PubMed
     }
     const P = S.pm;
     if (!P || P.loading) return;
     P.loading = true; P.error = ''; renderFeed();
     try {
-      const { count, ids } = await esearch(q, { retmax: 20, retstart: P.results.length, sort: P.sort });
+      const { count, ids } = await esearch(P.term, { retmax: 20, retstart: P.results.length, sort: P.sort });
       const items = await efetch(ids);
       if (S.pm !== P) return; // nel frattempo è cambiata la ricerca
       for (const it of items) { it.src = 'pubmed'; it.kind = 'pubmed'; it.firstSeen = ''; it.highlight = false; delete it.authorList; }
@@ -1011,7 +1161,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     sourcesChanged();
   });
   $('#more').addEventListener('click', async () => {
-    const local = S.items.filter(match).length;
+    const local = localResults().length;
     if (pmShown(local)) { const P = S.pm; if (P.error && !P.results.length) { S.pm = null; return pmSearch(P.q); } return pmSearch(P.q, true); }
     if (local > S.limit) { S.limit += 40; return renderFeed(); }
     const rest = restMonths();
