@@ -814,7 +814,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     const items = Object.values(S.saved).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
     $('#v-saved').innerHTML = items.length
       ? `<div class="tools"><p class="count">${items.length} ${items.length === 1 ? 'salvato' : 'salvati'} su questo telefono</p></div>${items.map(row).join('')}`
-      : `<div class="empty"><h2>Niente di salvato</h2><p>Tocca Salva su un articolo per ritrovarlo qui, anche quando esce dal feed.</p><button class="btn-p" data-go="feed">Vai al feed</button></div>`;
+      : `<div class="empty"><h2>Niente di salvato</h2><p>Tocca Salva su un articolo per ritrovarlo qui.</p></div>`;
   }
 
   function renderStat() {
