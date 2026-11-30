@@ -140,58 +140,64 @@ function pubmedItem(a, src) {
 
 
 // ---------- storico ----------
-// periodo da elaborare (si cambia qui e si ripubblica il file per rilanciare il workflow)
-const FROM = process.env.HIST_FROM || '2025/01/01';
-const TO = process.env.HIST_TO || '2025/12/31';
-const OUT = `history/candidates-${FROM.slice(0, 4)}.json`;
+// anni da elaborare (si cambia qui e si ripubblica il file per rilanciare il workflow)
+const YEARS = (process.env.HIST_YEARS || '2024 2023 2022 2021 2020').split(/\s+/).filter(Boolean);
 const PER_WEEK = 24;
 const sources = JSON.parse(await readFile(new URL('sources.json', ROOT), 'utf8'));
-const byId = new Map();
-for (const src of sources.pubmed) {
-  const es = await get(`${EUTILS}esearch.fcgi?db=pubmed&retmode=json&retmax=10000&datetype=edat&mindate=${FROM}&maxdate=${TO}&tool=reuma-feed&term=${encodeURIComponent(src.query)}`, { json: true });
-  const ids = es?.esearchresult?.idlist ?? [];
-  console.log(`${src.name}: ${ids.length}`);
-  for (let i = 0; i < ids.length; i += 200) {
-    await sleep(400);
-    const xml = await get(`${EUTILS}efetch.fcgi?db=pubmed&retmode=xml&tool=reuma-feed&id=${ids.slice(i, i + 200).join(',')}`);
-    for (const a of parser.parse(xml)?.PubmedArticleSet?.PubmedArticle ?? []) {
-      const it = pubmedItem(a, src);
-      if (!it) continue;
-      const old = byId.get(it.id);
-      if (!old) { byId.set(it.id, it); continue; }
-      old.score = Math.max(old.score, it.score);
-      old.tags = [...new Set([...old.tags, ...it.tags])];
-      if (it.kind === 'lineeguida') old.kind = 'lineeguida';
+const day = (iso) => iso.slice(0, 10);
+
+async function year(Y) {
+  const FROM = `${Y}/01/01`, TO = `${Y}/12/31`;
+  const OUT = `history/candidates-${Y}.json`;
+  const byId = new Map();
+  for (const src of sources.pubmed) {
+    const es = await get(`${EUTILS}esearch.fcgi?db=pubmed&retmode=json&retmax=10000&datetype=edat&mindate=${FROM}&maxdate=${TO}&tool=reuma-feed&term=${encodeURIComponent(src.query)}`, { json: true });
+    const ids = es?.esearchresult?.idlist ?? [];
+    console.log(`${Y} ${src.name}: ${ids.length}`);
+    for (let i = 0; i < ids.length; i += 200) {
+      await sleep(400);
+      const xml = await get(`${EUTILS}efetch.fcgi?db=pubmed&retmode=xml&tool=reuma-feed&id=${ids.slice(i, i + 200).join(',')}`);
+      for (const a of parser.parse(xml)?.PubmedArticleSet?.PubmedArticle ?? []) {
+        const it = pubmedItem(a, src);
+        if (!it) continue;
+        const old = byId.get(it.id);
+        if (!old) { byId.set(it.id, it); continue; }
+        old.score = Math.max(old.score, it.score);
+        old.tags = [...new Set([...old.tags, ...it.tags])];
+        if (it.kind === 'lineeguida') old.kind = 'lineeguida';
+      }
     }
   }
+  const START = new Date(`${Y}-01-01T12:00:00Z`);
+  const END = new Date(`${Y}-12-31T12:00:00Z`);
+  // settimane da lunedì a domenica, tagliate all'inizio e alla fine dell'anno
+  function weekOf(iso) {
+    const d = new Date(day(iso) + 'T12:00:00Z');
+    let mon = new Date(d); mon.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+    let sun = new Date(mon); sun.setUTCDate(mon.getUTCDate() + 6);
+    if (mon < START) mon = START;
+    if (sun > END) sun = END;
+    return [day(mon.toISOString()), day(sun.toISOString())];
+  }
+  const weeks = new Map();
+  for (const it of byId.values()) {
+    if (!it.date || it.score < 0) continue;
+    if ((it.types || []).some((t) => /editorial|comment|letter|news|published erratum/i.test(t))) continue;
+    const d = new Date(day(it.date) + 'T12:00:00Z');
+    if (d < START || d > END) continue;
+    const [from, to] = weekOf(it.date);
+    if (!weeks.has(from)) weeks.set(from, { from, to, total: 0, items: [] });
+    const w = weeks.get(from);
+    w.total++;
+    w.items.push({ id: it.id, srcName: it.srcName, journal: it.journal, title: it.title, types: it.types, tags: it.tags, score: it.score, date: day(it.date), url: it.url, abstract: it.summary });
+  }
+  const out = [...weeks.values()].sort((a, b) => a.from.localeCompare(b.from)).map((w) => ({
+    ...w,
+    items: w.items.sort((a, b) => b.score - a.score || (b.abstract.length > 0) - (a.abstract.length > 0)).slice(0, PER_WEEK),
+  }));
+  await mkdir(new URL('history/', ROOT), { recursive: true });
+  await writeFile(new URL(OUT, ROOT), JSON.stringify({ generatedAt: new Date().toISOString(), weeks: out }));
+  console.log(`${Y} settimane: ${out.length}, articoli: ${byId.size}`);
 }
 
-const day = (iso) => iso.slice(0, 10);
-const START = new Date(FROM.replace(/\//g, '-') + 'T12:00:00Z');
-const END = new Date(TO.replace(/\//g, '-') + 'T12:00:00Z');
-// settimane da lunedì a domenica, tagliate all'inizio e alla fine del periodo
-function weekOf(iso) {
-  const d = new Date(day(iso) + 'T12:00:00Z');
-  let mon = new Date(d); mon.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
-  let sun = new Date(mon); sun.setUTCDate(mon.getUTCDate() + 6);
-  if (mon < START) mon = START;
-  if (sun > END) sun = END;
-  return [day(mon.toISOString()), day(sun.toISOString())];
-}
-const weeks = new Map();
-for (const it of byId.values()) {
-  if (!it.date || it.score < 0) continue;
-  if ((it.types || []).some((t) => /editorial|comment|letter|news|published erratum/i.test(t))) continue;
-  const [from, to] = weekOf(it.date);
-  if (!weeks.has(from)) weeks.set(from, { from, to, total: 0, items: [] });
-  const w = weeks.get(from);
-  w.total++;
-  w.items.push({ id: it.id, srcName: it.srcName, journal: it.journal, title: it.title, types: it.types, tags: it.tags, score: it.score, date: day(it.date), url: it.url, abstract: it.summary });
-}
-const out = [...weeks.values()].sort((a, b) => a.from.localeCompare(b.from)).map((w) => ({
-  ...w,
-  items: w.items.sort((a, b) => b.score - a.score || (b.abstract.length > 0) - (a.abstract.length > 0)).slice(0, PER_WEEK),
-}));
-await mkdir(new URL('history/', ROOT), { recursive: true });
-await writeFile(new URL(OUT, ROOT), JSON.stringify({ generatedAt: new Date().toISOString(), weeks: out }));
-console.log(`Settimane: ${out.length}, articoli: ${byId.size}`);
+for (const Y of YEARS) await year(Y);
