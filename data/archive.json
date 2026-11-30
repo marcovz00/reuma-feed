@@ -2540,6 +2540,2756 @@
      "original": "Anti-mitochondrial M2 antibody links to cardiac involvement and immune-mediated inflammatory myopathy-like pathology in myositis."
     }
    ]
+  },
+  {
+   "period": {
+    "from": "2025-12-29",
+    "to": "2025-12-31"
+   },
+   "intro": "L'anno si chiude con l'anifrolumab sottocute promosso in fase 3 nel lupus.",
+   "items": [
+    {
+     "id": "pmid:41466456",
+     "title": "Lupus: anifrolumab sottocute efficace nel trial di fase 3",
+     "why": "Una formulazione più comoda dell'infusione endovenosa.",
+     "summary": "In 367 pazienti la risposta BICLA era più frequente che con placebo (59,4% contro 43,9% all'analisi intermedia), con più remissioni DORIS e LLDAS a 52 settimane; herpes zoster nel 3,8% contro l'1,1%.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.70041",
+     "tags": [
+      "RCT",
+      "Fase 3"
+     ],
+     "original": "Efficacy and Safety of Subcutaneous Anifrolumab in Systemic Lupus Erythematosus: A Randomized, Phase 3 Study."
+    },
+    {
+     "id": "pmid:41466578",
+     "title": "Agonisti GLP-1 e gliflozine non cambiano il rischio di malattie reumatiche autoimmuni",
+     "why": "Rassicura su farmaci sempre più diffusi.",
+     "summary": "Tra 229.300 adulti con diabete, né gli agonisti del GLP-1 né gli inibitori di SGLT2 modificavano il rischio rispetto ai DPP-4 inibitori, in circa un anno e mezzo di follow-up.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.70044",
+     "tags": [],
+     "original": "Glucagon-Like Peptide 1 Receptor Agonists, Sodium-Glucose Cotransporter 2 Inhibitors, and Risk of Autoimmune Rheumatic Diseases."
+    },
+    {
+     "id": "pmid:41457704",
+     "title": "Spondiloartrite giovanile assiale: le sacroiliache rispondono presto agli anti-TNF",
+     "why": "Dati rari sui ragazzi con malattia assiale.",
+     "summary": "Su 57 ragazzi, a 12 settimane l'89% mostrava un miglioramento della risonanza e il 63% una risoluzione dell'infiammazione.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.70050",
+     "tags": [],
+     "original": "Measuring the Impact: Magnetic Resonance Imaging Response of Sacroiliac Joints to Tumor Necrosis Factor Inhibitors in Youth With Axial Disease."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-12-22",
+    "to": "2025-12-28"
+   },
+   "intro": "Nei trial sulla spondiloartrite assiale l'effetto dei biologici sembra calare nel tempo per colpa del placebo; nella malattia di Sjögren il profilo genico predice a quale terapia si risponde.",
+   "items": [
+    {
+     "id": "pmid:41448991",
+     "title": "Spondiloartrite assiale: nei trial l'effetto dei biologici cala nel tempo, il placebo cresce",
+     "why": "Suggerisce di preferire l'ASDAS come misura negli studi.",
+     "summary": "In 31 trial con 6.437 pazienti l'effetto sull'ASAS20 calava del 5% l'anno per l'aumento della risposta al placebo, mentre gli effetti misurati con l'ASDAS restavano stabili.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.11.010",
+     "tags": [
+      "Meta-analisi"
+     ],
+     "original": "Evaluation of the placebo and treatment effect overtime in randomised clinical trials evaluating the efficacy of biologics in axial spondyloarthritis: systematic review and meta-analysis."
+    },
+    {
+     "id": "pmid:41448992",
+     "title": "Malattia di Sjögren: il profilo genico predice la risposta a rituximab o idrossiclorochina con leflunomide",
+     "why": "Un passo verso trial e terapie su misura.",
+     "summary": "In 170 pazienti di tre trial, un gruppo rispondeva meglio alla terapia attiva (61,5% contro 32,6%), un altro all'associazione idrossiclorochina-leflunomide, mentre i pazienti con profilo quasi normale non rispondevano a nulla.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.11.017",
+     "tags": [
+      "RCT"
+     ],
+     "original": "Transcriptomic stratification predicts response to rituximab, abatacept, or the association of hydroxychloroquine and leflunomide in 3 randomised controlled clinical trials of Sjögren's disease."
+    },
+    {
+     "id": "pmid:41453823",
+     "title": "AR: è l'infiammazione, non gli ACPA, a pesare sulla mortalità cardiovascolare",
+     "why": "Rafforza l'importanza di controllare bene l'infiammazione.",
+     "summary": "Nei pazienti con AR l'associazione tra ACPA e mortalità spariva tenendo conto della PCR, che restava invece associata alla mortalità; gli ACPA non erano più frequenti nella coronaropatia senza AR.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.11.023",
+     "tags": [],
+     "original": "Inflammation rather than anticitrullinated protein antibodies is associated with cardiovascular mortality in RA: insights from rheumatoid arthritis and coronary artery disease cohorts."
+    },
+    {
+     "id": "pmid:41444065",
+     "title": "Sclerosi sistemica: come definire chi è a rischio per i futuri trial di prevenzione",
+     "why": "Porta nella sclerodermia l'idea della prevenzione già esplorata nell'AR.",
+     "summary": "L'articolo discute la zona grigia tra pre-sclerosi sistemica, malattia molto precoce e danno irreversibile, e propone come selezionare i pazienti per studi preventivi.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.11.021",
+     "tags": [
+      "Review"
+     ],
+     "original": "From the grey area of pre-systemic sclerosis to very early disease and irreversible tissue damage: the challenge of defining at-risk patients for future preventive trials in systemic sclerosis."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-12-15",
+    "to": "2025-12-21"
+   },
+   "intro": "Il metotrexato a 25 mg porta a remissioni senza steroidi nella polimialgia reumatica di nuova diagnosi; poi i fattori di recidiva nelle vasculiti ANCA dopo il rituximab.",
+   "items": [
+    {
+     "id": "pmid:41423373",
+     "title": "Polimialgia reumatica all'esordio: con metotrexato 25 mg più remissioni senza steroidi",
+     "why": "Sostiene l'introduzione precoce del metotrexato.",
+     "summary": "In 58 pazienti, a un anno era in remissione senza glucocorticoidi l'80% con metotrexato contro il 46% con placebo.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.11.025",
+     "tags": [
+      "RCT"
+     ],
+     "original": "Results of a 1-year randomised double-blind placebo-controlled trial with methotrexate 25 mg/week in recently diagnosed polymyalgia rheumatica."
+    },
+    {
+     "id": "pmid:41412975",
+     "title": "Vasculiti ANCA dopo il rituximab: i fattori di recidiva cambiano con la fase della terapia",
+     "why": "Indica cosa monitorare, soprattutto dopo la sospensione.",
+     "summary": "In 170 pazienti, durante il mantenimento contavano interessamento muscoloscheletrico e giudizio globale del paziente; dopo la sospensione, la ricomparsa di linfociti B CD19 e degli ANCA.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.70025",
+     "tags": [],
+     "original": "Risk Factors for Relapse in Antineutrophil Cytoplasmic Antibody-Associated Vasculitis Among Patients With Relapse After Induction of Remission With Rituximab."
+    },
+    {
+     "id": "pmid:41397864",
+     "title": "Lupus pediatrico: i criteri EULAR/ACR 2019 sono i più adatti",
+     "why": "Un confronto utile tra i tre set di criteri nei bambini.",
+     "summary": "In 348 bambini i criteri 2019 avevano l'accuratezza complessiva migliore; SLICC 2012 era il più sensibile e ACR 1997 il più specifico.",
+     "source": "J Rheumatol",
+     "url": "https://doi.org/10.3899/jrheum.2025-0559",
+     "tags": [],
+     "original": "Evaluating the Applicability of the EULAR/ACR 2019, SLICC 2012, and ACR 1997 Classification Criteria for Systemic Lupus Erythematosus in Children: A Multicenter Study."
+    },
+    {
+     "id": "pmid:41419424",
+     "title": "Sclerosi sistemica: meccanismi comuni e diversi tra i gruppi di autoanticorpi",
+     "why": "Aiuta a capire perché le forme cliniche sono così diverse.",
+     "summary": "Tutti i sottogruppi condividevano danno endoteliale, deposizione di matrice e attivazione dell'interferone, mentre ogni gruppo di autoanticorpi mostrava meccanismi propri, come la calcinosi negli anticentromero.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.11.020",
+     "tags": [],
+     "original": "Shared and unique molecular signatures across different autoantibody groups in systemic sclerosis: a multiomics analysis."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-12-08",
+    "to": "2025-12-14"
+   },
+   "intro": "La stimolazione del nervo vago non riduce il dolore nell'artrosi erosiva della mano; poi ChatGPT a confronto con i reumatologi e gli anticorpi antimitocondrio nel lupus.",
+   "items": [
+    {
+     "id": "pmid:41380709",
+     "title": "Artrosi erosiva della mano: la stimolazione del nervo vago all'orecchio non supera la finta stimolazione (ESTIVAL)",
+     "why": "Resta un'ipotesi da studiare nei pazienti con più infiammazione.",
+     "summary": "In 142 pazienti il dolore a 12 settimane calava di 16 mm con la stimolazione e di 6 mm con quella finta, una differenza non significativa; il trattamento era sicuro.",
+     "source": "Lancet Rheumatol",
+     "url": "https://doi.org/10.1016/S2665-9913(25)00226-7",
+     "tags": [
+      "RCT"
+     ],
+     "original": "Transcutaneous auricular vagus nerve stimulation versus sham stimulation in patients with erosive hand osteoarthritis (ESTIVAL): a randomised, multicentre, double-blind, sham-controlled trial."
+    },
+    {
+     "id": "pmid:41390304",
+     "title": "Artrite psoriasica: le risposte di ChatGPT accurate quanto quelle degli esperti, ma meno complete",
+     "why": "Utile sapere cosa leggono i pazienti quando chiedono all'IA.",
+     "summary": "Le risposte di ChatGPT-4 avevano un'accuratezza simile a quelle dei reumatologi, tranne su gravidanza e fertilità, e i pazienti le sceglievano in circa metà dei casi.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.11.012",
+     "tags": [],
+     "original": "ChatGPT vs rheumatologists: cross-sectional study on accuracy and patient perception of AI-generated information for psoriatic arthritis."
+    },
+    {
+     "id": "pmid:41390302",
+     "title": "Lupus: gli anticorpi antimitocondrio predicono nefrite, eventi vascolari e mortalità",
+     "why": "Un possibile marcatore per identificare i pazienti più a rischio.",
+     "summary": "Livelli più alti si associavano a un rischio maggiore di nefrite (HR circa 1,6 per deviazione standard), di eventi arteriosi e di morte precoce.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.11.007",
+     "tags": [],
+     "original": "Antimitochondrial antibodies in systemic lupus erythematosus are associated with and predict nephritis, arterial vascular events, and mortality."
+    },
+    {
+     "id": "pmid:41387154",
+     "title": "Malattia di Sjögren: un profilo di proteine nel sangue riflette l'infiammazione delle ghiandole",
+     "why": "Potrebbe ridurre il ricorso alla biopsia.",
+     "summary": "16 proteine sieriche, tra cui CXCL10 e CXCL13, erano associate alla malattia in due coorti indipendenti e correlavano con l'infiammazione delle ghiandole salivari e gli autoanticorpi.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.11.013",
+     "tags": [],
+     "original": "A proteomic profile correlates with salivary gland inflammation and disease-associated antibodies in Sjögren's disease."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-12-01",
+    "to": "2025-12-07"
+   },
+   "intro": "Ianalumab, che colpisce i linfociti B in due modi, funziona nel lupus; aggiornate le raccomandazioni di lingua tedesca sulla polimialgia reumatica.",
+   "items": [
+    {
+     "id": "pmid:41353079",
+     "title": "Lupus: ianalumab efficace nel trial di fase 2",
+     "why": "Una nuova strategia contro i linfociti B, tra deplezione e blocco di BAFF.",
+     "summary": "In 67 pazienti l'obiettivo composito a 28 settimane era raggiunto nel 44,1% con ianalumab contro il 9,1% con placebo, con risposte mantenute a 52 settimane e replicate in chi passava al farmaco.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.11.015",
+     "tags": [
+      "RCT",
+      "Fase 2"
+     ],
+     "original": "B cell depletion and BAFF receptor blockade with ianalumab (VAY736) for the treatment of moderate-to-severe systemic lupus erythematosus: a phase 2 randomised, double-blind, placebo-controlled trial with subsequent open-label treatment."
+    },
+    {
+     "id": "pmid:41346249",
+     "title": "Polimialgia reumatica: le raccomandazioni aggiornate di Germania, Austria e Svizzera",
+     "why": "Danno spazio agli inibitori di IL-6 come risparmiatori di steroide.",
+     "summary": "Confermano prednisone 15-25 mg al giorno all'inizio, da ridurre in 4-12 mesi a seconda dell'uso di un farmaco steroido-risparmiatore, e indicano gli anti-recettore di IL-6 tra le opzioni.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf646",
+     "tags": [
+      "Linea guida"
+     ],
+     "original": "Recommendations of the German, Austrian and Swiss rheumatology and other medical societies for the management of polymyalgia rheumatica."
+    },
+    {
+     "id": "pmid:41327834",
+     "title": "Anti-TNF in gravidanza: nessun aumento complessivo di infezioni gravi nei figli",
+     "why": "Rassicura, ma lascia aperte domande sul terzo trimestre.",
+     "summary": "Su 56.866 bambini, l'esposizione agli anti-TNF non aumentava le infezioni gravi; segnali non significativi per l'esposizione nel terzo trimestre e per i farmaci che passano di più la placenta.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.70000",
+     "tags": [],
+     "original": "Serious Infections in Offspring Exposed to Tumor Necrosis Factor Inhibitors During Pregnancy: Comparison of Timing During Pregnancy and Placental Transfer Ability."
+    },
+    {
+     "id": "pmid:41327832",
+     "title": "Osteoporosi: aggiungere romosozumab al denosumab funziona anche dopo anni di denosumab",
+     "why": "Un'opzione per chi ha bisogno di un effetto anabolico in corso di terapia.",
+     "summary": "In 50 donne il denosumab non attenuava la risposta anabolica del romosozumab; il guadagno di densità ossea a 12 mesi tendeva a essere maggiore con la combinazione.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.70002",
+     "tags": [],
+     "original": "Romosozumab and Denosumab Combination Therapy After Denosumab in Postmenopausal Osteoporosis."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-11-24",
+    "to": "2025-11-30"
+   },
+   "intro": "Il GRAPPA propone le sue definizioni di artrite psoriasica complessa e refrattaria; poi le polveri del lavoro e il rischio di artrite reumatoide, e i fattori di interstiziopatia nelle miositi.",
+   "items": [
+    {
+     "id": "pmid:41310208",
+     "title": "Artrite psoriasica complessa da gestire e refrattaria: le definizioni GRAPPA",
+     "why": "Arriva poche settimane dopo quelle EULAR, con un'impostazione propria.",
+     "summary": "Il GRAPPA propone definizioni condivise per standardizzare la terminologia, personalizzare le cure e stratificare i pazienti; vanno validate in contesti diversi.",
+     "source": "Nat Rev Rheumatol",
+     "url": "https://doi.org/10.1038/s41584-025-01329-3",
+     "tags": [
+      "Linea guida"
+     ],
+     "original": "Consensus definitions of complex-to-manage and treatment-refractory psoriatic arthritis: a GRAPPA initiative."
+    },
+    {
+     "id": "pmid:41310962",
+     "title": "Artrite reumatoide: le sostanze inalate al lavoro aumentano il rischio",
+     "why": "Sottolinea l'importanza della prevenzione sul posto di lavoro.",
+     "summary": "In 25 studi silice, amianto, solventi, pesticidi, fertilizzanti, polveri animali e gas di scarico aumentavano il rischio di AR del 25-49%.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.43446",
+     "tags": [
+      "Meta-analisi"
+     ],
+     "original": "Exposure to Occupational Inhalants and the Risk of Developing Rheumatoid Arthritis: A Systematic Review and Meta-Analysis."
+    },
+    {
+     "id": "pmid:41317376",
+     "title": "Miositi: gli autoanticorpi predicono l'interstiziopatia meglio di tutto il resto",
+     "why": "Aiuta a decidere chi sottoporre a screening polmonare stretto.",
+     "summary": "Anti-sintetasi, anticorpi associati alle miositi e anti-MDA5 aumentavano il rischio fino a 20 volte; anti-SRP, anti-TIF1 e anti-NXP2 erano protettivi.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf625",
+     "tags": [
+      "Meta-analisi"
+     ],
+     "original": "Factors associated with interstitial lung disease among patients with idiopathic inflammatory myopathies."
+    },
+    {
+     "id": "pmid:41317363",
+     "title": "Behçet pediatrico: esordio precoce e tardivo si somigliano",
+     "why": "I criteri di classificazione funzionano in modo simile nei due gruppi.",
+     "summary": "Manifestazioni, esami e terapie erano comparabili, ma le lesioni mucocutanee erano meno frequenti nelle forme a esordio precoce; i tre set di criteri davano risultati concordanti.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf637",
+     "tags": [],
+     "original": "Phenotypic subgroups and classification criteria performance in paediatric Behçet's disease: insights on systemic involvement."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-11-17",
+    "to": "2025-11-23"
+   },
+   "intro": "Nell'artrite psoriasica precoce partire subito con secukinumab non batte la terapia a gradini; nella gotta curata bene i cristalli si sciolgono, e la protesi parziale di ginocchio regge il confronto a 10 anni.",
+   "items": [
+    {
+     "id": "pmid:41275881",
+     "title": "Artrite psoriasica: secukinumab subito non supera la terapia a gradini (STAMP)",
+     "why": "Gli obiettivi si raggiungono anche partendo dai DMARD convenzionali.",
+     "summary": "In 120 pazienti l'obiettivo primario non è stato raggiunto: a 12 mesi le due strategie treat-to-target davano miglioramenti simili, con circa metà dei pazienti in ACR50.",
+     "source": "Lancet Rheumatol",
+     "url": "https://doi.org/10.1016/S2665-9913(25)00223-1",
+     "tags": [
+      "RCT"
+     ],
+     "original": "Intensive biological DMARD-first strategy versus standard step-up care in psoriatic arthritis (STAMP): 1-year results from a multicentre, open-label, randomised controlled trial comparing two treat-to-target strategies."
+    },
+    {
+     "id": "pmid:41271521",
+     "title": "Gotta: con l'uricemia a bersaglio i cristalli si sciolgono in 5 anni (NOR-Gout)",
+     "why": "Mostra che il treat-to-target fa sparire i depositi, non solo gli attacchi.",
+     "summary": "In 163 pazienti l'uricemia scendeva da 500 a 337 μmol/l; il doppio contorno scompariva nell'83,4% e i tofi nel 63,2% delle prime metatarsofalangee, con meno attacchi.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.10.029",
+     "tags": [],
+     "original": "Ultrasound-detected crystal depositions and clinical flares dissolve during successful urate-lowering therapy: 5-year follow-up results from the treat-to-target NOR-Gout study."
+    },
+    {
+     "id": "pmid:41270774",
+     "title": "Artrosi del ginocchio: protesi parziale e totale si equivalgono a 10 anni (TOPKAT)",
+     "why": "La protesi parziale resta una buona scelta quando è indicata.",
+     "summary": "In 528 pazienti randomizzati esiti clinici, reinterventi e revisioni erano simili a 10 anni, con meno complicanze e costi più bassi per la protesi parziale.",
+     "source": "Lancet Rheumatol",
+     "url": "https://doi.org/10.1016/S2665-9913(25)00250-4",
+     "tags": [
+      "RCT"
+     ],
+     "original": "Assessing clinical and cost effectiveness of total versus partial knee replacement (TOPKAT): 10-year follow-up of a multicentre, randomised controlled trial."
+    },
+    {
+     "id": "pmid:41274853",
+     "title": "Sindrome da antifosfolipidi: il primo indice EULAR di attività di malattia",
+     "why": "Uno strumento che mancava per gli studi clinici.",
+     "summary": "L'indice EAPSDAS comprende 24 voci per le manifestazioni trombotiche, microvascolari e non trombotiche e 6 per quelle ostetriche, sviluppate con dati e consenso.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.10.006",
+     "tags": [],
+     "original": "Development and validation of a EULAR disease activity score in antiphospholipid syndrome."
+    },
+    {
+     "id": "pmid:41266210",
+     "title": "Anticorpi antifosfolipidi persistenti: chi rischia una nuova trombosi (APS ACTION)",
+     "why": "Aiuta a stratificare il rischio nei pazienti positivi.",
+     "summary": "In 1.067 pazienti seguiti per oltre 4 anni, precedenti trombosi e malattia ematologica (anemia emolitica, piastrinopenia) erano i predittori più forti.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.10.019",
+     "tags": [],
+     "original": "Clinical and biologic predictors of thrombosis in persistently antiphospholipid antibody-positive patients: Prospective analysis of the International APS ACTION Clinical Database and Repository ('Registry')."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-11-10",
+    "to": "2025-11-16"
+   },
+   "intro": "Nuove raccomandazioni PANLAR sull'artrite reumatoide in America Latina e la linea guida BSR 2025 sui DMARD convenzionali; poi clofutriben con il prednisolone nella polimialgia reumatica.",
+   "items": [
+    {
+     "id": "pmid:41240967",
+     "title": "Artrite reumatoide in America Latina: le raccomandazioni PANLAR",
+     "why": "Mostra come adattare le terapie a risorse e accesso diversi.",
+     "summary": "Le raccomandazioni sul trattamento farmacologico sono pensate per il contesto latinoamericano, tenendo conto di costi, disponibilità dei farmaci e caratteristiche socioeconomiche.",
+     "source": "Lancet Rheumatol",
+     "url": "https://doi.org/10.1016/S2665-9913(25)00259-0",
+     "tags": [
+      "Linea guida"
+     ],
+     "original": "Pan American League of Associations for Rheumatology recommendations for the management of rheumatoid arthritis."
+    },
+    {
+     "id": "pmid:41235543",
+     "title": "DMARD convenzionali: la linea guida BSR 2025 su prescrizione e monitoraggio",
+     "why": "Il riferimento pratico per esami e controlli con metotrexato e simili.",
+     "summary": "Nel feed non è disponibile l'abstract: apri l'articolo per leggere le raccomandazioni.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf522",
+     "tags": [
+      "Linea guida"
+     ],
+     "original": "The 2025 British Society for Rheumatology guideline for the prescription and monitoring of conventional synthetic disease-modifying anti-rheumatic drugs."
+    },
+    {
+     "id": "pmid:41224552",
+     "title": "Polimialgia reumatica: clofutriben con il prednisolone, un modo per ridurre la tossicità dello steroide",
+     "why": "Un tentativo di mantenere l'efficacia limitando gli effetti collaterali.",
+     "summary": "Con le dosi alte di prednisolone (20 e 30 mg) l'aggiunta di clofutriben manteneva il controllo, mentre con 10 e 15 mg i sintomi peggioravano e ci sono state 5 recidive; servono altri trial.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.10.015",
+     "tags": [
+      "RCT"
+     ],
+     "original": "Effects of clofutriben, a selective 11β-hydroxysteroid dehydrogenase type 1 inhibitor, on the efficacy and toxicity of prednisolone in patients with polymyalgia rheumatica: a single-blind controlled trial with sequential cohorts."
+    },
+    {
+     "id": "pmid:41231443",
+     "title": "Vasculiti ANCA: criteri ACR/EULAR modificati più accurati nei pazienti giapponesi",
+     "why": "I criteri 2022 non funzionano allo stesso modo in tutte le popolazioni.",
+     "summary": "Nella coorte J-CANVAS la sensibilità per la granulomatosi con poliangioite saliva dal 48,5% all'83,8% con i criteri modificati, migliorando anche le altre forme.",
+     "source": "Clin Exp Rheumatol",
+     "url": "https://doi.org/10.55563/clinexprheumatol/5naes7",
+     "tags": [],
+     "original": "Modification of 2022 ACR/EULAR ANCA-associated vasculitis classification criteria in a Japanese cohort (J-CANVAS)."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-11-03",
+    "to": "2025-11-09"
+   },
+   "intro": "Esce la linea guida ACR 2025 sulla terapia del lupus; arrivano i primi criteri EULAR per l'artropatia da emocromatosi e il belimumab a basso dosaggio riduce le riacutizzazioni.",
+   "items": [
+    {
+     "id": "pmid:41187097",
+     "title": "Lupus: la linea guida ACR 2025 sulla terapia",
+     "why": "Il nuovo riferimento americano per adulti e bambini.",
+     "summary": "Le raccomandazioni insistono su idrossiclorochina per tutti, durata limitata dei glucocorticoidi e introduzione precoce di immunosoppressori convenzionali o biologici per ottenere e mantenere il controllo.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.43452",
+     "tags": [
+      "Linea guida"
+     ],
+     "original": "2025 American College of Rheumatology (ACR) Guideline for the Treatment of Systemic Lupus Erythematosus."
+    },
+    {
+     "id": "pmid:41193334",
+     "title": "Artropatia da emocromatosi: i primi criteri di classificazione EULAR 2025",
+     "why": "Rende riconoscibile un'artropatia spesso confusa con l'artrosi.",
+     "summary": "Un modello a punti con 8 variabili su età d'esordio, quadro clinico e radiografico di metacarpofalangee, interfalangee distali e caviglie e chirurgia di anca o caviglia: con 5 punti su 11 la specificità è del 93,3%.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.10.003",
+     "tags": [
+      "Linea guida"
+     ],
+     "original": "EULAR 2025 classification criteria for haemochromatosis arthropathy."
+    },
+    {
+     "id": "pmid:41203461",
+     "title": "Lupus: il belimumab a basso dosaggio riduce le riacutizzazioni",
+     "why": "Una strategia di mantenimento meno costosa.",
+     "summary": "In 231 pazienti randomizzati, le riacutizzazioni erano il 7,8% con belimumab a basso dosaggio contro il 19,1% con placebo.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.10.010",
+     "tags": [
+      "RCT"
+     ],
+     "original": "Low-dose belimumab reduced risk of flares in patients with systemic lupus erythematosus: a multicentre, randomised, double-blind, placebo-controlled trial."
+    },
+    {
+     "id": "pmid:41198460",
+     "title": "Tirzepatide abbassa l'uricemia (SURMOUNT-1)",
+     "why": "Un effetto collaterale utile nei pazienti con gotta e obesità.",
+     "summary": "A 72 settimane l'uricemia calava di 0,69-0,95 mg/dl con le tre dosi di tirzepatide contro 0,18 con placebo, indipendentemente dai valori iniziali.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.10.009",
+     "tags": [],
+     "original": "Tirzepatide and change in uric acid and its association with weight reduction: post hoc analyses of the SURMOUNT-1 randomised placebo-controlled trial."
+    },
+    {
+     "id": "pmid:41188120",
+     "title": "Artrite reumatoide difficile da trattare: riguarda circa il 12% dei pazienti",
+     "why": "Quantifica un problema sempre più riconosciuto.",
+     "summary": "In 23 studi con 27.987 pazienti di 13 paesi la prevalenza complessiva era dell'11,7%, del 13,2% tra chi riceveva farmaci biologici o sintetici mirati.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.10.007",
+     "tags": [
+      "Meta-analisi"
+     ],
+     "original": "Difficult-to-treat rheumatoid arthritis: systematic review and meta-analysis on global prevalence."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-10-27",
+    "to": "2025-11-02"
+   },
+   "intro": "L'EULAR definisce l'artrite psoriasica difficile da gestire e refrattaria; poi il rischio di calcoli con gli uricosurici e il tofacitinib nell'artrite idiopatica giovanile.",
+   "items": [
+    {
+     "id": "pmid:41168056",
+     "title": "Artrite psoriasica difficile da gestire e refrattaria: le definizioni EULAR",
+     "why": "Permette di identificare e studiare i pazienti che non rispondono.",
+     "summary": "4 principi e 6 punti da considerare portano a due definizioni di consenso; tra i criteri c'è il fallimento di almeno due farmaci biologici o sintetici mirati con meccanismi diversi.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.10.002",
+     "tags": [
+      "Linea guida",
+      "Revisione sistematica"
+     ],
+     "original": "EULAR points to consider and consensus definitions for difficult-to-manage and treatment-refractory psoriatic arthritis."
+    },
+    {
+     "id": "pmid:41165601",
+     "title": "Gotta: con gli uricosurici calcoli renali in circa il 3% dei pazienti (meta-analisi)",
+     "why": "Un effetto collaterale da conoscere e prevenire.",
+     "summary": "In 23 studi con oltre 15.000 pazienti trattati, l'incidenza di nefrolitiasi era del 3,35% complessivo, del 3,92% con benzbromarone e del 3,08% con lesinurad.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf577",
+     "tags": [
+      "RCT",
+      "Meta-analisi"
+     ],
+     "original": "Incidence and risk of nephrolithiasis with uricosuric therapies for the treatment of gout: a systematic review and meta-analysis of randomized controlled trials and cohort studies."
+    },
+    {
+     "id": "pmid:41169192",
+     "title": "Artrite idiopatica giovanile: tofacitinib migliora dolore, disabilità e benessere",
+     "why": "Il beneficio si vede anche da quanto riferiscono pazienti e famiglie.",
+     "summary": "Nel trial di fase 3 con 225 pazienti, gli esiti riferiti miglioravano nella fase in aperto e si mantenevano meglio con tofacitinib che con placebo nella fase di sospensione randomizzata.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.43428",
+     "tags": [
+      "RCT",
+      "Fase 3"
+     ],
+     "original": "Tofacitinib for the Treatment of Juvenile Idiopathic Arthritis: Patient-Reported Outcomes in a Phase 3, Randomized, Double-Blind, Placebo-Controlled Withdrawal Trial."
+    },
+    {
+     "id": "pmid:41169181",
+     "title": "Nefrite lupica: quali biomarcatori riflettono l'istologia",
+     "why": "Indica i candidati più promettenti per evitare biopsie ripetute.",
+     "summary": "Su oltre 100 biomarcatori in 93 studi, spesso di qualità debole, cinque sembrano pronti per la clinica: TGF-β1, pentraxina-3, CD163 solubile, CD11b e IL-16.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.43427",
+     "tags": [
+      "Revisione sistematica"
+     ],
+     "original": "Biomarkers of Lupus Nephritis Histopathology: Where Do We Stand?"
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-10-20",
+    "to": "2025-10-26"
+   },
+   "intro": "Settimana con pochi studi clinici: le gravidanze nelle vasculiti sistemiche e il primo piano strategico dei NIH per la ricerca sulle malattie autoimmuni.",
+   "items": [
+    {
+     "id": "pmid:41115440",
+     "title": "Vasculiti sistemiche: più parti pretermine e preeclampsia in gravidanza",
+     "why": "Conferma l'importanza del counselling preconcezionale e dei controlli in gravidanza.",
+     "summary": "Su 729 gravidanze in 568 pazienti con vasculite, confrontate con oltre 8.000 gravidanze di riferimento, parto pretermine e preeclampsia erano circa il 50% più frequenti.",
+     "source": "Lancet Rheumatol",
+     "url": "https://doi.org/10.1016/S2665-9913(25)00218-8",
+     "tags": [],
+     "original": "Pregnancy outcomes in patients with systemic vasculitis in the USA from 2007 to 2022: an administrative claims-based study."
+    },
+    {
+     "id": "pmid:41111345",
+     "title": "Malattie autoimmuni: il primo piano strategico dei NIH per la ricerca 2026-2030",
+     "why": "Indica dove andranno i fondi di ricerca negli Stati Uniti.",
+     "summary": "Nel feed non è disponibile l'abstract: apri l'articolo per i dettagli del piano.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.43411",
+     "tags": [],
+     "original": "The Inaugural NIH-Wide Strategic Plan for Autoimmune Disease Research (Fiscal Years 2026-2030)."
+    },
+    {
+     "id": "pmid:41139557",
+     "title": "Sindrome antisintetasi anti-Jo1: linfociti T autoreattivi contro un nuovo epitopo",
+     "why": "Chiarisce il ruolo dei linfociti T nella malattia.",
+     "summary": "Identificato un nuovo epitopo dell'istidil-tRNA sintetasi legato a HLA-DRB1*03:01; linfociti T CD4 autoreattivi erano presenti in metà dei pazienti e persistevano dopo la terapia.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.09.015",
+     "tags": [],
+     "original": "Autoreactive T cells identified in patients with anti-Jo1+ antisynthetase syndrome recognise a new epitope on histidyl t-RNA synthetase."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-10-13",
+    "to": "2025-10-19"
+   },
+   "intro": "Esce l'aggiornamento EULAR 2025 sulla nefrite lupica; secukinumab fallisce nella nefrite lupica e il blocco del recettore FcRn previene un caso di lupus neonatale cardiaco.",
+   "items": [
+    {
+     "id": "pmid:41107121",
+     "title": "Nefrite lupica: l'aggiornamento 2025 delle raccomandazioni EULAR",
+     "why": "Il riferimento europeo aggiornato con i nuovi farmaci.",
+     "summary": "4 principi generali e 13 raccomandazioni su biopsia renale, obiettivi della terapia e tappe, antimalarici, glucocorticoidi, immunosoppressori (micofenolato, ciclofosfamide, inibitori della calcineurina) e biologici.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.09.007",
+     "tags": [
+      "Linea guida"
+     ],
+     "original": "EULAR recommendations for the management of systemic lupus erythematosus with kidney involvement: 2025 update."
+    },
+    {
+     "id": "pmid:41092316",
+     "title": "Nefrite lupica: secukinumab non funziona (SELUNE)",
+     "why": "Chiude la strada dell'anti-IL-17A nel rene lupico.",
+     "summary": "Lo studio di fase 3 è stato interrotto per futilità: la risposta renale completa a 52 settimane era del 24,2% con secukinumab e del 36,3% con placebo.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf536",
+     "tags": [
+      "RCT",
+      "Fase 3"
+     ],
+     "original": "Secukinumab in active lupus nephritis: results from a phase III randomized, placebo-controlled study (SELUNE) and an open-label extension study."
+    },
+    {
+     "id": "pmid:41111019",
+     "title": "Lupus neonatale cardiaco: il blocco del recettore FcRn per prevenire la recidiva",
+     "why": "Un approccio nuovo per le madri con anti-Ro già colpite in passato.",
+     "summary": "In questo caso pilota gli anti-SSA/Ro materni calavano di circa il 65% alla 22ª settimana; la gravidanza è andata bene e il neonato era sano, senza bisogno di immunoglobuline.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.09.011",
+     "tags": [],
+     "original": "Blocking the neonatal Fc receptor as a novel approach to prevent cardiac neonatal lupus: a proof-of-concept study."
+    },
+    {
+     "id": "pmid:41081910",
+     "title": "Arterite a cellule giganti: i criteri 2022 riconoscono anche le forme extracraniche",
+     "why": "Conferma che i nuovi criteri colgono i casi persi dai vecchi.",
+     "summary": "In 192 pazienti la sensibilità saliva dal 62% dei criteri del 1990 al 97% di quelli ACR/EULAR 2022, con una specificità dell'82%.",
+     "source": "Rheumatol Int",
+     "url": "https://doi.org/10.1007/s00296-025-05965-6",
+     "tags": [],
+     "original": "New versus old: comparison of the 2022 ACR/EULAR versus the 1990 ACR classification criteria for giant cell arteritis in a real-world cohort."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-10-06",
+    "to": "2025-10-12"
+   },
+   "intro": "Settimana povera di grandi studi: la piastrinopenia acuta da rituximab nelle vasculiti ANCA e l'infiammazione tubulo-interstiziale nella nefrite lupica refrattaria.",
+   "items": [
+    {
+     "id": "pmid:41071071",
+     "title": "Vasculiti ANCA: la piastrinopenia acuta da rituximab è frequente",
+     "why": "Indica chi controllare più da vicino durante l'induzione.",
+     "summary": "Su 175 pazienti la complicanza colpiva il 35,4%; diabete, malattia cardiaca, piastrine basse, creatinina alta, albumina bassa e KL-6 elevato ne predicevano il rischio.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf529",
+     "tags": [],
+     "original": "Diabetes mellitus and cardiac disease as key predictors of rituximab-induced acute thrombocytopenia in ANCA-associated vasculitis."
+    },
+    {
+     "id": "pmid:41071063",
+     "title": "Nefrite lupica refrattaria: l'infiammazione tubulo-interstiziale predice la perdita del rene",
+     "why": "Un reperto bioptico da considerare nella prognosi.",
+     "summary": "In 104 pazienti seguiti per una mediana di 11 anni, 47 sono arrivati alla dialisi; l'infiammazione tubulo-interstiziale portava a fibrosi e atrofia e si associava all'esito in modo indipendente.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf530",
+     "tags": [],
+     "original": "Tubulointerstitial inflammation driving interstitial fibrosis and tubular atrophy predicts poor renal outcome in refractory lupus nephritis."
+    },
+    {
+     "id": "pmid:41058389",
+     "title": "Dermatomiosite: il proteasoma iperattivo nelle fibre perifascicolari",
+     "why": "Un possibile nuovo bersaglio terapeutico.",
+     "summary": "L'aumento dell'attività del proteasoma nelle fibre muscolari perifascicolari caratterizza la dermatomiosite, e inibirlo era efficace nei modelli preclinici.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.08.031",
+     "tags": [],
+     "original": "Enhanced proteasome activity in perifascicular myofibres is a hallmark of dermatomyositis and its inhibition is efficient in preclinical models."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-09-29",
+    "to": "2025-10-05"
+   },
+   "intro": "La prima linea guida 'vivente' britannica sulla malattia di Behçet; poi l'uricemia che sale in perimenopausa e i nuovi criteri della Takayasu messi alla prova.",
+   "items": [
+    {
+     "id": "pmid:41042599",
+     "title": "Malattia di Behçet: la linea guida vivente BAD/BSR 2025",
+     "why": "Una guida che verrà aggiornata man mano che escono nuovi dati.",
+     "summary": "Nel feed non è disponibile l'abstract: apri l'articolo per leggere le raccomandazioni.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf521",
+     "tags": [
+      "Linea guida"
+     ],
+     "original": "British Association of Dermatologists and British Society for Rheumatology living guideline for managing people with Behçets 2025."
+    },
+    {
+     "id": "pmid:41039834",
+     "title": "Uricemia: sale rapidamente durante la perimenopausa",
+     "why": "Spiega l'aumento di gotta nelle donne dopo la menopausa.",
+     "summary": "In 8.169 donne seguite per quasi 14 anni, l'uricemia saliva bruscamente in perimenopausa e in postmenopausa era più alta di 0,41 mg/dl; l'iperuricemia passava da meno dell'1% al 4-5%.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.43406",
+     "tags": [],
+     "original": "Longitudinal Changes in Serum Urate Levels From Premenopause Through Postmenopause: Interrupted Time-Series Analyses."
+    },
+    {
+     "id": "pmid:41026022",
+     "title": "Arterite di Takayasu: i criteri ACR/EULAR 2022 funzionano meglio di quelli del 1990",
+     "why": "Conferma la validità dei nuovi criteri nella pratica.",
+     "summary": "Sensibilità del 91,2% e specificità del 90,9%, entrambe superiori a quelle dei criteri del 1990 (76,4% e 86,3%).",
+     "source": "Sarcoidosis Vasc Diffuse Lung Dis",
+     "url": "https://doi.org/10.36141/svdld.v42i3.17094",
+     "tags": [],
+     "original": "Comparison of the 2022 ACR/EULAR classification criteria with the 1990 ACR classification criteria for Takayasu arteritis."
+    },
+    {
+     "id": "pmid:41027803",
+     "title": "Artrite reumatoide nei gemelli: meno acidi grassi a catena corta nel gemello malato",
+     "why": "Rafforza il ruolo del microbiota intestinale.",
+     "summary": "Nei gemelli monozigoti discordanti per AR, il gemello malato aveva meno batteri produttori di acidi grassi a catena corta e meno butirrato e propionato nelle feci.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.08.029",
+     "tags": [],
+     "original": "Short-chain fatty acids and their gut microbial pathways distinguish rheumatoid arthritis in discordant monozygotic twins."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-09-22",
+    "to": "2025-09-28"
+   },
+   "intro": "Benralizumab e mepolizumab risparmiano gli steroidi in modo simile nella EGPA; poi statine poco usate nei pazienti a rischio di ORAL Surveillance e un meccanismo per le trombosi da JAK inibitori.",
+   "items": [
+    {
+     "id": "pmid:40977418",
+     "title": "Granulomatosi eosinofila con poliangioite: benralizumab e mepolizumab riducono gli steroidi in modo simile",
+     "why": "Due opzioni equivalenti per lo svezzamento dai glucocorticoidi.",
+     "summary": "La dose cumulativa di steroide orale a 12 mesi era di circa 1.800 mg con entrambi; a fine anno la dose mediana era di 1,16 mg al giorno con benralizumab e 3 mg con mepolizumab, e più pazienti sospendevano con benralizumab.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.43398",
+     "tags": [
+      "RCT",
+      "Fase 3"
+     ],
+     "original": "The Effect of Benralizumab and Mepolizumab on Use of Oral Glucocorticoids in Patients With Eosinophilic Granulomatosis With Polyangiitis."
+    },
+    {
+     "id": "pmid:40992967",
+     "title": "AR ad alto rischio cardiovascolare: troppo poche statine (ORAL Surveillance)",
+     "why": "Evidenzia una lacuna nella prevenzione cardiovascolare.",
+     "summary": "Solo il 53% dei pazienti con malattia aterosclerotica nota e il 26,9% di quelli ad alto rischio assumevano una statina; i lipidi aumentavano più con tofacitinib che con anti-TNF.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.08.028",
+     "tags": [],
+     "original": "Use of statins and its association with major adverse cardiovascular events with tofacitinib vs TNF inhibitors in patients with rheumatoid arthritis with and without atherosclerotic cardiovascular disease."
+    },
+    {
+     "id": "pmid:41006174",
+     "title": "JAK inibitori e trombosi: un meccanismo di immunotrombosi",
+     "why": "Offre una spiegazione biologica al rischio di tromboembolismo.",
+     "summary": "In laboratorio il tofacitinib, aggiunto a cellule stimolate, accelerava la formazione del coagulo attraverso la via del fattore tissutale e citochine come TNF, IL-1β e IL-6, soprattutto con cellule di pazienti con AR attiva.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.09.002",
+     "tags": [],
+     "original": "Augmentation of immunothrombosis as a key mechanism underlying JAK inhibition associated hypercoagulability in rheumatoid arthritis."
+    },
+    {
+     "id": "pmid:41006176",
+     "title": "Artrite psoriasica: le articolazioni già infiammate tendono a riaccendersi",
+     "why": "Suggerisce di seguirle con più attenzione.",
+     "summary": "In 492 pazienti, il 36,7% delle articolazioni tumefatte all'inizio tornava a gonfiarsi durante il follow-up, molto più di quelle mai coinvolte.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.08.020",
+     "tags": [],
+     "original": "The likelihood of joint inflammation recurrence in previously affected joints during psoriatic arthritis disease course."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-09-15",
+    "to": "2025-09-21"
+   },
+   "intro": "Guselkumab frena il danno radiografico nell'artrite psoriasica; l'idrossiclorochina non impedisce la progressione del lupus incompleto.",
+   "items": [
+    {
+     "id": "pmid:40962616",
+     "title": "Artrite psoriasica: guselkumab rallenta il danno strutturale (APEX)",
+     "why": "Prima prova solida di effetto strutturale per un inibitore di IL-23.",
+     "summary": "In 1.020 pazienti l'ACR20 a 24 settimane era del 67-68% contro il 47% con placebo, e la progressione radiografica era significativamente più lenta con entrambi gli schemi di somministrazione.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.08.006",
+     "tags": [
+      "RCT",
+      "Fase 3"
+     ],
+     "original": "Inhibition of structural damage progression with the selective interleukin-23 inhibitor guselkumab in participants with active PsA: results through week 24 of the phase 3b, randomised, double-blind, placebo-controlled APEX study."
+    },
+    {
+     "id": "pmid:40955637",
+     "title": "Lupus incompleto: l'idrossiclorochina non riduce la progressione verso il LES (SMILE)",
+     "why": "Ridimensiona l'uso preventivo dell'antimalarico.",
+     "summary": "In 180 pazienti randomizzati, l'idrossiclorochina non ha ridotto in modo significativo l'evoluzione verso un lupus classificabile in 24 mesi rispetto al placebo.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.43391",
+     "tags": [
+      "RCT"
+     ],
+     "original": "A Randomized, Placebo-Controlled Trial of Hydroxychloroquine in Incomplete Lupus."
+    },
+    {
+     "id": "pmid:40973471",
+     "title": "Artrite psoriasica: chi non progredisce radiograficamente con secukinumab controlla meglio la malattia",
+     "why": "Lega il danno strutturale al raggiungimento degli obiettivi clinici.",
+     "summary": "Su 541 pazienti trattati per 2 anni, l'84,5% non mostrava progressione e raggiungeva più spesso minima attività e remissione; età avanzata e PCR alta si associavano alla progressione.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf488",
+     "tags": [
+      "RCT",
+      "Fase 3"
+     ],
+     "original": "Relationship of radiographic progression status to low disease activity in patients with PsA receiving secukinumab treatment for 2 years."
+    },
+    {
+     "id": "pmid:40971670",
+     "title": "Artrite psoriasica dopo anti-TNF: con guselkumab dattilite ed entesite si risolvono spesso (COSMOS)",
+     "why": "La risoluzione precoce si accompagna a un miglior controllo complessivo.",
+     "summary": "Nei 285 pazienti con risposta inadeguata agli anti-TNF, guselkumab otteneva alti tassi di risoluzione di dattilite ed entesite fino a 48 settimane.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf490",
+     "tags": [
+      "RCT",
+      "Fase 3"
+     ],
+     "original": "Impact of dactylitis and enthesitis resolution on disease control in guselkumab-treated psoriatic arthritis patients with TNFi-IR: COSMOS post hoc analysis."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-09-08",
+    "to": "2025-09-14"
+   },
+   "intro": "Settimana tranquilla: alfabetizzazione sanitaria ed esiti delle artriti, i farmaci per l'obesità in reumatologia e le differenze di malattia e cure nell'artrite psoriasica.",
+   "items": [
+    {
+     "id": "pmid:40940284",
+     "title": "Artriti infiammatorie: una bassa alfabetizzazione sanitaria si associa a esiti peggiori",
+     "why": "Ricorda di adattare comunicazione ed educazione al paziente.",
+     "summary": "In 29 studi con 16.402 partecipanti, soprattutto con AR, chi aveva una bassa alfabetizzazione sanitaria tendeva ad avere attività di malattia e disabilità maggiori.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.08.018",
+     "tags": [
+      "Revisione sistematica"
+     ],
+     "original": "Association of health literacy with disease outcomes in inflammatory arthritis: a systematic review."
+    },
+    {
+     "id": "pmid:40946026",
+     "title": "Farmaci contro l'obesità in reumatologia: a che punto siamo",
+     "why": "Un tema in crescita con i nuovi agonisti del GLP-1.",
+     "summary": "La review riassume il legame tra tessuto adiposo e infiammazione e i primi dati incoraggianti sui farmaci antiobesità nelle malattie reumatiche, ancora basati su piccoli campioni: servono trial ampi anche sulla sicurezza a lungo termine.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.08.013",
+     "tags": [
+      "Review"
+     ],
+     "original": "Antiobesity medications in rheumatology. Quo vadis?"
+    },
+    {
+     "id": "pmid:40931889",
+     "title": "Artrite psoriasica negli Stati Uniti: attività e cure cambiano da regione a regione",
+     "why": "Mostra quanto contino le disuguaglianze nell'accesso ai biologici.",
+     "summary": "Su 32.732 pazienti del registro RISE, alta attività e svantaggio socioeconomico erano più frequenti al Sud e nel Midwest, e le donne con malattia attiva ricevevano meno biologici.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.43377",
+     "tags": [],
+     "original": "Where We Live Matters: Varied Disease Burden and Treatment Patterns in Psoriatic Arthritis in the United States."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-09-01",
+    "to": "2025-09-07"
+   },
+   "intro": "Escono le linee guida ERS/EULAR sull'interstiziopatia delle connettiviti; nell'artrite psoriasica precoce aggiungere il golimumab al metotrexato non cambia l'attività di malattia a 24 settimane.",
+   "items": [
+    {
+     "id": "pmid:40912974",
+     "title": "Interstiziopatia nelle connettiviti: le linee guida ERS/EULAR",
+     "why": "Il primo riferimento comune per reumatologi e pneumologi.",
+     "summary": "Raccomandazioni su 25 quesiti PICO e 28 narrativi per sclerosi sistemica, AR, miositi, Sjögren, lupus e connettivite mista, con indicazioni pratiche per ciascuna malattia.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.08.021",
+     "tags": [
+      "Linea guida"
+     ],
+     "original": "ERS/EULAR clinical practice guidelines for connective tissue disease-associated interstitial lung disease developed by the task force for connective tissue disease-associated interstitial lung disease of the European Respiratory Society (ERS) and the European Alliance of Associations for Rheumatology (EULAR) Endorsed by the European Reference Network on rare respiratory diseases (ERN-LUNG)."
+    },
+    {
+     "id": "pmid:40914172",
+     "title": "Artrite psoriasica precoce: aggiungere il golimumab al metotrexato non dà un vantaggio netto (GOLMePsA)",
+     "why": "Il metotrexato con steroide resta un inizio ragionevole.",
+     "summary": "In 84 pazienti mai trattati entrambe le strategie miglioravano l'attività di malattia, senza differenze nel PASDAS a 24 settimane; chi non riceveva golimumab aveva bisogno di più steroidi di salvataggio.",
+     "source": "Lancet Rheumatol",
+     "url": "https://doi.org/10.1016/S2665-9913(25)00156-0",
+     "tags": [
+      "RCT"
+     ],
+     "original": "Effect of a treatment strategy utilising golimumab, methotrexate and corticosteroids versus methotrexate and corticosteroids in early, untreated psoriatic arthritis (GOLMePsA): a single-centre, double-blind, parallel-group, randomised controlled trial."
+    },
+    {
+     "id": "pmid:40915301",
+     "title": "VEXAS: le infezioni pesano molto, servono profilassi e vaccini",
+     "why": "Integra il rischio infettivo nella gestione della malattia.",
+     "summary": "La revisione sistematica documenta l'importante carico infettivo e raccomanda le vaccinazioni contro pneumococco, varicella zoster, influenza e SARS-CoV-2.",
+     "source": "Lancet Rheumatol",
+     "url": "https://doi.org/10.1016/S2665-9913(25)00225-5",
+     "tags": [
+      "Revisione sistematica"
+     ],
+     "original": "Mapping the infectious burden in VEXAS syndrome: a systematic review and rationale for prevention."
+    },
+    {
+     "id": "pmid:40915940",
+     "title": "Spondiloartrite assiale: le raccomandazioni ASAS su come riportare i trial",
+     "why": "Rende i trial più confrontabili tra loro.",
+     "summary": "Definite 42 caratteristiche di base per tutti i trial, 8 per quelli sui farmaci che modificano la malattia e le modalità di presentazione di 20 esiti.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.07.017",
+     "tags": [],
+     "original": "ASAS recommendations on reporting axial spondyloarthritis clinical trials."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-08-25",
+    "to": "2025-08-31"
+   },
+   "intro": "L'idrossiclorochina non previene l'artrite reumatoide nelle persone a rischio; le cellule staminali del tessuto adiposo non aiutano nell'artrosi del ginocchio.",
+   "items": [
+    {
+     "id": "pmid:40884017",
+     "title": "Persone a rischio di artrite reumatoide: l'idrossiclorochina non previene la malattia",
+     "why": "Un'altra strategia di prevenzione che non funziona.",
+     "summary": "In 144 persone con anti-CCP3 elevati, a 36 mesi sviluppava AR il 30,4% con idrossiclorochina e il 32,9% con placebo.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.43366",
+     "tags": [
+      "RCT"
+     ],
+     "original": "A Phase 2 Trial of Hydroxychloroquine in Individuals at Risk for Rheumatoid Arthritis."
+    },
+    {
+     "id": "pmid:40885690",
+     "title": "Artrosi del ginocchio: le cellule mesenchimali del tessuto adiposo non superano il placebo (ADIPOA2)",
+     "why": "Ridimensiona una terapia proposta con insistenza.",
+     "summary": "In 135 pazienti, a 6 mesi rispondeva il 47,3% dopo l'iniezione di cellule e il 54,8% dopo placebo, senza differenze significative.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.07.026",
+     "tags": [
+      "RCT",
+      "Fase 2"
+     ],
+     "original": "Effect of intra-articular adipose-derived mesenchymal stromal cell versus placebo injection on pain and function in patients with knee osteoarthritis: the ADIPOA2 phase 2b randomised clinical trial."
+    },
+    {
+     "id": "pmid:40883219",
+     "title": "Febbre mediterranea familiare eterozigote: l'interferone aumenta la pirina",
+     "why": "Spiega perché anche chi ha una sola mutazione si ammala.",
+     "summary": "Nei pazienti eterozigoti non trattati il sangue mostrava una firma da interferone di tipo I che aumentava l'espressione della pirina, agendo come 'secondo colpo'.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.08.001",
+     "tags": [],
+     "original": "Transcriptome analysis of unmedicated heterozygous familial Mediterranean fever patients reveals a type I interferon signature driving increasing Pyrin expression."
+    },
+    {
+     "id": "pmid:40854811",
+     "title": "Sindrome da antifosfolipidi: luci e ombre dei criteri ACR/EULAR 2023",
+     "why": "Un bilancio dei nuovi criteri per la clinica e la ricerca.",
+     "summary": "L'articolo esamina vantaggi e limiti dei nuovi domini clinici e di laboratorio, considerando le implicazioni sia per gli studi sia per la pratica.",
+     "source": "RMD Open",
+     "url": "https://doi.org/10.1136/rmdopen-2025-006014",
+     "tags": [],
+     "original": "2023 ACR/EULAR classification criteria for antiphospholipid syndrome: more lights rise but shade remains."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-08-18",
+    "to": "2025-08-24"
+   },
+   "intro": "Micofenolato più metotrexato meglio di ciclofosfamide nella Takayasu, il cannabidiolo non aiuta nella fibromialgia e un set di dati comune EULAR per il lupus.",
+   "items": [
+    {
+     "id": "pmid:40849269",
+     "title": "Arterite di Takayasu: micofenolato e metotrexato meglio di ciclofosfamide e azatioprina",
+     "why": "Un'alternativa più efficace e meno tossica.",
+     "summary": "In 111 pazienti, la risposta a 52 settimane era del 55,4% con micofenolato e metotrexato contro il 32,4% con ciclofosfamide seguita da azatioprina.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.07.018",
+     "tags": [
+      "RCT",
+      "Fase 3"
+     ],
+     "original": "Mycophenolate mofetil plus methotrexate versus cyclophosphamide with sequential azathioprine for treatment of Takayasu arteritis."
+    },
+    {
+     "id": "pmid:40846590",
+     "title": "Fibromialgia: il cannabidiolo non riduce il dolore",
+     "why": "Sconsiglia un integratore molto usato dai pazienti.",
+     "summary": "In 200 pazienti, a 24 settimane il dolore calava di più con placebo che con CBD 50 mg al giorno (differenza di 0,7 punti a favore del placebo).",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.07.008",
+     "tags": [
+      "RCT"
+     ],
+     "original": "Cannabidiol versus placebo in patients with fibromyalgia: a randomised, double-blind, placebo-controlled, parallel-group, single-centre trial."
+    },
+    {
+     "id": "pmid:40841299",
+     "title": "Lupus: le raccomandazioni EULAR per un set di dati comune",
+     "why": "Rende confrontabili i dati raccolti in clinica e nella ricerca.",
+     "summary": "25 esperti di 14 paesi hanno selezionato 73 voci per il set clinico e 8 per la ricerca, raggruppate per attività, storia di malattia, danno, comorbidità, esiti riferiti dai pazienti e laboratorio.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.07.001",
+     "tags": [
+      "Linea guida"
+     ],
+     "original": "EULAR recommendations for a core dataset to support clinical care and translational and observational research in systemic lupus erythematosus."
+    },
+    {
+     "id": "pmid:40839209",
+     "title": "AR: un intervento intensivo aiuta a smettere di fumare",
+     "why": "Un approccio concreto per un fattore di rischio modificabile.",
+     "summary": "In 94 pazienti fumatori, a 3 mesi aveva smesso il 18% con l'intervento contro il 4% con le cure abituali, senza effetti sull'attività di malattia nel breve periodo.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf448",
+     "tags": [
+      "RCT"
+     ],
+     "original": "Effect of an intensive smoking cessation intervention on smoking cessation and disease activity in patients with RA: a randomized controlled trial."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-08-11",
+    "to": "2025-08-17"
+   },
+   "intro": "Esce la prima guida internazionale sulla VEXAS; il riallenamento del cammino riduce il dolore nell'artrosi del ginocchio.",
+   "items": [
+    {
+     "id": "pmid:40787890",
+     "title": "VEXAS: la prima guida internazionale su diagnosi e terapia (ACR)",
+     "why": "Un riferimento per una malattia scoperta da pochi anni.",
+     "summary": "Il gruppo di esperti offre indicazioni pratiche su manifestazioni cliniche, screening di UBA1, diagnosi delle sindromi mielodisplastiche associate, prognosi e trattamento.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.43287",
+     "tags": [
+      "Linea guida"
+     ],
+     "original": "American College of Rheumatology Guidance Statement for Diagnosis and Management of VEXAS Developed by the International VEXAS Working Group Expert Panel."
+    },
+    {
+     "id": "pmid:40816302",
+     "title": "Artrosi del ginocchio: modificare l'angolo del piede quando si cammina riduce il dolore",
+     "why": "Un intervento personalizzato che potrebbe anche rallentare la malattia.",
+     "summary": "In 68 partecipanti, a un anno chi aveva imparato a cambiare l'angolo del piede aveva meno dolore e meno carico sul ginocchio rispetto al gruppo di controllo.",
+     "source": "Lancet Rheumatol",
+     "url": "https://doi.org/10.1016/S2665-9913(25)00151-1",
+     "tags": [
+      "RCT"
+     ],
+     "original": "Personalised gait retraining for medial compartment knee osteoarthritis: a randomised controlled trial."
+    },
+    {
+     "id": "pmid:40795053",
+     "title": "Polimialgia reumatica: gli inibitori di IL-6 sono gli steroido-risparmiatori con più evidenze",
+     "why": "La base delle nuove linee guida di Germania, Austria e Svizzera.",
+     "summary": "Tre trial di buona qualità mostrano che tocilizumab e sarilumab aumentano le remissioni e riducono i glucocorticoidi; rituximab e tofacitinib sono promettenti ma con meno dati.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf418",
+     "tags": [
+      "Revisione sistematica"
+     ],
+     "original": "Treatment and prognostic factors in PMR: a systematic literature review informing German, Austrian and Swiss guidelines."
+    },
+    {
+     "id": "pmid:40814761",
+     "title": "Artrite psoriasica: il tipo di microbiota predice la risposta al trapianto fecale",
+     "why": "Un passo verso la scelta dei pazienti per le terapie sul microbiota.",
+     "summary": "In 31 pazienti, chi aveva un microbiota dominato dai Bacteroides aveva più probabilità di beneficiare a lungo termine del trapianto fecale rispetto a chi aveva un microbiota dominato da Prevotella.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.43359",
+     "tags": [],
+     "original": "Clinical Significance of Gut Microbiota Community Types for Long-Term Response to Fecal Microbiota Transplantation in Patients With Psoriatic Arthritis."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-08-04",
+    "to": "2025-08-10"
+   },
+   "intro": "Benralizumab e mepolizumab mantengono la remissione a due anni nella EGPA; la terapia cognitivo-funzionale per il mal di schiena cronico dura nel tempo.",
+   "items": [
+    {
+     "id": "pmid:40781045",
+     "title": "Granulomatosi eosinofila con poliangioite: remissione duratura a 2 anni con le terapie anti-IL-5",
+     "why": "Conferma la tenuta dei biologici anti-IL-5 nel tempo.",
+     "summary": "Nell'estensione in aperto con 128 pazienti, a 104 settimane era in remissione il 62,1% di chi era sempre stato in benralizumab e il 67,7% di chi era passato dal mepolizumab al benralizumab.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.06.2131",
+     "tags": [
+      "RCT"
+     ],
+     "original": "Two-year efficacy and safety of anti-interleukin-5/receptor therapy for eosinophilic granulomatosis with polyangiitis."
+    },
+    {
+     "id": "pmid:40780241",
+     "title": "Lombalgia cronica invalidante: la terapia cognitivo-funzionale funziona ancora a 3 anni (RESTORE)",
+     "why": "Un beneficio duraturo da un intervento non farmacologico.",
+     "summary": "Nel trial con 492 partecipanti, i benefici della terapia cognitivo-funzionale, con o senza biofeedback, si mantenevano a 3 anni rispetto alle cure abituali.",
+     "source": "Lancet Rheumatol",
+     "url": "https://doi.org/10.1016/S2665-9913(25)00135-3",
+     "tags": [
+      "RCT",
+      "Fase 3"
+     ],
+     "original": "Cognitive functional therapy with or without movement sensor biofeedback versus usual care for chronic, disabling low back pain (RESTORE): 3-year follow-up of a randomised, controlled trial."
+    },
+    {
+     "id": "pmid:40764183",
+     "title": "La condrocalcinosi aumenta il rischio di artrosi del ginocchio",
+     "why": "Un reperto radiografico da non sottovalutare.",
+     "summary": "In due grandi coorti seguite per 20 anni, la condrocalcinosi si associava a un rischio di artrosi del ginocchio di circa il 75% più alto, anche in ginocchia inizialmente sane.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.07.009",
+     "tags": [],
+     "original": "Chondrocalcinosis and incident knee osteoarthritis: findings from 2 large prospective cohorts with 20 years of follow-up."
+    },
+    {
+     "id": "pmid:40776831",
+     "title": "Tempesta citochinica: il profilo delle citochine distingue le malattie di base",
+     "why": "Può aiutare la diagnosi e la scelta della terapia.",
+     "summary": "Le citochine nel siero separavano i pazienti in cinque gruppi: per esempio interferone alfa elevato nella sindrome da attivazione macrofagica del lupus, pattern diversi nella malattia di Still.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.43349",
+     "tags": [],
+     "original": "Serum Cytokine Profiling Differentiates Underlying Diseases in Cytokine Storm Syndrome."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-07-28",
+    "to": "2025-08-03"
+   },
+   "intro": "Il vaccino pneumococcico prima del metotrexato nell'artrite reumatoide precoce, la bicicletta per l'artrosi dell'anca e un glossario condiviso dei sintomi dell'arterite a cellule giganti.",
+   "items": [
+    {
+     "id": "pmid:40749694",
+     "title": "AR precoce: vaccino pneumococcico un mese prima di iniziare il metotrexato (VACIMRA)",
+     "why": "Rimandare di un mese il metotrexato migliora la risposta al vaccino senza costi per il controllo della malattia.",
+     "summary": "In 249 pazienti, il PCV13 fatto un mese prima del metotrexato dava risposte migliori per 8 sierotipi su 13; attività di malattia, steroidi e ricorso a farmaci mirati restavano simili nell'anno successivo.",
+     "source": "Lancet Rheumatol",
+     "url": "https://doi.org/10.1016/S2665-9913(25)00071-2",
+     "tags": [
+      "RCT"
+     ],
+     "original": "Effect of a 1-month methotrexate delay on pneumococcal vaccine immunogenicity and disease control in patients with early rheumatoid arthritis (VACIMRA): an open-label randomised trial."
+    },
+    {
+     "id": "pmid:40753994",
+     "title": "Artrosi dell'anca: bicicletta ed educazione meglio della fisioterapia abituale (CLEAT)",
+     "why": "Un intervento semplice, efficace e costo-efficace.",
+     "summary": "In 221 partecipanti il programma con cyclette ed educazione migliorava di più la funzione nelle attività quotidiane rispetto alla fisioterapia standard.",
+     "source": "Lancet Rheumatol",
+     "url": "https://doi.org/10.1016/S2665-9913(25)00102-X",
+     "tags": [
+      "RCT"
+     ],
+     "original": "Clinical and cost-effectiveness of a cycling and education intervention versus usual physiotherapy care for the treatment of hip osteoarthritis in the UK (CLEAT): a pragmatic, randomised, controlled trial."
+    },
+    {
+     "id": "pmid:40731213",
+     "title": "Arterite a cellule giganti: un glossario dei segni e sintomi",
+     "why": "Uniforma le definizioni tra medici e ricercatori.",
+     "summary": "Il consenso internazionale ha definito 23 segni e sintomi, di cui 12 considerati caratteristici, tra cui cefalea, anomalie dell'arteria temporale, dolorabilità e necrosi del cuoio capelluto, claudicatio della mandibola e amaurosi fugace.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.06.2126",
+     "tags": [
+      "Linea guida"
+     ],
+     "original": "A glossary of signs and symptoms of giant cell arteritis."
+    },
+    {
+     "id": "pmid:40752975",
+     "title": "AR: nei trial reclutati nei paesi meno ricchi la risposta al placebo è più alta",
+     "why": "Aiuta a confrontare correttamente i risultati dei trial.",
+     "summary": "La risposta al placebo cresceva al diminuire del reddito nazionale (-3,7% ogni 10.000 dollari), più di quanto accadesse per i farmaci attivi.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.07.010",
+     "tags": [],
+     "original": "Global recruitment patterns and placebo responses in clinical trials of rheumatoid arthritis."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-07-21",
+    "to": "2025-07-27"
+   },
+   "intro": "La CAR-T CD19 spegne nel lupus vie infiammatorie che le terapie standard non toccano; poi rischio di tumori nella sclerosi sistemica e di infezioni nell'interstiziopatia dell'artrite reumatoide.",
+   "items": [
+    {
+     "id": "pmid:40701862",
+     "title": "Lupus: la CAR-T CD19 spegne interferone e complemento più delle terapie convenzionali",
+     "why": "Aiuta a capire perché la remissione con CAR-T è più profonda.",
+     "summary": "La remissione con CAR-T si accompagnava a una soppressione marcata di complemento, interferone di tipo I e risposta al danno del DNA, maggiore rispetto a rituximab e belimumab.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.06.2132",
+     "tags": [],
+     "original": "Differential molecular signatures in response to CD19-CAR T cell therapy compared with conventional pharmacotherapy in systemic lupus erythematosus."
+    },
+    {
+     "id": "pmid:40708489",
+     "title": "Sclerosi sistemica: rischio di tumori aumentato e diverso a seconda degli autoanticorpi",
+     "why": "Utile per orientare lo screening oncologico.",
+     "summary": "Rischio maggiore per tutti i tumori (HR 1,17), soprattutto ematologici come mieloma multiplo e sindromi mielodisplastiche; tra quelli solidi spiccava l'esofago.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.43339",
+     "tags": [],
+     "original": "Distinct Cancer Risk Profiles in Patients With Systemic Sclerosis With Autoantibody Stratification."
+    },
+    {
+     "id": "pmid:40708472",
+     "title": "AR con interstiziopatia: infezioni gravi più frequenti",
+     "why": "Va considerato nella scelta della terapia e nella prevenzione.",
+     "summary": "Con malattia polmonare le infezioni gravi erano 55,8 per 1.000 anni-persona contro 25,8 senza; il rischio era significativo per l'interstiziopatia, non per le bronchiectasie.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.43338",
+     "tags": [],
+     "original": "Risk of Serious Infection in Patients With Rheumatoid Arthritis-Associated Interstitial Lung Disease or Bronchiectasis: A Comparative Cohort Study."
+    },
+    {
+     "id": "pmid:40695543",
+     "title": "Vasculite IgA: i criteri pediatrici di Ankara funzionano anche negli adulti",
+     "why": "Permettono di usarli nella ricerca sugli adulti.",
+     "summary": "Su 178 casi e 1.705 controlli i criteri EULAR/PRINTO/PReS si sono dimostrati accurati; la specificità migliorava considerando ANCA e crioglobuline.",
+     "source": "RMD Open",
+     "url": "https://doi.org/10.1136/rmdopen-2025-005728",
+     "tags": [],
+     "original": "Performance in adults of the EULAR/PRINTO/PRES (Ankara 2008) classification criteria for IgA vasculitis."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-07-14",
+    "to": "2025-07-20"
+   },
+   "intro": "CAR-T anti-BCMA nella nefrite lupica refrattaria e un approccio personalizzato ai FANS nella spondiloartrite assiale.",
+   "items": [
+    {
+     "id": "pmid:40681435",
+     "title": "Nefrite lupica refrattaria: la CAR-T anti-BCMA induce la remissione",
+     "why": "Allarga il bersaglio delle CAR-T alle plasmacellule.",
+     "summary": "In 7 pazienti seguiti per una mediana di 9 mesi i linfociti B venivano eliminati nel primo mese, con remissione mantenuta; frequente l'ipogammaglobulinemia, un solo caso di sindrome da rilascio di citochine di grado 1.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.06.2128",
+     "tags": [],
+     "original": "BCMA-targeted CAR T cell therapy can effectively induce disease remission in refractory lupus nephritis."
+    },
+    {
+     "id": "pmid:40676732",
+     "title": "Spondiloartrite assiale: trovare il FANS giusto con i trial su singolo paziente",
+     "why": "Mostra come personalizzare una terapia di prima linea.",
+     "summary": "In 30 pazienti tutti e tre i FANS riducevano l'ASDAS, ma nessuno era il migliore per tutti; l'analisi bayesiana individuava il farmaco preferito da ciascuno.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf393",
+     "tags": [
+      "RCT"
+     ],
+     "original": "Individualizing NSAID therapy in axial spondyloarthritis: N-of-1 trials with Bayesian analysis."
+    },
+    {
+     "id": "pmid:40676730",
+     "title": "Sclerosi sistemica: anti-RNA polimerasi III nel 9% dei pazienti (meta-analisi)",
+     "why": "Conferma chi è più a rischio di forme cutanee estese e crisi renale.",
+     "summary": "In 93 studi con 23.038 pazienti, la positività si associava a forma cutanea diffusa, artrite ed ectasia vascolare antrale gastrica, oltre a un rischio maggiore di crisi renale.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf392",
+     "tags": [
+      "Meta-analisi"
+     ],
+     "original": "Anti-RNA polymerase III antibodies in systemic sclerosis: prevalence and clinical associations from a systematic review and meta-analysis."
+    },
+    {
+     "id": "pmid:40681434",
+     "title": "Artrite idiopatica giovanile: una firma interferonica predice la risposta al metotrexato",
+     "why": "Un possibile strumento per prevedere chi risponderà.",
+     "summary": "In tre coorti indipendenti i bambini con un'espressione più alta dei geni stimolati dall'interferone prima della terapia rispondevano meglio al metotrexato a 6 mesi.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.03.007",
+     "tags": [],
+     "original": "Identification and validation of interferon-driven gene signature as a predictor of response to methotrexate in juvenile idiopathic arthritis."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-07-07",
+    "to": "2025-07-13"
+   },
+   "intro": "Il romosozumab si associa a meno artrosi del teriparatide, i biologici funzionano allo stesso modo nella spondiloartrite assiale precoce e in quella di lunga durata, e i nuovi criteri della sindrome da antifosfolipidi messi alla prova.",
+   "items": [
+    {
+     "id": "pmid:40651934",
+     "title": "Osteoporosi: con romosozumab meno artrosi rispetto al teriparatide",
+     "why": "Un possibile beneficio articolare nella scelta dell'anabolizzante.",
+     "summary": "In 22.145 persone (età media 80 anni), il romosozumab si associava a un rischio di artrosi più basso del 21%, soprattutto al ginocchio.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.06.2124",
+     "tags": [],
+     "original": "Osteoarthritis risk associated with romosozumab compared with teriparatide in individuals with osteoporosis: a target trial emulation study."
+    },
+    {
+     "id": "pmid:40644616",
+     "title": "Spondiloartrite assiale: i biologici funzionano allo stesso modo nelle forme precoci e in quelle di lunga durata",
+     "why": "Non conferma l'idea di una 'finestra di opportunità'.",
+     "summary": "In 11 trial con 3.272 pazienti, l'efficacia rispetto al placebo era simile con sintomi da meno o da più di 2 anni (RR ASAS40 2,04 contro 2,28).",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf382",
+     "tags": [
+      "RCT",
+      "Meta-analisi"
+     ],
+     "original": "Does symptom duration impact on treatment response in axial spondyloarthritis? A meta-analysis of randomized controlled trials."
+    },
+    {
+     "id": "pmid:40642778",
+     "title": "Sindrome da antifosfolipidi: i criteri ACR/EULAR 2023 più specifici ma molto meno sensibili",
+     "why": "Molte pazienti con forme ostetriche restano fuori.",
+     "summary": "Su 375 pazienti che soddisfacevano i criteri di Sydney, solo il 40,6% soddisfaceva i nuovi criteri: specificità 97,7%, sensibilità 30,2%.",
+     "source": "Clin Chem Lab Med",
+     "url": "https://doi.org/10.1515/cclm-2025-0508",
+     "tags": [],
+     "original": "Assessment of 2023 ACR/EULAR antiphospholipid syndrome classification criteria in a Spanish cohort."
+    },
+    {
+     "id": "pmid:40644617",
+     "title": "Lupus: cosa ritarda la diagnosi",
+     "why": "Indica i pazienti in cui pensarci prima.",
+     "summary": "La revisione riporta un ritardo mediano di 18 mesi per la diagnosi e di circa 2 mesi per l'inizio della terapia, maggiore con forme meno gravi ed età più avanzata.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf384",
+     "tags": [
+      "Revisione sistematica"
+     ],
+     "original": "Factors associated with delay in the diagnosis and treatment of systemic lupus erythematosus in adult patients: a systematic review."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-06-30",
+    "to": "2025-07-06"
+   },
+   "intro": "Settimana estiva tranquilla: zasocitinib, un inibitore di TYK2, funziona nell'artrite psoriasica; poi geni HLA e C4 nel lupus.",
+   "items": [
+    {
+     "id": "pmid:40615297",
+     "title": "Artrite psoriasica: zasocitinib, inibitore selettivo di TYK2, efficace nel trial di fase 2b",
+     "why": "Una nuova classe orale in arrivo.",
+     "summary": "290 pazienti: ACR20 a 12 settimane nel 54% con 30 mg e nel 53% con 15 mg contro il 29% con placebo, senza nuovi segnali di sicurezza.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.05.023",
+     "tags": [
+      "RCT",
+      "Fase 2"
+     ],
+     "original": "Highly selective tyrosine kinase 2 inhibition with zasocitinib (TAK-279) improves outcomes in patients with active psoriatic arthritis: a randomised phase 2b study."
+    },
+    {
+     "id": "pmid:40617727",
+     "title": "Lupus: HLA e numero di copie di C4 contribuiscono in modo indipendente al rischio",
+     "why": "Chiarisce il ruolo del complemento nella genetica del LES.",
+     "summary": "Sei posizioni aminoacidiche di HLA-DRB1 e HLA-C e un numero ridotto di copie di C4A, con livelli più bassi della proteina C4, si associavano a un rischio maggiore.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.06.2121",
+     "tags": [],
+     "original": "Development of an MHC imputation panel highlights independent contributions of HLA amino acid residues and C4 copy number variations to SLE risk."
+    },
+    {
+     "id": "pmid:40583519",
+     "title": "Artrite psoriasica: nei paesi meno ricchi i trial hanno risposte al placebo più alte",
+     "why": "Aiuta a interpretare i risultati dei trial globali.",
+     "summary": "In trial di artrite psoriasica e psoriasi, la risposta al placebo cresceva al diminuire del reddito nazionale dei paesi di reclutamento (ACR20 -5,7% ogni 10.000 dollari).",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.43302",
+     "tags": [],
+     "original": "Global Recruiting Patterns and Placebo Response Rates in Clinical Trials of Psoriatic Arthritis and Plaque Psoriasis."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-06-23",
+    "to": "2025-06-29"
+   },
+   "intro": "L'attivazione cerebrale del dolore alla risonanza funzionale predice la risposta agli anti-TNF nell'artrite reumatoide; poi le terapie della febbre mediterranea familiare e la VEXAS.",
+   "items": [
+    {
+     "id": "pmid:40570879",
+     "title": "AR: l'attività cerebrale legata al dolore predice la risposta all'anti-TNF (PreCePra)",
+     "why": "Un possibile biomarcatore per scegliere chi trattare con anti-TNF.",
+     "summary": "Nel trial di fase 3 con 139 pazienti, chi aveva un'ampia attivazione del dolore alla risonanza funzionale raggiungeva la bassa attività con certolizumab nel 57% dei casi, più di chi aveva un'attivazione ridotta.",
+     "source": "Lancet Rheumatol",
+     "url": "https://doi.org/10.1016/S2665-9913(25)00032-3",
+     "tags": [
+      "RCT",
+      "Fase 3"
+     ],
+     "original": "Disease-associated brain activation predicts clinical response to TNF inhibition in rheumatoid arthritis (PreCePra): a randomised, multicentre, double-blind, placebo-controlled phase 3 study."
+    },
+    {
+     "id": "pmid:40562663",
+     "title": "Febbre mediterranea familiare resistente alla colchicina: gli anti-IL-1 sono efficaci e sicuri",
+     "why": "La base delle raccomandazioni EULAR/PReS sull'uso dei biologici.",
+     "summary": "La revisione di 42 studi (1.798 pazienti) mostra che gli inibitori di IL-1 riducono gli attacchi e gli indici infiammatori e migliorano gli esiti riferiti dai pazienti, con un profilo di sicurezza accettabile.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.05.020",
+     "tags": [
+      "Revisione sistematica"
+     ],
+     "original": "Efficacy and safety of treatments in familial Mediterranean fever and its complications: a systematic review informing the EULAR/PReS recommendations for familial Mediterranean fever."
+    },
+    {
+     "id": "pmid:40570089",
+     "title": "Sindrome VEXAS: le manifestazioni cliniche in 720 pazienti",
+     "why": "La descrizione più completa finora di questa malattia emergente.",
+     "summary": "La pelle era coinvolta nell'81,8% dei casi, seguita da sintomi generali (69,4%) e malattia respiratoria (61,3%); erano frequenti anche articolazioni, occhi e trombosi venose.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf293",
+     "tags": [
+      "Revisione sistematica"
+     ],
+     "original": "Clinical features in VEXAS syndrome: a systematic review."
+    },
+    {
+     "id": "pmid:40578323",
+     "title": "Lupus in gravidanza: uno strumento educativo migliora le conoscenze sulla preeclampsia (PREPARE)",
+     "why": "Può favorire l'uso dell'aspirina nelle gravidanze a rischio.",
+     "summary": "In 73 donne le conoscenze sulla preeclampsia miglioravano di più con lo strumento educativo che senza (4,0 contro 2,0 punti).",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf334",
+     "tags": [],
+     "original": "An educational tool to improve PREeclamPsia knowledge and Aspirin adheRence in lupus prEgnancies: the PREPARE trial."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-06-16",
+    "to": "2025-06-22"
+   },
+   "intro": "Il G-CAN definisce la remissione clinica nella gotta; sarilumab migliora la qualità di vita nella polimialgia recidivante.",
+   "items": [
+    {
+     "id": "pmid:40537342",
+     "title": "Gotta: la definizione G-CAN di remissione clinica",
+     "why": "Un obiettivo comune da usare negli studi e in clinica.",
+     "summary": "La definizione semplificata si è dimostrata valida, fattibile e sensibile al cambiamento in diversi trial, e coglie sia l'attività infiammatoria sia il carico di urato, oltre al punto di vista dei pazienti.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.05.017",
+     "tags": [],
+     "original": "The Gout, Hyperuricemia and Crystal-Associated Disease Network (G-CAN) definition of clinical remission in gout."
+    },
+    {
+     "id": "pmid:40544861",
+     "title": "Polimialgia reumatica recidivante: sarilumab migliora la qualità di vita riferita dai pazienti",
+     "why": "Il beneficio va oltre gli indici clinici.",
+     "summary": "Nel trial di fase 3 con 118 pazienti, sarilumab 200 mg ogni 2 settimane con riduzione dello steroide in 14 settimane migliorava gli esiti riferiti dai pazienti rispetto al placebo.",
+     "source": "Lancet Rheumatol",
+     "url": "https://doi.org/10.1016/S2665-9913(25)00041-4",
+     "tags": [
+      "RCT",
+      "Fase 3"
+     ],
+     "original": "Sarilumab in relapsing polymyalgia rheumatica: patient-reported outcomes from a phase 3, double-blind, randomised controlled trial."
+    },
+    {
+     "id": "pmid:40524500",
+     "title": "Spondiloartrite assiale precoce: con il treat-to-target e il golimumab remissione sostenuta in sei pazienti su dieci",
+     "why": "La remissione è un obiettivo realistico se si tratta presto.",
+     "summary": "In 58 pazienti mai trattati la remissione clinica sostenuta veniva raggiunta nel 61,8%, indipendentemente dall'infiammazione intestinale; alla sospensione la malattia tornava.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.43283",
+     "tags": [],
+     "original": "Efficacy of Golimumab in Early Axial Spondyloarthritis in Relation to Gut Inflammation: An Early Remission Induction Study."
+    },
+    {
+     "id": "pmid:40527715",
+     "title": "Artrite reumatoide nel mondo: 17,9 milioni di malati e un peso in crescita",
+     "why": "Fotografa l'impatto globale della malattia.",
+     "summary": "Nel 2021 l'incidenza era cresciuta del 13,2% rispetto al 1990, con pazienti sempre più giovani; la mortalità standardizzata calava, ma gli anni di vita persi per disabilità erano quasi raddoppiati.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.04.009",
+     "tags": [],
+     "original": "Spatiotemporal distributions and regional disparities of rheumatoid arthritis in 953 global to local locations, 1980-2040, with deep learning-empowered forecasts and evaluation of interventional policies' benefits."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-06-09",
+    "to": "2025-06-15"
+   },
+   "intro": "Escono le raccomandazioni BSR 2025 sulle vasculiti ANCA e il consenso di Roma per chiamarla 'malattia di Sjögren'; abatacept non funziona nella granulomatosi con poliangioite recidivante.",
+   "items": [
+    {
+     "id": "pmid:40499922",
+     "title": "Vasculiti ANCA: le raccomandazioni BSR 2025",
+     "why": "L'aggiornamento britannico su GPA, MPA ed EGPA.",
+     "summary": "Le raccomandazioni aggiornano la gestione delle tre forme sulla base delle nuove evidenze e dell'opinione degli specialisti, con indicazioni per la ricerca e per un accesso equo alle cure.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf240",
+     "tags": [
+      "Linea guida",
+      "Revisione sistematica"
+     ],
+     "original": "The 2025 British Society for Rheumatology management recommendations for ANCA-associated vasculitis."
+    },
+    {
+     "id": "pmid:40494962",
+     "title": "Si chiama 'malattia di Sjögren': il consenso internazionale di Roma",
+     "why": "Supera la distinzione tra forma primaria e secondaria.",
+     "summary": "Il consenso adotta 'malattia di Sjögren' come nome ufficiale, perché 'sindrome' suggeriva un insieme vago di sintomi, e propone una nuova terminologia per le forme associate ad altre malattie.",
+     "source": "Nat Rev Rheumatol",
+     "url": "https://doi.org/10.1038/s41584-025-01268-z",
+     "tags": [
+      "Linea guida"
+     ],
+     "original": "2023 International Rome consensus for the nomenclature of Sjögren disease."
+    },
+    {
+     "id": "pmid:40506793",
+     "title": "Granulomatosi con poliangioite recidivante non grave: abatacept non funziona",
+     "why": "Chiude una strada terapeutica che sembrava promettente.",
+     "summary": "In 65 pazienti randomizzati, abatacept non riduceva fallimenti, recidive o peggioramenti gravi né accelerava la remissione rispetto al placebo.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.43272",
+     "tags": [
+      "RCT"
+     ],
+     "original": "A Randomized, Double-Blind, Placebo-Controlled Trial of Abatacept for the Treatment of Relapsing, Nonsevere Granulomatosis With Polyangiitis."
+    },
+    {
+     "id": "pmid:40509748",
+     "title": "Spondilite anchilosante: ivarmacitinib efficace nel trial di fase 2/3",
+     "why": "Il JAK1 inibitore allarga le sue indicazioni.",
+     "summary": "504 pazienti: ASAS20 a 12 settimane nel 48,7% con ivarmacitinib 4 mg contro il 29% con placebo, con efficacia mantenuta a 24 settimane.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.43238",
+     "tags": [
+      "RCT",
+      "Fase 3"
+     ],
+     "original": "Efficacy and Safety of Ivarmacitinib, a Selective JAK1 Inhibitor, in Patients With Active Ankylosing Spondylitis: Results From an Adaptive Seamless Phase 2/3 Trial."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-06-02",
+    "to": "2025-06-08"
+   },
+   "intro": "Certolizumab sembra proteggere le gravidanze nella sindrome da antifosfolipidi ad alto rischio; poi izokibep nell'artrite psoriasica e un bersaglio genetico per la malattia da pirofosfato di calcio.",
+   "items": [
+    {
+     "id": "pmid:40483169",
+     "title": "Sindrome da antifosfolipidi con lupus anticoagulante: certolizumab riduce le complicanze della gravidanza (IMPACT)",
+     "why": "Un'opzione per le pazienti a più alto rischio.",
+     "summary": "Nel trial di fase 2 a braccio singolo (51 pazienti), le complicanze placentari riguardavano il 20% dei casi valutabili, sotto la soglia di efficacia prevista e molto meno dei controlli storici.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.02.012",
+     "tags": [
+      "Fase 2"
+     ],
+     "original": "Certolizumab pegol to prevent adverse pregnancy outcomes in patients with antiphospholipid syndrome and lupus anticoagulant (IMPACT): results of a prospective, single-arm, open-label, phase 2 trial."
+    },
+    {
+     "id": "pmid:40455082",
+     "title": "Artrite psoriasica: izokibep efficace nel trial di fase 2",
+     "why": "Una nuova molecola anti-IL-17A in sviluppo.",
+     "summary": "135 pazienti: ACR50 a 16 settimane nel 52% con izokibep 80 mg contro il 13% con placebo, con miglioramenti su più ambiti della malattia.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.02.019",
+     "tags": [
+      "RCT",
+      "Fase 2"
+     ],
+     "original": "Efficacy and safety of izokibep in patients with active psoriatic arthritis: a randomised, double-blind, placebo-controlled, phase 2 study."
+    },
+    {
+     "id": "pmid:40483170",
+     "title": "Condrocalcinosi: lo studio genetico indica ENPP1 come possibile bersaglio terapeutico",
+     "why": "Apre a una terapia mirata per una malattia che ne è priva.",
+     "summary": "Due loci significativi sul cromosoma 6, nei geni ENPP1 e RNF144B, in pazienti di origine africana ed europea; ENPP1 produce pirofosfato inorganico.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.04.002",
+     "tags": [],
+     "original": "Genome-wide association study in chondrocalcinosis reveals ENPP1 as a candidate therapeutic target in calcium pyrophosphate deposition disease."
+    },
+    {
+     "id": "pmid:40459074",
+     "title": "Artrite sospetta: la TC dual-energy con contrasto cambia la diagnosi in un paziente su due",
+     "why": "Una tecnica di imaging che potrebbe entrare nel percorso diagnostico.",
+     "summary": "In 136 pazienti la TC concordava con la diagnosi finale nell'87,5% e la modificava nel 49,2%; i reumatologi ne giudicavano molto alta l'utilità.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.43270",
+     "tags": [],
+     "original": "Clinical Impact of Multiparametric Contrast-Enhanced Dual-Energy Computed Tomography in Arthritis Imaging: A Prospective Single-Center Study."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-05-26",
+    "to": "2025-06-01"
+   },
+   "intro": "Dotinurad supera febuxostat nella gotta, un consenso europeo sulle manifestazioni rare del lupus e l'anakinra precoce che non previene la sindrome da attivazione macrofagica nella malattia di Still.",
+   "items": [
+    {
+     "id": "pmid:40417858",
+     "title": "Gotta: dotinurad più efficace di febuxostat nel ridurre l'uricemia (fase 3)",
+     "why": "Un nuovo uricosurico selettivo con buoni risultati.",
+     "summary": "In 451 pazienti cinesi, a 24 settimane l'uricemia scendeva a 6 mg/dl o meno nel 73,6% con dotinurad 4 mg contro il 38,1% con febuxostat 40 mg, con buona tollerabilità.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.43261",
+     "tags": [
+      "RCT",
+      "Fase 3"
+     ],
+     "original": "Efficacy and Safety of Dotinurad Versus Febuxostat for the Treatment of Gout: A Randomized, Multicenter, Double-Blind, Phase 3 Trial in China."
+    },
+    {
+     "id": "pmid:40418946",
+     "title": "Lupus: il consenso europeo sulla terapia delle manifestazioni rare",
+     "why": "Copre le situazioni in cui le linee guida esistenti non bastano.",
+     "summary": "Tre gruppi di esperti indicano, per le manifestazioni d'organo rare, idrossiclorochina e glucocorticoidi associati ad anifrolumab o micofenolato come strategia più frequente.",
+     "source": "Lancet Rheumatol",
+     "url": "https://doi.org/10.1016/S2665-9913(25)00063-3",
+     "tags": [
+      "Linea guida"
+     ],
+     "original": "ERN ReCONNET-SLICC-SLEuro expert consensus on the therapeutic management of rare systemic lupus erythematosus manifestations."
+    },
+    {
+     "id": "pmid:40420428",
+     "title": "Malattia di Still: l'anakinra di prima linea non riduce la sindrome da attivazione macrofagica",
+     "why": "Invita a restare vigili anche quando la malattia risponde.",
+     "summary": "Nella coorte nazionale con anakinra in monoterapia la sindrome colpiva il 18% nei primi due anni; i criteri 2016 riconoscevano 28 episodi su 29.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.43263",
+     "tags": [
+      "Linea guida"
+     ],
+     "original": "Impact of Interleukin-1 Blockade on the Development of Macrophage Activation Syndrome in Still Disease: Incidence and Diagnostic Validity of the EULAR/ACR/PRINTO 2016 MAS Classification Criteria."
+    },
+    {
+     "id": "pmid:40420438",
+     "title": "Interstiziopatia della sclerosi sistemica: i geni espressi nel sangue predicono il declino della FVC",
+     "why": "Un passo verso la stratificazione del rischio.",
+     "summary": "Nel trial SENSCIS, i moduli genici delle cellule mieloidi e dell'infiammazione si associavano a un declino più rapido della FVC, con o senza micofenolato.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.43262",
+     "tags": [],
+     "original": "Peripheral Blood Gene Expression Profiling and Prognostic Significance for the Course of Interstitial Lung Disease in Patients With Systemic Sclerosis."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-05-19",
+    "to": "2025-05-25"
+   },
+   "intro": "Le prime raccomandazioni treat-to-target per la dermatomiosite giovanile; nella spondiloartrite assiale stabile il controllo a distanza funziona quanto le visite programmate.",
+   "items": [
+    {
+     "id": "pmid:40410052",
+     "title": "Dermatomiosite giovanile: le raccomandazioni treat-to-target PReS/CARRA",
+     "why": "Porta la strategia per obiettivi anche in questa malattia rara.",
+     "summary": "Una task force internazionale ha concordato 7 principi e 12 raccomandazioni, con decisioni condivise tra medici, pazienti e genitori, pur con evidenze ancora deboli.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.04.024",
+     "tags": [
+      "Linea guida"
+     ],
+     "original": "Treating juvenile dermatomyositis to target: Paediatric Rheumatology European Society/Childhood Arthritis and Rheumatology Research Alliance-endorsed recommendations from an international task force."
+    },
+    {
+     "id": "pmid:40413111",
+     "title": "Spondiloartrite assiale stabile: monitoraggio a distanza o visite su richiesta valgono quanto i controlli di routine",
+     "why": "Può liberare posti in ambulatorio senza peggiorare gli esiti.",
+     "summary": "In 235 pazienti in bassa attività con anti-TNF, il 90% o più restava con ASDAS sotto 2,1 a 6, 12 e 18 mesi in tutti e tre i gruppi.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.04.019",
+     "tags": [
+      "RCT"
+     ],
+     "original": "Remote monitoring or patient-initiated care in axial spondyloarthritis: a 3-armed randomised controlled noninferiority trial."
+    },
+    {
+     "id": "pmid:40388201",
+     "title": "Psoriasi con mal di schiena atipico: in alcuni c'è comunque un'artrite psoriasica assiale",
+     "why": "Ricorda di non escludere la diagnosi solo per le caratteristiche del dolore.",
+     "summary": "Tra 50 pazienti con dolore lombare tardivo o non cronico, fuori dai criteri d'ingresso ASAS, il 12% aveva un'artrite psoriasica assiale confermata.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf251",
+     "tags": [],
+     "original": "Axial psoriatic arthritis in patients not fulfilling the back pain entry features of the ASAS Classification Criteria for Axial Spondyloarthritis: findings from the ATTRACT Study."
+    },
+    {
+     "id": "pmid:40397991",
+     "title": "Vasculiti ANCA: la meta-analisi dei marcatori genetici HLA",
+     "why": "Chiarisce le differenze genetiche tra i sottotipi.",
+     "summary": "17 associazioni con alleli HLA hanno superato la correzione statistica; HLA-DPB1 era fortemente associato alla predisposizione, in particolare per la forma PR3 e la granulomatosi con poliangioite.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf265",
+     "tags": [
+      "Meta-analisi"
+     ],
+     "original": "Meta-analysis revealed HLA susceptibility markers in ANCA-associated vasculitis and its clinical subtypes."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-05-12",
+    "to": "2025-05-18"
+   },
+   "intro": "Quanti pazienti con artrite psoriasica riescono a stare senza farmaci, l'ipertensione polmonare nella malattia di Still e nuovi autoanticorpi per il lupus.",
+   "items": [
+    {
+     "id": "pmid:40382308",
+     "title": "Artrite psoriasica: la remissione senza farmaci è possibile, ma dura solo in pochi",
+     "why": "Aiuta a tarare le aspettative sulla sospensione dei DMARD.",
+     "summary": "In una mediana di 5 anni il 22% dei pazienti ha raggiunto la remissione senza farmaci, ma solo il 9,1% l'ha mantenuta nel tempo; una bassa attività iniziale la favoriva.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.04.022",
+     "tags": [],
+     "original": "Disease-modifying antirheumatic drug-free remission in psoriatic arthritis: is it attainable and sustainable? A large longitudinal study."
+    },
+    {
+     "id": "pmid:40379524",
+     "title": "Malattia di Still dell'adulto: anche l'ipertensione polmonare legata a HLA-DRB1*15",
+     "why": "Identifica un sottogruppo grave da gestire con più attenzione.",
+     "summary": "I pazienti con ipertensione polmonare erano più spesso donne e di origine africana, con malattia più attiva, sindrome da attivazione macrofagica ed eosinofilia, e portavano più spesso l'allele HLA-DRB1*15.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.04.016",
+     "tags": [],
+     "original": "Pulmonary arterial hypertension in adults with Still's disease: another pulmonary manifestation associated with HLA-DRB1*15."
+    },
+    {
+     "id": "pmid:40374430",
+     "title": "Lupus: nuovi autoanticorpi IgG e IgA, tra cui anti-LIN28A, molto specifici",
+     "why": "Potrebbero rendere più precisa la diagnosi.",
+     "summary": "Sono stati validati 5 autoanticorpi IgG e 4 IgA con specificità per il LES tra 0,91 e 0,94; l'ampia reattività IgA suggerisce un ruolo delle mucose.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.04.003",
+     "tags": [],
+     "original": "New IgG and IgA autoantibody specificities against DNA-binding and RNA-binding proteins discriminate systemic lupus erythematosus from health and non-lupus autoimmunity-could anti-LIN28A enhance precision in diagnostics?"
+    },
+    {
+     "id": "pmid:40379523",
+     "title": "Spondiloartrite assiale: leggere le radiografie in ordine cronologico rileva più progressione",
+     "why": "Una scelta di metodo che cambia i risultati degli studi.",
+     "summary": "In 210 pazienti la lettura con l'ordine cronologico noto trovava più progressione del mSASSS rispetto alla lettura in cieco (1,0 contro 0,7 unità).",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.03.017",
+     "tags": [],
+     "original": "Radiographic structural damage in axial spondyloarthritis: is there a preferred way to quantify progression over time? Comparison of blinded versus unblinded mSASSS scoring."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-05-05",
+    "to": "2025-05-11"
+   },
+   "intro": "Sospendere il tocilizumab dopo sei mesi nella polimialgia reumatica porta quasi sempre a una recidiva; la telemedicina soddisfa meno della visita in presenza.",
+   "items": [
+    {
+     "id": "pmid:40339145",
+     "title": "Polimialgia reumatica: dopo 6 mesi di tocilizumab quasi tutti recidivano alla sospensione",
+     "why": "Sei mesi di terapia non bastano per sospendere.",
+     "summary": "Dei 26 pazienti seguiti dopo la remissione ottenuta con tocilizumab, il 92,3% ha avuto una recidiva, con un tempo mediano di 15 settimane dalla sospensione.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.43221",
+     "tags": [],
+     "original": "Maintenance of Remission After Tocilizumab Withdrawal in Patients With Glucocorticoid-Dependent Polymyalgia Rheumatica."
+    },
+    {
+     "id": "pmid:40340140",
+     "title": "Visite reumatologiche in telemedicina: soddisfazione inferiore rispetto alla presenza",
+     "why": "Un dato concreto per organizzare le visite di controllo.",
+     "summary": "In 651 pazienti randomizzati, era soddisfatto il 77% con la telemedicina contro il 90,1% con la visita in presenza; la non inferiorità non è stata dimostrata.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.03.003",
+     "tags": [
+      "RCT"
+     ],
+     "original": "Satisfaction with telemedicine versus in-person visits in rheumatology: a noninferiority randomised controlled trial."
+    },
+    {
+     "id": "pmid:40324450",
+     "title": "Lupus: con anifrolumab migliora la qualità di vita riferita dai pazienti in 4 anni (TULIP-LTE)",
+     "why": "Il beneficio si vede anche dal punto di vista del paziente.",
+     "summary": "Nell'analisi esplorativa dell'estensione (369 pazienti), stato di salute e qualità di vita miglioravano nel tempo, con differenze a favore di anifrolumab rispetto al placebo.",
+     "source": "Lancet Rheumatol",
+     "url": "https://doi.org/10.1016/S2665-9913(25)00022-0",
+     "tags": [
+      "RCT",
+      "Fase 3"
+     ],
+     "original": "Long-term effect of anifrolumab on patient-reported outcomes in systemic lupus erythematosus (TULIP-LTE): a randomised, placebo-controlled, phase 3 long-term extension trial."
+    },
+    {
+     "id": "pmid:40345877",
+     "title": "Artrite reumatoide: CARD9 associato alla gravità del danno radiografico",
+     "why": "Geni non HLA possono influenzare il danno articolare.",
+     "summary": "Su 139 associazioni genetiche riportate in letteratura, 15 sono state confermate in una coorte indipendente; spicca quella con il locus CARD9.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.04.007",
+     "tags": [],
+     "original": "Systematic review and independent validation of genetic factors of radiographic outcome in rheumatoid arthritis identifies a genome-wide association with CARD9."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-04-28",
+    "to": "2025-05-04"
+   },
+   "intro": "Sospendere l'anti-TNF nell'artrite reumatoide in remissione porta a riacutizzazioni nella maggior parte dei casi, e i livelli di adalimumab non aiutano a scegliere il farmaco successivo.",
+   "items": [
+    {
+     "id": "pmid:40289847",
+     "title": "AR in remissione: solo un paziente su quattro resta senza riacutizzazioni sospendendo l'anti-TNF",
+     "why": "Ridimensiona la sospensione completa come strategia.",
+     "summary": "Su 99 pazienti randomizzati, a 3 anni era libero da riacutizzazioni il 25% di chi riduceva fino a sospendere l'anti-TNF, molto meno di chi lo proseguiva.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.43199",
+     "tags": [
+      "RCT"
+     ],
+     "original": "Three-Year Results of Tapering Tumor Necrosis Factor Inhibitor to Withdrawal Compared to Stable Tumor Necrosis Factor Inhibitor Among Patients With Rheumatoid Arthritis in Sustained Remission: A Multicenter Randomized Trial."
+    },
+    {
+     "id": "pmid:40318979",
+     "title": "AR dopo l'adalimumab: i livelli del farmaco non aiutano a scegliere il successivo (ADDORA-switch)",
+     "why": "Sconsiglia di basare il cambio di terapia sui livelli sierici.",
+     "summary": "78 pazienti: scegliere il nuovo farmaco in base ai livelli di adalimumab non dava risultati migliori di una scelta casuale (DAS28-PCR medio 3,15 in entrambi i gruppi).",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.03.015",
+     "tags": [
+      "RCT"
+     ],
+     "original": "Adalimumab serum concentration to choose a subsequent biological DMARD in patients with rheumatoid arthritis (ADDORA-switch): results of a blinded randomised test-treatment trial."
+    },
+    {
+     "id": "pmid:40317902",
+     "title": "Nefrite lupica: voclosporin a lungo termine non danneggia il rene alle biopsie",
+     "why": "Rassicura sulla nefrotossicità degli inibitori della calcineurina.",
+     "summary": "Nelle biopsie ripetute dopo 18 mesi (16 pazienti con voclosporin e 10 controlli) non sono emersi segni istologici di nefrotossicità.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.43209",
+     "tags": [
+      "RCT"
+     ],
+     "original": "Effect of Long-Term Voclosporin Treatment on Renal Histology in Patients With Active Lupus Nephritis With Repeat Renal Biopsies."
+    },
+    {
+     "id": "pmid:40310587",
+     "title": "Connettivite indifferenziata: quanti evolvono verso il lupus con i nuovi criteri",
+     "why": "Indica quali segni seguire per anticipare l'evoluzione.",
+     "summary": "Nello studio longitudinale una quota rilevante di pazienti poteva essere riclassificata come LES secondo i criteri 2019; piastrinopenia, anti-DNA o anti-Sm e C4 basso erano i fattori più associati.",
+     "source": "Clin Exp Med",
+     "url": "https://doi.org/10.1007/s10238-025-01668-1",
+     "tags": [],
+     "original": "Evolutionary trajectory of undifferentiated connective tissue disease and impact of 2019 EULAR/ACR systemic lupus erythematosus classification criteria: insights from a longitudinal study."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-04-21",
+    "to": "2025-04-27"
+   },
+   "intro": "Aggiornate le raccomandazioni EULAR sui farmaci antireumatici in gravidanza e allattamento; poi abatacept nell'interstiziopatia delle miositi.",
+   "items": [
+    {
+     "id": "pmid:40287311",
+     "title": "Farmaci antireumatici in gravidanza e allattamento: l'aggiornamento EULAR 2024",
+     "why": "Il riferimento per pianificare la gravidanza nelle pazienti reumatologiche.",
+     "summary": "5 principi e 12 raccomandazioni su preconcezione, gravidanza, allattamento e pazienti maschi; tra i DMARD sintetici compatibili con la gravidanza ci sono antimalarici, azatioprina, colchicina, ciclosporina, sulfasalazina e tacrolimus.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.02.023",
+     "tags": [
+      "Linea guida"
+     ],
+     "original": "EULAR recommendations for use of antirheumatic drugs in reproduction, pregnancy, and lactation: 2024 update."
+    },
+    {
+     "id": "pmid:40272902",
+     "title": "Interstiziopatia da miosite: abatacept non migliora la funzione polmonare a 24 settimane",
+     "why": "Le tendenze a 48 settimane giustificano un trial più ampio.",
+     "summary": "Nessuna differenza sulla FVC a 24 settimane rispetto al placebo; a 48 settimane tendenze favorevoli su FVC, DLCO e dispnea, ma non significative.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf218",
+     "tags": [
+      "RCT"
+     ],
+     "original": "Abatacept for the treatment of myositis-associated interstitial lung disease."
+    },
+    {
+     "id": "pmid:40286313",
+     "title": "Sindrome antisintetasi: un nome e una sigla condivisi (ASyS)",
+     "why": "Uniforma il linguaggio tra ricerca e clinica.",
+     "summary": "In un Delphi con oltre 200 esperti di 35 paesi, il gruppo IMACS raccomanda 'anti-synthetase syndrome' e la sigla ASyS.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf229",
+     "tags": [],
+     "original": "Consensus nomenclature and abbreviation for anti-synthetase syndrome: an IMACS project."
+    },
+    {
+     "id": "pmid:40257431",
+     "title": "Disturbo da stress post-traumatico e lupus: un legame forte",
+     "why": "Suggerisce di considerare il trauma tra i fattori di rischio.",
+     "summary": "In 7 studi con 11.614 pazienti, l'11,4% aveva anche un PTSD; tutti gli studi mostravano un'associazione positiva, con un rischio di LES almeno doppio in tre di essi.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf220",
+     "tags": [
+      "Revisione sistematica"
+     ],
+     "original": "Post-traumatic stress disorder and systemic lupus erythematosus: insights from a systematic review."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-04-14",
+    "to": "2025-04-20"
+   },
+   "intro": "Aggiornate le raccomandazioni EULAR/PReS sulla febbre mediterranea familiare; upadacitinib supera la fase 3 nell'arterite a cellule giganti.",
+   "items": [
+    {
+     "id": "pmid:40234174",
+     "title": "Febbre mediterranea familiare: l'aggiornamento 2024 delle raccomandazioni EULAR/PReS",
+     "why": "Mette l'aderenza alla terapia al centro della gestione.",
+     "summary": "4 principi generali e 12 raccomandazioni, tutte con un accordo superiore a 9 su 10 e livelli di evidenza migliorati; l'aderenza è sottolineata in più punti.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.01.028",
+     "tags": [
+      "Linea guida"
+     ],
+     "original": "EULAR/PReS endorsed recommendations for the management of familial Mediterranean fever (FMF): 2024 update."
+    },
+    {
+     "id": "pmid:40234632",
+     "title": "Arterite a cellule giganti: upadacitinib efficace nel trial di fase 3",
+     "why": "Un'opzione orale che si aggiunge al tocilizumab.",
+     "summary": "La rivista segnala i risultati positivi del trial di fase 3 su upadacitinib nell'arterite a cellule giganti; apri l'articolo per i dettagli.",
+     "source": "Nat Rev Rheumatol",
+     "url": "https://doi.org/10.1038/s41584-025-01260-7",
+     "tags": [
+      "Fase 3"
+     ],
+     "original": "Upadacitinib effective for GCA in phase III trial."
+    },
+    {
+     "id": "pmid:40223599",
+     "title": "AR: zimlovisertib più tofacitinib supera il tofacitinib da solo",
+     "why": "Un primo segnale per le combinazioni di farmaci orali mirati.",
+     "summary": "460 pazienti: a 12 settimane la combinazione con tofacitinib riduceva di più il DAS28-PCR (-2,65 contro -2,30), mentre quella con ritlecitinib non superava il tofacitinib.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.43184",
+     "tags": [
+      "RCT"
+     ],
+     "original": "Efficacy and Safety of Zimlovisertib, Ritlecitinib, and Tofacitinib, Alone and in Combination, in Patients With Moderate to Severe Rheumatoid Arthritis and an Inadequate Response to Methotrexate."
+    },
+    {
+     "id": "pmid:40244828",
+     "title": "Lupus: tre profili di linfociti B con risposte diverse al belimumab",
+     "why": "Un passo verso la scelta del belimumab in base al profilo del paziente.",
+     "summary": "Con un'analisi di apprendimento automatico sono emersi tre endotipi basati su linfociti B e sierologia, che traevano benefici diversi dal belimumab.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf215",
+     "tags": [],
+     "original": "Unsupervised machine learning identifies distinct SLE patient endotypes with differential response to belimumab."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-04-07",
+    "to": "2025-04-13"
+   },
+   "intro": "Nuova linea guida BSR sui farmaci avanzati nella spondiloartrite assiale, camminare protegge dall'artrosi del ginocchio e quando sospendere i farmaci per l'osteoporosi.",
+   "items": [
+    {
+     "id": "pmid:40199504",
+     "title": "Spondiloartrite assiale: la linea guida BSR 2025 su biologici e JAK inibitori",
+     "why": "Il nuovo riferimento britannico per scegliere le terapie avanzate.",
+     "summary": "Nel feed non è disponibile l'abstract: apri l'articolo per leggere le raccomandazioni.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf089",
+     "tags": [
+      "Linea guida"
+     ],
+     "original": "The 2025 British Society for Rheumatology guideline for the treatment of axial spondyloarthritis with biologic and targeted synthetic DMARDs."
+    },
+    {
+     "id": "pmid:40216502",
+     "title": "Artrosi del ginocchio: più passi al giorno, meno rischio",
+     "why": "Un consiglio semplice e concreto per la prevenzione.",
+     "summary": "Nella UK Biobank, rispetto a meno di 4.000 passi intenzionali al giorno, camminarne 8.000 o più riduceva del 26% il rischio di artrosi sintomatica del ginocchio in circa 7 anni.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.01.019",
+     "tags": [],
+     "original": "Association of walking with incident knee osteoarthritis: a prospective cohort study using data from the UK Biobank."
+    },
+    {
+     "id": "pmid:40211796",
+     "title": "Osteoporosi: come, quando e perché sospendere bifosfonati e denosumab",
+     "why": "Aiuta a gestire terapie spesso proseguite per molti anni.",
+     "summary": "Gli esperti discutono la sospensione temporanea o definitiva di bifosfonati e denosumab, i motivi e i tempi per farla e le strategie per limitare il rischio di fratture successive.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.43179",
+     "tags": [
+      "Review"
+     ],
+     "original": "Expert Perspective: How, When, and Why to Potentially Stop Antiresorptive Drugs in Osteoporosis."
+    },
+    {
+     "id": "pmid:40189919",
+     "title": "Artrite reumatoide: le proteine del sangue cambiano a tappe prima della diagnosi",
+     "why": "Potrebbe aiutare a capire in che fase si trova chi è a rischio.",
+     "summary": "Anti-CCP3 e fattori reumatoidi IgA e IgM differivano di più entro 5 anni dalla diagnosi; 104 proteine variavano rispetto ai controlli, in fasi diverse del percorso verso la malattia.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.43175",
+     "tags": [],
+     "original": "Serum Proteomic Signatures Before the Diagnosis of Rheumatoid Arthritis: Evolving Biologic Pathways and Specific Periods of Disease Development."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-03-31",
+    "to": "2025-04-06"
+   },
+   "intro": "Tripla terapia con infiltrazioni contro metotrexato e prednisolone nell'artrite reumatoide precoce, quando sospendere la profilassi della Pneumocystis e il rischio di uveite riducendo l'adalimumab nei bambini.",
+   "items": [
+    {
+     "id": "pmid:40188008",
+     "title": "AR precoce: tripla terapia con infiltrazioni di steroide meglio di metotrexato e prednisolone orale (NORD-STAR)",
+     "why": "Mostra che i DMARD convenzionali, ben combinati, danno ottimi risultati.",
+     "summary": "Nell'analisi non randomizzata del braccio convenzionale, la remissione CDAI a 48 settimane era del 55% con tripla terapia e infiltrazioni contro il 36% con metotrexato e prednisolone orale, con meno abbandoni ed eventi avversi.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.03.002",
+     "tags": [],
+     "original": "Treatment with methotrexate plus oral prednisolone versus triple therapy (methotrexate/sulfasalazine/hydroxychloroquine) plus intra-articular glucocorticoids in early rheumatoid arthritis: a prespecified nonrandomised subgroup analysis of clinical and radiographic data at 48 weeks from the NORD-STAR trial's conventional treatment arm."
+    },
+    {
+     "id": "pmid:40176385",
+     "title": "Profilassi della polmonite da Pneumocystis: si può sospendere scendendo sotto i 12,5 mg di prednisone",
+     "why": "Un riferimento pratico per decidere quando fermarla.",
+     "summary": "In 1.174 anni-persona di osservazione ci sono stati 10 casi, quasi tutti dopo la sospensione del cotrimossazolo; gli autori indicano i 12,5 mg al giorno di prednisone come momento ragionevole per iniziare a sospenderla.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.43167",
+     "tags": [],
+     "original": "Clinical Factors Associated With Pneumocystis Pneumonia Despite Its Primary Prophylaxis: When to Stop Prophylaxis?"
+    },
+    {
+     "id": "pmid:40172495",
+     "title": "Uveite pediatrica: riducendo l'adalimumab quasi un bambino su due ha una recidiva",
+     "why": "Suggerisce di ridurre molto lentamente e con controlli ravvicinati.",
+     "summary": "Su 114 bambini, soprattutto con uveite da AIG o idiopatica, il 46% ha avuto una recidiva in una mediana di 30 settimane dall'inizio della riduzione.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.43165",
+     "tags": [],
+     "original": "Recurrence Risk in Pediatric Noninfectious Uveitis During Adalimumab Tapering: An International Multicenter Retrospective Study."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-03-24",
+    "to": "2025-03-30"
+   },
+   "intro": "Esce la linea guida ACR 2024 sulla nefrite lupica; poi quale farmaco sospendere per primo nel lupus in remissione e l'arterite a cellule giganti intracranica.",
+   "items": [
+    {
+     "id": "pmid:40127995",
+     "title": "Nefrite lupica: la linea guida ACR 2024 su screening e terapia",
+     "why": "Supera la divisione tra induzione e mantenimento con una terapia continua.",
+     "summary": "28 raccomandazioni graduate (7 forti) e 13 indicazioni di buona pratica: la terapia della nefrite lupica è vista come un percorso continuo, che comprende boli di glucocorticoidi all'inizio.",
+     "source": "Arthritis Care Res (Hoboken)",
+     "url": "https://doi.org/10.1002/acr.25528",
+     "tags": [
+      "Linea guida"
+     ],
+     "original": "2024 American College of Rheumatology (ACR) Guideline for the Screening, Treatment, and Management of Lupus Nephritis."
+    },
+    {
+     "id": "pmid:40127191",
+     "title": "Lupus in remissione: sospendere prima l'immunosoppressore non è peggio che sospendere lo steroide",
+     "why": "Offre un'alternativa per ridurre la terapia nei pazienti stabili.",
+     "summary": "In 117 pazienti in remissione clinica prolungata, a 2 anni le riacutizzazioni erano il 20,3% sospendendo l'immunosoppressore e il 31% sospendendo il glucocorticoide, a conferma della non inferiorità.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf163",
+     "tags": [
+      "RCT"
+     ],
+     "original": "Immunosuppressant withdrawal versus glucocorticoid withdrawal in SLE: 2-year outcomes of a noninferiority randomized controlled trial."
+    },
+    {
+     "id": "pmid:40131377",
+     "title": "Arterite a cellule giganti intracranica: meno rara del previsto e più grave",
+     "why": "Ricorda l'ictus come possibile esordio della malattia.",
+     "summary": "Nei 340 pazienti descritti in letteratura (età mediana 73,7 anni) l'esordio era un ictus nel 70,6%, con coinvolgimento soprattutto delle arterie vertebrali; la terapia ottimale non è nota.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf162",
+     "tags": [
+      "Revisione sistematica"
+     ],
+     "original": "Intracranial GCA: a comprehensive systematic review."
+    },
+    {
+     "id": "pmid:40127188",
+     "title": "Arterite a cellule giganti: il diabete di tipo 2 si associa a un rischio minore (meta-analisi)",
+     "why": "Aggiunge indizi sul ruolo dei fattori metabolici nella malattia.",
+     "summary": "In 17 studi il diabete di tipo 2 si associava a meno arterite a cellule giganti (OR 0,75), una storia di malattia cardiovascolare a un rischio maggiore (OR 1,28).",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf164",
+     "tags": [
+      "Meta-analisi"
+     ],
+     "original": "Association between cardiovascular risk factors and the occurrence of giant cell arteritis: a systematic review and meta-analysis."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-03-17",
+    "to": "2025-03-23"
+   },
+   "intro": "Verso i criteri di classificazione della sindrome antisintetasi, una linea guida BSR sulla salute del piede nelle artriti infiammatorie e il grasso nei muscoli della coscia come fattore di rischio di artrosi.",
+   "items": [
+    {
+     "id": "pmid:40107904",
+     "title": "Sindrome antisintetasi: i criteri di classificazione candidati del progetto CLASS",
+     "why": "Un passo verso criteri condivisi per una malattia eterogenea.",
+     "summary": "Gli anticorpi antisintetasi hanno il peso maggiore, seguiti da interstiziopatia, miosite, mani da meccanico, artrite, eruzioni cutanee, Raynaud, febbre e ipertensione polmonare; i criteri candidati hanno mostrato alta accuratezza.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.01.050",
+     "tags": [],
+     "original": "The role of multicriteria decision analysis in the development of candidate classification criteria for antisynthetase syndrome: analysis from the CLASS project."
+    },
+    {
+     "id": "pmid:40101769",
+     "title": "Artriti infiammatorie: la linea guida BSR sulla salute del piede",
+     "why": "Un tema spesso trascurato nella cura quotidiana.",
+     "summary": "Nel feed non è disponibile l'abstract: apri l'articolo per leggere le raccomandazioni.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf071",
+     "tags": [
+      "Linea guida"
+     ],
+     "original": "The British Society for Rheumatology guideline for the management of foot health in inflammatory arthritis."
+    },
+    {
+     "id": "pmid:40105629",
+     "title": "Artrosi di ginocchio e anca: il grasso nei muscoli della coscia aumenta il rischio",
+     "why": "Un possibile bersaglio per la prevenzione.",
+     "summary": "In un follow-up medio di 4,9 anni, l'infiltrazione di grasso nella coscia anteriore si associava a un rischio di artrosi del ginocchio fino a 2,3 volte maggiore, e anche a più artrosi dell'anca.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.43159",
+     "tags": [],
+     "original": "Association of Thigh Intramuscular Fat Infiltration With Incident Knee and Hip Osteoarthritis: A Longitudinal Cohort Study."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-03-10",
+    "to": "2025-03-16"
+   },
+   "intro": "Secukinumab ripara in parte le erosioni nell'artrite psoriasica, la terapia cognitivo-comportamentale per l'insonnia migliora il sonno nella fibromialgia e belumosudil non funziona nella sclerosi sistemica.",
+   "items": [
+    {
+     "id": "pmid:40083242",
+     "title": "Artrite psoriasica: secukinumab riduce le erosioni e frena gli entesofiti",
+     "why": "Un segnale di riparazione del danno visto con una tecnica ad alta risoluzione.",
+     "summary": "Nel trial di un anno su 40 pazienti, alla tomografia periferica ad alta risoluzione il volume delle erosioni calava con secukinumab e non con placebo, e gli entesofiti non progredivano.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.43154",
+     "tags": [
+      "RCT"
+     ],
+     "original": "Effects of Secukinumab on Enthesiophyte and Erosion Progression in Psoriatic Arthritis: A One-Year Double-Blind, Randomized, Placebo-Controlled Trial Using High-Resolution Peripheral Quantitative Computed Tomography."
+    },
+    {
+     "id": "pmid:40084994",
+     "title": "Fibromialgia: la terapia cognitivo-comportamentale per l'insonnia migliora il sonno (meta-analisi)",
+     "why": "Indica un trattamento efficace e senza i rischi dei farmaci.",
+     "summary": "In 47 trial con 11.094 partecipanti la CBT per l'insonnia migliorava la qualità del sonno (SMD -0,63), quella per il dolore no; pregabalin e sodio oxibato aiutavano moderatamente, con evidenze incerte.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf147",
+     "tags": [
+      "Meta-analisi"
+     ],
+     "original": "Treatments for enhancing sleep quality in fibromyalgia: a systematic review and meta-analysis."
+    },
+    {
+     "id": "pmid:40088930",
+     "title": "Sclerosi sistemica cutanea diffusa: nessun segnale di efficacia per belumosudil",
+     "why": "Un altro meccanismo che non arriva al risultato clinico.",
+     "summary": "Il trial di fase 2, chiuso in anticipo con 35 pazienti, non ha mostrato differenze sul CRISS a 24 settimane, pur con una tendenza al calo dei biomarcatori di fibrosi.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf062",
+     "tags": [
+      "RCT",
+      "Fase 2"
+     ],
+     "original": "Belumosudil in diffuse cutaneous systemic sclerosis: a randomized, double-blind, open-label extension, placebo-controlled, phase 2 study."
+    },
+    {
+     "id": "pmid:40064187",
+     "title": "Sindrome da antifosfolipidi: cosa cambia davvero con i criteri ACR/EULAR 2023",
+     "why": "Ricorda che i criteri di classificazione non vanno usati per la diagnosi.",
+     "summary": "L'articolo esamina l'impatto dei nuovi criteri, in particolare sugli aspetti legati alla gravidanza, e ribadisce che non vanno usati come criteri diagnostici nella pratica.",
+     "source": "Lancet Rheumatol",
+     "url": "https://doi.org/10.1016/S2665-9913(24)00396-5",
+     "tags": [],
+     "original": "Diagnostic, research, and real-life effect of the 2023 EULAR-ACR classification criteria for antiphospholipid syndrome."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-03-03",
+    "to": "2025-03-09"
+   },
+   "intro": "Esce l'aggiornamento 2024 del consenso internazionale sull'uso dei JAK inibitori; poi avacopan nei pazienti anziani con vasculite ANCA.",
+   "items": [
+    {
+     "id": "pmid:40037995",
+     "title": "JAK inibitori nelle malattie immunomediate: l'aggiornamento 2024 del consenso internazionale",
+     "why": "Una guida pratica su come usarli in sicurezza, una volta deciso di prescriverli.",
+     "summary": "Una task force multidisciplinare, con la partecipazione dei pazienti, ha aggiornato le indicazioni alla luce dei nuovi farmaci, delle nuove indicazioni e dei recenti dati di sicurezza, concentrandosi su come gestirli più che su quando prescriverli.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.01.032",
+     "tags": [
+      "Linea guida"
+     ],
+     "original": "Expert consensus statement on the treatment of immune-mediated inflammatory diseases with Janus kinase inhibitors: 2024 update."
+    },
+    {
+     "id": "pmid:40037556",
+     "title": "Vasculite ANCA negli over 65: avacopan funziona come nei più giovani (ADVOCATE)",
+     "why": "Sostiene un regime con meno steroidi anche negli anziani.",
+     "summary": "In 160 pazienti di 65 anni e oltre la remissione a 26 settimane era simile a quella con prednisone a scalare, mentre la remissione sostenuta a 52 settimane era più frequente (65% contro 55-56%), con meno recidive.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf122",
+     "tags": [
+      "RCT",
+      "Fase 3"
+     ],
+     "original": "Efficacy and safety of avacopan in patients aged 65 years and older with ANCA-associated vasculitis: a post hoc analysis of data from the ADVOCATE trial."
+    },
+    {
+     "id": "pmid:40056481",
+     "title": "Interstiziopatia con anti-MDA5: un paziente su tre sfugge ai criteri EULAR/ACR delle miositi",
+     "why": "Ricorda di gestirli comunque come miosite con interstiziopatia.",
+     "summary": "Su 250 pazienti cinesi il 70% soddisfaceva i criteri EULAR/ACR 2017 e solo il 25,7% quelli di Bohan e Peter; gli autori suggeriscono di modificare i criteri.",
+     "source": "Semin Arthritis Rheum",
+     "url": "https://doi.org/10.1016/j.semarthrit.2025.152700",
+     "tags": [],
+     "original": "External validation of the 2017 EULAR/ACR classification criteria for idiopathic inflammatory myopathies in anti-MDA5 antibody-positive interstitial lung disease patients: A multicenter retrospective cohort study in China."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-02-24",
+    "to": "2025-03-02"
+   },
+   "intro": "La colchicina si conferma sicura in gravidanza e allattamento nella febbre mediterranea familiare; poi mepolizumab a lungo termine nella EGPA e il rapporto tra abatacept e tumori.",
+   "items": [
+    {
+     "id": "pmid:40023732",
+     "title": "Febbre mediterranea familiare: colchicina sicura per fertilità, gravidanza e allattamento (meta-analisi)",
+     "why": "Rassicura sulla prosecuzione della terapia quando si cerca una gravidanza.",
+     "summary": "In 25 studi il rischio di aborto non aumentava (RR 0,87) e i difetti congeniti (0,6-4%) erano simili a quelli delle donne non esposte; servono studi migliori soprattutto sulla fertilità maschile.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.02.005",
+     "tags": [
+      "Meta-analisi"
+     ],
+     "original": "Safety of colchicine on fertility, pregnancy, and lactation: a systematic review and meta-analysis informing the EULAR/PReS recommendations for familial Mediterranean fever."
+    },
+    {
+     "id": "pmid:40008472",
+     "title": "Granulomatosi eosinofila con poliangioite: mepolizumab ben tollerato e risparmia steroidi a lungo termine",
+     "why": "Conferma il ruolo del mepolizumab nel trattamento prolungato.",
+     "summary": "Nell'estensione in aperto con 100 pazienti ed esposizione mediana di 27 mesi, nessun nuovo segnale di sicurezza e riduzione duratura degli steroidi orali.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.43146",
+     "tags": [
+      "Fase 3"
+     ],
+     "original": "Long-Term Safety and Efficacy of Mepolizumab in Eosinophilic Granulomatosis With Polyangiitis."
+    },
+    {
+     "id": "pmid:39992258",
+     "title": "Abatacept e tumori: nessun aumento nei trial, un segnale negli studi osservazionali",
+     "why": "Invita a proseguire la farmacovigilanza.",
+     "summary": "Nei trial e nelle loro estensioni l'incidenza di tumori non differiva da placebo o anti-TNF; negli studi osservazionali era più alta rispetto ad altri farmaci avanzati.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf114",
+     "tags": [
+      "Meta-analisi"
+     ],
+     "original": "Abatacept and the risk of malignancy: a meta-analysis across disease indications."
+    },
+    {
+     "id": "pmid:39999025",
+     "title": "Miositi: le linee guida a confronto",
+     "why": "Mostra quanto servano linee guida condivise a livello globale.",
+     "summary": "La review confronta le linee guida di diverse società su diagnosi e terapia delle miopatie infiammatorie, ne evidenzia somiglianze e differenze e propone di arrivare a raccomandazioni unificate.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf116",
+     "tags": [
+      "Linea guida"
+     ],
+     "original": "Treatment guidelines for idiopathic inflammatory myopathies in adults: a comparative review."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-02-17",
+    "to": "2025-02-23"
+   },
+   "intro": "Arrivano i criteri EULAR/ACR per l'osteomielite cronica non batterica pediatrica; poi l'effetto strutturale dell'ixekizumab e il valore della sierologia nel treat-to-target del lupus.",
+   "items": [
+    {
+     "id": "pmid:39966038",
+     "title": "Osteomielite cronica non batterica pediatrica: i nuovi criteri EULAR/ACR",
+     "why": "Una base comune per la ricerca su questa malattia.",
+     "summary": "Servono reperti tipici alla radiografia o alla risonanza e dolore osseo, escludendo tumori, infezioni, carenza di vitamina C e ipofosfatasia; seguono criteri pesati clinici e di altro tipo, con alta specificità e buona sensibilità.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2024.11.006",
+     "tags": [
+      "Linea guida"
+     ],
+     "original": "EULAR/ACR classification criteria for paediatric chronic nonbacterial osteomyelitis (CNO)."
+    },
+    {
+     "id": "pmid:39983751",
+     "title": "Spondiloartrite assiale radiografica: ixekizumab riduce le erosioni delle sacroiliache",
+     "why": "Mostra un effetto sul danno strutturale, come per l'adalimumab.",
+     "summary": "Nell'analisi post hoc di COAST-V (325 pazienti), le erosioni calavano e il riempimento riparativo aumentava già a 16 settimane con ixekizumab, con ulteriori miglioramenti a 52 settimane.",
+     "source": "Lancet Rheumatol",
+     "url": "https://doi.org/10.1016/S2665-9913(24)00312-6",
+     "tags": [
+      "RCT",
+      "Fase 3"
+     ],
+     "original": "The effect of ixekizumab treatment on MRI sacroiliac joint structural lesions in patients with radiographic axial spondyloarthritis: post-hoc analysis of a 52-week, randomised, placebo-controlled trial with an active reference arm."
+    },
+    {
+     "id": "pmid:39985454",
+     "title": "Lupus: anti-DNA negativi e complemento normale rafforzano la protezione della remissione",
+     "why": "Suggerisce di guardare anche alla sierologia, non solo agli obiettivi clinici.",
+     "summary": "Nei cinque trial sul belimumab, la remissione DORIS con anti-dsDNA negativi o complemento normale proteggeva molto di più dalle riacutizzazioni gravi rispetto alla remissione con sierologia alterata.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf107",
+     "tags": [],
+     "original": "Treat-to-target in SLE: is serology important? Results from an integrated analysis of five randomized clinical trials of belimumab."
+    },
+    {
+     "id": "pmid:39966039",
+     "title": "Farmaci per l'AR appena approvati: sembrano meno sicuri per via di chi li riceve",
+     "why": "Aiuta a leggere con cautela i primi dati di sicurezza dei nuovi farmaci.",
+     "summary": "Su 5.862 eventi, i farmaci in commercio da oltre 5 anni mostravano meno eventi avversi, ma la differenza quasi spariva correggendo per le caratteristiche dei pazienti: i nuovi farmaci tendono a essere dati a pazienti con più fattori di rischio.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.01.020",
+     "tags": [],
+     "original": "Do newly approved drugs have a worse observed safety profile than once established? A study on time trends in risks of key safety outcomes with immunomodulatory drugs against rheumatoid arthritis."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-02-10",
+    "to": "2025-02-16"
+   },
+   "intro": "Anifrolumab porta più pazienti con lupus in bassa attività e remissione nel lungo periodo; l'ASAS definisce la spondiloartrite assiale difficile da gestire.",
+   "items": [
+    {
+     "id": "pmid:39948001",
+     "title": "Lupus: con anifrolumab più pazienti in bassa attività e remissione a 4 anni (TULIP)",
+     "why": "Mostra che LLDAS e remissione sono obiettivi raggiungibili e duraturi.",
+     "summary": "In 369 pazienti, a 208 settimane il 36,9% con anifrolumab era in LLDAS contro il 17,1% con placebo, e il 30,3% in remissione DORIS contro il 18,3%.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.01.016",
+     "tags": [
+      "RCT",
+      "Fase 3"
+     ],
+     "original": "LLDAS and remission attainment with anifrolumab treatment in patients with systemic lupus erythematosus: results from the TULIP and long-term extension randomised controlled trials."
+    },
+    {
+     "id": "pmid:39955166",
+     "title": "Spondiloartrite assiale difficile da gestire: la definizione ASAS",
+     "why": "Permette di identificare e studiare i pazienti con bisogni non soddisfatti.",
+     "summary": "La definizione richiede il fallimento di almeno due farmaci biologici o sintetici mirati con meccanismi diversi, un controllo di malattia insufficiente e il riconoscimento del problema da parte di medico o paziente, e comprende le forme refrattarie.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.01.035",
+     "tags": [
+      "Linea guida"
+     ],
+     "original": "The Assessment of SpondyloArthritis International Society (ASAS) Consensus-Based Expert Definition of Difficult-to-Manage, including Treatment-Refractory, Axial Spondyloarthritis."
+    },
+    {
+     "id": "pmid:39934019",
+     "title": "JAK inibitori nelle malattie immunomediate: la revisione delle prove di efficacia",
+     "why": "È la base dell'aggiornamento 2024 del consenso internazionale sui JAK inibitori.",
+     "summary": "182 studi su 21 JAK inibitori in 51 malattie: efficaci contro placebo e nei confronti diretti con comparatori attivi; restano da chiarire il ruolo della selettività e la remissione sostenuta.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.01.023",
+     "tags": [
+      "Revisione sistematica"
+     ],
+     "original": "Efficacy of Janus kinase inhibitors in immune-mediated inflammatory diseases a systematic literature review informing the 2024 update of an international consensus statement."
+    },
+    {
+     "id": "pmid:39955164",
+     "title": "Artrite idiopatica giovanile: come esprimere il giudizio globale del medico",
+     "why": "Rende più affidabile la misura dell'attività di malattia.",
+     "summary": "Una task force internazionale ha concordato 18 punti su cosa valutare nelle forme sistemiche e non sistemiche, sul ruolo di imaging, esami di laboratorio e manifestazioni extra-articolari e sui tempi della valutazione.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2025.01.013",
+     "tags": [
+      "Linea guida"
+     ],
+     "original": "Physician's global assessment of disease activity in juvenile idiopathic arthritis: consensus-based recommendations from an international task force."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-02-03",
+    "to": "2025-02-09"
+   },
+   "intro": "Un nuovo JAK1 inibitore nell'artrite reumatoide, il primo consenso sull'osteite cronica non batterica dell'adulto e chi risponde meglio alle immunoglobuline nella dermatomiosite.",
+   "items": [
+    {
+     "id": "pmid:39919893",
+     "title": "AR: ivarmacitinib, un nuovo JAK1 inibitore, efficace nel trial di fase 3",
+     "why": "Un'altra opzione orale dopo i DMARD convenzionali.",
+     "summary": "ACR20 a 24 settimane nel 70,4% e nel 75,1% con 4 e 8 mg contro il 40,4% con placebo, con risultati mantenuti e una sicurezza a un anno simile a quella degli altri JAK inibitori.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1136/ard-2024-226385",
+     "tags": [
+      "RCT",
+      "Fase 3"
+     ],
+     "original": "Ivarmacitinib, a selective Janus kinase 1 inhibitor, in patients with moderate-to-severe active rheumatoid arthritis and inadequate response to conventional synthetic DMARDs: results from a phase III randomised clinical trial."
+    },
+    {
+     "id": "pmid:39919892",
+     "title": "Osteite cronica non batterica dell'adulto: il primo consenso su diagnosi e terapia",
+     "why": "Uniforma nomi e cure di una malattia rara gestita in modi molto diversi.",
+     "summary": "Basate su revisione sistematica e consenso di esperti, le raccomandazioni definiscono la malattia e indicano diagnosi e trattamento, ponendo le basi per registri e trial internazionali.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1136/ard-2024-226446",
+     "tags": [
+      "Linea guida",
+      "Revisione sistematica"
+     ],
+     "original": "Expert consensus recommendations for the diagnosis and treatment of chronic non-bacterial osteitis (CNO) in adults."
+    },
+    {
+     "id": "pmid:39918968",
+     "title": "Dermatomiosite: le immunoglobuline endovena funzionano in quasi tutti, meglio con cute molto attiva (ProDERM)",
+     "why": "Aiuta a capire chi trarrà più beneficio dalle IVIg.",
+     "summary": "In 95 pazienti l'efficacia non dipendeva da età, sesso, durata di malattia o autoanticorpi; rispondevano meglio i pazienti con malattia cutanea più attiva e con anti-TIF1-γ.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf070",
+     "tags": [],
+     "original": "Predictors of response to intravenous immunoglobulin in patients with dermatomyositis: the ProDERM study."
+    },
+    {
+     "id": "pmid:39919906",
+     "title": "Artrosi del ginocchio: l'esercizio con restrizione del flusso sanguigno dà più benefici",
+     "why": "Un modo per potenziare la riabilitazione standard.",
+     "summary": "Rispetto all'esercizio tradizionale, l'aggiunta della restrizione del flusso migliorava di più dolore, forza del quadricipite e funzione a 12 settimane, con benefici mantenuti a 3 mesi.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1136/ard-2024-226579",
+     "tags": [
+      "RCT"
+     ],
+     "original": "Vascular occlusion for optimising the functional improvement in patients with knee osteoarthritis: a randomised controlled trial."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-01-27",
+    "to": "2025-02-02"
+   },
+   "intro": "Escono le raccomandazioni EULAR aggiornate sulla terapia della sclerosi sistemica, con le prime terapie mirate per fibrosi e interstiziopatia.",
+   "items": [
+    {
+     "id": "pmid:39874231",
+     "title": "Sclerosi sistemica: l'aggiornamento delle raccomandazioni EULAR sulla terapia",
+     "why": "Introduce le prime terapie mirate raccomandate per le manifestazioni fibrotiche.",
+     "summary": "22 raccomandazioni su 8 ambiti, dal Raynaud alle ulcere digitali, ipertensione polmonare, crisi renale, fibrosi cutanea, interstiziopatia, apparato digerente e artrite; le novità riguardano soprattutto cute e polmone e la terapia combinata iniziale dell'ipertensione arteriosa polmonare.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1136/ard-2024-226430",
+     "tags": [
+      "Linea guida"
+     ],
+     "original": "EULAR recommendations for the treatment of systemic sclerosis: 2023 update."
+    },
+    {
+     "id": "pmid:39874236",
+     "title": "Artralgia a rischio di AR: un anno di metotrexato è costo-efficace (TREAT EARLIER)",
+     "why": "Rafforza il caso economico dell'intervento precoce.",
+     "summary": "In due anni il trattamento migliorava produttività lavorativa e qualità di vita e riduceva i costi di circa 4.800 euro dal punto di vista della società, con una probabilità dell'88,1% di essere costo-efficace.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1136/ard-2024-226286",
+     "tags": [
+      "RCT"
+     ],
+     "original": "Is a 1-year course of methotrexate in patients with arthralgia at-risk for rheumatoid arthritis cost-effective? A cost-effectiveness analysis of the randomised, placebo-controlled TREAT EARLIER trial."
+    },
+    {
+     "id": "pmid:39893942",
+     "title": "AR sieronegativa precoce: contare anche le articolazioni dolenti nei criteri 2010",
+     "why": "Evita di sottoclassificare pazienti con poche articolazioni tumefatte.",
+     "summary": "In 354 pazienti senza autoanticorpi, chi aveva punteggi di tumefazione più bassi mostrava sinovite ecografica e bisogno di intensificare la terapia simili; secondo gli autori la dolorabilità va inclusa nel punteggio.",
+     "source": "Semin Arthritis Rheum",
+     "url": "https://doi.org/10.1016/j.semarthrit.2025.152637",
+     "tags": [],
+     "original": "Tender joints in early autoantibody-negative rheumatoid arthritis: Should they be included in the scoring of joint involvement of the 2010 ACR/EULAR classification criteria?"
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-01-20",
+    "to": "2025-01-26"
+   },
+   "intro": "Settimana di sintesi: quanto l'imaging predice l'artrite reumatoide nell'artralgia sospetta, la Takayasu vista come malattia legata all'HLA di classe I e il concetto di malattia difficile da trattare.",
+   "items": [
+    {
+     "id": "pmid:39862402",
+     "title": "Artralgia sospetta: ecografia e risonanza predicono l'artrite reumatoide, ma con evidenze eterogenee",
+     "why": "Ridimensiona l'uso del solo imaging per decidere chi trattare.",
+     "summary": "In 39 studi il Power Doppler positivo in almeno un'articolazione aveva sensibilità del 37% e specificità del 90%; qualità ed eterogeneità degli studi limitano le conclusioni.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf045",
+     "tags": [
+      "Meta-analisi"
+     ],
+     "original": "Imaging tests as predictors of progression to rheumatoid arthritis in clinically suspect arthralgia: a systematic review and meta-analysis."
+    },
+    {
+     "id": "pmid:39855247",
+     "title": "Arterite di Takayasu: una malattia legata all'HLA di classe I",
+     "why": "Spiega le somiglianze con le spondiloartriti e suggerisce nuovi bersagli.",
+     "summary": "La review accosta la Takayasu, associata a HLA-B*52, alle altre MHC-I-opatie per le manifestazioni intestinali e cutanee comuni e la risposta agli anti-TNF, indicando IL-12/23 p40 e IFNγ come possibili bersagli.",
+     "source": "Lancet Rheumatol",
+     "url": "https://doi.org/10.1016/S2665-9913(24)00307-2",
+     "tags": [
+      "Review"
+     ],
+     "original": "Takayasu arteritis: a geographically distant but immunologically proximal MHC-I-opathy."
+    },
+    {
+     "id": "pmid:39848270",
+     "title": "Malattia difficile da trattare in reumatologia: dove andare ora",
+     "why": "Propone di inserire il concetto nelle strategie terapeutiche.",
+     "summary": "La review riassume i diversi aspetti del concetto, nato perché una quota rilevante di pazienti risponde poco anche alle terapie moderne, e ne sostiene un uso più ampio nel disegno delle strategie.",
+     "source": "Lancet Rheumatol",
+     "url": "https://doi.org/10.1016/S2665-9913(24)00340-0",
+     "tags": [
+      "Review"
+     ],
+     "original": "The concept of difficult-to-treat disease in rheumatology: where next?"
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-01-13",
+    "to": "2025-01-19"
+   },
+   "intro": "Baricitinib riduce il bisogno di steroidi nella polimialgia reumatica all'esordio; poi inquinamento e interstiziopatia nell'artrite reumatoide.",
+   "items": [
+    {
+     "id": "pmid:39818228",
+     "title": "Polimialgia reumatica all'esordio: baricitinib permette di fare a meno dello steroide (BACHELOR)",
+     "why": "Apre ai JAK inibitori come alternativa ai glucocorticoidi.",
+     "summary": "34 pazienti: a 12 settimane bassa attività senza glucocorticoidi orali nel 78% con baricitinib 4 mg, molto più spesso che con placebo, senza nuovi segnali di sicurezza.",
+     "source": "Lancet Rheumatol",
+     "url": "https://doi.org/10.1016/S2665-9913(24)00270-4",
+     "tags": [
+      "RCT"
+     ],
+     "original": "Baricitinib in early polymyalgia rheumatica (BACHELOR): a randomised, double-blind, placebo-controlled, parallel-group trial."
+    },
+    {
+     "id": "pmid:39800945",
+     "title": "Il fumo degli incendi si associa all'interstiziopatia nell'artrite reumatoide",
+     "why": "Aggiunge l'aria che respiriamo ai fattori di rischio.",
+     "summary": "Su 9.701 nuovi casi di AR e 68.852 controlli, il particolato da incendi raddoppiava il rischio di interstiziopatia associata (OR 1,98 per μg/m³), mentre ossidi di azoto, ozono e PM10 si associavano all'AR stessa.",
+     "source": "A&R",
+     "url": "https://doi.org/10.1002/art.43113",
+     "tags": [],
+     "original": "Associations of Fire Smoke and Other Pollutants With Incident Rheumatoid Arthritis and Rheumatoid Arthritis-Associated Interstitial Lung Disease."
+    },
+    {
+     "id": "pmid:39822854",
+     "title": "Interstiziopatia dell'artrite reumatoide: cosa dice davvero la linea guida ACR/CHEST 2023",
+     "why": "Mostra quanto le raccomandazioni poggino su evidenze deboli.",
+     "summary": "Solo tre trial randomizzati includevano pazienti con AR-ILD, per cui la maggior parte delle raccomandazioni è condizionata e basata su evidenze di bassa qualità; servono trial su antinfiammatori e antifibrotici.",
+     "source": "Curr Treatm Opt Rheumatol",
+     "url": "https://doi.org/10.1007/s40674-024-00217-3",
+     "tags": [
+      "Review"
+     ],
+     "original": "Treatment of rheumatoid arthritis-associated interstitial lung disease: An appraisal of the 2023 ACR/CHEST guideline."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-01-06",
+    "to": "2025-01-12"
+   },
+   "intro": "Gli anti-TNF nell'interstiziopatia dell'artrite reumatoide non sembrano peggiori delle alternative; poi i dati a due anni del bimekizumab nella spondiloartrite assiale.",
+   "items": [
+    {
+     "id": "pmid:39793598",
+     "title": "AR con interstiziopatia: anti-TNF e altre terapie avanzate danno esiti simili",
+     "why": "Non supporta l'abitudine di evitare sistematicamente gli anti-TNF in questi pazienti.",
+     "summary": "Nei veterani statunitensi (237 per gruppo), morte e ricoveri per cause respiratorie non differivano tra chi iniziava un anti-TNF e chi un'altra terapia avanzata.",
+     "source": "Lancet Rheumatol",
+     "url": "https://doi.org/10.1016/S2665-9913(24)00265-0",
+     "tags": [],
+     "original": "Advanced therapies in US veterans with rheumatoid arthritis-associated interstitial lung disease: a retrospective, active-comparator, new-user, cohort study."
+    },
+    {
+     "id": "pmid:39798135",
+     "title": "Spondiloartrite assiale: bimekizumab sicuro ed efficace a due anni",
+     "why": "Conferma la tenuta nel tempo, anche nelle forme non radiografiche.",
+     "summary": "Nell'estensione dei due trial di fase 3 nessun nuovo segnale di sicurezza; le infezioni da Candida erano per lo più lievi o moderate e l'efficacia del primo anno si manteneva al secondo.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf009",
+     "tags": [
+      "RCT",
+      "Fase 3"
+     ],
+     "original": "Long-term safety and efficacy of bimekizumab in axial spondyloarthritis: 2-year results from two phase 3 studies."
+    },
+    {
+     "id": "pmid:39799509",
+     "title": "Poliarterite nodosa sistemica: recidive frequenti, micofenolato pari alla ciclofosfamide nel mantenimento",
+     "why": "Dati utili su una vasculite rara con poche evidenze.",
+     "summary": "Su 53 pazienti indiani le recidive riguardavano il 41,3% e la mortalità era del 10%; il micofenolato manteneva la remissione come la ciclofosfamide, e FFS e BVAS a 3 mesi predicevano la mortalità.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf014",
+     "tags": [],
+     "original": "The clinical characteristics and treatment outcomes of patients with systemic polyarteritis nodosa: a single-centre study from India."
+    }
+   ]
+  },
+  {
+   "period": {
+    "from": "2025-01-01",
+    "to": "2025-01-05"
+   },
+   "intro": "L'anno si apre con i punti da considerare EULAR su biologici e JAK inibitori nei pazienti con un tumore alle spalle.",
+   "items": [
+    {
+     "id": "pmid:39739385",
+     "title": "Artriti infiammatorie e tumore pregresso: i punti da considerare EULAR 2024 sulle terapie mirate",
+     "why": "Una guida per una decisione delicata e frequente.",
+     "summary": "Cinque principi generali e otto punti: valutare il rischio individuale di recidiva in base a paziente, tumore e terapia. La revisione di supporto non ha trovato più tumori nuovi o recidive con le terapie mirate rispetto ai csDMARD.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1136/ard-2024-225982",
+     "tags": [
+      "Linea guida"
+     ],
+     "original": "2024 EULAR points to consider on the initiation of targeted therapies in patients with inflammatory arthritis and a history of cancer."
+    },
+    {
+     "id": "pmid:39752322",
+     "title": "Interstiziopatia della sclerosi sistemica refrattaria: rituximab o tocilizumab stabilizzano la funzione polmonare",
+     "why": "Dati reali a sostegno di due opzioni dopo il fallimento delle terapie standard.",
+     "summary": "In 127 pazienti, l'aggiunta di rituximab o tocilizumab alla terapia immunosoppressiva di fondo si associava a una stabilizzazione del declino di FVC e DLCO.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf006",
+     "tags": [],
+     "original": "Tocilizumab and rituximab for systemic sclerosis interstitial lung disease: a real-world cohort analysis."
+    },
+    {
+     "id": "pmid:39752328",
+     "title": "Arterite a cellule giganti: alcune cellule T circolanti predicono la recidiva",
+     "why": "Un possibile marcatore per decidere quanto intensificare la terapia.",
+     "summary": "In 65 pazienti di nuova diagnosi, frequenze basali più basse di linfociti T helper periferici e follicolari circolanti si associavano a recidiva entro 12 mesi (19 pazienti su 46).",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keaf001",
+     "tags": [],
+     "original": "Circulating PD-1hi CXCR5- and CXCR5+ CD4 T cells are elevated in patients with newly diagnosed giant cell arteritis, and predict relapse."
+    }
+   ]
   }
  ]
 }

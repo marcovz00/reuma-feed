@@ -175,6 +175,7 @@ details.arch>summary::-webkit-details-marker{display:none}
 details.arch>summary .ico{width:18px;height:18px;transition:transform .2s}
 details.arch[open]>summary .ico{transform:rotate(180deg)}
 details.arch-w{margin-top:12px}
+.arch-y{margin:22px 0 2px;padding:0 2px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--mute)}
 details.arch-w>summary{display:block;list-style:none;cursor:pointer}
 details.arch-w>summary::-webkit-details-marker{display:none}
 .mini .cnt{position:absolute;top:12px;right:14px;font-size:12px;font-weight:500;color:#c9b8d8;padding:2px 9px;border-radius:999px;background:rgb(255 255 255 / .08)}
@@ -509,9 +510,13 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   // Settimane precedenti: in data/archive.json, scaricato solo quando si apre la sezione
   function archiveHTML() {
     if (!S.archive.length) return '<p class="count">Nessun Highlights precedente.</p>';
+    let year = '';
     return S.archive.map((a) => {
       const n = a.items?.length || 0;
-      return `<details class="arch-w"><summary class="mini"><div class="thermo" aria-hidden="true">${thermo(a.items)}</div><span class="cnt">${n} ${n === 1 ? 'notizia' : 'notizie'}</span><h3>${periodHTML(a.period)}</h3></summary>
+      const y = a.period.from.slice(0, 4);
+      const head = y !== year ? `<h4 class="arch-y">${esc(y)}</h4>` : '';
+      year = y;
+      return `${head}<details class="arch-w"><summary class="mini"><div class="thermo" aria-hidden="true">${thermo(a.items)}</div><span class="cnt">${n} ${n === 1 ? 'notizia' : 'notizie'}</span><h3>${periodHTML(a.period)}</h3></summary>
         ${a.intro ? `<p class="intro">${esc(a.intro)}</p>` : ''}${weekItems(a.items)}</details>`;
     }).join('');
   }
