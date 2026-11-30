@@ -23,10 +23,10 @@
   "generatedAt": "2026-11-30T06:00:00Z",
   "period": { "from": "2026-11-23", "to": "2026-11-29" },
   "intro": "…",
-  "items": [ { "id": "", "title": "", "why": "", "summary": "", "source": "", "url": "", "tags": [], "original": "" } ],
-  "archive": [ { "period": {}, "intro": "", "items": [] } ]
+  "items": [ { "id": "", "title": "", "why": "", "summary": "", "source": "", "url": "", "tags": [], "original": "" } ]
 }
 ```
 
-   Prima di sovrascrivere, sposta il riepilogo precedente (period, intro, items) in cima ad `archive`; tieni al massimo 8 settimane in archivio.
-6. Verifica che il JSON sia valido (`node -e "JSON.parse(require('fs').readFileSync('data/digest.json'))"`), poi commit con messaggio `Riepilogo settimanale <from>–<to>` e push su `main`. Il push fa ripartire la pubblicazione dell'app.
+   `why` è solo la frase di spiegazione, senza etichette come "Perché conta".
+   Prima di sovrascrivere, sposta il riepilogo precedente (period, intro, items) in cima all'array `weeks` di `data/archive.json` (`{ "weeks": [ … ] }`, dal più recente al più vecchio, nessun limite). `digest.json` contiene solo la settimana corrente.
+6. Verifica che i due JSON siano validi (`node -e "for (const f of ['data/digest.json','data/archive.json']) JSON.parse(require('fs').readFileSync(f))"`), poi commit con messaggio `Riepilogo settimanale <from>–<to>` e push su `main`. Il push fa ripartire la pubblicazione dell'app.

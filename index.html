@@ -174,7 +174,12 @@ details.arch>summary{display:flex;align-items:center;justify-content:space-betwe
 details.arch>summary::-webkit-details-marker{display:none}
 details.arch>summary .ico{width:18px;height:18px;transition:transform .2s}
 details.arch[open]>summary .ico{transform:rotate(180deg)}
-.arch-w{margin-top:26px}
+details.arch-w{margin-top:12px}
+details.arch-w>summary{display:block;list-style:none;cursor:pointer}
+details.arch-w>summary::-webkit-details-marker{display:none}
+.mini .cnt{position:absolute;top:12px;right:14px;font-size:12px;font-weight:500;color:#c9b8d8;padding:2px 9px;border-radius:999px;background:rgb(255 255 255 / .08)}
+details.arch-w .intro{margin:14px 0 0;font-size:15px;line-height:1.55;color:var(--mute);max-width:66ch}
+#arch-list>.count{padding:14px 4px}
 .mini{position:relative;isolation:isolate;overflow:hidden;min-height:96px;padding:46px 16px 14px;border-radius:16px;background:var(--mast);color:#f6eefa}
 .mini .thermo{height:100%}
 .mini .thermo i{--s:.62}
@@ -481,7 +486,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     return `<ul class="wk">${(items || []).map((x) => `<li${hAttr(tagHeat(x.tags))}>
       <div class="meta"><b>${esc(x.source)}</b>${(x.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
       <h3>${link(x.url, x.title)}</h3>
-      ${x.why ? `<p class="why"><b>Perché conta.</b> ${esc(x.why)}</p>` : ''}
+      ${x.why ? `<p class="why">${esc(x.why)}</p>` : ''}
       ${x.summary ? `<p class="s">${esc(x.summary)}</p>` : ''}
       ${x.original ? `<p class="orig">${esc(x.original)}</p>` : ''}
     </li>`).join('')}</ul>`;
@@ -497,7 +502,32 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
         <div class="k"><span>Highlights</span><span class="cnt">${n} ${n === 1 ? 'notizia' : 'notizie'}</span></div>
         <h2>${periodHTML(d.period)}</h2>${d.intro ? `<p>${esc(d.intro)}</p>` : ''}</header>
       ${weekItems(d.items)}
-      ${(d.archive || []).length ? `<details class="arch"><summary>Highlights precedenti${ico('chev')}</summary>${d.archive.map((a) => `<section class="arch-w"><div class="mini"><div class="thermo" aria-hidden="true">${thermo(a.items)}</div><h3>${periodHTML(a.period)}</h3></div>${a.intro ? `<p class="au">${esc(a.intro)}</p>` : ''}${weekItems(a.items)}</section>`).join('')}</details>` : ''}`;
+      <details class="arch" id="arch"${S.archOpen ? ' open' : ''}><summary>Highlights precedenti${ico('chev')}</summary><div id="arch-list">${S.archive ? archiveHTML() : '<p class="count">Caricamento…</p>'}</div></details>`;
+    $('#arch').addEventListener('toggle', (e) => { S.archOpen = e.target.open; if (S.archOpen) loadArchive(); });
+    if (S.archOpen) loadArchive();
+  }
+  // Settimane precedenti: in data/archive.json, scaricato solo quando si apre la sezione
+  function archiveHTML() {
+    if (!S.archive.length) return '<p class="count">Nessun Highlights precedente.</p>';
+    return S.archive.map((a) => {
+      const n = a.items?.length || 0;
+      return `<details class="arch-w"><summary class="mini"><div class="thermo" aria-hidden="true">${thermo(a.items)}</div><span class="cnt">${n} ${n === 1 ? 'notizia' : 'notizie'}</span><h3>${periodHTML(a.period)}</h3></summary>
+        ${a.intro ? `<p class="intro">${esc(a.intro)}</p>` : ''}${weekItems(a.items)}</details>`;
+    }).join('');
+  }
+  async function loadArchive() {
+    if (S.archive || S.archLoading) return;
+    S.archLoading = true;
+    let weeks = [];
+    try { weeks = (await getJson('data/archive.json')).weeks || []; } catch {}
+    S.archLoading = false;
+    const seen = new Set();
+    const cur = S.digest?.period?.from;
+    S.archive = [...(S.digest?.archive || []), ...weeks]
+      .filter((a) => a?.period?.from && a.period.from !== cur && !seen.has(a.period.from + a.period.to) && seen.add(a.period.from + a.period.to))
+      .sort((a, b) => b.period.from.localeCompare(a.period.from));
+    const box = $('#arch-list');
+    if (box) box.innerHTML = archiveHTML();
   }
 
   function renderSaved() {
@@ -786,6 +816,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     const [f, d] = await Promise.allSettled([getJson('data/feed.json'), getJson('data/digest.json')]);
     if (f.status === 'fulfilled' && Array.isArray(f.value.items)) S.feed = f.value;
     if (d.status === 'fulfilled') S.digest = d.value;
+    S.archive = null; // l'archivio si riscarica alla prossima apertura
     if (!S.feed) {
       $('#list').innerHTML = '<p class="err">Il feed non si è caricato. Controlla la connessione e trascina verso il basso per riprovare.</p>';
     }
