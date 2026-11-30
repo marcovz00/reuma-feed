@@ -1,8 +1,8 @@
 // Service worker: app utilizzabile anche offline con l'ultimo feed scaricato.
-const CACHE = 'reuma-feed-v2';
+const CACHE = 'rheumweek-v3';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon.svg',
-  './fonts/newsreader-latin.woff2', './fonts/schibsted-grotesk-latin.woff2',
+  './fonts/atkinson-next-latin.woff2', './fonts/spectral-latin-500.woff2', './fonts/spectral-latin-600.woff2',
 ];
 
 self.addEventListener('install', (e) => {

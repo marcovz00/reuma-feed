@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Reuma Feed</title>
+<title>RheumWeek</title>
 <meta name="description" content="Gli aggiornamenti più importanti in reumatologia: riviste, linee guida, notizie e podcast.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#130a1c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#121726" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -14,33 +14,35 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Reuma Feed">
-<link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="apple-mobile-web-app-title" content="RheumWeek">
+<link rel="preload" href="fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/spectral-latin-500.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* IDEA: termografia. In reumatologia il "caldo" è l'infiammazione; qui è l'importanza.
-   I colori della scala termica (viola, cremisi, arancio, ambra) compaiono solo dove una cosa conta:
-   la barretta a margine degli articoli, "In evidenza", i nuovi, la testata della settimana.
-   Tutto il resto è inchiostro e grigio.
-   TYPE: Newsreader (serif) per ciò che si legge — titoli, riepilogo; Schibsted Grotesk per ciò che si usa.
+/* STILE "MARGINE": una rivista letta con la matita in mano. Pagina bianca, inchiostro blu scuro,
+   titoli e riassunti in Spectral, interfaccia in Atkinson Hyperlegible Next (disegnato per la leggibilità).
+   IMPORTANZA: una riga a matita nel margine sinistro, tre livelli — blu sottile (da guardare),
+   rossa sottile (in evidenza), rossa spessa (importante). Il rosso compare solo dove richiama questa scala.
    LAYOUT: una colonna fino a 720px, testata compatta in alto, schede in basso a portata di pollice. */
-@font-face{font-family:"Newsreader";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/newsreader-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Newsreader";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/newsreader-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/schibsted-grotesk-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/schibsted-grotesk-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Spectral";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/spectral-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Spectral";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/spectral-latin-ext-400.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Spectral";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/spectral-latin-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Spectral";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/spectral-latin-ext-500.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Spectral";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/spectral-latin-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Spectral";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/spectral-latin-ext-600.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/atkinson-next-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/atkinson-next-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 
 :root{
-  --bg:#fff;--surf:#f4f1f7;--line:#e7e1ec;--ink:#1f1428;--mute:#6a6076;--acc:#b52f55;--on-acc:#fff;
-  /* scala termica: dal tiepido al caldissimo */
-  --h1:#8e2a78;--h2:#c8364c;--h3:#e8581e;--h4:#f39a0b;
-  --mast:#170b29;
-  --serif:"Newsreader",Georgia,"Times New Roman",serif;
-  --sans:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --bg:#fff;--surf:#f3f5f9;--line:#e4e7ee;--ink:#1e2a4a;--ink2:#38415a;--mute:#5e6573;--acc:#2d5bd7;--on-acc:#fff;
+  /* le due matite */
+  --blue:#2d5bd7;--red:#d7312a;
+  --serif:"Spectral",Georgia,"Times New Roman",serif;
+  --sans:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--gut:max(18px,env(safe-area-inset-left,0px));
 }
 @media (prefers-color-scheme:dark){:root{
-  --bg:#130a1c;--surf:#1e1429;--line:#2f2240;--ink:#f3edf7;--mute:#a99cb7;--acc:#ff8a5c;--on-acc:#1a0d22;
-  --h1:#b23b88;--h2:#e8524c;--h3:#f8812a;--h4:#fcc540;--mast:#1d0d33;
+  --bg:#121726;--surf:#1b2235;--line:#283049;--ink:#e9edf6;--ink2:#c3cadb;--mute:#9aa3b8;--acc:#8aa8ff;--on-acc:#121726;
+  --blue:#7d9cff;--red:#ff6a5c;
 }}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;height:100%}
@@ -57,12 +59,15 @@ svg{flex:none}
 .hd{flex:none;z-index:5;background:var(--bg);padding-top:var(--st);border-bottom:1px solid var(--line)}
 .top{display:flex;align-items:center;gap:12px;min-height:62px;padding-block:8px}
 .brand{flex:1;display:flex;align-items:center;gap:11px}
-.brand img{width:34px;height:34px;border-radius:9px;flex:none;box-shadow:0 0 0 1px var(--line)}
-h1{font:600 24px/1.05 var(--serif);letter-spacing:-.015em;margin:0}
+.logo{width:30px;height:30px;flex:none}
+.logo path{fill:none;stroke-linecap:round}
+.logo .lb{stroke:var(--blue);stroke-width:4}
+.logo .lr{stroke:var(--red);stroke-width:5}
+h1{font:600 25px/1.05 var(--serif);letter-spacing:-.015em;margin:0}
 .icon-btn{width:44px;height:44px;border-radius:50%;border:0;background:var(--surf);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
 .icon-btn .ico{width:20px;height:20px}
 /* aggiornamento trascinando verso il basso */
-.ptr{position:fixed;left:50%;top:70px;z-index:4;width:40px;height:40px;border-radius:50%;background:var(--bg);color:var(--ink);box-shadow:0 2px 12px rgb(20 8 30 / .18);display:grid;place-items:center;transform:translate(-50%,-52px);opacity:0;pointer-events:none;transition:transform .25s,opacity .25s}
+.ptr{position:fixed;left:50%;top:70px;z-index:4;width:40px;height:40px;border-radius:50%;background:var(--bg);color:var(--ink);box-shadow:0 2px 12px rgb(18 23 38 / .18);display:grid;place-items:center;transform:translate(-50%,-52px);opacity:0;pointer-events:none;transition:transform .25s,opacity .25s}
 .ptr.drag{transition:none}
 .ptr .ico{width:20px;height:20px}
 .ptr.spin .ico{animation:spin .9s linear infinite}
@@ -84,7 +89,7 @@ h1{font:600 24px/1.05 var(--serif);letter-spacing:-.015em;margin:0}
 .tabs button[aria-selected=true] .ico{stroke-width:2.2}
 .ind{position:absolute;left:0;top:-1px;width:25%;height:3px;display:flex;justify-content:center;will-change:transform;pointer-events:none}
 .ind::before{content:"";width:32px;height:3px;border-radius:0 0 3px 3px;background:var(--ink)}
-.n{position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--acc);color:var(--on-acc);font-size:11px;font-weight:700;line-height:18px;text-align:center;box-shadow:0 0 0 2px var(--bg)}
+.n{position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--ink);color:var(--bg);font-size:11px;font-weight:700;line-height:18px;text-align:center;box-shadow:0 0 0 2px var(--bg)}
 
 /* ---------- strumenti del feed ---------- */
 .tools{padding:14px 0 6px;display:grid;gap:12px}
@@ -101,7 +106,7 @@ h1{font:600 24px/1.05 var(--serif);letter-spacing:-.015em;margin:0}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 15px;border-radius:19px;border:1px solid var(--line);background:var(--bg);font-size:14.5px;font-weight:500;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.chip[data-kind=evidenza]::before{content:"";width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 40% 40%,var(--h4),var(--h3) 45%,var(--h2))}
+.chip[data-kind=evidenza]::before{content:"";width:3px;height:16px;border-radius:2px;background:var(--red)}
 .chip.only{border-color:var(--acc);color:var(--acc);font-weight:600;padding-right:10px}
 .chip.only .ico{width:16px;height:16px;stroke-width:2.2}
 .count{margin:0;font-size:13px;color:var(--mute)}
@@ -116,16 +121,16 @@ h1{font:600 24px/1.05 var(--serif);letter-spacing:-.015em;margin:0}
 .it>.meta{grid-column:1;grid-row:1}
 .save{grid-column:2!important;grid-row:1;display:grid;place-items:center;width:40px;height:40px;margin:-11px -10px -11px 6px;border:0;border-radius:50%;background:none;color:var(--mute);cursor:pointer}
 .save .ico{width:21px;height:21px}
-.save[aria-pressed=true]{color:var(--acc)}
+.save[aria-pressed=true]{color:var(--ink)}
 .save[aria-pressed=true] .ico{fill:currentColor}
-/* barretta termica a margine: più è calda, più l'elemento conta */
-[data-h]{--hc:var(--h1)}
-[data-h="2"]{--hc:var(--h2)}[data-h="3"]{--hc:var(--h3)}[data-h="4"]{--hc:var(--h4)}
-[data-h]::before{content:"";position:absolute;left:-12px;top:19px;bottom:19px;width:4px;border-radius:2px;background:var(--hc)}
-[data-h="3"]::before,[data-h="4"]::before{box-shadow:0 0 10px 0 var(--hc)}
+/* riga a matita nel margine: 1 blu sottile, 2 rossa sottile, 3 rossa spessa */
+[data-lv]{--lc:var(--blue);--lm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 100' preserveAspectRatio='none'%3E%3Cpath d='M4 2c-1.1 30 1.1 66 0 96' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E")}
+[data-lv="2"]{--lc:var(--red)}
+[data-lv="3"]{--lc:var(--red);--lm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 100' preserveAspectRatio='none'%3E%3Cpath d='M4 2c-1.1 30 1.1 66 0 96' fill='none' stroke='black' stroke-width='4.6' stroke-linecap='round'/%3E%3C/svg%3E")}
+[data-lv]::before{content:"";position:absolute;left:-14px;top:18px;bottom:16px;width:8px;background:var(--lc);-webkit-mask:var(--lm) center/100% 100% no-repeat;mask:var(--lm) center/100% 100% no-repeat}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;font-size:13px;line-height:1.4;color:var(--mute)}
 .meta b{color:var(--ink);font-weight:600}
-.new{width:8px;height:8px;border-radius:50%;background:var(--h3);box-shadow:0 0 0 3px color-mix(in srgb,var(--h3) 25%,transparent)}
+.new{width:7px;height:7px;border-radius:50%;background:var(--ink)}
 .it h3{font:500 18.5px/1.3 var(--serif);letter-spacing:-.005em;margin:5px 0 5px;text-wrap:pretty}
 .it h3 a,.wk h3 a{text-decoration:none}
 .it.read h3{color:var(--mute)}
@@ -133,7 +138,7 @@ h1{font:600 24px/1.05 var(--serif);letter-spacing:-.015em;margin:0}
 .aff{margin:3px 0 0;font-size:12.5px;line-height:1.35;color:var(--mute)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
 .tag{font-size:12px;line-height:22px;padding:0 8px;border-radius:6px;background:var(--surf);font-weight:500;white-space:nowrap}
-.tag-hi{background:linear-gradient(90deg,#8e2a78,#c4314b);color:#fff;font-weight:600}
+.tag-hi{background:none;box-shadow:inset 0 0 0 1px var(--red);color:var(--red);font-weight:700}
 .tag-au{background:none;box-shadow:inset 0 0 0 1px var(--acc);color:var(--acc);font-weight:600}
 .sum{margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--surf);font-size:15px;line-height:1.6}
 .sum p{margin:0 0 .65em}
@@ -146,31 +151,29 @@ h1{font:600 24px/1.05 var(--serif);letter-spacing:-.015em;margin:0}
 .act .ico{width:18px;height:18px;stroke-width:1.9;transition:transform .2s}
 .act[aria-expanded=true] .ico{transform:rotate(180deg)}
 .more{display:block;width:100%;min-height:48px;margin:20px 0;border:1px solid var(--line);border-radius:14px;background:none;font-weight:600;cursor:pointer}
-.err{padding:24px 0;color:var(--acc)}
+.err{padding:24px 0;color:var(--red)}
 
-/* ---------- la settimana: testata termica ---------- */
-.mast{position:relative;isolation:isolate;overflow:hidden;margin:0 calc(var(--gut) * -1);padding:118px var(--gut) 26px;background:var(--mast);color:#f6eefa}
-.thermo{position:absolute;left:0;right:0;top:0;height:190px;z-index:-1;overflow:hidden}
-.thermo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,var(--mast) 94%)}
-/* ogni macchia è una notizia della settimana: più è importante, più è grande e calda */
-.thermo i{--s:1;position:absolute;left:var(--x);top:var(--y);width:calc(var(--r) * var(--s) * 2%);aspect-ratio:1;translate:-50% -50%;border-radius:50%;mix-blend-mode:screen}
-.thermo .k4{background:radial-gradient(closest-side,#fcffa4,#f6d746 14%,#fca50a 30%,#ed6925 46%,rgb(188 55 84 / .75) 63%,rgb(106 23 110 / .45) 80%,transparent)}
-.thermo .k3{background:radial-gradient(closest-side,#fcd25a,#fca50a 18%,#ed6925 36%,rgb(188 55 84 / .7) 58%,rgb(106 23 110 / .4) 78%,transparent)}
-.thermo .k2{background:radial-gradient(closest-side,#f9893a,#e45a33 26%,rgb(188 55 84 / .65) 50%,rgb(106 23 110 / .38) 74%,transparent)}
-.thermo .k1{background:radial-gradient(closest-side,#d6464a,rgb(166 45 94 / .7) 35%,rgb(106 23 110 / .35) 68%,transparent)}
-.mast .k{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;font-weight:650;letter-spacing:.01em;color:#f4c4a4}
-.mast .k .cnt{font-weight:500;color:#c9b8d8;padding:3px 10px;border-radius:999px;background:rgb(255 255 255 / .08)}
-.mast h2{font:500 clamp(30px,8.6vw,54px)/1.04 var(--serif);letter-spacing:-.02em;margin:10px 0 14px}
+/* ---------- Highlights: testata da rivista, una tacca a matita per notizia ---------- */
+.mast{padding:20px 0 22px;border-bottom:1.5px solid var(--ink)}
+.mast .k{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:14px}
+.mast .k b{font-weight:700;color:var(--red)}
+.mast .k span{font-size:13.5px;color:var(--mute)}
+.mast h2{font:500 clamp(32px,9.4vw,50px)/1.05 var(--serif);letter-spacing:-.02em;margin:8px 0 14px}
 .nw{white-space:nowrap}
-.mast p{margin:0;max-width:54ch;font-size:15.5px;line-height:1.55;color:#e3d7ee;padding-top:14px;border-top:1px solid rgb(255 255 255 / .12)}
+.tally{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-size:13.5px;color:var(--mute)}
+.tl{flex:none;height:30px}
+.tl path{fill:none;stroke-linecap:round;stroke:var(--blue);stroke-width:2.4}
+.tl .t2,.tl .t3{stroke:var(--red)}
+.tl .t2{stroke-width:2.6}.tl .t3{stroke-width:4.6}
+.mast p{margin:0;max-width:60ch;font-size:15.5px;line-height:1.55;color:var(--ink2)}
 .wk{list-style:none;margin:0;padding:0}
 .wk li{position:relative;padding:22px 0;border-bottom:1px solid var(--line)}
-.wk li[data-h]::before{top:26px;bottom:26px}
+.wk li[data-lv]::before{top:24px;bottom:22px}
 .wk h3{font:600 21.5px/1.22 var(--serif);letter-spacing:-.01em;margin:8px 0 10px;text-wrap:pretty}
 .wk p{margin:0}
 .why{font-size:16px;line-height:1.5;margin-bottom:8px!important}
 .why b{font-weight:650}
-.wk .s{font-size:15px;line-height:1.6}
+.wk .s{font-size:15px;line-height:1.6;color:var(--ink2)}
 .wk .orig{margin-top:10px;font:400 14.5px/1.4 var(--serif);color:var(--mute)}
 .why,.wk .s,.wk .orig,.sum p{max-width:66ch}
 details.arch{margin:26px 0 0}
@@ -188,13 +191,12 @@ details.arch-yd[open]>summary .ico{transform:rotate(180deg)}
 .arch-y{margin:22px 0 2px;padding:0 2px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--mute)}
 details.arch-w>summary{display:block;list-style:none;cursor:pointer}
 details.arch-w>summary::-webkit-details-marker{display:none}
-.mini .cnt{position:absolute;top:12px;right:14px;font-size:12px;font-weight:500;color:#c9b8d8;padding:2px 9px;border-radius:999px;background:rgb(255 255 255 / .08)}
+.mini .cnt{position:absolute;top:15px;right:16px;font-size:12.5px;color:var(--mute)}
 details.arch-w .intro{margin:14px 0 0;font-size:15px;line-height:1.55;color:var(--mute);max-width:66ch}
 #arch-list>.count{padding:14px 4px}
-.mini{position:relative;isolation:isolate;overflow:hidden;min-height:96px;padding:46px 16px 14px;border-radius:16px;background:var(--mast);color:#f6eefa}
-.mini .thermo{height:100%}
-.mini .thermo i{--s:.62}
-.mini h3{margin:0;font:500 26px/1.05 var(--serif);letter-spacing:-.015em}
+.mini{position:relative;padding:14px 16px 12px;border-radius:14px;background:var(--surf)}
+.mini h3{margin:0;padding-right:90px;font:500 22px/1.12 var(--serif);letter-spacing:-.01em}
+.mini .tl{display:block;height:22px;margin-top:10px}
 .arch-w>.au{margin:12px 0 0}
 
 /* ---------- autori ---------- */
@@ -235,8 +237,8 @@ details.arch-w .intro{margin:14px 0 0;font-size:15px;line-height:1.55;color:var(
 
 /* ---------- foglio delle fonti ---------- */
 dialog.sheet{width:100%;max-width:720px;max-height:min(88dvh,760px);margin:auto auto 0;padding:0;border:0;border-radius:24px 24px 0 0;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
-dialog.sheet::backdrop{background:rgb(19 8 28 / .5)}
-@media (prefers-color-scheme:dark){dialog.sheet{--bg:#1e1429;--surf:#2b1f3a;--line:#3a2c4c}}
+dialog.sheet::backdrop{background:rgb(18 23 38 / .5)}
+@media (prefers-color-scheme:dark){dialog.sheet{--bg:#1b2235;--surf:#252d44;--line:#323b57}}
 dialog.sheet[open]{animation:up .3s cubic-bezier(.2,.8,.2,1)}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 .sheet-in{padding:6px var(--gut) calc(24px + var(--sb))}
@@ -263,8 +265,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   .chip:hover{border-color:var(--mute)}
 }
 @media (min-width:760px){
-  .mast{margin:20px 0 0;border-radius:24px;padding:150px 34px 30px}
-  .thermo{height:240px}
+  .mast{padding-top:30px}
   .mast p{font-size:16.5px}
   dialog.sheet{margin:auto;border-radius:24px;max-height:82dvh}
 }
@@ -291,10 +292,8 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
 <header class="hd">
   <div class="wrap top">
     <div class="brand">
-      <img src="icons/icon.svg" alt="" width="34" height="34">
-      <div>
-        <h1>Reuma Feed</h1>
-      </div>
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path class="lb" d="M7 14H41"/><path class="lb" d="M7 25H41"/><path class="lr" d="M7 36H25"/></svg>
+      <h1>RheumWeek</h1>
     </div>
   </div>
   <div class="wrap">
@@ -396,10 +395,32 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   const isNew = (it) => S.prevVisit && it.firstSeen > S.prevVisit && !S.read.has(it.id);
   const link = (url, text) => (https(url) ? `<a href="${esc(url)}" target="_blank" rel="noopener" data-act="open">${esc(text)}</a>` : esc(text));
 
-  // Calore = importanza. Feed: dal punteggio delle regole fisse. Riepilogo: dal tipo di studio.
-  const heat = (it) => { const s = +it.score || 0; return s >= 6 ? 4 : s >= 5 ? 3 : s >= 4 ? 2 : s >= 2 ? 1 : 0; };
-  const tagHeat = (tags) => { const t = (tags || []).join(' '); return /Linea guida|Raccomandaz|Criteri/i.test(t) ? 4 : /RCT|Fase/i.test(t) ? 3 : /Meta|Regolat|Sicurezza/i.test(t) ? 2 : 1; };
-  const hAttr = (h) => (h ? ` data-h="${h}"` : '');
+  // Importanza in tre livelli, dal punteggio delle regole fisse: 2–3 blu sottile, 4 rossa sottile (= In evidenza), 5 e più rossa spessa
+  const lvl = (it) => { const s = +it.score || 0; return s >= 5 ? 3 : s >= 4 ? 2 : s >= 2 ? 1 : 0; };
+  const lvAttr = (l) => (l ? ` data-lv="${l}"` : '');
+  // Highlights: il livello dell'articolo originale nel feed; se non c'è più, dal tipo di studio. Mai sotto il blu: sono già scelti.
+  let byIdCache = null;
+  const byId = () => byIdCache?.src === S.feed ? byIdCache.map : (byIdCache = { src: S.feed, map: new Map((S.feed?.items || []).map((i) => [i.id, i])) }).map;
+  const lvDigest = (x) => {
+    const f = byId().get(x.id), l = f ? lvl(f) : 0;
+    if (l) return l;
+    const t = (x.tags || []).join(' ');
+    return /Linea guida|Raccomandaz|Criteri/i.test(t) ? 3 : /RCT|Fase|Meta|Sicurezza|Regolat/i.test(t) ? 2 : 1;
+  };
+  // Una tacca a matita per notizia, colorata come la riga a margine
+  function tally(items) {
+    const L = (items || []).map(lvDigest), n = L.length || 1, step = Math.min(12, 300 / n), w = Math.ceil(step * (n - 1) + 9);
+    const reds = L.filter((l) => l >= 2).length;
+    const marks = L.map((l, i) => { const x = (4.5 + i * step).toFixed(1), b = i % 2 ? .6 : -.6; return `<path class="t${l}" d="M${x} 4c${b} 7 ${-b} 15 0 22"/>`; }).join('');
+    return `<svg class="tl" viewBox="0 0 ${w} 30" width="${w}" role="img" aria-label="${L.length} notizie: ${reds} in rosso, ${L.length - reds} in blu">${marks}</svg>`;
+  }
+  // Numero della settimana (ISO, da lunedì)
+  function isoWeek(iso) {
+    const d = new Date(iso + 'T12:00:00Z'); if (isNaN(d)) return '';
+    d.setUTCDate(d.getUTCDate() + 3 - ((d.getUTCDay() + 6) % 7));
+    const jan4 = new Date(Date.UTC(d.getUTCFullYear(), 0, 4));
+    return 1 + Math.round((d - jan4) / 864e5 / 7 - 3 / 7 + ((jan4.getUTCDay() + 6) % 7) / 7);
+  }
 
   // Abstract strutturati ("Objectives: …") con l'etichetta in neretto
   function abstract(text) {
@@ -413,7 +434,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     const saved = !!S.saved[it.id], open = S.open.has(it.id), pod = it.kind === 'podcast';
     const tags = [...new Set([...(it.highlight ? ['In evidenza'] : []), ...(it.tags || [])])].filter((t) => !(pod && t === 'Podcast'));
     const audio = https(it.audio), d = it.duration && dur(it.duration), pm = https(it.pubmed) && it.url !== it.pubmed;
-    return `<article class="it${S.read.has(it.id) ? ' read' : ''}"${hAttr(heat(it))} data-id="${esc(it.id)}">
+    return `<article class="it${S.read.has(it.id) ? ' read' : ''}"${lvAttr(lvl(it))} data-id="${esc(it.id)}">
       <div class="meta">${isNew(it) ? '<span class="new" role="img" aria-label="Nuovo"></span>' : ''}<b>${esc(it.srcName)}</b><span>${esc(rel(it.date))}</span>${d ? `<span>${esc(d)}</span>` : ''}</div>
       <button class="save" data-act="save" aria-pressed="${saved}" aria-label="Salva" title="${saved ? 'Salvato: tocca per togliere' : 'Salva'}">${ico('mark')}</button>
       <h3>${link(it.url || it.pubmed, it.title)}</h3>
@@ -706,21 +727,8 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     const sameYear = f.getFullYear() === t.getFullYear();
     return `${nw(`${f.getDate()} ${month(f)}${sameYear ? '' : ' ' + f.getFullYear()} –`)} ${nw(`${t.getDate()} ${month(t)} ${t.getFullYear()}`)}`;
   }
-  // La termografia della settimana: una macchia per notizia, in fila come le articolazioni di una mano.
-  // Le più importanti sono più grandi e più calde; la posizione dipende dall'id, quindi resta uguale a ogni apertura.
-  const hashNum = (s) => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
-  function thermo(items) {
-    const n = (items || []).length || 1;
-    return (items || []).map((x, i) => {
-      const h = hashNum(x.id || x.title), k = tagHeat(x.tags);
-      const cx = ((i + .5) / n) * 100 + ((h % 9) - 4) * (8 / n);
-      const cy = 30 + (h >>> 4) % 30 + Math.sin(((i + .5) / n) * Math.PI) * -10;
-      const r = (4.6 + k * 1.5 + ((h >>> 9) % 10) / 5) * Math.sqrt(10 / Math.max(n, 4)); // raggio in % della larghezza
-      return `<i class="k${k}" style="--x:${cx.toFixed(1)}%;--y:${cy.toFixed(0)}%;--r:${r.toFixed(2)}"></i>`;
-    }).join('');
-  }
   function weekItems(items) {
-    return `<ul class="wk">${(items || []).map((x) => `<li${hAttr(tagHeat(x.tags))}>
+    return `<ul class="wk">${(items || []).map((x) => `<li${lvAttr(lvDigest(x))}>
       <div class="meta"><b>${esc(x.source)}</b>${(x.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
       <h3>${link(x.url, x.title)}</h3>
       ${x.why ? `<p class="why">${esc(x.why)}</p>` : ''}
@@ -735,9 +743,12 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       return;
     }
     const n = d.items.length;
-    el.innerHTML = `<header class="mast"><div class="thermo" aria-hidden="true">${thermo(d.items)}</div>
-        <div class="k"><span>Highlights</span><span class="cnt">${n} ${n === 1 ? 'notizia' : 'notizie'}</span></div>
-        <h2>${periodHTML(d.period)}</h2>${d.intro ? `<p>${esc(d.intro)}</p>` : ''}</header>
+    const wk = d.period?.from ? isoWeek(d.period.from) : '';
+    el.innerHTML = `<header class="mast">
+        <div class="k"><b>Highlights</b>${wk ? `<span>Settimana ${wk}</span>` : ''}</div>
+        <h2>${periodHTML(d.period)}</h2>
+        <div class="tally">${tally(d.items)}<span>${n} ${n === 1 ? 'notizia' : 'notizie'}</span></div>
+        ${d.intro ? `<p>${esc(d.intro)}</p>` : ''}</header>
       ${weekItems(d.items)}
       <details class="arch" id="arch"${S.archOpen ? ' open' : ''}><summary>Highlights precedenti${ico('chev')}</summary><div id="arch-list">${S.archive ? archiveHTML() : '<p class="count">Caricamento…</p>'}</div></details>`;
     $('#arch').addEventListener('toggle', (e) => { S.archOpen = e.target.open; if (S.archOpen) loadArchive(); });
@@ -753,7 +764,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       const y = a.period.from.slice(0, 4);
       const head = heads && y !== year ? `<h4 class="arch-y">${esc(y)}</h4>` : '';
       year = y;
-      return `${head}<details class="arch-w"><summary class="mini"><div class="thermo" aria-hidden="true">${thermo(a.items)}</div><span class="cnt">${n} ${n === 1 ? 'notizia' : 'notizie'}</span><h3>${periodHTML(a.period)}</h3></summary>
+      return `${head}<details class="arch-w"><summary class="mini"><span class="cnt">${n} ${n === 1 ? 'notizia' : 'notizie'}</span><h3>${periodHTML(a.period)}</h3>${tally(a.items)}</summary>
         ${a.intro ? `<p class="intro">${esc(a.intro)}</p>` : ''}${weekItems(a.items)}</details>`;
     }).join('');
   }
@@ -1211,7 +1222,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     if (standalone || LS.get('hideInstall', false)) return;
     $('#install-txt').textContent = text; $('#install-go').hidden = !canPrompt; $('#install').hidden = false;
   }
-  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; showInstall("Installa Reuma Feed sulla schermata Home per aprirlo come un'app.", true); });
+  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; showInstall("Installa RheumWeek sulla schermata Home per aprirlo come un'app.", true); });
   if (/iphone|ipad|ipod/i.test(navigator.userAgent)) showInstall('Per averla come app: tocca Condividi, poi "Aggiungi alla schermata Home".', false);
   $('#install-go').addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice.catch(() => {}); deferred = null; $('#install').hidden = true; });
   $('#install-x').addEventListener('click', () => { LS.set('hideInstall', true); $('#install').hidden = true; });

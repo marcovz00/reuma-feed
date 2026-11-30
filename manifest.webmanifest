@@ -1,7 +1,7 @@
 {
-  "name": "Reuma Feed",
-  "short_name": "Reuma Feed",
-  "description": "Gli aggiornamenti più importanti in reumatologia",
+  "name": "RheumWeek",
+  "short_name": "RheumWeek",
+  "description": "Le novità che contano in reumatologia: riviste, linee guida, notizie, podcast e gli Highlights della settimana",
   "lang": "it",
   "start_url": "./",
   "scope": "./",
