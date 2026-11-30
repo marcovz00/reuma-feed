@@ -1,0 +1,300 @@
+11-30 22:00:17.356   558  2417 D ActivityManager: sync unfroze 3053 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 for 6
+11-30 22:00:17.389   558  1610 W ProcessStats: Tracking association SourceState{9f9095 com.google.android.googlequicksearchbox:search/10144 BFgs #5647} whose proc state 4 is better than process ProcessState{a2d572e com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/10144 pkg=com.google.android.googlequicksearchbox} proc state 14 (2 skipped)
+11-30 22:00:17.545  4425  4425 D nativeloader: Load /system/lib64/libwebviewchromium_plat_support.so using ns clns-9 from class loader (caller=/data/app/~~1BFn7aMA8Y88tLNaIviB1w==/com.google.android.webview-fyNF28yimp1xXqm_eHNRfQ==/WebViewGoogle.apk): ok
+11-30 22:00:17.555  4425  4478 I chromium: [1130/220017.552654:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+11-30 22:00:17.555  4425  4478 I chromium: [1130/220017.555480:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+11-30 22:00:17.604   558   594 I ActivityManager: Start proc 4481:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {io.github.marcovz00.rheumweek/org.chromium.content.app.SandboxedProcessService0:0}
+11-30 22:00:17.620  4481  4481 I cr_WebViewApkApp: Launched version=124.0.6367.219 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+11-30 22:00:17.624  4425  4483 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+11-30 22:00:17.749  4425  4425 D Capacitor: Starting BridgeActivity
+11-30 22:00:17.768  4425  4425 D Capacitor: Registering plugin instance: CapacitorCookies
+11-30 22:00:17.772  4425  4425 D Capacitor: Registering plugin instance: WebView
+11-30 22:00:17.774  4425  4425 D Capacitor: Registering plugin instance: CapacitorHttp
+11-30 22:00:17.777  4425  4425 D Capacitor: Registering plugin instance: SystemBars
+11-30 22:00:17.779  4425  4425 D Capacitor: Registering plugin instance: App
+11-30 22:00:17.781  4425  4425 D Capacitor: Registering plugin instance: Browser
+11-30 22:00:17.781  4425  4425 D Capacitor: Registering plugin instance: LiveUpdate
+11-30 22:00:17.801  4425  4425 D LiveUpdate: App version changed (last: -1, current: 9), resetting config.
+11-30 22:00:17.816  4425  4425 W Capacitor: Unable to read file at path public/plugins
+11-30 22:00:17.818  4425  4425 D Capacitor: Loading app at https://localhost
+11-30 22:00:17.870  4425  4425 D Capacitor: App started
+11-30 22:00:17.872  4425  4425 D Capacitor/AppPlugin: Firing change: true
+11-30 22:00:17.872  4425  4425 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
+11-30 22:00:17.872  4425  4425 D Capacitor/AppPlugin: No listeners found for event appStateChange
+11-30 22:00:17.881  4481  4500 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+11-30 22:00:17.881  4481  4500 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+11-30 22:00:17.891  4425  4425 D Capacitor: App resumed
+11-30 22:00:17.919  4425  4483 D Capacitor: Handling local request: https://localhost/
+11-30 22:00:18.210  4425  4490 D Capacitor: Handling local request: https://localhost/fonts/atkinson-next-latin-v2.woff2
+11-30 22:00:18.212  4425  4493 D Capacitor: Handling local request: https://localhost/fonts/spectral-latin-500.woff2
+11-30 22:00:18.215  4425  4483 D Capacitor: Handling local request: https://localhost/capacitor.js
+11-30 22:00:18.258  4481  4500 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+11-30 22:00:18.406  4425  4425 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+11-30 22:00:18.408  4425  4425 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 64892295, pluginId: LiveUpdate, methodName: ready
+11-30 22:00:18.409  4425  4425 V Capacitor: callback: 64892295, pluginId: LiveUpdate, methodName: ready, methodData: {}
+11-30 22:00:18.409  4425  4512 D LiveUpdate: App is ready.
+11-30 22:00:18.411  4481  4500 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+11-30 22:00:18.416  4425  4484 D Capacitor: Handling local request: https://localhost/fonts/spectral-latin-600.woff2
+11-30 22:00:18.484  4425  4483 D Capacitor: Handling local request: https://localhost/bundle.json
+11-30 22:00:18.486  4425  4425 I Capacitor/Console: File:  - Line 333 - Msg: {"currentBundleId":null,"previousBundleId":null,"rollback":false}
+11-30 22:00:18.486  4425  4425 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+11-30 22:00:18.486  4425  4425 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+11-30 22:00:18.486  4425  4425 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+11-30 22:00:18.494  4425  4425 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 64892296, pluginId: App, methodName: addListener
+11-30 22:00:18.494  4425  4425 V Capacitor: callback: 64892296, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+11-30 22:00:18.495  4425  4425 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 64892297, pluginId: App, methodName: addListener
+11-30 22:00:18.495  4425  4425 V Capacitor: callback: 64892297, pluginId: App, methodName: addListener, methodData: {"eventName":"appUrlOpen"}
+11-30 22:00:18.495  4425  4425 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 64892298, pluginId: App, methodName: getLaunchUrl
+11-30 22:00:18.495  4425  4425 V Capacitor: callback: 64892298, pluginId: App, methodName: getLaunchUrl, methodData: {}
+11-30 22:00:18.511  4425  4425 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+11-30 22:00:18.591  4425  4483 D Capacitor: Handling local request: https://localhost/icons/icon.svg
+11-30 22:00:19.118  4425  4425 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+11-30 22:00:19.118  4425  4425 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+11-30 22:00:19.127  4425  4425 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 64892299, pluginId: LiveUpdate, methodName: getCurrentBundle
+11-30 22:00:19.127  4425  4425 V Capacitor: callback: 64892299, pluginId: LiveUpdate, methodName: getCurrentBundle, methodData: {}
+11-30 22:00:19.128  4425  4425 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 64892300, pluginId: LiveUpdate, methodName: getNextBundle
+11-30 22:00:19.128  4425  4425 V Capacitor: callback: 64892300, pluginId: LiveUpdate, methodName: getNextBundle, methodData: {}
+11-30 22:00:19.133  4481  4500 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+11-30 22:00:19.138  4425  4425 I Capacitor/Console: File:  - Line 333 - Msg: {"bundleId":null}
+11-30 22:00:19.138  4425  4425 I Capacitor/Console: File:  - Line 333 - Msg: {"bundleId":null}
+11-30 22:00:19.293  4425  4425 I Capacitor/Console: File: https://localhost/ - Line 1322 - Msg: [RW] interfaccia in uso 9693e40779e2f290 — sul sito 39cb09c698f66fe3
+11-30 22:00:19.293  4425  4425 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+11-30 22:00:19.293  4425  4425 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 64892301, pluginId: LiveUpdate, methodName: getBundles
+11-30 22:00:19.294  4425  4425 V Capacitor: callback: 64892301, pluginId: LiveUpdate, methodName: getBundles, methodData: {}
+11-30 22:00:19.295  4425  4425 I Capacitor/Console: File:  - Line 333 - Msg: {"bundleIds":[]}
+11-30 22:00:19.295  4425  4425 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+11-30 22:00:19.295  4425  4425 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 64892302, pluginId: LiveUpdate, methodName: downloadBundle
+11-30 22:00:19.295  4425  4425 V Capacitor: callback: 64892302, pluginId: LiveUpdate, methodName: downloadBundle, methodData: {"url":"https:\/\/marcovz00.github.io\/reuma-feed\/app\/39cb09c698f66fe3.zip","bundleId":"39cb09c698f66fe3","checksum":"a81280484fa0e20b5c16d55fddfc0b70d625ce17d1423f70fbc948443fae9248"}
+11-30 22:00:19.360  4425  4483 D Capacitor: Handling local request: https://localhost/fonts/spectral-latin-400.woff2
+11-30 22:00:19.374  4425  4483 D Capacitor: Handling local request: https://localhost/fonts/atkinson-next-latin-ext.woff2
+11-30 22:00:19.561  4425  4556 V Capacitor/LiveUpdatePlugin: Notifying listeners for event downloadBundleProgress
+11-30 22:00:19.561  4425  4556 D Capacitor/LiveUpdatePlugin: No listeners found for event downloadBundleProgress
+11-30 22:00:19.561  4425  4556 V Capacitor/LiveUpdatePlugin: Notifying listeners for event downloadBundleProgress
+11-30 22:00:19.561  4425  4556 D Capacitor/LiveUpdatePlugin: No listeners found for event downloadBundleProgress
+11-30 22:00:19.561  4425  4556 V Capacitor/LiveUpdatePlugin: Notifying listeners for event downloadBundleProgress
+11-30 22:00:19.561  4425  4556 D Capacitor/LiveUpdatePlugin: No listeners found for event downloadBundleProgress
+11-30 22:00:19.563  4425  4556 V Capacitor/LiveUpdatePlugin: Notifying listeners for event downloadBundleProgress
+11-30 22:00:19.563  4425  4556 D Capacitor/LiveUpdatePlugin: No listeners found for event downloadBundleProgress
+11-30 22:00:19.564  4425  4556 V Capacitor/LiveUpdatePlugin: Notifying listeners for event downloadBundleProgress
+11-30 22:00:19.564  4425  4556 D Capacitor/LiveUpdatePlugin: No listeners found for event downloadBundleProgress
+11-30 22:00:19.564  4425  4556 V Capacitor/LiveUpdatePlugin: Notifying listeners for event downloadBundleProgress
+11-30 22:00:19.564  4425  4556 D Capacitor/LiveUpdatePlugin: No listeners found for event downloadBundleProgress
+11-30 22:00:19.564  4425  4556 V Capacitor/LiveUpdatePlugin: Notifying listeners for event downloadBundleProgress
+11-30 22:00:19.564  4425  4556 D Capacitor/LiveUpdatePlugin: No listeners found for event downloadBundleProgress
+11-30 22:00:19.565  4425  4556 V Capacitor/LiveUpdatePlugin: Notifying listeners for event downloadBundleProgress
+11-30 22:00:19.565  4425  4556 D Capacitor/LiveUpdatePlugin: No listeners found for event downloadBundleProgress
+11-30 22:00:19.565  4425  4556 V Capacitor/LiveUpdatePlugin: Notifying listeners for event downloadBundleProgress
+11-30 22:00:19.565  4425  4556 D Capacitor/LiveUpdatePlugin: No listeners found for event downloadBundleProgress
+11-30 22:00:19.567  4425  4556 V Capacitor/LiveUpdatePlugin: Notifying listeners for event downloadBundleProgress
+11-30 22:00:19.567  4425  4556 D Capacitor/LiveUpdatePlugin: No listeners found for event downloadBundleProgress
+11-30 22:00:19.567  4425  4556 V Capacitor/LiveUpdatePlugin: Notifying listeners for event downloadBundleProgress
+11-30 22:00:19.567  4425  4556 D Capacitor/LiveUpdatePlugin: No listeners found for event downloadBundleProgress
+11-30 22:00:19.571  4425  4556 V Capacitor/LiveUpdatePlugin: Notifying listeners for event downloadBundleProgress
+11-30 22:00:19.571  4425  4556 D Capacitor/LiveUpdatePlugin: No listeners found for event downloadBundleProgress
+11-30 22:00:19.573  4425  4556 V Capacitor/LiveUpdatePlugin: Notifying listeners for event downloadBundleProgress
+11-30 22:00:19.574  4425  4556 D Capacitor/LiveUpdatePlugin: No listeners found for event downloadBundleProgress
+11-30 22:00:19.574  4425  4556 V Capacitor/LiveUpdatePlugin: Notifying listeners for event downloadBundleProgress
+11-30 22:00:19.574  4425  4556 D Capacitor/LiveUpdatePlugin: No listeners found for event downloadBundleProgress
+11-30 22:00:19.574  4425  4556 V Capacitor/LiveUpdatePlugin: Notifying listeners for event downloadBundleProgress
+11-30 22:00:19.574  4425  4556 D Capacitor/LiveUpdatePlugin: No listeners found for event downloadBundleProgress
+11-30 22:00:19.574  4425  4556 V Capacitor/LiveUpdatePlugin: Notifying listeners for event downloadBundleProgress
+11-30 22:00:19.574  4425  4556 D Capacitor/LiveUpdatePlugin: No listeners found for event downloadBundleProgress
+11-30 22:00:19.574  4425  4556 V Capacitor/LiveUpdatePlugin: Notifying listeners for event downloadBundleProgress
+11-30 22:00:19.575  4425  4556 D Capacitor/LiveUpdatePlugin: No listeners found for event downloadBundleProgress
+11-30 22:00:19.575  4425  4556 V Capacitor/LiveUpdatePlugin: Notifying listeners for event downloadBundleProgress
+11-30 22:00:19.575  4425  4556 D Capacitor/LiveUpdatePlugin: No listeners found for event downloadBundleProgress
+11-30 22:00:19.577  4425  4556 V Capacitor/LiveUpdatePlugin: Notifying listeners for event downloadBundleProgress
+11-30 22:00:19.577  4425  4556 D Capacitor/LiveUpdatePlugin: No listeners found for event downloadBundleProgress
+11-30 22:00:19.579  4425  4556 V Capacitor/LiveUpdatePlugin: Notifying listeners for event downloadBundleProgress
+11-30 22:00:19.579  4425  4556 D Capacitor/LiveUpdatePlugin: No listeners found for event downloadBundleProgress
+11-30 22:00:19.579  4425  4556 V Capacitor/LiveUpdatePlugin: Notifying listeners for event downloadBundleProgress
+11-30 22:00:19.579  4425  4556 D Capacitor/LiveUpdatePlugin: No listeners found for event downloadBundleProgress
+11-30 22:00:19.579  4425  4556 V Capacitor/LiveUpdatePlugin: Notifying listeners for event downloadBundleProgress
+11-30 22:00:19.579  4425  4556 D Capacitor/LiveUpdatePlugin: No listeners found for event downloadBundleProgress
+11-30 22:00:19.579  4425  4556 V Capacitor/LiveUpdatePlugin: Notifying listeners for event downloadBundleProgress
+11-30 22:00:19.579  4425  4556 D Capacitor/LiveUpdatePlugin: No listeners found for event downloadBundleProgress
+11-30 22:00:19.579  4425  4556 V Capacitor/LiveUpdatePlugin: Notifying listeners for event downloadBundleProgress
+11-30 22:00:19.580  4425  4556 D Capacitor/LiveUpdatePlugin: No listeners found for event downloadBundleProgress
+11-30 22:00:19.580  4425  4556 V Capacitor/LiveUpdatePlugin: Notifying listeners for event downloadBundleProgress
+11-30 22:00:19.580  4425  4556 D Capacitor/LiveUpdatePlugin: No listeners found for event downloadBundleProgress
+11-30 22:00:19.580  4425  4556 V Capacitor/LiveUpdatePlugin: Notifying listeners for event downloadBundleProgress
+11-30 22:00:19.580  4425  4556 D Capacitor/LiveUpdatePlugin: No listeners found for event downloadBundleProgress
+11-30 22:00:19.580  4425  4556 V Capacitor/LiveUpdatePlugin: Notifying listeners for event downloadBundleProgress
+11-30 22:00:19.580  4425  4556 D Capacitor/LiveUpdatePlugin: No listeners found for event downloadBundleProgress
+11-30 22:00:19.583  4425  4556 V Capacitor/LiveUpdatePlugin: Notifying listeners for event downloadBundleProgress
+11-30 22:00:19.583  4425  4556 D Capacitor/LiveUpdatePlugin: No listeners found for event downloadBundleProgress
+11-30 22:00:19.583  4425  4556 V Capacitor/LiveUpdatePlugin: Notifying listeners for event downloadBundleProgress
+11-30 22:00:19.583  4425  4556 D Capacitor/LiveUpdatePlugin: No listeners found for event downloadBundleProgress
+11-30 22:00:19.584  4425  4556 V Capacitor/LiveUpdatePlugin: Notifying listeners for event downloadBundleProgress
+11-30 22:00:19.585  4425  4556 D Capacitor/LiveUpdatePlugin: No listeners found for event downloadBundleProgress
+11-30 22:00:19.585  4425  4556 V Capacitor/LiveUpdatePlugin: Notifying listeners for event downloadBundleProgress
+11-30 22:00:19.585  4425  4556 D Capacitor/LiveUpdatePlugin: No listeners found for event downloadBundleProgress
+11-30 22:00:19.586  4425  4556 V Capacitor/LiveUpdatePlugin: Notifying listeners for event downloadBundleProgress
+11-30 22:00:19.586  4425  4556 D Capacitor/LiveUpdatePlugin: No listeners found for event downloadBundleProgress
+11-30 22:00:19.588  4425  4556 V Capacitor/LiveUpdatePlugin: Notifying listeners for event downloadBundleProgress
+11-30 22:00:19.588  4425  4556 D Capacitor/LiveUpdatePlugin: No listeners found for event downloadBundleProgress
+11-30 22:00:19.589  4425  4556 V Capacitor/LiveUpdatePlugin: Notifying listeners for event downloadBundleProgress
+11-30 22:00:19.589  4425  4556 D Capacitor/LiveUpdatePlugin: No listeners found for event downloadBundleProgress
+11-30 22:00:19.590  4425  4556 V Capacitor/LiveUpdatePlugin: Notifying listeners for event downloadBundleProgress
+11-30 22:00:19.591  4425  4556 D Capacitor/LiveUpdatePlugin: No listeners found for event downloadBundleProgress
+11-30 22:00:20.282  4425  4425 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+11-30 22:00:20.282  4425  4425 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+11-30 22:00:21.190  4425  4425 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 64892303, pluginId: LiveUpdate, methodName: setNextBundle
+11-30 22:00:21.190  4425  4425 V Capacitor: callback: 64892303, pluginId: LiveUpdate, methodName: setNextBundle, methodData: {"bundleId":"39cb09c698f66fe3"}
+11-30 22:00:21.194  4425  4512 V Capacitor/LiveUpdatePlugin: Notifying listeners for event nextBundleSet
+11-30 22:00:21.194  4425  4512 D Capacitor/LiveUpdatePlugin: No listeners found for event nextBundleSet
+11-30 22:00:21.216  4425  4425 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+11-30 22:00:21.216  4425  4425 I Capacitor/Console: File: https://localhost/ - Line 1328 - Msg: [RW] interfaccia nuova pronta, si applica alla riapertura 39cb09c698f66fe3
+11-30 22:00:21.217  4425  4425 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+11-30 22:00:21.217  4425  4425 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 64892304, pluginId: App, methodName: getInfo
+11-30 22:00:21.218  4425  4425 V Capacitor: callback: 64892304, pluginId: App, methodName: getInfo, methodData: {}
+11-30 22:00:21.218  4425  4425 I Capacitor/Console: File:  - Line 333 - Msg: {"name":"RheumWeek","id":"io.github.marcovz00.rheumweek","build":"9","version":"1.0.9"}
+11-30 22:00:27.454   558   661 D ActivityManager: freezing 3053 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+11-30 22:00:52.833  4481  4500 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+11-30 22:00:52.928  4425  4483 D Capacitor: Handling local request: https://localhost/icons/icon.svg
+11-30 22:00:58.942  4481  4500 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+11-30 22:00:58.997  4425  4483 D Capacitor: Handling local request: https://localhost/icons/icon.svg
+11-30 22:00:59.016  4481  4500 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+11-30 22:01:01.937  4425  4425 V Capacitor/AppPlugin: Notifying listeners for event backButton
+11-30 22:01:01.939  4425  4425 I Capacitor/Console: File:  - Line 333 - Msg: {"canGoBack":false}
+11-30 22:01:01.939  4425  4425 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+11-30 22:01:01.939  4425  4425 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 64892305, pluginId: App, methodName: minimizeApp
+11-30 22:01:01.939  4425  4425 V Capacitor: callback: 64892305, pluginId: App, methodName: minimizeApp, methodData: {}
+11-30 22:01:01.947  4425  4425 V Capacitor/AppPlugin: Notifying listeners for event pause
+11-30 22:01:01.947  4425  4425 D Capacitor/AppPlugin: No listeners found for event pause
+11-30 22:01:01.954  4425  4425 D Capacitor: App paused
+11-30 22:01:01.955  4425  4425 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+11-30 22:01:02.099   558  2420 D ActivityManager: sync unfroze 3053 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 for 6
+11-30 22:01:02.122  4425  4425 D Capacitor/AppPlugin: Firing change: false
+11-30 22:01:02.122  4425  4425 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
+11-30 22:01:02.122  4425  4425 D Capacitor/AppPlugin: No listeners found for event appStateChange
+11-30 22:01:02.122  4425  4425 D Capacitor: App stopped
+11-30 22:01:02.122  4425  4425 D Capacitor: Saving instance state!
+11-30 22:01:05.142  4425  4425 D Capacitor: App restarted
+11-30 22:01:05.143  4425  4425 D Capacitor: App started
+11-30 22:01:05.144  4425  4425 V Capacitor/AppPlugin: Notifying listeners for event appUrlOpen
+11-30 22:01:05.145  4425  4425 D Capacitor/AppPlugin: Firing change: true
+11-30 22:01:05.145  4425  4425 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
+11-30 22:01:05.145  4425  4425 D Capacitor/AppPlugin: No listeners found for event appStateChange
+11-30 22:01:05.145  4425  4425 V Capacitor/AppPlugin: Notifying listeners for event resume
+11-30 22:01:05.145  4425  4425 D Capacitor/AppPlugin: No listeners found for event resume
+11-30 22:01:05.150  4425  4425 D Capacitor: App resumed
+11-30 22:01:05.160  4425  4425 I Capacitor/Console: File:  - Line 333 - Msg: {"url":"rheumweek://importa?d=H4sIAAAAAAAC_z3NsQrCQAyA4VcJN1toKzi4-QCCuEqH2B4YPJuSpF3KvbuXA93Clz9kD4pbnMIZ9rAIb9jVkVx-cIBgZCk6XcRo5MQwEdQ1LCyGVgATKBl7rrzKWPubN04TWoW-7U9N1zXH1vVNc_0ktJEahpwL4movFi3-2P_FjJ_oFwmfMTncWZXgGvJQVCJ69RjyF7EMJHDRAAAA"}
+11-30 22:01:05.166  4425  4483 D Capacitor: Handling local request: https://localhost/
+11-30 22:01:05.191  4425  4493 D Capacitor: Handling local request: https://localhost/fonts/atkinson-next-latin-v2.woff2
+11-30 22:01:05.192  4425  4493 D Capacitor: Handling local request: https://localhost/fonts/spectral-latin-500.woff2
+11-30 22:01:05.192  4425  4493 D Capacitor: Handling local request: https://localhost/capacitor.js
+11-30 22:01:05.202  4481  4500 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+11-30 22:01:05.234  4481  4500 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+11-30 22:01:05.236  4425  4483 D Capacitor: Handling local request: https://localhost/fonts/spectral-latin-600.woff2
+11-30 22:01:05.241  4425  4425 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+11-30 22:01:05.247  4425  4425 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 44749894, pluginId: LiveUpdate, methodName: ready
+11-30 22:01:05.248  4425  4425 V Capacitor: callback: 44749894, pluginId: LiveUpdate, methodName: ready, methodData: {}
+11-30 22:01:05.248  4425  4512 D LiveUpdate: App is ready.
+11-30 22:01:05.255  4425  4425 I Capacitor/Console: File:  - Line 333 - Msg: {"currentBundleId":null,"previousBundleId":null,"rollback":false}
+11-30 22:01:05.256  4425  4425 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+11-30 22:01:05.256  4425  4425 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+11-30 22:01:05.257  4425  4425 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+11-30 22:01:05.257  4425  4483 D Capacitor: Handling local request: https://localhost/bundle.json
+11-30 22:01:05.258  4425  4484 D Capacitor: Handling local request: https://localhost/icons/icon.svg
+11-30 22:01:05.263  4425  4425 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 44749895, pluginId: App, methodName: addListener
+11-30 22:01:05.264  4425  4425 V Capacitor: callback: 44749895, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+11-30 22:01:05.265  4425  4425 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 44749896, pluginId: App, methodName: addListener
+11-30 22:01:05.265  4425  4425 V Capacitor: callback: 44749896, pluginId: App, methodName: addListener, methodData: {"eventName":"appUrlOpen"}
+11-30 22:01:05.265  4425  4425 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 44749897, pluginId: App, methodName: getLaunchUrl
+11-30 22:01:05.265  4425  4425 V Capacitor: callback: 44749897, pluginId: App, methodName: getLaunchUrl, methodData: {}
+11-30 22:01:05.268  4425  4425 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+11-30 22:01:05.268  4425  4425 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+11-30 22:01:05.269  4425  4425 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+11-30 22:01:05.279  4481  4500 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+11-30 22:01:05.300  4425  4425 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 44749898, pluginId: LiveUpdate, methodName: getCurrentBundle
+11-30 22:01:05.300  4425  4425 V Capacitor: callback: 44749898, pluginId: LiveUpdate, methodName: getCurrentBundle, methodData: {}
+11-30 22:01:05.300  4425  4425 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 44749899, pluginId: LiveUpdate, methodName: getNextBundle
+11-30 22:01:05.301  4425  4425 V Capacitor: callback: 44749899, pluginId: LiveUpdate, methodName: getNextBundle, methodData: {}
+11-30 22:01:05.319  4481  4500 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+11-30 22:01:05.321  4425  4483 D Capacitor: Handling local request: https://localhost/fonts/spectral-latin-400.woff2
+11-30 22:01:05.332  4425  4483 D Capacitor: Handling local request: https://localhost/fonts/atkinson-next-latin-ext.woff2
+11-30 22:01:05.337  4425  4425 I Capacitor/Console: File:  - Line 333 - Msg: {"bundleId":null}
+11-30 22:01:05.337  4425  4425 I Capacitor/Console: File:  - Line 333 - Msg: {"bundleId":"39cb09c698f66fe3"}
+11-30 22:01:05.372  4425  4425 I Capacitor/Console: File: https://localhost/ - Line 1322 - Msg: [RW] interfaccia in uso 9693e40779e2f290 — sul sito 39cb09c698f66fe3
+11-30 22:01:05.372  4425  4425 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+11-30 22:01:05.373  4425  4425 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 44749900, pluginId: LiveUpdate, methodName: getBundles
+11-30 22:01:05.373  4425  4425 V Capacitor: callback: 44749900, pluginId: LiveUpdate, methodName: getBundles, methodData: {}
+11-30 22:01:05.374  4425  4425 I Capacitor/Console: File:  - Line 333 - Msg: {"bundleIds":["39cb09c698f66fe3"]}
+11-30 22:01:05.374  4425  4425 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+11-30 22:01:05.375  4425  4425 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 44749901, pluginId: LiveUpdate, methodName: setNextBundle
+11-30 22:01:05.375  4425  4425 V Capacitor: callback: 44749901, pluginId: LiveUpdate, methodName: setNextBundle, methodData: {"bundleId":"39cb09c698f66fe3"}
+11-30 22:01:05.375  4425  4512 V Capacitor/LiveUpdatePlugin: Notifying listeners for event nextBundleSet
+11-30 22:01:05.375  4425  4512 D Capacitor/LiveUpdatePlugin: No listeners found for event nextBundleSet
+11-30 22:01:05.375  4425  4425 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+11-30 22:01:05.375  4425  4425 I Capacitor/Console: File: https://localhost/ - Line 1328 - Msg: [RW] interfaccia nuova pronta, si applica alla riapertura 39cb09c698f66fe3
+11-30 22:01:05.376  4425  4425 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+11-30 22:01:05.376  4425  4425 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 44749902, pluginId: App, methodName: getInfo
+11-30 22:01:05.376  4425  4425 V Capacitor: callback: 44749902, pluginId: App, methodName: getInfo, methodData: {}
+11-30 22:01:05.385  4425  4425 I Capacitor/Console: File:  - Line 333 - Msg: {"name":"RheumWeek","id":"io.github.marcovz00.rheumweek","build":"9","version":"1.0.9"}
+11-30 22:01:13.281   558  1964 I ActivityManager: Killing 4481:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a209i1 (adj 0): isolated not needed
+11-30 22:01:13.679  4668  4668 D nativeloader: Load /system/lib64/libwebviewchromium_plat_support.so using ns clns-9 from class loader (caller=/data/app/~~1BFn7aMA8Y88tLNaIviB1w==/com.google.android.webview-fyNF28yimp1xXqm_eHNRfQ==/WebViewGoogle.apk): ok
+11-30 22:01:13.724   558  2417 I ActivityManager: Start proc 4693:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {io.github.marcovz00.rheumweek/org.chromium.content.app.SandboxedProcessService0:0}
+11-30 22:01:13.744  4668  4696 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+11-30 22:01:13.749  4693  4693 I cr_WebViewApkApp: Launched version=124.0.6367.219 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+11-30 22:01:13.804  4668  4668 D Capacitor: Starting BridgeActivity
+11-30 22:01:13.819  4668  4668 D Capacitor: Registering plugin instance: CapacitorCookies
+11-30 22:01:13.821  4668  4668 D Capacitor: Registering plugin instance: WebView
+11-30 22:01:13.821  4668  4668 D Capacitor: Registering plugin instance: CapacitorHttp
+11-30 22:01:13.822  4668  4668 D Capacitor: Registering plugin instance: SystemBars
+11-30 22:01:13.824  4668  4668 D Capacitor: Registering plugin instance: App
+11-30 22:01:13.824  4668  4668 D Capacitor: Registering plugin instance: Browser
+11-30 22:01:13.825  4668  4668 D Capacitor: Registering plugin instance: LiveUpdate
+11-30 22:01:13.855  4668  4668 W Capacitor: Unable to read file at path public/plugins
+11-30 22:01:13.857  4668  4668 D Capacitor: Loading app at https://localhost
+11-30 22:01:13.876  4668  4668 D Capacitor: App started
+11-30 22:01:13.877  4668  4668 D Capacitor/AppPlugin: Firing change: true
+11-30 22:01:13.878  4668  4668 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
+11-30 22:01:13.878  4668  4668 D Capacitor/AppPlugin: No listeners found for event appStateChange
+11-30 22:01:13.882  4668  4668 D Capacitor: App resumed
+11-30 22:01:13.891  4693  4721 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+11-30 22:01:13.941  4668  4705 D Capacitor: Handling local request: https://localhost/
+11-30 22:01:14.086  4668  4695 D Capacitor: Handling local request: https://localhost/
+11-30 22:01:14.120  4668  4712 D Capacitor: Handling local request: https://localhost/fonts/atkinson-next-latin-v2.woff2
+11-30 22:01:14.121  4668  4696 D Capacitor: Handling local request: https://localhost/fonts/spectral-latin-500.woff2
+11-30 22:01:14.123  4668  4705 D Capacitor: Handling local request: https://localhost/capacitor.js
+11-30 22:01:14.133  4668  4713 D Capacitor: Handling local request: https://localhost/fonts/atkinson-next-latin-v2.woff2
+11-30 22:01:14.133  4668  4714 D Capacitor: Handling local request: https://localhost/fonts/spectral-latin-500.woff2
+11-30 22:01:14.136  4668  4695 D Capacitor: Handling local request: https://localhost/capacitor.js
+11-30 22:01:14.146  4693  4721 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+11-30 22:01:14.269  4668  4668 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+11-30 22:01:14.270  4668  4668 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 127556748, pluginId: LiveUpdate, methodName: ready
+11-30 22:01:14.270  4668  4668 V Capacitor: callback: 127556748, pluginId: LiveUpdate, methodName: ready, methodData: {}
+11-30 22:01:14.271  4668  4728 D LiveUpdate: App is ready.
+11-30 22:01:14.274  4693  4721 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+11-30 22:01:14.276  4668  4695 D Capacitor: Handling local request: https://localhost/fonts/spectral-latin-600.woff2
+11-30 22:01:14.288  4668  4668 I Capacitor/Console: File:  - Line 333 - Msg: {"currentBundleId":"39cb09c698f66fe3","previousBundleId":null,"rollback":false}
+11-30 22:01:14.289  4668  4668 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+11-30 22:01:14.289  4668  4668 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+11-30 22:01:14.290  4668  4668 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+11-30 22:01:14.291  4668  4695 D Capacitor: Handling local request: https://localhost/bundle.json
+11-30 22:01:14.301  4668  4668 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 127556749, pluginId: App, methodName: addListener
+11-30 22:01:14.301  4668  4668 V Capacitor: callback: 127556749, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+11-30 22:01:14.301  4668  4668 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 127556750, pluginId: App, methodName: addListener
+11-30 22:01:14.301  4668  4668 V Capacitor: callback: 127556750, pluginId: App, methodName: addListener, methodData: {"eventName":"appUrlOpen"}
+11-30 22:01:14.301  4668  4668 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 127556751, pluginId: App, methodName: getLaunchUrl
+11-30 22:01:14.301  4668  4668 V Capacitor: callback: 127556751, pluginId: App, methodName: getLaunchUrl, methodData: {}
+11-30 22:01:14.307  4668  4668 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+11-30 22:01:14.308  4668  4668 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+11-30 22:01:14.308  4668  4668 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+11-30 22:01:14.312  4668  4695 D Capacitor: Handling local request: https://localhost/icons/icon.svg
+11-30 22:01:14.912  4668  4668 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 127556752, pluginId: LiveUpdate, methodName: getCurrentBundle
+11-30 22:01:14.913  4668  4668 V Capacitor: callback: 127556752, pluginId: LiveUpdate, methodName: getCurrentBundle, methodData: {}
+11-30 22:01:14.913  4668  4668 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 127556753, pluginId: LiveUpdate, methodName: getNextBundle
+11-30 22:01:14.913  4668  4668 V Capacitor: callback: 127556753, pluginId: LiveUpdate, methodName: getNextBundle, methodData: {}
+11-30 22:01:14.919  4668  4668 I Capacitor/Console: File:  - Line 333 - Msg: {"bundleId":"39cb09c698f66fe3"}
+11-30 22:01:14.920  4668  4668 I Capacitor/Console: File:  - Line 333 - Msg: {"bundleId":"39cb09c698f66fe3"}
+11-30 22:01:14.932  4693  4721 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+11-30 22:01:14.966  4668  4668 I Capacitor/Console: File: https://localhost/ - Line 1321 - Msg: [RW] interfaccia in uso 39cb09c698f66fe3 — sul sito 39cb09c698f66fe3
+11-30 22:01:14.970  4668  4668 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+11-30 22:01:14.971  4668  4668 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 127556754, pluginId: App, methodName: getInfo
+11-30 22:01:14.971  4668  4668 V Capacitor: callback: 127556754, pluginId: App, methodName: getInfo, methodData: {}
+11-30 22:01:14.973  4668  4668 I Capacitor/Console: File:  - Line 333 - Msg: {"name":"RheumWeek","id":"io.github.marcovz00.rheumweek","build":"9","version":"1.0.9"}
+11-30 22:01:15.008  4668  4695 D Capacitor: Handling local request: https://localhost/fonts/spectral-latin-400.woff2
+11-30 22:01:15.022  4668  4695 D Capacitor: Handling local request: https://localhost/fonts/atkinson-next-latin-ext.woff2
+11-30 22:01:24.074   558   661 D ActivityManager: freezing 3053 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
