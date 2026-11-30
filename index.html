@@ -105,6 +105,10 @@ h1{font:600 24px/1.05 var(--serif);letter-spacing:-.015em;margin:0}
 .chip.only{border-color:var(--acc);color:var(--acc);font-weight:600;padding-right:10px}
 .chip.only .ico{width:16px;height:16px;stroke-width:2.2}
 .count{margin:0;font-size:13px;color:var(--mute)}
+.scope{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--surf)}
+.scope button{flex:1;min-height:38px;border:0;border-radius:10px;background:none;color:var(--mute);font-size:14.5px;font-weight:600;cursor:pointer}
+.scope button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.scope small{font-weight:500;opacity:.8}
 
 /* ---------- righe ---------- */
 .it{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}
@@ -309,9 +313,10 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   <section class="page" data-page="feed" aria-label="Feed"><div class="wrap" id="v-feed">
     <div class="tools">
       <div class="bar">
-        <label class="field"><svg class="ico"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Cerca: lupus, JAK, PMR…" autocomplete="off" aria-label="Cerca nel feed"></label>
+        <label class="field"><svg class="ico"><use href="#i-search"/></svg><input id="q" type="search" enterkeyhint="search" placeholder="Cerca, anche su PubMed…" autocomplete="off" aria-label="Cerca nel feed e su PubMed"></label>
         <button class="srcbtn" id="open-src" type="button" aria-haspopup="dialog"><svg class="ico"><use href="#i-sliders"/></svg>Fonti<span class="badge" id="src-badge" hidden></span></button>
       </div>
+      <div class="scope" id="scope" role="group" aria-label="Dove cercare" hidden></div>
       <div class="chips" id="kinds"></div>
       <p class="count" id="count"></p>
     </div>
@@ -375,6 +380,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     items: [],                            // feed + mesi precedenti caricati + articoli degli autori seguiti
     old: [], monthsIn: new Set(), monthBusy: false, monthErr: false, // mesi precedenti (data/feed-AAAA-MM.json)
     au: null,                             // ricerca in corso nella scheda Autori
+    pm: null, pmView: null, pmSort: 'relevance', // ricerca su tutto PubMed dalla barra del feed (pmView: null = automatico)
   };
 
   const DAY = 864e5;
@@ -446,6 +452,11 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     if (!S.feed) return;
     if (S.kind === 'autori' && !S.authors.length) S.kind = 'tutto';
     const all = S.items.filter(match);
+    const P = S.pm, pmOn = pmShown(all.length);
+    $('#scope').hidden = !P;
+    if (P) $('#scope').innerHTML = `<button type="button" data-scope="feed" aria-pressed="${!pmOn}">Nel feed <small>${all.length.toLocaleString('it-IT')}</small></button>`
+      + `<button type="button" data-scope="pubmed" aria-pressed="${pmOn}">Tutto PubMed <small>${P.count == null ? (P.error ? '!' : '…') : P.count.toLocaleString('it-IT')}</small></button>`;
+    if (pmOn) return renderPubmed(P);
     const shown = all.slice(0, S.limit);
     const first = S.items.at(-1)?.date;
     $('#count').textContent = all.length ? `${all.length} ${all.length === 1 ? 'elemento' : 'elementi'}${first ? ' da ' + monthName(first.slice(0, 7)) : ''}` : '';
@@ -461,6 +472,49 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       : S.monthErr ? 'Non caricato: tocca per riprovare'
       : filtering() ? `Cerca anche nei mesi precedenti, fino a ${monthName(rest.at(-1)?.m)}`
       : `Mostra ${monthName(rest[0]?.m)}`;
+  }
+  // ---------- ricerca su tutto PubMed dalla barra del feed ----------
+  const pmShown = (local) => !!S.pm && (S.pmView ?? local === 0);
+  function renderPubmed(P) {
+    $('#kinds').innerHTML = [['relevance', 'Più pertinenti'], ['pub_date', 'Più recenti']]
+      .map(([k, l]) => `<button class="chip" type="button" data-pmsort="${k}" aria-pressed="${P.sort === k}">${l}</button>`).join('');
+    $('#count').textContent = P.error ? '' : P.count == null ? 'Ricerca su PubMed…' : `${P.count.toLocaleString('it-IT')} ${P.count === 1 ? 'risultato' : 'risultati'} su PubMed`;
+    $('#list').innerHTML = P.error ? `<p class="err">${esc(P.error)}</p>`
+      : P.results.length ? P.results.map(row).join('')
+      : P.count === 0 ? '<div class="empty"><h2>Nessun risultato su PubMed</h2><p>PubMed cerca in inglese: prova per esempio «rheumatoid arthritis» invece di «artrite reumatoide». Puoi usare anche AND, OR e i campi di PubMed, come Smolen JS[au].</p></div>'
+      : '';
+    const more = $('#more');
+    more.hidden = !P.error && !(P.count > P.results.length);
+    more.disabled = P.loading;
+    more.textContent = P.loading ? 'Caricamento…' : P.error ? 'Riprova' : 'Altri risultati da PubMed';
+  }
+  let pmT;
+  function pmSchedule(now = false) {
+    clearTimeout(pmT);
+    const q = S.q;
+    if (q.length < 3) { S.pm = null; S.pmView = null; return; }
+    if (S.pm?.q === q && S.pm.sort === S.pmSort && !S.pm.error) return;
+    pmT = setTimeout(() => pmSearch(q), now ? 0 : 600);
+  }
+  async function pmSearch(q, more = false) {
+    if (!more) {
+      S.pm = { q, sort: S.pmSort, count: null, results: [], loading: false, error: '' };
+      if (S.pmView === false) S.pmView = null; // per una nuova ricerca torna automatico: senza risultati nel feed mostra PubMed
+    }
+    const P = S.pm;
+    if (!P || P.loading) return;
+    P.loading = true; P.error = ''; renderFeed();
+    try {
+      const { count, ids } = await esearch(q, { retmax: 20, retstart: P.results.length, sort: P.sort });
+      const items = await efetch(ids);
+      if (S.pm !== P) return; // nel frattempo è cambiata la ricerca
+      for (const it of items) { it.src = 'pubmed'; it.kind = 'pubmed'; it.firstSeen = ''; it.highlight = false; delete it.authorList; }
+      P.count = count; P.results.push(...items);
+    } catch (e) {
+      if (S.pm === P) P.error = 'Non riesco a contattare PubMed: ' + e.message + '. Riprova tra poco.';
+    }
+    P.loading = false;
+    if (S.pm === P) renderFeed();
   }
   const monthName = (m) => (m ? new Date(m + '-15T12:00:00Z').toLocaleDateString('it-IT', { month: 'long', year: 'numeric' }) : '');
   const restMonths = () => (S.feed?.months || []).filter((x) => !S.monthsIn.has(x.m));
@@ -653,8 +707,8 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     if (!r.ok) throw new Error('PubMed ha risposto ' + r.status);
     return r;
   }
-  async function esearch(term, { retmax = 20, retstart = 0, reldate = 0 } = {}) {
-    const j = await (await eu(`esearch.fcgi?db=pubmed&retmode=json&retmax=${retmax}&retstart=${retstart}${reldate ? `&datetype=edat&reldate=${reldate}` : ''}&term=${encodeURIComponent(term)}`)).json();
+  async function esearch(term, { retmax = 20, retstart = 0, reldate = 0, sort = '' } = {}) {
+    const j = await (await eu(`esearch.fcgi?db=pubmed&retmode=json&retmax=${retmax}&retstart=${retstart}${reldate ? `&datetype=edat&reldate=${reldate}` : ''}${sort ? `&sort=${sort}` : ''}&term=${encodeURIComponent(term)}`)).json();
     return { count: +(j.esearchresult?.count || 0), ids: j.esearchresult?.idlist || [] };
   }
   const cap = (x) => x.charAt(0) + x.slice(1).toLowerCase();
@@ -911,12 +965,16 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     const go = e.target.closest('[data-go]'); if (go) return setTab(go.dataset.go);
     if (e.target.closest('[data-open-src]')) return openSheet();
     if (e.target.closest('[data-clear-src]')) { S.src = ''; S.limit = 40; renderSources(); return renderFeed(); }
+    const scope = e.target.closest('[data-scope]');
+    if (scope) { S.pmView = scope.dataset.scope === 'pubmed'; S.limit = 40; return renderFeed(); }
+    const sort = e.target.closest('[data-pmsort]');
+    if (sort) { if (S.pmSort !== sort.dataset.pmsort) { S.pmSort = sort.dataset.pmsort; S.pm && pmSearch(S.pm.q); } return; }
     const chip = e.target.closest('[data-kind]');
     if (chip) { S.kind = chip.dataset.kind; S.limit = 40; LS.set('kind', S.kind); return renderFeed(); }
     const act = e.target.closest('[data-act]'); if (!act) return;
     const art = act.closest('[data-id]'); if (!art) return;
     const id = art.dataset.id;
-    const it = S.items.find((x) => x.id === id) || S.au?.results?.find((x) => x.id === id) || S.saved[id];
+    const it = S.items.find((x) => x.id === id) || S.pm?.results?.find((x) => x.id === id) || S.au?.results?.find((x) => x.id === id) || S.saved[id];
     if (!it) return;
     if (act.dataset.act === 'open') { S.read.add(id); LS.set('read', [...S.read].slice(-3000)); art.classList.add('read'); art.querySelector('.new')?.remove(); renderStat(); return; }
     e.preventDefault();
@@ -936,7 +994,12 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     }
   });
   let qt;
-  $('#q').addEventListener('input', (e) => { clearTimeout(qt); qt = setTimeout(() => { S.q = e.target.value.trim(); S.limit = 40; renderFeed(); }, 150); });
+  $('#q').addEventListener('input', (e) => { clearTimeout(qt); qt = setTimeout(() => { S.q = e.target.value.trim(); S.limit = 40; pmSchedule(); renderFeed(); }, 150); });
+  $('#q').addEventListener('keydown', (e) => { // Invio: chiude la tastiera e cerca subito su PubMed
+    if (e.key !== 'Enter') return;
+    e.preventDefault(); clearTimeout(qt);
+    S.q = e.target.value.trim(); S.limit = 40; pmSchedule(true); renderFeed(); e.target.blur();
+  });
   function sourcesChanged() {
     LS.set('srcOff', [...S.off]);
     S.limit = 40;
@@ -948,7 +1011,9 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     sourcesChanged();
   });
   $('#more').addEventListener('click', async () => {
-    if (S.items.filter(match).length > S.limit) { S.limit += 40; return renderFeed(); }
+    const local = S.items.filter(match).length;
+    if (pmShown(local)) { const P = S.pm; if (P.error && !P.results.length) { S.pm = null; return pmSearch(P.q); } return pmSearch(P.q, true); }
+    if (local > S.limit) { S.limit += 40; return renderFeed(); }
     const rest = restMonths();
     if (!rest.length || S.monthBusy) return;
     // un mese alla volta (unendo i mesi quasi vuoti); con un filtro o una ricerca, tutti insieme
