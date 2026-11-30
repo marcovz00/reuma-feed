@@ -22,14 +22,14 @@ jobs:
         with:
           node-version: 22
       - run: npm install --no-audit --no-fund
-      - name: Candidati per settimana dal 1° gennaio 2026
+      - name: Candidati per settimana
         run: node scripts/history.mjs
       - name: Salva
         run: |
           git config user.name "reuma-feed bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add history/candidates.json
-          git commit -m "Storico: candidati per gli Highlights 2026" || exit 0
+          git add history/
+          git commit -m "Storico: candidati per gli Highlights" || exit 0
           for i in 1 2 3; do
             git pull --rebase -X theirs origin main && git push && break
             sleep 5

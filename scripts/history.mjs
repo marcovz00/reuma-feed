@@ -140,8 +140,10 @@ function pubmedItem(a, src) {
 
 
 // ---------- storico ----------
-const FROM = '2026/01/01';
-const TO = '2026/11/29';
+// periodo da elaborare (si cambia qui e si ripubblica il file per rilanciare il workflow)
+const FROM = process.env.HIST_FROM || '2025/01/01';
+const TO = process.env.HIST_TO || '2025/12/31';
+const OUT = `history/candidates-${FROM.slice(0, 4)}.json`;
 const PER_WEEK = 24;
 const sources = JSON.parse(await readFile(new URL('sources.json', ROOT), 'utf8'));
 const byId = new Map();
@@ -164,13 +166,16 @@ for (const src of sources.pubmed) {
   }
 }
 
-// settimane da lunedì a domenica; la prima va dall'1 al 4 gennaio
 const day = (iso) => iso.slice(0, 10);
+const START = new Date(FROM.replace(/\//g, '-') + 'T12:00:00Z');
+const END = new Date(TO.replace(/\//g, '-') + 'T12:00:00Z');
+// settimane da lunedì a domenica, tagliate all'inizio e alla fine del periodo
 function weekOf(iso) {
   const d = new Date(day(iso) + 'T12:00:00Z');
-  if (d < new Date('2026-01-05T00:00:00Z')) return ['2026-01-01', '2026-01-04'];
-  const mon = new Date(d); mon.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
-  const sun = new Date(mon); sun.setUTCDate(mon.getUTCDate() + 6);
+  let mon = new Date(d); mon.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+  let sun = new Date(mon); sun.setUTCDate(mon.getUTCDate() + 6);
+  if (mon < START) mon = START;
+  if (sun > END) sun = END;
   return [day(mon.toISOString()), day(sun.toISOString())];
 }
 const weeks = new Map();
@@ -188,5 +193,5 @@ const out = [...weeks.values()].sort((a, b) => a.from.localeCompare(b.from)).map
   items: w.items.sort((a, b) => b.score - a.score || (b.abstract.length > 0) - (a.abstract.length > 0)).slice(0, PER_WEEK),
 }));
 await mkdir(new URL('history/', ROOT), { recursive: true });
-await writeFile(new URL('history/candidates.json', ROOT), JSON.stringify({ generatedAt: new Date().toISOString(), weeks: out }));
+await writeFile(new URL(OUT, ROOT), JSON.stringify({ generatedAt: new Date().toISOString(), weeks: out }));
 console.log(`Settimane: ${out.length}, articoli: ${byId.size}`);
