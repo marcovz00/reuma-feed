@@ -323,11 +323,13 @@ for (const { s, group, run } of jobs) {
 // elementi vecchi ancora validi: restano anche se la fonte non li ripropone più
 for (const it of prevById.values()) if (!byId.has(it.id)) byId.set(it.id, it);
 
+// fonte appena aggiunta: i suoi post già usciti non contano come nuovi
+const newSrc = new Set(status.map((s) => s.id).filter((id) => prev.sources && !prev.sources.some((p) => p.id === id)));
 const cutoff = Date.now() - KEEP_DAYS * 864e5;
 const all = [...byId.values()]
   .map((it) => {
     // nel recupero del passato un articolo "arriva" quando è uscito, così non risulta nuovo
-    const firstSeen = prevById.get(it.id)?.firstSeen ?? it.firstSeen ?? (BACKFILL_DAYS && it.date && it.date < now ? it.date : now);
+    const firstSeen = prevById.get(it.id)?.firstSeen ?? it.firstSeen ?? ((BACKFILL_DAYS || newSrc.has(it.src)) && it.date && it.date < now ? it.date : now);
     const date = it.date ?? firstSeen;
     return { ...it, firstSeen, date, highlight: it.score >= HIGHLIGHT };
   })
