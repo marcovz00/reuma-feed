@@ -271,8 +271,18 @@ async function fromHtml(src) {
 
 async function fromRss(src, kind) {
   if (src.html) return fromHtml(src);
-  const url = kind === 'podcast' ? await podcastUrl(src) : src.url;
-  const items = parseFeed(await get(url)).map((x) => rssItem(x, src, kind)).filter(Boolean);
+  let raw;
+  try {
+    const url = kind === 'podcast' ? await podcastUrl(src) : src.url;
+    raw = parseFeed(await get(url));
+  } catch (e) {
+    // feed che rifiuta i server di GitHub (es. Substack, HTTP 403): si usa l'elenco dei post tenuto nel repository
+    if (!src.mirror) throw e;
+    const m = JSON.parse(await readFile(new URL(src.mirror, ROOT), 'utf8'));
+    raw = m.items.map((x) => ({ title: x.title, link: x.url, guid: x.url, pubDate: x.date, description: x.summary }));
+    console.log(`  ${src.name}: ${e.message}, uso ${src.mirror}`);
+  }
+  const items = raw.map((x) => rssItem(x, src, kind)).filter(Boolean);
   items.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   if (BACKFILL_DAYS) {
     const from = new Date(Date.now() - BACKFILL_DAYS * 864e5).toISOString();
@@ -323,8 +333,8 @@ for (const { s, group, run } of jobs) {
 // elementi vecchi ancora validi: restano anche se la fonte non li ripropone più
 for (const it of prevById.values()) if (!byId.has(it.id)) byId.set(it.id, it);
 
-// fonte appena aggiunta: i suoi post già usciti non contano come nuovi
-const newSrc = new Set(status.map((s) => s.id).filter((id) => prev.sources && !prev.sources.some((p) => p.id === id)));
+// fonte appena aggiunta (o mai letta prima): i suoi post già usciti non contano come nuovi
+const newSrc = new Set(status.map((s) => s.id).filter((id) => prev.sources && !prev.sources.some((p) => p.id === id && (p.ok || p.lastOk))));
 const cutoff = Date.now() - KEEP_DAYS * 864e5;
 const all = [...byId.values()]
   .map((it) => {

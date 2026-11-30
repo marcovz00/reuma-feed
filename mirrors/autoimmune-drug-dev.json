@@ -1,0 +1,131 @@
+{
+ "_info": "Elenco dei post (titolo, link, data, sottotitolo) usato quando Substack rifiuta le richieste dai server di GitHub (HTTP 403). Per aggiungere un post: nuova voce in cima.",
+ "items": [
+  {
+   "date": "2026-10-15T15:00:00Z",
+   "title": "Introducing: The Drug Price Tracker!",
+   "url": "https://autoimmunedevreport.substack.com/p/introducing-the-drug-price-tracker",
+   "summary": "A new dashboard to show you the cost of every drug your prescribe and a quick newsletter to explain some of it"
+  },
+  {
+   "date": "2026-09-25T17:42:37Z",
+   "title": "Pipeline Monitor: Press Release-a'Palooza",
+   "url": "https://autoimmunedevreport.substack.com/p/pipeline-monitor-press-release-apalooza",
+   "summary": "The FDA Giveth and the FDA (may) Taketh Away"
+  },
+  {
+   "date": "2026-09-10T17:19:14Z",
+   "title": "Combination DMARDs in a Single Pill",
+   "url": "https://autoimmunedevreport.substack.com/p/combination-dmards-in-a-single-pill",
+   "summary": "Regulatory Breakdown: FDA Approves Brepocitinib for Dermatomyositis"
+  },
+  {
+   "date": "2026-08-26T13:57:05Z",
+   "title": "CAR-T Reality Check",
+   "url": "https://autoimmunedevreport.substack.com/p/car-t-reality-check",
+   "summary": "The hype is outrunning the evidence, which now lives in a handy dashboard!"
+  },
+  {
+   "date": "2026-08-05T23:23:05Z",
+   "title": "Stop Immunology-ing Cardiology",
+   "url": "https://autoimmunedevreport.substack.com/p/stop-immunology-ing-cardiology",
+   "summary": "Atherosclerosis may be inflammatory, but immunosuppression is not going to fix it"
+  },
+  {
+   "date": "2026-07-24T20:30:01Z",
+   "title": "EBR Journal Club: Dapirolizumab Pegol in SLE (PHOENYCS GO)",
+   "url": "https://autoimmunedevreport.substack.com/p/ebr-journal-club-dapirolizumab-pegol",
+   "summary": "A companion to the Evidence Based Rheumatology podcast Episode 138"
+  },
+  {
+   "date": "2026-07-02T19:20:53Z",
+   "title": "NEJM Retracts Avacopan",
+   "url": "https://autoimmunedevreport.substack.com/p/nejm-retracts-avacopan",
+   "summary": "An unprecedented retraction reveals cracks in the very foundations of drug development"
+  },
+  {
+   "date": "2026-06-29T19:16:51Z",
+   "title": "EBR Journal Club: Obexelimab in IgG4-Related Disease (INDIGO)",
+   "url": "https://autoimmunedevreport.substack.com/p/ebr-journal-club-obexelimab-in-igg4",
+   "summary": "A companion to the Evidence Based Rheumatology podcast, Episode 137"
+  },
+  {
+   "date": "2026-06-15T14:34:23Z",
+   "title": "EBR Journal Club: Secukinumab in Polymyalgia Rheumatica (REPLENISH)",
+   "url": "https://autoimmunedevreport.substack.com/p/ebr-journal-club-secukinumab-in-polymyalgia",
+   "summary": "A companion to the Evidence Based Rheumatology podcast Episode 136"
+  },
+  {
+   "date": "2026-06-04T14:06:20Z",
+   "title": "\"Peptides,\" BPC-157, and the Mainlining of Pseudoscientific Nonsense",
+   "url": "https://autoimmunedevreport.substack.com/p/peptides-bpc-157-and-the-mainlining",
+   "summary": "30 years of rat-research and an avalanche of un-earned hype is coming to your clinic"
+  },
+  {
+   "date": "2026-05-19T18:55:40Z",
+   "title": "The (sc)Pen is Mightier Than the (iv)Cord",
+   "url": "https://autoimmunedevreport.substack.com/p/the-scpen-is-mightier-than-the-ivcord",
+   "summary": "SC anifrolumab hits the market"
+  },
+  {
+   "date": "2026-05-05T19:44:12Z",
+   "title": "Re-Adjudicating Avacopan",
+   "url": "https://autoimmunedevreport.substack.com/p/re-adjudicating-avacopan",
+   "summary": "The FDA names names and moves to remove avacopan from the market"
+  },
+  {
+   "date": "2026-04-30T13:46:50Z",
+   "title": "EBR Journal Club: Ixekizumab + Tirzepatide in Psoriatic Arthritis (TOGETHER-PsA)",
+   "url": "https://autoimmunedevreport.substack.com/p/ebr-journal-club-ixekizumab-tirzepatide",
+   "summary": "A companion to the Evidence Based Rheumatology podcast episode 135"
+  },
+  {
+   "date": "2026-04-21T14:04:31Z",
+   "title": "The CAR-T Landscape in Autoimmune Disease",
+   "url": "https://autoimmunedevreport.substack.com/p/the-car-t-landscape-in-autoimmune",
+   "summary": "Pipeline Monitor #2: AKA trying to get a handle on all this CAR-T madness"
+  },
+  {
+   "date": "2026-04-17T20:13:36Z",
+   "title": "EBR Journal Club: Brepocitinib in Dermatomyositis (VALOR)",
+   "url": "https://autoimmunedevreport.substack.com/p/ebr-journal-club-brepocitinib-in",
+   "summary": "A companion to the Evidence Based Rheumatology podcast, Episode #134"
+  },
+  {
+   "date": "2026-04-07T18:29:32Z",
+   "title": "Critical Commentary: Run Fewer Phase 2 Trials",
+   "url": "https://autoimmunedevreport.substack.com/p/stop-running-phase-2-trials",
+   "summary": "Our most expensive ritual in drug development is mostly FDA-mandated(ish) theater."
+  },
+  {
+   "date": "2026-03-24T14:33:44Z",
+   "title": "Regulatory Breakdown: Nerandomilast for Progressive Pulmonary Fibrosis",
+   "url": "https://autoimmunedevreport.substack.com/p/regulatory-breakdown-is-living-longer",
+   "summary": "The surprising mortality benefit for Nerandomilast (Jascayd) in progressive pulmonary fibrosis"
+  },
+  {
+   "date": "2026-03-19T19:34:00Z",
+   "title": "EBR Journal Club: Obinutuzumab in SLE (ALLEGORY)",
+   "url": "https://autoimmunedevreport.substack.com/p/ebr-journal-club-obinutuzumab-in",
+   "summary": "A companion to the Evidence Based Rheumatology podcast, Episode #133"
+  },
+  {
+   "date": "2026-03-09T18:28:03Z",
+   "title": "Regulatory Breakdown: Deucravacitinib (Sotyktu) for Psoriatic Arthritis",
+   "url": "https://autoimmunedevreport.substack.com/p/regulatory-breakdown-deucravacitinib",
+   "summary": "The Sixth Mechanism Arrives. Does Anyone Need It?"
+  },
+  {
+   "date": "2026-03-09T15:32:59Z",
+   "title": "Critical Commentary: One Trial to Rule Them All",
+   "url": "https://autoimmunedevreport.substack.com/p/critical-commentary-one-trial-to",
+   "summary": "Unfortunately, there are no solutions in drug development, only trade offs"
+  },
+  {
+   "date": "2026-03-06T00:13:57Z",
+   "title": "Pipeline Monitor: Avacopan Under Fire & B Cells are Having a Moment",
+   "url": "https://autoimmunedevreport.substack.com/p/pipeline-monitor-b-cells-are-having",
+   "summary": "But emerging indications for JAK/TYKs may be the story that lasts"
+  }
+ ]
+}
