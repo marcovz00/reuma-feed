@@ -47,6 +47,9 @@ jobs:
 
       - name: Prepara interfaccia e progetto Android
         working-directory: app
+        env:
+          # nelle build di prova l'interfaccia è marcata, così sull'emulatore si prova l'aggiornamento automatico
+          RW_MARK_TEST: ${{ (github.ref != 'refs/heads/main' || inputs.prova) && '1' || '' }}
         run: npm run sync
 
       - name: Chiave di firma

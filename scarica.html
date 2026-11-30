@@ -68,10 +68,10 @@ ol li::marker{font-family:var(--serif);font-weight:600;color:var(--mute)}
   <section class="main" id="android">
     <h2>Android</h2>
     <p>Si installa direttamente da qui, senza passare dal Play Store.</p>
-    <a class="btn" id="apk" href="https://github.com/marcovz00/reuma-feed/releases/latest/download/RheumWeek.apk">
+    <a class="btn" id="apk" href="https://github.com/marcovz00/reuma-feed/releases/latest/download/RheumWeek.apk" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>Scarica per Android
     </a>
-    <p class="meta" id="apk-meta">File APK, circa 5 MB</p>
+    <p class="meta" id="apk-meta">Un momento…</p>
     <ol>
       <li>Tocca <b>Scarica per Android</b>. Se Chrome chiede conferma per il file, tocca <b>Scarica comunque</b>.</li>
       <li>Apri il file scaricato. La prima volta Android chiede di consentire a Chrome di installare app: apri <b>Impostazioni</b>, attiva <b>Consenti da questa origine</b> e torna indietro.</li>
@@ -115,11 +115,16 @@ ol li::marker{font-family:var(--serif);font-weight:600;color:var(--mute)}
   if (ios) { $('#android').classList.remove('main'); $('#iphone').classList.add('main'); }
 
   // versione e dimensione dell'APK più recente
-  fetch('app/android.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).then((a) => {
-    if (a.url) $('#apk').href = a.url;
+  fetch('app/android.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : {})).then((a) => {
+    if (!a.url) throw new Error('nessuna versione pubblicata');
+    $('#apk').href = a.url; $('#apk').hidden = false;
     const mb = a.size ? `, ${(a.size / 1048576).toFixed(1).replace('.', ',')} MB` : '';
-    if (a.versionName) $('#apk-meta').textContent = `Versione ${a.versionName}${mb}`;
-  }).catch(() => {});
+    $('#apk-meta').textContent = `Versione ${a.versionName}${mb}`;
+  }).catch(() => {
+    $('#apk-meta').textContent = navigator.onLine === false
+      ? 'Serve la connessione per scaricare l\'app.'
+      : 'L\'app per Android sta per arrivare: riprova tra poco.';
+  });
 
   // salvati, autori seguiti e articoli letti del sito → app (rheumweek://importa?d=…, compressi)
   const get = (k, d) => { try { const v = localStorage.getItem('rf_' + k); return v == null ? d : JSON.parse(v); } catch { return d; } };

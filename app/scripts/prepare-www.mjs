@@ -36,6 +36,8 @@ await mkdir(WWW, { recursive: true });
 let html = await readFile(join(ROOT, 'index.html'), 'utf8');
 if (!html.includes('</head>')) throw new Error('index.html senza </head>');
 html = html.replace('</head>', '<script src="capacitor.js"></script>\n</head>');
+// build di prova: interfaccia diversa da quella del sito, così l'app prova subito l'aggiornamento automatico
+if (process.env.RW_MARK_TEST) html = html.replace('</head>', '<!-- versione di prova -->\n</head>');
 await writeFile(join(WWW, 'index.html'), html);
 
 // runtime di Capacitor: da node_modules se c'è (e si aggiorna la copia in vendor/), altrimenti la copia in vendor/

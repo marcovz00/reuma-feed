@@ -1255,8 +1255,11 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   if (NATIVE) nativeApp();
   else {
     if (ANDROID) {
-      // su Android c'è l'app vera: la pagina di download spiega come installarla e come portarci i salvati
-      banner("RheumWeek ora è un'app per Android: si scarica da qui e si aggiorna da sola.", { go: 'Scarica', key: 'hideApk', onGo: () => { location.href = 'scarica.html'; } });
+      // su Android c'è l'app vera (appena è pubblicata): la pagina di download spiega come installarla
+      // e come portarci i salvati
+      fetch('app/android.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((a) => {
+        if (a?.url) banner("RheumWeek ora è un'app per Android: si scarica da qui e si aggiorna da sola.", { go: 'Scarica', key: 'hideApk', onGo: () => { location.href = 'scarica.html'; } });
+      }).catch(() => {});
     } else if (!standalone) {
       addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault(); deferred = e;

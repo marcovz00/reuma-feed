@@ -12,7 +12,8 @@ adb shell am start -W -n "$PKG/.MainActivity"
 sleep 30
 shot 1-avvio
 # scheda Feed: scorrimento verso sinistra
-adb shell input swipe 900 1400 150 1400 300
+read W H < <(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1 | tr x ' ')
+adb shell input swipe $((W*85/100)) $((H/2)) $((W*10/100)) $((H/2)) 250
 sleep 4
 shot 2-feed
 # tema scuro
