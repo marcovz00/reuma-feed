@@ -67,7 +67,7 @@ jobs:
         working-directory: app/android
         env:
           RW_KEYSTORE_PASSWORD: ${{ secrets.RW_KEYSTORE_PASSWORD }}
-          RW_KEY_ALIAS: ${{ secrets.RW_KEY_ALIAS }}
+          RW_KEY_ALIAS: rheumweek
           RW_KEY_PASSWORD: ${{ secrets.RW_KEYSTORE_PASSWORD }}
         run: |
           V="-PversionCode=${{ github.run_number }} -PversionName=1.0.${{ github.run_number }}"
@@ -121,6 +121,15 @@ jobs:
         with:
           name: prova-emulatore
           path: shots/
+
+      # copia delle prove nel ramo "prova-emulatore", per guardarle anche senza scaricare gli artifact
+      - name: Prove nel ramo prova-emulatore
+        if: always()
+        run: |
+          cd shots
+          git init -q && git checkout -q -b prova-emulatore
+          git add -A && git -c user.name="reuma-feed bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Prova emulatore ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" prova-emulatore
 
   release:
     needs: build

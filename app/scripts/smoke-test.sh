@@ -25,11 +25,16 @@ sleep 3
 adb shell input keyevent 4
 sleep 3
 shot 4-indietro
+# link dal sito per portare i dati nell'app (un salvato e un autore di prova)
+D=$(python3 -c 'import gzip,json,base64;d={"saved":{"prova1":{"id":"prova1","title":"Articolo di prova portato dal sito","source":"Prova","date":"2026-11-30","kind":"rivista"}},"authors":[{"kind":"name","label":"Rossi M"}],"read":[]};print(base64.urlsafe_b64encode(gzip.compress(json.dumps(d).encode())).decode().rstrip("="))')
+adb shell am start -W -a android.intent.action.VIEW -d "'rheumweek://importa?d=$D'"
+sleep 8
+shot 5-importa
 # riapertura (applica un eventuale aggiornamento dell'interfaccia già scaricato)
 adb shell am force-stop "$PKG"
 adb shell am start -W -n "$PKG/.MainActivity"
 sleep 25
-shot 5-riapertura
+shot 6-riapertura
 adb logcat -d > "$OUT/logcat-completo.txt"
 grep -E "Capacitor|LiveUpdate|chromium|AndroidRuntime|RW\]" "$OUT/logcat-completo.txt" > "$OUT/logcat.txt" || true
 adb shell dumpsys package "$PKG" | grep -E "versionCode|versionName" > "$OUT/versione.txt" || true
