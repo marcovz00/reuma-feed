@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>RheumWeek · Pannello sviluppatore</title>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121726" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<style>
+/* Stesso stile dell'app ("Margine"): pagina bianca, inchiostro blu scuro, Spectral per i titoli.
+   Il pannello è pensato per il computer ma funziona anche dal telefono. */
+@font-face{font-family:"Spectral";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/spectral-latin-500.woff2) format("woff2")}
+@font-face{font-family:"Spectral";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/spectral-latin-600.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/atkinson-next-latin-v2.woff2) format("woff2")}
+:root{
+  --bg:#fff;--surf:#f3f5f9;--line:#e4e7ee;--ink:#1e2a4a;--ink2:#38415a;--mute:#5e6573;--acc:#2d5bd7;
+  --blue:#2d5bd7;--red:#d7312a;--bar:#2d5bd7;--grid:#eceef3;
+  --serif:"Spectral",Georgia,"Times New Roman",serif;
+  --sans:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#121726;--surf:#1b2235;--line:#283049;--ink:#e9edf6;--ink2:#c3cadb;--mute:#9aa3b8;--acc:#8aa8ff;
+  --blue:#7d9cff;--red:#ff6a5c;--bar:#6f8ff7;--grid:#222a40;
+}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+a{color:var(--acc)}
+button,input,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px)) 60px}
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* testata */
+.hd{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:14px;min-height:64px;padding-block:8px}
+.brand{flex:1;display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit}
+.logo{width:28px;height:28px;flex:none}
+.logo path{fill:none;stroke-linecap:round}
+.logo .lb{stroke:var(--blue);stroke-width:4}
+.logo .lr{stroke:var(--red);stroke-width:5}
+.brand b{font:600 23px/1 var(--serif);letter-spacing:-.015em}
+.brand span{font-size:13.5px;color:var(--mute);padding-left:11px;border-left:1px solid var(--line)}
+.me{font-size:13.5px;color:var(--mute);text-align:right}
+.btn{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 14px;border:0;border-radius:19px;background:var(--surf);font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;color:var(--ink);white-space:nowrap}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn.danger{background:none;box-shadow:inset 0 0 0 1.5px var(--red);color:var(--red)}
+.btn.danger.sure{background:var(--red);color:#fff}
+.btn:disabled{opacity:.55;cursor:default}
+
+/* comandi */
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:18px 0 6px}
+.seg{display:flex;gap:3px;padding:3px;border-radius:12px;background:var(--surf)}
+.seg button{min-height:34px;padding:0 13px;border:0;border-radius:9px;background:none;color:var(--mute);font-size:14px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0 / .12)}
+.chk{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink2);cursor:pointer}
+.chk input{width:18px;height:18px;margin:0;accent-color:var(--ink)}
+.upd{margin-left:auto;font-size:13px;color:var(--mute)}
+
+h2{font:500 26px/1.15 var(--serif);letter-spacing:-.015em;margin:34px 0 4px}
+.sub{margin:0 0 14px;color:var(--mute);font-size:14px}
+h3{font:600 17px/1.25 var(--serif);margin:0 0 10px}
+
+/* richieste di password nuova: riga rossa a margine, come le notizie importanti */
+.alert{position:relative;margin:18px 0 0;padding:14px 16px 14px 20px;border-radius:14px;background:var(--surf)}
+.alert::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:4px;border-radius:2px;background:var(--red)}
+.alert h3{margin-bottom:6px}
+.req{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 0;border-top:1px solid var(--line)}
+.req:first-of-type{border-top:0}
+.req b{font-weight:600}
+.req small{color:var(--mute)}
+.link{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;margin-top:4px}
+.link input{flex:1 1 320px;min-height:38px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:13px}
+
+/* numeri */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.tile{padding:14px 16px;border-radius:14px;background:var(--surf)}
+.tile span{display:block;font-size:13px;color:var(--mute)}
+.tile b{display:block;margin-top:4px;font:600 30px/1 var(--sans);font-variant-numeric:tabular-nums}
+
+/* grafici */
+.charts{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-top:14px}
+@media (max-width:820px){.charts{grid-template-columns:1fr}}
+.card{position:relative;padding:16px 16px 12px;border:1px solid var(--line);border-radius:16px}
+.card .sub{margin:-6px 0 8px;font-size:13px}
+.plot{position:relative}
+.plot svg{display:block;width:100%;height:auto;overflow:visible}
+.plot .gl{stroke:var(--grid);stroke-width:1}
+.plot .bl{stroke:var(--line);stroke-width:1}
+.plot .bv{fill:var(--bar)}
+.plot .hit{fill:transparent;cursor:default}
+.plot .hit:hover+.bv,.plot .hit.on+.bv{opacity:.75}
+.plot text{fill:var(--mute);font:12px var(--sans);font-variant-numeric:tabular-nums}
+.tip{position:absolute;z-index:3;pointer-events:none;padding:7px 10px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:12.5px;line-height:1.35;white-space:nowrap;transform:translate(-50%,calc(-100% - 8px))}
+.tip b{font-weight:700}
+.tbl-t{margin-top:6px;border:0;background:none;padding:4px 0;color:var(--acc);font-size:13px;font-weight:600;cursor:pointer}
+
+/* elenchi "cosa fanno" */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;margin-top:14px}
+.rank{list-style:none;margin:0;padding:0}
+.rank li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.rank li:first-child{border-top:0}
+.rank .t{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.35}
+.rank .t a{color:inherit;text-decoration:none}
+.rank .t a:hover{text-decoration:underline}
+.rank .n{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.rank small{grid-column:1/-1;color:var(--mute);font-size:12.5px}
+.rank .meter{grid-column:1/-1;height:4px;border-radius:2px;background:var(--grid);overflow:hidden}
+.rank .meter i{display:block;height:100%;border-radius:2px;background:var(--bar)}
+.none{color:var(--mute);font-size:14px;margin:4px 0}
+
+/* account */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.inp{min-height:40px;padding:0 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surf);font-size:15px;outline:none}
+.inp:focus{border-color:var(--ink);background:var(--bg)}
+.tw{overflow-x:auto;margin-top:10px;border:1px solid var(--line);border-radius:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{position:sticky;top:0;padding:10px 12px;background:var(--surf);color:var(--mute);font-size:12.5px;font-weight:600;text-align:left;white-space:nowrap}
+th button{border:0;background:none;padding:0;color:inherit;font:inherit;cursor:pointer}
+th button[aria-sort]::after{content:" ↓"}
+th button[aria-sort=ascending]::after{content:" ↑"}
+td{padding:10px 12px;border-top:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+td.num,th.num{text-align:right}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--surf)}
+.em{font-weight:600}
+.tag{display:inline-block;margin-left:6px;padding:0 7px;border-radius:6px;font-size:11.5px;font-weight:700;line-height:20px;box-shadow:inset 0 0 0 1px var(--acc);color:var(--acc)}
+.tag.ko{box-shadow:inset 0 0 0 1px var(--red);color:var(--red)}
+.mute{color:var(--mute)}
+
+/* cronologia */
+.feed{list-style:none;margin:0;padding:0}
+.feed .day{margin:18px 0 4px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.feed .day:first-child{margin-top:4px}
+.feed .ev{display:grid;grid-template-columns:46px 12px minmax(0,1fr);gap:10px;align-items:start;padding:7px 0;font-size:14px;line-height:1.4}
+.feed time{color:var(--mute);font-variant-numeric:tabular-nums;font-size:13px;padding-top:1px}
+.feed .dot{width:8px;height:8px;margin-top:6px;border-radius:50%;background:var(--line)}
+.feed .dot.k-open,.feed .dot.k-abstract,.feed .dot.k-listen{background:var(--bar)}
+.feed .dot.k-save{background:var(--red)}
+.feed .dot.k-register,.feed .dot.k-login{background:var(--ink)}
+.feed p{margin:0}
+.feed small{display:block;color:var(--mute);font-size:12.5px}
+.feed .who{border:0;background:none;padding:0;color:var(--acc);font:inherit;font-weight:600;cursor:pointer}
+.more{display:block;width:100%;min-height:42px;margin-top:10px;border:1px solid var(--line);border-radius:12px;background:none;font-weight:600;cursor:pointer}
+
+/* scheda dell'account */
+dialog.panel{width:min(640px,100%);max-width:100%;height:100%;max-height:100%;margin:0 0 0 auto;padding:0;border:0;background:var(--bg);color:var(--ink);overflow:auto;box-shadow:-10px 0 40px rgb(18 23 38 / .2)}
+dialog.panel::backdrop{background:rgb(18 23 38 / .45)}
+.panel-in{padding:0 22px 40px}
+.panel-hd{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;margin:0 -22px;padding:14px 22px;background:var(--bg);border-bottom:1px solid var(--line)}
+.panel-hd h2{flex:1;margin:0;font-size:22px;word-break:break-all}
+.x{width:40px;height:40px;border:0;border-radius:50%;background:var(--surf);display:grid;place-items:center;cursor:pointer;flex:none}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:16px 0}
+.facts div{padding:10px 12px;border-radius:12px;background:var(--surf)}
+.facts span{display:block;font-size:12px;color:var(--mute)}
+.facts b{font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+.sec{margin-top:22px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:3px 10px;border-radius:14px;background:var(--surf);font-size:13.5px}
+.sv{list-style:none;margin:0;padding:0;font-size:14px}
+.sv li{padding:7px 0;border-top:1px solid var(--line)}
+.sv li:first-child{border-top:0}
+.sv small{color:var(--mute)}
+
+/* accesso */
+.login{max-width:420px;margin:60px auto 0}
+.login h1{font:500 32px/1.1 var(--serif);margin:0 0 8px}
+.login p{color:var(--ink2);margin:0 0 18px}
+.form{display:grid;gap:12px}
+.form label span{display:block;margin-bottom:5px;font-size:13px;font-weight:600;color:var(--mute)}
+.form .inp{width:100%;min-height:48px}
+.form .btn{justify-content:center;min-height:48px;border-radius:24px}
+.msg{margin:0;padding:10px 12px;border-radius:12px;background:var(--surf);box-shadow:inset 3px 0 0 var(--red);font-size:14px}
+.msg.ok{box-shadow:inset 3px 0 0 var(--blue)}
+.err{color:var(--red)}
+@media (max-width:620px){.brand span,.me{display:none}.tile b{font-size:26px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20.5 3.5v5h-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol>
+</svg>
+
+<header class="hd"><div class="wrap top">
+  <a class="brand" href="./"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path class="lb" d="M7 14H41"/><path class="lb" d="M7 25H41"/><path class="lr" d="M7 36H25"/></svg><b>RheumWeek</b><span>Pannello sviluppatore</span></a>
+  <div class="me" id="me"></div>
+  <button class="btn" id="out" type="button" hidden>Esci</button>
+</div></header>
+
+<main class="wrap" id="main"></main>
+
+<dialog class="panel" id="panel" aria-labelledby="p-t"><div class="panel-in" id="panel-in"></div></dialog>
+
+<script>
+{
+  const API = 'https://rheumweek.marco-vanzanelli00.workers.dev/api/';
+  const SITE = 'https://marcovz00.github.io/reuma-feed/';
+  const $ = (s) => document.querySelector(s);
+  const dec = (s) => String(s ?? '').replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d))
+    .replace(/&(amp|lt|gt|quot|apos);/g, (_, n) => ({ amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" }[n]));
+  const esc = (s) => dec(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const https = (u) => (/^https:\/\//i.test(u || '') ? u : '');
+  const ico = (id) => `<svg class="ico" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+  const N = (n) => Number(n || 0).toLocaleString('it-IT');
+  const DAY = 864e5;
+  const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+
+  // Sessione: quella dell'app su questo browser (se è di un amministratore) oppure una solo per il pannello
+  const S = { token: null, own: false, email: '', days: 30, admins: false, data: null, users: [], q: '', sort: 'seen', dir: -1, evType: '', events: [], evMore: false, user: null };
+  const app = store.get('rf_acct'), own = store.get('rw_admin');
+  if (own?.token) { S.token = own.token; S.own = true; S.email = own.email; }
+  else if (app?.token && app.user?.admin) { S.token = app.token; S.email = app.user.email; }
+
+  async function api(path, body) {
+    let r;
+    try {
+      r = await fetch(API + path, { method: body ? 'POST' : 'GET', cache: 'no-store', headers: { ...(body ? { 'Content-Type': 'application/json' } : {}), ...(S.token ? { Authorization: 'Bearer ' + S.token } : {}) }, body: body ? JSON.stringify(body) : undefined });
+    } catch { throw new Error('Nessuna connessione con il servizio: riprova.'); }
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      if (r.status === 401 || (r.status === 403 && j.code !== 'permesso')) { if (S.own) localStorage.removeItem('rw_admin'); S.token = null; }
+      throw Object.assign(new Error(j.error || 'Il servizio non risponde: riprova tra poco.'), { status: r.status, code: j.code });
+    }
+    return j;
+  }
+  async function authKey(email, password) {
+    const te = new TextEncoder();
+    const salt = await crypto.subtle.digest('SHA-256', te.encode('RheumWeek|' + email.trim().toLowerCase()));
+    const key = await crypto.subtle.importKey('raw', te.encode(password), 'PBKDF2', false, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 300000 }, key, 256);
+    return btoa(String.fromCharCode(...new Uint8Array(bits)));
+  }
+
+  // ---------- tempo ----------
+  const startOf = (t) => new Date(new Date(t).setHours(0, 0, 0, 0)).getTime();
+  function when(t) {
+    if (!t) return '—';
+    const d = new Date(t), days = Math.round((startOf(Date.now()) - startOf(t)) / DAY);
+    const hm = d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+    if (days <= 0) return 'oggi ' + hm;
+    if (days === 1) return 'ieri ' + hm;
+    if (days < 7) return days + ' giorni fa';
+    return d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: days > 300 ? 'numeric' : undefined });
+  }
+  const dayLabel = (t) => { const days = Math.round((startOf(Date.now()) - startOf(t)) / DAY); return days === 0 ? 'Oggi' : days === 1 ? 'Ieri' : new Date(t).toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', year: days > 300 ? 'numeric' : undefined }); };
+
+  // ---------- attività: nomi in italiano ----------
+  const TYPES = {
+    app: 'Aperture dell\'app', tab: 'Sezioni visitate', open: 'Articoli aperti', abstract: 'Abstract letti', listen: 'Podcast aperti',
+    save: 'Salvati', unsave: 'Tolti dai salvati', search: 'Ricerche nel feed', author_search: 'Ricerche di autori', follow: 'Autori seguiti',
+    unfollow: 'Autori non più seguiti', filter: 'Filtri del feed', sources: 'Fonti cambiate', register: 'Iscrizioni', login: 'Accessi',
+    logout: 'Uscite', password: 'Password cambiate', reset: 'Password nuove con il link', reset_request: 'Richieste di password nuova',
+  };
+  const APP = { android: 'app Android', 'web-app': 'app dalla schermata Home', browser: 'browser' };
+  function evText(e) {
+    let d = {}; try { d = JSON.parse(e.data || '{}') || {}; } catch {}
+    const T = esc(e.title || ''), q = `«${T}»`;
+    const art = https(d.url) ? `«<a href="${esc(d.url)}" target="_blank" rel="noopener">${T}</a>»` : q;
+    const sub = [d.src, d.from && 'da ' + d.from].filter(Boolean).map(esc).join(' · ');
+    const t = {
+      app: () => (d.resume ? 'È tornato nell\'app' : d.after ? 'Ha aperto l\'app dopo l\'accesso' : 'Ha aperto l\'app') + (d.app ? ` <span class="mute">(${esc(APP[d.app] || d.app)}${d.tab ? ', ' + esc(d.tab) : ''})</span>` : ''),
+      tab: () => `Sezione ${q}`, open: () => `Ha aperto ${art}`, abstract: () => `Ha letto l'abstract di ${art}`, listen: () => `Ha aperto il podcast ${art}`,
+      save: () => `Ha salvato ${art}`, unsave: () => `Ha tolto dai salvati ${art}`, search: () => `Ha cercato ${q}`, author_search: () => `Ha cercato l'autore ${q}`,
+      follow: () => `Segue ${q}`, unfollow: () => `Non segue più ${q}`, filter: () => `Filtro del feed: ${T}`, sources: () => `Fonti: ${T}`,
+      register: () => 'Ha creato l\'account', login: () => 'Ha fatto l\'accesso', logout: () => 'È uscito dall\'account', password: () => 'Ha cambiato la password',
+      reset: () => 'Ha scelto una password nuova con il link', reset_request: () => 'Ha chiesto una password nuova',
+    }[e.type];
+    return { html: t ? t() : esc(e.type) + (T ? ' ' + q : ''), sub };
+  }
+  function feedHTML(list, withWho) {
+    let day = '';
+    return `<ol class="feed">${list.map((e) => {
+      const dl = dayLabel(e.at), head = dl !== day ? `<li class="day">${esc(dl)}</li>` : '';
+      day = dl;
+      const { html, sub } = evText(e);
+      const meta = [withWho ? `<button class="who" type="button" data-user="${esc(e.user_id)}">${esc(e.email || 'account eliminato')}</button>` : '', sub, esc(e.device || '')].filter(Boolean).join(' · ');
+      return `${head}<li class="ev"><time>${new Date(e.at).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}</time><span class="dot k-${esc(e.type)}"></span><p>${html}${meta ? `<small>${meta}</small>` : ''}</p></li>`;
+    }).join('')}</ol>`;
+  }
+
+  // ---------- grafico a colonne: un valore per giorno ----------
+  function columns(id, series, { label, unit, extra }) {
+    const box = document.getElementById(id); if (!box) return;
+    const W = Math.max(260, box.clientWidth), H = 190, L = 34, R = 6, T = 12, B = 26;
+    const n = series.length, max = Math.max(1, ...series.map((s) => s.v));
+    const step = max <= 4 ? 1 : max <= 10 ? 2 : Math.ceil(max / 4 / 5) * 5, top = Math.ceil(max / step) * step;
+    const y = (v) => T + (H - T - B) * (1 - v / top), slot = (W - L - R) / n, bw = Math.max(2, Math.min(24, slot - 2));
+    let g = '';
+    for (let v = 0; v <= top; v += step) g += `<line class="${v ? 'gl' : 'bl'}" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${N(v)}</text>`;
+    const every = Math.ceil(n / Math.max(2, Math.floor((W - L) / 70)));
+    series.forEach((s, i) => {
+      const x = L + slot * i + (slot - bw) / 2, h = y(0) - y(s.v), r = Math.min(4, bw / 2, h);
+      g += `<rect class="hit" data-i="${i}" x="${L + slot * i}" y="${T}" width="${slot}" height="${H - T - B}"/>`;
+      g += h > 0 ? `<path class="bv" d="M${x} ${y(0)}V${y(s.v) + r}q0 -${r} ${r} -${r}h${bw - 2 * r}q${r} 0 ${r} ${r}V${y(0)}z"/>` : '<g></g>';
+      if ((n - 1 - i) % every === 0) g += `<text x="${L + slot * i + slot / 2}" y="${H - 7}" text-anchor="middle">${esc(s.l)}</text>`;
+    });
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(label)}">${g}</svg><div class="tip" hidden></div>`;
+    const tip = box.querySelector('.tip');
+    box.querySelector('svg').addEventListener('mousemove', (ev) => {
+      const h = ev.target.closest('.hit'); box.querySelectorAll('.hit.on').forEach((x) => x.classList.remove('on'));
+      if (!h) { tip.hidden = true; return; }
+      h.classList.add('on');
+      const s = series[+h.dataset.i];
+      tip.innerHTML = `${esc(s.full)}<br><b>${N(s.v)}</b> ${esc(s.v === 1 ? unit[0] : unit[1])}${extra ? extra(s) : ''}`;
+      const rb = box.getBoundingClientRect(), hb = h.getBoundingClientRect();
+      tip.style.left = Math.min(rb.width - 80, Math.max(80, hb.left - rb.left + hb.width / 2)) + 'px';
+      tip.style.top = (y(s.v) * (rb.width / W)) + 'px';
+      tip.hidden = false;
+    });
+    box.querySelector('svg').addEventListener('mouseleave', () => { tip.hidden = true; box.querySelectorAll('.hit.on').forEach((x) => x.classList.remove('on')); });
+  }
+  function daySeries(rows, key) {
+    const tz = -new Date().getTimezoneOffset() * 60e3, today = Math.floor((Date.now() + tz) / DAY), m = new Map(rows.map((r) => [r.d, r]));
+    return Array.from({ length: S.days }, (_, i) => {
+      const d = today - (S.days - 1 - i), r = m.get(d) || {}, t = d * DAY - tz + 12 * 36e5;
+      return { d, v: r[key] || 0, n: r.n || 0, l: new Date(t).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }), full: new Date(t).toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'long' }) };
+    });
+  }
+  const tableOf = (series, unit) => `<div class="tw"><table><thead><tr><th>Giorno</th><th class="num">${esc(unit)}</th></tr></thead><tbody>${series.slice().reverse().map((s) => `<tr><td>${esc(s.full)}</td><td class="num">${N(s.v)}</td></tr>`).join('')}</tbody></table></div>`;
+
+  function rank(list, fmt) {
+    if (!list?.length) return '<p class="none">Ancora niente.</p>';
+    const max = Math.max(...list.map((x) => +x.n || 0), 1);
+    return `<ol class="rank">${list.map((x) => { const f = fmt(x); return `<li><span class="t">${f.t}</span><span class="n">${f.n}</span>${f.s ? `<small>${f.s}</small>` : ''}<span class="meter" aria-hidden="true"><i style="width:${Math.round((+x.n || 0) / max * 100)}%"></i></span></li>`; }).join('')}</ol>`;
+  }
+  const linked = (t, u) => (https(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t));
+  const ppl = (u) => `${N(u)} ${+u === 1 ? 'persona' : 'persone'}`;
+
+  // ---------- pagina ----------
+  function renderLogin(msg = '') {
+    $('#me').textContent = ''; $('#out').hidden = true;
+    $('#main').innerHTML = `<div class="login"><h1>Pannello sviluppatore</h1><p>Accedi con un account amministratore di RheumWeek.</p>
+      <form class="form" id="lf"><label><span>Email</span><input class="inp" name="email" type="email" autocomplete="email" required></label>
+      <label><span>Password</span><input class="inp" name="password" type="password" autocomplete="current-password" required></label>
+      ${msg ? `<p class="msg">${esc(msg)}</p>` : ''}<button class="btn p" type="submit">Accedi</button></form>
+      <p class="mute" style="margin-top:18px;font-size:13.5px">Se sul browser sei già dentro l'app con un account amministratore, il pannello si apre da solo.</p></div>`;
+    $('#lf').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = new FormData(e.target), email = String(f.get('email')).trim().toLowerCase(), b = e.target.querySelector('button');
+      b.disabled = true; b.textContent = 'Attendi…';
+      try {
+        const r = await api('auth/login', { email, authKey: await authKey(email, String(f.get('password'))), device: 'Pannello sviluppatore' });
+        if (!r.user.admin) { S.token = r.token; await api('auth/logout', {}).catch(() => {}); S.token = null; return renderLogin('Questo account non è amministratore.'); }
+        S.token = r.token; S.own = true; S.email = r.user.email; store.set('rw_admin', { token: r.token, email: r.user.email });
+        start();
+      } catch (err) { renderLogin(err.message); }
+    });
+  }
+
+  function shell() {
+    $('#me').innerHTML = `${esc(S.email)}<br>${S.own ? 'accesso dal pannello' : 'accesso dall\'app su questo browser'}`;
+    $('#out').hidden = !S.own;
+    $('#main').innerHTML = `
+      <div class="bar">
+        <div class="seg" role="group" aria-label="Periodo">${[[7, '7 giorni'], [30, '30 giorni'], [90, '90 giorni'], [365, '1 anno']].map(([d, l]) => `<button type="button" data-days="${d}" aria-pressed="${S.days === d}">${l}</button>`).join('')}</div>
+        <label class="chk"><input type="checkbox" id="adm"${S.admins ? ' checked' : ''}>Conta anche gli amministratori</label>
+        <span class="upd" id="upd"></span>
+        <button class="btn" type="button" id="reload">${ico('refresh')}Aggiorna</button>
+      </div>
+      <div id="reqs"></div>
+      <div class="tiles" id="tiles"></div>
+      <div class="charts">
+        <div class="card"><h3>Persone attive al giorno</h3><p class="sub">Account che hanno usato l'app almeno una volta nel giorno</p><div class="plot" id="c-act"></div><button class="tbl-t" type="button" data-tbl="act">Mostra come tabella</button><div id="t-act" hidden></div></div>
+        <div class="card"><h3>Nuovi account al giorno</h3><p class="sub">Iscrizioni</p><div class="plot" id="c-new"></div><button class="tbl-t" type="button" data-tbl="new">Mostra come tabella</button><div id="t-new" hidden></div></div>
+      </div>
+      <h2>Cosa fanno</h2><p class="sub" id="what-sub"></p>
+      <div class="grid" id="what"></div>
+      <h2>Account</h2><p class="sub">Tocca un account per vedere tutta la sua attività, i salvati e gli autori che segue.</p>
+      <div class="tools"><input class="inp" id="uq" type="search" placeholder="Cerca un'email…" value="${esc(S.q)}" aria-label="Cerca un account"><span class="mute" id="ucount"></span></div>
+      <div class="tw" id="users"></div>
+      <h2>Attività recente</h2><p class="sub">Tutto quello che succede negli account, dal più recente.</p>
+      <div class="tools"><select class="inp" id="evt" aria-label="Tipo di attività"><option value="">Tutte le attività</option>${Object.entries(TYPES).map(([k, l]) => `<option value="${k}"${S.evType === k ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></div>
+      <div id="events"></div>`;
+  }
+
+  async function loadAll() {
+    $('#upd').textContent = 'Aggiorno…';
+    try {
+      const tz = -new Date().getTimezoneOffset();
+      const [o, u] = await Promise.all([api(`admin/overview?days=${S.days}&tz=${tz}${S.admins ? '&admins=1' : ''}`), api('admin/users')]);
+      S.data = o; S.users = u.users;
+      renderOverview(); renderUsers();
+      await loadEvents(false);
+      $('#upd').textContent = 'Aggiornato alle ' + new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+    } catch (e) {
+      if (!S.token) return renderLogin(e.status === 403 ? 'Questo account non è amministratore.' : 'Sessione scaduta: accedi di nuovo.');
+      $('#upd').innerHTML = `<span class="err">${esc(e.message)}</span>`;
+    }
+  }
+
+  function drawCharts() {
+    if (!S.series) return;
+    columns('c-act', S.series.act, { label: 'Persone attive al giorno', unit: ['persona attiva', 'persone attive'], extra: (s) => (s.n ? `<br>${N(s.n)} ${s.n === 1 ? 'azione' : 'azioni'}` : '') });
+    columns('c-new', S.series.new, { label: 'Nuovi account al giorno', unit: ['nuovo account', 'nuovi account'] });
+  }
+  function renderOverview() {
+    const o = S.data, t = o.totals || {};
+    $('#reqs').innerHTML = o.requests?.length ? `<div class="alert"><h3>${o.requests.length === 1 ? 'Una richiesta' : o.requests.length + ' richieste'} di password nuova</h3>
+      ${o.requests.map((r) => `<div class="req" data-req="${esc(r.user_id)}"><b>${esc(r.email)}</b><small>${esc(when(r.at))}</small><button class="btn p" type="button" data-reset="${esc(r.user_id)}">Crea il link</button></div>`).join('')}</div>` : '';
+    const tiles = [['Account', t.totale], ['Attivi oggi', t.oggi], ['Attivi negli ultimi 7 giorni', t.settimana], ['Attivi negli ultimi 30 giorni', t.mese], [`Nuovi negli ultimi ${S.days === 365 ? '12 mesi' : S.days + ' giorni'}`, t.nuovi]];
+    $('#tiles').innerHTML = tiles.map(([l, v]) => `<div class="tile"><span>${esc(l)}</span><b>${N(v)}</b></div>`).join('');
+    const act = daySeries(o.active, 'u'), nw = daySeries(o.signups, 'n');
+    S.series = { act, new: nw };
+    drawCharts();
+    $('#t-act').innerHTML = tableOf(act, 'Persone attive'); $('#t-new').innerHTML = tableOf(nw, 'Nuovi account');
+
+    const per = S.days === 365 ? 'nell\'ultimo anno' : `negli ultimi ${S.days} giorni`;
+    $('#what-sub').textContent = `Attività ${per}${S.admins ? '' : ', senza gli amministratori'}. I salvati e gli autori seguiti sono quelli di adesso.`;
+    const tabs = ['Highlights', 'Feed', 'Autori', 'Salvati'];
+    $('#what').innerHTML = [
+      ['Articoli più aperti', rank(o.opened, (x) => ({ t: linked(dec(x.title || x.art), x.url), n: N(x.u), s: [x.src, ppl(x.u), x.n !== x.u ? N(x.n) + ' aperture' : ''].filter(Boolean).map(esc).join(' · ') }))],
+      ['Articoli più salvati', rank(o.saved, (x) => ({ t: linked(dec(x.title || x.item_id), x.url), n: N(x.n), s: esc(x.src || '') }))],
+      ['Ricerche', rank(o.searches, (x) => ({ t: (x.type === 'author_search' ? '<span class="mute">autore</span> ' : '') + esc(x.q), n: N(x.n), s: esc(ppl(x.u)) }))],
+      ['Autori più seguiti', rank(o.authors, (x) => ({ t: esc(x.label), n: N(x.n) }))],
+      ['Sezioni visitate', rank((o.tabs || []).sort((a, b) => tabs.indexOf(a.tab) - tabs.indexOf(b.tab)), (x) => ({ t: esc(x.tab), n: N(x.n), s: esc(ppl(x.u)) }))],
+      ['Dispositivi usati', rank((o.devices || []).map((x) => ({ ...x, n: x.u })), (x) => ({ t: esc(x.device), n: esc(ppl(x.u)) }))],
+      ['Tutte le azioni', rank(o.types, (x) => ({ t: esc(TYPES[x.type] || x.type), n: N(x.n), s: esc(ppl(x.u)) }))],
+    ].map(([h, b]) => `<div class="card"><h3>${h}</h3>${b}</div>`).join('');
+  }
+
+  const COLS = [['email', 'Account'], ['created_at', 'Iscritto'], ['seen', 'Ultima attività'], ['device', 'Dispositivo'], ['salvati', 'Salvati', 1], ['autori', 'Autori', 1], ['aperti', 'Articoli aperti (30 g)', 1], ['eventi', 'Azioni (30 g)', 1]];
+  function renderUsers() {
+    const q = S.q.toLowerCase();
+    const val = (u, k) => (k === 'seen' ? u.last_seen_at || u.created_at : u[k] ?? 0);
+    const list = S.users.filter((u) => !q || u.email.includes(q)).sort((a, b) => { const x = val(a, S.sort), y = val(b, S.sort); return (x > y ? 1 : x < y ? -1 : 0) * S.dir; });
+    $('#ucount').textContent = `${N(list.length)} ${list.length === 1 ? 'account' : 'account'}`;
+    $('#users').innerHTML = `<table><thead><tr>${COLS.map(([k, l, num]) => `<th class="${num ? 'num' : ''}"><button type="button" data-sort="${k}"${S.sort === k ? ` aria-sort="${S.dir > 0 ? 'ascending' : 'descending'}"` : ''}>${l}</button></th>`).join('')}</tr></thead>
+      <tbody>${list.map((u) => `<tr data-user="${esc(u.id)}"><td><span class="em">${esc(u.email)}</span>${u.admin ? '<span class="tag">admin</span>' : ''}${u.blocked ? '<span class="tag ko">sospeso</span>' : ''}</td>
+        <td>${esc(when(u.created_at))}</td><td>${esc(when(u.last_seen_at))}</td><td>${esc(u.device || '—')}</td>
+        <td class="num">${N(u.salvati)}</td><td class="num">${N(u.autori)}</td><td class="num">${N(u.aperti)}</td><td class="num">${N(u.eventi)}</td></tr>`).join('') || `<tr><td colspan="${COLS.length}" class="mute">Nessun account${q ? ' con questa email' : ''}.</td></tr>`}</tbody></table>`;
+  }
+
+  async function loadEvents(more) {
+    const before = more && S.events.length ? S.events.at(-1).at : '';
+    const r = await api(`admin/events?limit=60${before ? '&before=' + before : ''}${S.evType ? '&type=' + S.evType : ''}${S.admins ? '&admins=1' : ''}`);
+    S.events = more ? [...S.events, ...r.events] : r.events; S.evMore = r.more;
+    $('#events').innerHTML = S.events.length ? feedHTML(S.events, true) + (S.evMore ? '<button class="more" type="button" data-evmore>Mostra attività precedente</button>' : '') : '<p class="none">Ancora nessuna attività.</p>';
+  }
+
+  // ---------- scheda di un account ----------
+  const panel = $('#panel');
+  async function openUser(id) {
+    S.user = { id, events: [], more: false };
+    $('#panel-in').innerHTML = '<div class="panel-hd"><h2 id="p-t">Account</h2><button class="x" type="button" data-pclose aria-label="Chiudi">' + ico('x') + '</button></div><p class="mute">Caricamento…</p>';
+    if (!panel.open) panel.showModal();
+    try {
+      const [d, ev] = await Promise.all([api('admin/user?id=' + encodeURIComponent(id)), api('admin/events?limit=200&user=' + encodeURIComponent(id))]);
+      if (S.user?.id !== id) return;
+      Object.assign(S.user, d, { events: ev.events, more: ev.more });
+      renderUser();
+    } catch (e) { $('#panel-in').insertAdjacentHTML('beforeend', `<p class="err">${esc(e.message)}</p>`); }
+  }
+  function renderUser(extra = '') {
+    const U = S.user, u = U.user, me = u.email === S.email, p = U.prefs || {};
+    const tc = Object.fromEntries((U.types || []).map((x) => [x.type, x.n]));
+    $('#panel-in').innerHTML = `<div class="panel-hd"><h2 id="p-t">${esc(u.email)}${u.admin ? '<span class="tag">admin</span>' : ''}${u.blocked ? '<span class="tag ko">sospeso</span>' : ''}</h2><button class="x" type="button" data-pclose aria-label="Chiudi">${ico('x')}</button></div>
+      <div class="facts">
+        <div><span>Iscritto</span><b>${esc(new Date(u.created_at).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }))}</b></div>
+        <div><span>Ultima attività</span><b>${esc(when(u.last_seen_at))}</b></div>
+        <div><span>Articoli aperti</span><b>${N(tc.open)}</b></div>
+        <div><span>Letti (sincronizzati)</span><b>${N(U.reads)}</b></div>
+        <div><span>Ricerche</span><b>${N((tc.search || 0) + (tc.author_search || 0))}</b></div>
+        <div><span>Aperture dell'app</span><b>${N(tc.app)}</b></div>
+      </div>
+      <div class="acts">
+        <button class="btn" type="button" data-reset="${esc(u.id)}">Link per password nuova</button>
+        ${me ? '' : `<button class="btn" type="button" data-block="${u.blocked ? 0 : 1}">${u.blocked ? 'Riattiva' : 'Sospendi'}</button>
+        <button class="btn" type="button" data-admin="${u.admin ? 0 : 1}">${u.admin ? 'Togli amministratore' : 'Rendi amministratore'}</button>
+        <button class="btn danger" type="button" data-del>Elimina account</button>`}
+      </div>
+      <div id="u-extra">${extra}</div>
+      <div class="sec"><h3>Dispositivi con l'accesso</h3>${U.sessions?.length ? `<ul class="sv">${U.sessions.map((s) => `<li>${esc(s.device || 'Dispositivo')} <small>· ultimo uso ${esc(when(s.last_used_at))} · dentro dal ${esc(new Date(s.created_at).toLocaleDateString('it-IT'))}</small></li>`).join('')}</ul>` : '<p class="none">Nessuno: è uscito da tutti i dispositivi.</p>'}</div>
+      <div class="sec"><h3>Autori seguiti</h3>${p.authors?.length ? `<div class="chips">${p.authors.map((a) => `<span class="chip">${esc(a.label)}</span>`).join('')}</div>` : '<p class="none">Nessuno.</p>'}</div>
+      <div class="sec"><h3>Preferenze</h3><p class="none" style="color:var(--ink2)">Filtro del feed: <b>${esc(p.kind || 'tutto')}</b> · Fonti escluse: <b>${p.srcOff?.length ? esc(p.srcOff.join(', ')) : 'nessuna'}</b></p></div>
+      <div class="sec"><h3>Salvati (${N(U.saved?.length)})</h3>${U.saved?.length ? `<ul class="sv">${U.saved.map((s) => `<li>${linked(dec(s.title || s.item_id), s.url)} <small>· ${esc(s.src || '')} · ${esc(when(s.saved_at))}</small></li>`).join('')}</ul>` : '<p class="none">Niente di salvato.</p>'}</div>
+      <div class="sec"><h3>Cronologia</h3>${U.events.length ? feedHTML(U.events, false) : '<p class="none">Nessuna attività.</p>'}${U.more ? '<button class="more" type="button" data-umore>Mostra attività precedente</button>' : ''}</div>`;
+  }
+
+  // link per scegliere una password nuova: si copia o si manda per email
+  async function makeReset(id, btn) {
+    btn.disabled = true;
+    try {
+      const r = await api('admin/reset', { id });
+      const link = SITE + '#reset=' + r.token;
+      const scade = new Date(r.expires).toLocaleString('it-IT', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+      const body = `Ciao,\n\nper scegliere una password nuova per RheumWeek apri questo link (vale fino al ${scade}):\n\n${link}\n\nSe non l'hai chiesto tu, ignora questa email.`;
+      const html = `<div class="link"><input readonly value="${esc(link)}" aria-label="Link per la password nuova"><button class="btn" type="button" data-copy>${ico('copy')}Copia</button>
+        <a class="btn p" href="mailto:${encodeURIComponent(r.email)}?subject=${encodeURIComponent('RheumWeek: password nuova')}&body=${encodeURIComponent(body)}">${ico('mail')}Manda per email</a>
+        <small class="mute" style="width:100%">Vale fino al ${esc(scade)} e si usa una volta. Crearne uno nuovo annulla questo.</small></div>`;
+      const req = btn.closest('.req');
+      if (req) { btn.remove(); req.insertAdjacentHTML('beforeend', html); }
+      else { $('#u-extra').innerHTML = html; btn.disabled = false; }
+    } catch (e) { btn.disabled = false; alertMsg(btn, e.message); }
+  }
+  const alertMsg = (el, m) => el.insertAdjacentHTML('afterend', `<span class="err" style="font-size:13.5px">${esc(m)}</span>`);
+
+  document.addEventListener('click', async (e) => {
+    const b = (s) => e.target.closest(s);
+    let x;
+    if ((x = b('[data-days]'))) { S.days = +x.dataset.days; document.querySelectorAll('[data-days]').forEach((y) => y.setAttribute('aria-pressed', y === x)); return loadAll(); }
+    if (b('#reload')) return loadAll();
+    if ((x = b('[data-tbl]'))) { const t = $('#t-' + x.dataset.tbl); t.hidden = !t.hidden; x.textContent = t.hidden ? 'Mostra come tabella' : 'Nascondi la tabella'; return; }
+    if ((x = b('[data-sort]'))) { const k = x.dataset.sort; S.dir = S.sort === k ? -S.dir : k === 'email' ? 1 : -1; S.sort = k; return renderUsers(); }
+    if ((x = b('[data-reset]'))) return makeReset(x.dataset.reset, x);
+    if ((x = b('[data-copy]'))) { const i = x.parentElement.querySelector('input'); i.select(); try { await navigator.clipboard.writeText(i.value); } catch { document.execCommand('copy'); } x.innerHTML = ico('copy') + 'Copiato'; return; }
+    if (b('[data-evmore]')) return loadEvents(true);
+    if ((x = b('[data-user]'))) return openUser(x.dataset.user);
+    if (b('[data-pclose]') || e.target === panel) return panel.close();
+    if (b('[data-umore]')) {
+      const U = S.user; const r = await api(`admin/events?limit=200&user=${encodeURIComponent(U.id)}&before=${U.events.at(-1).at}`);
+      U.events.push(...r.events); U.more = r.more; return renderUser($('#u-extra').innerHTML);
+    }
+    const U = S.user;
+    const act = async (path, body, done) => { try { await api(path, body); await done(); } catch (err) { alertMsg(e.target.closest('button'), err.message); } };
+    if ((x = b('[data-block]'))) return act('admin/block', { id: U.id, on: x.dataset.block === '1' }, async () => { await openUser(U.id); loadAll(); });
+    if ((x = b('[data-admin]'))) return act('admin/admin', { id: U.id, on: x.dataset.admin === '1' }, async () => { await openUser(U.id); loadAll(); });
+    if ((x = b('[data-del]'))) {
+      if (!x.classList.contains('sure')) { x.classList.add('sure'); x.textContent = 'Conferma: elimina per sempre'; return; }
+      return act('admin/delete', { id: U.id }, async () => { panel.close(); loadAll(); });
+    }
+  });
+  document.addEventListener('change', (e) => {
+    if (e.target.id === 'adm') { S.admins = e.target.checked; loadAll(); }
+    if (e.target.id === 'evt') { S.evType = e.target.value; loadEvents(false).catch(() => {}); }
+  });
+  document.addEventListener('input', (e) => { if (e.target.id === 'uq') { S.q = e.target.value.trim(); renderUsers(); } });
+  $('#out').addEventListener('click', async () => { await api('auth/logout', {}).catch(() => {}); localStorage.removeItem('rw_admin'); S.token = null; S.own = false; renderLogin(); });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(drawCharts, 150); });
+  // si aggiorna da solo ogni 2 minuti mentre è aperto (non mentre c'è un link per password appena creato)
+  setInterval(() => { if (S.token && S.data && !document.hidden && !panel.open && !$('#reqs .link')) loadAll(); }, 120e3);
+
+  function start() { shell(); loadAll(); }
+  if (S.token) start(); else renderLogin();
+}
+</script>
+</body>
+</html>
