@@ -156,13 +156,13 @@ h1{font:600 25px/1.05 var(--serif);letter-spacing:-.015em;margin:0}
 .err{padding:24px 0;color:var(--red)}
 
 /* ---------- Highlights: testata da rivista, una tacca a matita per notizia ---------- */
-.mast{padding:20px 0 22px;border-bottom:1.5px solid var(--ink)}
+.mast{padding:20px 0 6px}
 .mast .k{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:14px}
 .mast .k b{font-weight:700;color:var(--red)}
 .mast .k span{font-size:13.5px;color:var(--mute)}
 .mast h2{font:500 clamp(32px,9.4vw,50px)/1.05 var(--serif);letter-spacing:-.02em;margin:8px 0 14px}
 .nw{white-space:nowrap}
-.tally{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-size:13.5px;color:var(--mute)}
+.tally{display:flex;align-items:center;gap:12px;margin:18px 0 0;font-size:13.5px;color:var(--mute)}
 .tl{flex:none;height:30px}
 .tl path{fill:none;stroke-linecap:round;stroke:var(--blue);stroke-width:2.4}
 .tl .t2,.tl .t3{stroke:var(--red)}
@@ -752,8 +752,8 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     el.innerHTML = `<header class="mast">
         <div class="k"><b>Highlights</b>${wk ? `<span>Settimana ${wk}</span>` : ''}</div>
         <h2>${periodHTML(d.period)}</h2>
-        <div class="tally">${tally(d.items)}<span>${n} ${n === 1 ? 'notizia' : 'notizie'}</span></div>
-        ${d.intro ? `<p>${esc(d.intro)}</p>` : ''}</header>
+        ${d.intro ? `<p>${esc(d.intro)}</p>` : ''}
+        <div class="tally">${tally(d.items)}<span>${n} ${n === 1 ? 'notizia' : 'notizie'}</span></div></header>
       ${weekItems(d.items)}
       <details class="arch" id="arch"${S.archOpen ? ' open' : ''}><summary>Highlights precedenti${ico('chev')}</summary><div id="arch-list">${S.archive ? archiveHTML() : '<p class="count">Caricamento…</p>'}</div></details>`;
     $('#arch').addEventListener('toggle', (e) => { S.archOpen = e.target.open; if (S.archOpen) loadArchive(); });
