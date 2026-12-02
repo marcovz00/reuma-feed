@@ -50,14 +50,33 @@ Senza account l'app funziona come prima, con i dati solo sul dispositivo.
   funziona anche offline. Al primo accesso, i salvati già presenti sul dispositivo si aggiungono
   all'account. Uscendo, i dati spariscono dal dispositivo ma restano nell'account.
 - **Attività.** Solo per chi ha un account: aperture dell'app, sezioni, articoli aperti, abstract,
-  salvati, ricerche, autori seguiti, filtri e fonti. Chi crea l'account lo legge nel modulo di iscrizione.
+  salvati, ricerche, autori seguiti, filtri e fonti. Si spegne da Account → «Condividi l'attività»
+  (accessi e cambi di password restano registrati per sicurezza).
+- **Informativa privacy:** `privacy.html`, collegata dal modulo di iscrizione e dall'Account. Se cambia
+  qualcosa nei dati raccolti, va aggiornata insieme alla data in cima.
 - **Pannello sviluppatore** (`admin.html`, link anche dall'Account se sei amministratore): persone
   attive al giorno, iscrizioni, articoli più aperti e salvati, ricerche, autori seguiti, dispositivi,
   elenco degli account con la cronologia di ciascuno. Il **primo account creato è l'amministratore**;
   dal pannello se ne possono aggiungere altri, sospendere o eliminare account.
-- **Password dimenticata.** Dall'app si chiede un link: la richiesta compare in cima al pannello,
-  dove «Crea il link» prepara il link (vale 72 ore, una volta) e «Manda per email» apre la mail già
-  scritta. Il servizio non manda email da solo.
+- **Password dimenticata.** Dall'app si chiede un link (vale 72 ore, una volta). Con le email
+  automatiche attive arriva da solo; altrimenti la richiesta compare in cima al pannello, dove
+  «Crea il link» lo prepara e «Manda per email» apre la mail già scritta.
+
+### Attivare le email automatiche (Resend)
+
+Il codice è già pronto: password nuova mandata da sola ed email di benvenuto. Si accende così:
+
+1. Scegli il dominio da cui partono le email (per esempio `rheumweek.com`).
+2. Crea un account gratuito su [resend.com](https://resend.com) (3.000 email al mese, 100 al giorno),
+   aggiungi il dominio in **Domains** e inserisci i record DNS che Resend indica (se il dominio è su
+   Cloudflare, Resend può aggiungerli da solo).
+3. In Resend crea una chiave in **API Keys** con permesso «Sending access».
+4. Su Cloudflare: Workers → `rheumweek` → Settings → Variables and secrets → **Add**:
+   - `RESEND_API_KEY`, tipo *Secret*, con la chiave di Resend;
+   - `MAIL_FROM`, tipo *Text*, per esempio `RheumWeek <noreply@rheumweek.com>`;
+   - facoltativo `MAIL_REPLY_TO`, l'indirizzo dove arrivano le risposte.
+5. Fatto: dal pannello sviluppatore i link per la password partono da soli e lo dice accanto a ogni
+  richiesta. Senza queste impostazioni tutto funziona come prima, a mano.
 
 ## Modificare le fonti
 

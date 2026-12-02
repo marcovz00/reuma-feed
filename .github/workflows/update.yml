@@ -60,7 +60,7 @@ jobs:
       - name: Prepara il sito
         run: |
           mkdir -p _site
-          cp index.html manifest.webmanifest sw.js scarica.html admin.html _site/
+          cp index.html manifest.webmanifest sw.js scarica.html admin.html privacy.html _site/
           cp -r icons data fonts _site/
 
       - name: Aggiornamenti per l'app Android
