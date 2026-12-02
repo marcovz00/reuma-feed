@@ -256,6 +256,7 @@ dialog.panel::backdrop{background:rgb(18 23 38 / .45)}
     save: 'Salvati', unsave: 'Tolti dai salvati', search: 'Ricerche nel feed', author_search: 'Ricerche di autori', follow: 'Autori seguiti',
     unfollow: 'Autori non più seguiti', filter: 'Filtri del feed', sources: 'Fonti cambiate', register: 'Iscrizioni', login: 'Accessi',
     logout: 'Uscite', password: 'Password cambiate', reset: 'Password nuove con il link', reset_request: 'Richieste di password nuova',
+    share_off: 'Attività disattivata', share_on: 'Attività riattivata',
   };
   const APP = { android: 'app Android', 'web-app': 'app dalla schermata Home', browser: 'browser' };
   function evText(e) {
@@ -269,7 +270,8 @@ dialog.panel::backdrop{background:rgb(18 23 38 / .45)}
       save: () => `Ha salvato ${art}`, unsave: () => `Ha tolto dai salvati ${art}`, search: () => `Ha cercato ${q}`, author_search: () => `Ha cercato l'autore ${q}`,
       follow: () => `Segue ${q}`, unfollow: () => `Non segue più ${q}`, filter: () => `Filtro del feed: ${T}`, sources: () => `Fonti: ${T}`,
       register: () => 'Ha creato l\'account', login: () => 'Ha fatto l\'accesso', logout: () => 'È uscito dall\'account', password: () => 'Ha cambiato la password',
-      reset: () => 'Ha scelto una password nuova con il link', reset_request: () => 'Ha chiesto una password nuova',
+      reset: () => 'Ha scelto una password nuova con il link', reset_request: () => 'Ha chiesto una password nuova' + (e.title === 'email' ? ' <span class="mute">(link mandato per email)</span>' : e.title ? ` <span class="err">(${esc(e.title)})</span>` : ''),
+      share_off: () => 'Ha disattivato la condivisione dell\'attività', share_on: () => 'Ha riattivato la condivisione dell\'attività',
     }[e.type];
     return { html: t ? t() : esc(e.type) + (T ? ' ' + q : ''), sub };
   }
@@ -402,7 +404,7 @@ dialog.panel::backdrop{background:rgb(18 23 38 / .45)}
   function renderOverview() {
     const o = S.data, t = o.totals || {};
     $('#reqs').innerHTML = o.requests?.length ? `<div class="alert"><h3>${o.requests.length === 1 ? 'Una richiesta' : o.requests.length + ' richieste'} di password nuova</h3>
-      ${o.requests.map((r) => `<div class="req" data-req="${esc(r.user_id)}"><b>${esc(r.email)}</b><small>${esc(when(r.at))}</small><button class="btn p" type="button" data-reset="${esc(r.user_id)}">Crea il link</button></div>`).join('')}</div>` : '';
+      ${o.requests.map((r) => `<div class="req" data-req="${esc(r.user_id)}"><b>${esc(r.email)}</b><small>${esc(when(r.at))}${r.esito === 'email' ? ' · link già mandato per email, non l\'ha ancora usato' : r.esito ? ' · ' + esc(r.esito) : ''}</small><button class="btn${r.esito === 'email' ? '' : ' p'}" type="button" data-reset="${esc(r.user_id)}">${r.esito === 'email' ? 'Crea un link nuovo' : 'Crea il link'}</button></div>`).join('')}</div>` : '';
     const tiles = [['Account', t.totale], ['Attivi oggi', t.oggi], ['Attivi negli ultimi 7 giorni', t.settimana], ['Attivi negli ultimi 30 giorni', t.mese], [`Nuovi negli ultimi ${S.days === 365 ? '12 mesi' : S.days + ' giorni'}`, t.nuovi]];
     $('#tiles').innerHTML = tiles.map(([l, v]) => `<div class="tile"><span>${esc(l)}</span><b>${N(v)}</b></div>`).join('');
     const act = daySeries(o.active, 'u'), nw = daySeries(o.signups, 'n');
@@ -459,7 +461,7 @@ dialog.panel::backdrop{background:rgb(18 23 38 / .45)}
   function renderUser(extra = '') {
     const U = S.user, u = U.user, me = u.email === S.email, p = U.prefs || {};
     const tc = Object.fromEntries((U.types || []).map((x) => [x.type, x.n]));
-    $('#panel-in').innerHTML = `<div class="panel-hd"><h2 id="p-t">${esc(u.email)}${u.admin ? '<span class="tag">admin</span>' : ''}${u.blocked ? '<span class="tag ko">sospeso</span>' : ''}</h2><button class="x" type="button" data-pclose aria-label="Chiudi">${ico('x')}</button></div>
+    $('#panel-in').innerHTML = `<div class="panel-hd"><h2 id="p-t">${esc(u.email)}${u.admin ? '<span class="tag">admin</span>' : ''}${u.blocked ? '<span class="tag ko">sospeso</span>' : ''}${p.share === false ? '<span class="tag ko">attività disattivata</span>' : ''}</h2><button class="x" type="button" data-pclose aria-label="Chiudi">${ico('x')}</button></div>
       <div class="facts">
         <div><span>Iscritto</span><b>${esc(new Date(u.created_at).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }))}</b></div>
         <div><span>Ultima attività</span><b>${esc(when(u.last_seen_at))}</b></div>
@@ -477,7 +479,7 @@ dialog.panel::backdrop{background:rgb(18 23 38 / .45)}
       <div id="u-extra">${extra}</div>
       <div class="sec"><h3>Dispositivi con l'accesso</h3>${U.sessions?.length ? `<ul class="sv">${U.sessions.map((s) => `<li>${esc(s.device || 'Dispositivo')} <small>· ultimo uso ${esc(when(s.last_used_at))} · dentro dal ${esc(new Date(s.created_at).toLocaleDateString('it-IT'))}</small></li>`).join('')}</ul>` : '<p class="none">Nessuno: è uscito da tutti i dispositivi.</p>'}</div>
       <div class="sec"><h3>Autori seguiti</h3>${p.authors?.length ? `<div class="chips">${p.authors.map((a) => `<span class="chip">${esc(a.label)}</span>`).join('')}</div>` : '<p class="none">Nessuno.</p>'}</div>
-      <div class="sec"><h3>Preferenze</h3><p class="none" style="color:var(--ink2)">Filtro del feed: <b>${esc(p.kind || 'tutto')}</b> · Fonti escluse: <b>${p.srcOff?.length ? esc(p.srcOff.join(', ')) : 'nessuna'}</b></p></div>
+      <div class="sec"><h3>Preferenze</h3><p class="none" style="color:var(--ink2)">Filtro del feed: <b>${esc(p.kind || 'tutto')}</b> · Fonti escluse: <b>${p.srcOff?.length ? esc(p.srcOff.join(', ')) : 'nessuna'}</b> · Condivide l'attività: <b>${p.share === false ? 'no' : 'sì'}</b></p></div>
       <div class="sec"><h3>Salvati (${N(U.saved?.length)})</h3>${U.saved?.length ? `<ul class="sv">${U.saved.map((s) => `<li>${linked(dec(s.title || s.item_id), s.url)} <small>· ${esc(s.src || '')} · ${esc(when(s.saved_at))}</small></li>`).join('')}</ul>` : '<p class="none">Niente di salvato.</p>'}</div>
       <div class="sec"><h3>Cronologia</h3>${U.events.length ? feedHTML(U.events, false) : '<p class="none">Nessuna attività.</p>'}${U.more ? '<button class="more" type="button" data-umore>Mostra attività precedente</button>' : ''}</div>`;
   }
@@ -486,13 +488,13 @@ dialog.panel::backdrop{background:rgb(18 23 38 / .45)}
   async function makeReset(id, btn) {
     btn.disabled = true;
     try {
-      const r = await api('admin/reset', { id });
+      const r = await api('admin/reset', { id, send: !!S.data?.mail });
       const link = SITE + '#reset=' + r.token;
       const scade = new Date(r.expires).toLocaleString('it-IT', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
       const body = `Ciao,\n\nper scegliere una password nuova per RheumWeek apri questo link (vale fino al ${scade}):\n\n${link}\n\nSe non l'hai chiesto tu, ignora questa email.`;
       const html = `<div class="link"><input readonly value="${esc(link)}" aria-label="Link per la password nuova"><button class="btn" type="button" data-copy>${ico('copy')}Copia</button>
         <a class="btn p" href="mailto:${encodeURIComponent(r.email)}?subject=${encodeURIComponent('RheumWeek: password nuova')}&body=${encodeURIComponent(body)}">${ico('mail')}Manda per email</a>
-        <small class="mute" style="width:100%">Vale fino al ${esc(scade)} e si usa una volta. Crearne uno nuovo annulla questo.</small></div>`;
+        <small class="mute" style="width:100%">${r.sent ? `<b>Già mandato per email a ${esc(r.email)}.</b> ` : r.mail ? '<span class="err">L\'email automatica non è partita: mandalo tu.</span> ' : ''}Vale fino al ${esc(scade)} e si usa una volta. Crearne uno nuovo annulla questo.</small></div>`;
       const req = btn.closest('.req');
       if (req) { btn.remove(); req.insertAdjacentHTML('beforeend', html); }
       else { $('#u-extra').innerHTML = html; btn.disabled = false; }

@@ -8,8 +8,9 @@
      salvati, ricerche, autori seguiti…) per il pannello sviluppatore (admin.html).
    - Pannello sviluppatore: solo per gli account amministratori. Il primo account
      creato è amministratore.
-   - Password dimenticata: dal pannello si crea un link (valido 72 ore) da mandare
-     alla persona; il link apre l'app e fa scegliere una password nuova.
+   - Password dimenticata: chi la chiede dall'app riceve per email un link (valido 72 ore)
+     che apre l'app e fa scegliere una password nuova. Finché le email non sono attive
+     (vedi mandaEmail), la richiesta compare nel pannello, dove il link si crea a mano.
 
    Che cosa NON sa
    - La password: il dispositivo manda solo una «chiave di accesso» ricavata dalla
@@ -148,6 +149,70 @@ const pubblico = (u) => ({ email: u.email, admin: !!u.admin });
 const evento = (env, userId, type, device, title = null) =>
   env.DB.prepare('INSERT INTO events (user_id, at, type, title, device) VALUES (?, ?, ?, ?, ?)').bind(userId, Date.now(), type, title, device || null);
 
+/* ---- email (Resend) ----
+   Si attivano da sole quando su Cloudflare, nelle impostazioni del Worker, ci sono:
+   RESEND_API_KEY (segreto) e MAIL_FROM, per esempio «RheumWeek <noreply@tuodominio.it>».
+   MAIL_REPLY_TO (facoltativo): dove arrivano le risposte. Senza, non parte nessuna email. */
+const emailAttive = (env) => !!(env.RESEND_API_KEY && env.MAIL_FROM);
+async function mandaEmail(env, { to, subject, text, html }) {
+  if (!emailAttive(env)) return false;
+  try {
+    const r = await fetch(env.RESEND_URL || 'https://api.resend.com/emails', { // RESEND_URL: solo per le prove
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: env.MAIL_FROM, to: [to], subject, text, html, ...(env.MAIL_REPLY_TO ? { reply_to: env.MAIL_REPLY_TO } : {}) }),
+    });
+    if (!r.ok) { console.error('Email non partita', r.status, (await r.text()).slice(0, 300)); return false; }
+    return true;
+  } catch (e) { console.error('Email non partita', e?.message); return false; }
+}
+const sito = (env) => env.SITE || 'https://marcovz00.github.io/reuma-feed/';
+const escHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// email semplice nello stile dell'app: testo, un pulsante, una riga in fondo
+function emailHtml(titolo, paragrafi, bottone, link, piede) {
+  return `<!DOCTYPE html><html lang="it"><body style="margin:0;padding:24px 12px;background:#f3f5f9;font-family:Helvetica,Arial,sans-serif;color:#1e2a4a">
+<div style="max-width:520px;margin:0 auto;background:#fff;border-radius:16px;padding:28px 26px">
+<div style="font:600 22px Georgia,serif;margin-bottom:18px"><span style="display:inline-block;width:4px;height:20px;background:#d7312a;border-radius:2px;vertical-align:-3px;margin-right:10px"></span>RheumWeek</div>
+<h1 style="font:500 24px/1.25 Georgia,serif;margin:0 0 14px">${escHtml(titolo)}</h1>
+${paragrafi.map((p) => `<p style="font-size:16px;line-height:1.55;margin:0 0 14px;color:#38415a">${p}</p>`).join('')}
+${bottone ? `<p style="margin:22px 0"><a href="${escHtml(link)}" style="display:inline-block;background:#1e2a4a;color:#fff;text-decoration:none;font-weight:bold;padding:13px 22px;border-radius:24px">${escHtml(bottone)}</a></p>` : ''}
+<p style="font-size:13px;line-height:1.5;color:#5e6573;margin:20px 0 0">${piede}</p>
+</div></body></html>`;
+}
+async function emailReset(env, email, token, scade) {
+  const link = sito(env) + '#reset=' + token;
+  const quando = new Date(scade).toLocaleString('it-IT', { timeZone: 'Europe/Rome', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+  return mandaEmail(env, {
+    to: email, subject: 'RheumWeek: scegli una password nuova',
+    text: `Ciao,
+
+hai chiesto di scegliere una password nuova per RheumWeek. Apri questo link (vale fino al ${quando} e si usa una volta sola):
+
+${link}
+
+Se non l'hai chiesto tu, ignora questa email: la password resta quella di prima.
+`,
+    html: emailHtml('Scegli una password nuova', ['Hai chiesto di scegliere una password nuova per il tuo account RheumWeek.', `Il link vale fino al ${escHtml(quando)} e si usa una volta sola.`],
+      'Scegli la password', link, 'Se non l\'hai chiesto tu, ignora questa email: la password resta quella di prima.'),
+  });
+}
+async function emailBenvenuto(env, email) {
+  const link = sito(env);
+  return mandaEmail(env, {
+    to: email, subject: 'Benvenuto in RheumWeek',
+    text: `Ciao,
+
+il tuo account RheumWeek è pronto. Da ora salvati, autori seguiti e fonti scelte ti seguono su ogni telefono e computer: basta accedere con questa email.
+
+${link}
+
+Informativa privacy: ${link}privacy.html
+`,
+    html: emailHtml('Il tuo account è pronto', ['Da ora salvati, autori seguiti e fonti scelte ti seguono su ogni telefono e computer: basta accedere con questa email.', 'Ogni lunedì trovi negli Highlights le notizie più importanti della settimana in reumatologia.'],
+      'Apri RheumWeek', link, `Hai ricevuto questa email perché hai creato un account RheumWeek. <a href="${escHtml(link)}privacy.html" style="color:#2d5bd7">Informativa privacy</a>`),
+  });
+}
+
 /* tutto quello che l'app deve ritrovare dopo l'accesso */
 async function datiUtente(env, userId) {
   const [s, p, r] = await env.DB.batch([
@@ -164,7 +229,7 @@ async function datiUtente(env, userId) {
 
 /* =============================== account =============================== */
 
-async function registra(request, env) {
+async function registra(request, env, ctx) {
   const d = await corpoJson(request);
   const email = emailPulita(d.email);
   if (!emailValida(email)) throw new Errore(400, 'email', 'Scrivi un indirizzo email valido.');
@@ -185,6 +250,7 @@ async function registra(request, env) {
   const device = stringa(d.device, 60);
   const token = await nuovaSessione(env, id, device);
   await evento(env, id, 'register', device).run();
+  if (emailAttive(env)) ctx?.waitUntil?.(emailBenvenuto(env, email));
   return json({ token, user: { email, admin: primo }, data: await datiUtente(env, id) }, 201);
 }
 
@@ -261,19 +327,36 @@ async function resetValido(env, token) {
   if (r.blocked) throw new Errore(403, 'sospeso', 'Questo account è sospeso.');
   return r;
 }
-// «Password dimenticata?»: la richiesta compare nel pannello, dove si crea il link da mandare.
-// La risposta è sempre la stessa, così non si scopre quali email hanno un account.
-async function resetRichiesta(request, env) {
+// «Password dimenticata?»: con le email attive parte da solo il link; altrimenti la richiesta
+// compare nel pannello, dove il link si crea a mano. La risposta è sempre la stessa, così non
+// si scopre quali email hanno un account.
+async function nuovoReset(env, userId) {
+  const token = hex(casuale(32)), ora = Date.now();
+  await env.DB.batch([
+    env.DB.prepare('DELETE FROM resets WHERE user_id = ?').bind(userId),
+    env.DB.prepare('INSERT INTO resets (token_hash, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)').bind(await sha256(token), userId, ora, ora + RESET),
+  ]);
+  return { token, expires: ora + RESET };
+}
+async function resetRichiesta(request, env, ctx) {
   const d = await corpoJson(request);
   const email = emailPulita(d.email);
   if (!emailValida(email)) throw new Errore(400, 'email', 'Scrivi un indirizzo email valido.');
   await frena(env, 'rq|' + ip(request), 5, 60);
-  const u = await env.DB.prepare('SELECT id FROM users WHERE email = ?').bind(email).first();
+  const u = await env.DB.prepare('SELECT id FROM users WHERE email = ? AND blocked = 0').bind(email).first();
   if (u) {
-    const gia = await env.DB.prepare("SELECT 1 FROM events WHERE user_id = ? AND type = 'reset_request' AND at > ?").bind(u.id, Date.now() - 6 * 3600e3).first();
-    if (!gia) await evento(env, u.id, 'reset_request', stringa(d.device, 60)).run();
+    // al massimo una richiesta ogni 10 minuti e tre al giorno per account
+    const r = await env.DB.prepare("SELECT COUNT(*) n, MAX(at) ultima FROM events WHERE user_id = ? AND type = 'reset_request' AND at > ?").bind(u.id, Date.now() - GIORNO).first();
+    if (r.n < 3 && (!r.ultima || Date.now() - r.ultima > 10 * 60e3)) {
+      const device = stringa(d.device, 60);
+      if (emailAttive(env)) {
+        const { token, expires } = await nuovoReset(env, u.id);
+        const invio = emailReset(env, email, token, expires).then((ok) => evento(env, u.id, 'reset_request', device, ok ? 'email' : 'email non partita').run());
+        ctx?.waitUntil ? ctx.waitUntil(invio) : await invio;
+      } else await evento(env, u.id, 'reset_request', device).run();
+    }
   }
-  return json({ ok: true });
+  return json({ ok: true, email: emailAttive(env) });
 }
 async function resetControlla(request, env) {
   const d = await corpoJson(request);
@@ -314,6 +397,7 @@ function preferenze(p) {
   if (Array.isArray(p.authors)) x.authors = p.authors.filter((a) => a && typeof a === 'object' && typeof a.term === 'string').slice(0, 300);
   if (Array.isArray(p.srcOff)) x.srcOff = p.srcOff.filter((s) => typeof s === 'string' && s.length <= 80).slice(0, 300);
   if (typeof p.kind === 'string' && p.kind.length <= 30) x.kind = p.kind;
+  if (typeof p.share === 'boolean') x.share = p.share; // condivide l'attività (falso: l'app non la manda)
   const s = JSON.stringify(x);
   return s.length <= MAX_PREFS ? s : null;
 }
@@ -407,7 +491,7 @@ async function panoramica(request, env, url) {
     q(`SELECT COALESCE(device, 'Dispositivo') device, COUNT(DISTINCT user_id) u FROM sessions WHERE last_used_at >= ?1 ${fuori('user_id')} GROUP BY device ORDER BY u DESC`, da),
     q(`SELECT title tab, COUNT(*) n, COUNT(DISTINCT user_id) u FROM events WHERE type = 'tab' AND at >= ?1 ${fuori('user_id')} GROUP BY title ORDER BY n DESC`, da),
     // richieste di password nuova degli ultimi 14 giorni, se dopo la persona non è riuscita a entrare
-    q(`SELECT e.user_id, u.email, MAX(e.at) at FROM events e JOIN users u ON u.id = e.user_id
+    q(`SELECT e.user_id, u.email, MAX(e.at) at, MAX(e.title) esito FROM events e JOIN users u ON u.id = e.user_id
        WHERE e.type = 'reset_request' AND e.at >= ?1
        AND NOT EXISTS (SELECT 1 FROM events r WHERE r.user_id = e.user_id AND r.type IN ('login', 'reset') AND r.at > e.at)
        GROUP BY e.user_id ORDER BY at DESC`, ora - 14 * GIORNO),
@@ -416,7 +500,7 @@ async function panoramica(request, env, url) {
     days: giorni, from: da, tz: tz / 60e3,
     totals: tot.results[0], active: attivi.results, signups: iscritti.results, types: tipi.results,
     opened: aperti.results, saved: salvati.results, searches: ricerche.results, authors: autori.results,
-    devices: dispositivi.results, tabs: sezioni.results, requests: richieste.results,
+    devices: dispositivi.results, tabs: sezioni.results, requests: richieste.results, mail: emailAttive(env),
   });
 }
 
@@ -471,12 +555,9 @@ async function adminReset(request, env) {
   const d = await corpoJson(request);
   const u = await env.DB.prepare('SELECT id, email FROM users WHERE id = ?').bind(String(d.id || '')).first();
   if (!u) throw new Errore(404, 'assente', 'Account non trovato.');
-  const token = hex(casuale(32)), ora = Date.now();
-  await env.DB.batch([
-    env.DB.prepare('DELETE FROM resets WHERE user_id = ?').bind(u.id),
-    env.DB.prepare('INSERT INTO resets (token_hash, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)').bind(await sha256(token), u.id, ora, ora + RESET),
-  ]);
-  return json({ token, email: u.email, expires: ora + RESET });
+  const { token, expires } = await nuovoReset(env, u.id);
+  const mandata = d.send ? await emailReset(env, u.email, token, expires) : false;
+  return json({ token, email: u.email, expires, sent: mandata, mail: emailAttive(env) });
 }
 
 async function adminSospendi(request, env) {
@@ -526,11 +607,11 @@ async function instrada(request, env, ctx) {
     if (p === '/api/admin/events') return attivita(request, env, url);
   }
   if (m === 'POST') {
-    if (p === '/api/auth/register') return registra(request, env);
+    if (p === '/api/auth/register') return registra(request, env, ctx);
     if (p === '/api/auth/login') return accedi(request, env);
     if (p === '/api/auth/logout') return esci(request, env);
     if (p === '/api/auth/password') return cambiaPassword(request, env);
-    if (p === '/api/auth/reset/request') return resetRichiesta(request, env);
+    if (p === '/api/auth/reset/request') return resetRichiesta(request, env, ctx);
     if (p === '/api/auth/reset/check') return resetControlla(request, env);
     if (p === '/api/auth/reset') return resetUsa(request, env);
     if (p === '/api/account/delete') return eliminaAccount(request, env);

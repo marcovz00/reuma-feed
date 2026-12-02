@@ -289,6 +289,14 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
 .rows{margin-top:16px;border-top:1px solid var(--line)}
 .rows button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:54px;padding:0 2px;border:0;border-bottom:1px solid var(--line);background:none;font-size:16px;text-align:left;cursor:pointer}
 .rows .ico{width:18px;height:18px;color:var(--mute);transform:rotate(-90deg)}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:54px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:16px;cursor:pointer}
+.sw small{display:block;margin-top:2px;font-size:13px;line-height:1.4;color:var(--mute)}
+.sw input{flex:none;appearance:none;-webkit-appearance:none;width:46px;height:28px;margin:0;border-radius:14px;background:var(--line);position:relative;cursor:pointer;transition:background .15s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0 / .25);transition:transform .15s}
+.sw input:checked{background:var(--ink)}
+.sw input:checked::after{transform:translateX(18px)}
+.sw input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.foot a{color:var(--acc)}
 .hint{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 4px;padding:12px 14px;border-radius:14px;background:var(--surf);font-size:14px;line-height:1.4;color:var(--ink2)}
 .hint button{flex:none;min-height:38px;padding:0 4px;border:0;background:none;color:var(--acc);font-weight:600;font-size:14.5px;cursor:pointer}
 
@@ -421,6 +429,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     saved: LS.get('saved', {}), read: new Set(LS.get('read', [])), prevVisit: LS.get('lastVisit', null), open: new Set(),
     off: new Set(LS.get('srcOff', [])), // fonti escluse dal feed
     authors: LS.get('authors', []),       // autori seguiti
+    share: LS.get('share', true),         // con l'account: registra l'attività per migliorare l'app (si spegne da Account)
     yearOpen: new Set(), yearWeeks: {}, yearLoading: new Set(), archYears: [], // anni passati dell'archivio
     auItems: (LS.get('auCache', null) || {}).items || [],
     items: [],                            // feed + mesi precedenti caricati + articoli degli autori seguiti
@@ -1320,6 +1329,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   // ne ricava una «chiave di accesso» (PBKDF2) e manda quella. Le modifiche e l'attività vanno in una
   // coda (salvata sul dispositivo) che si svuota appena c'è rete, quindi funziona anche offline.
   const API = 'https://rheumweek.marco-vanzanelli00.workers.dev/api/';
+  const PRIVACY = NATIVE ? SITE + 'privacy.html' : 'privacy.html';
   const TABN = { week: 'Highlights', feed: 'Feed', authors: 'Autori', saved: 'Salvati' };
   const AC0 = LS.get('acct', null);
   const AC = { token: AC0?.token || null, user: AC0?.user || null, q: LS.get('acctQ', []), at: LS.get('acctAt', null), err: '', view: '', msg: '', ok: false, email: '', quiet: false, flushing: null, pulledAt: 0, reset: null };
@@ -1360,7 +1370,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   // ---- coda: modifiche (op) e attività (ev) ----
   const KEEP = ['id', 'src', 'kind', 'srcName', 'title', 'authors', 'aff', 'date', 'firstSeen', 'url', 'pubmed', 'summary', 'tags', 'types', 'score', 'highlight', 'audio', 'duration'];
   const slim = (it) => Object.fromEntries(KEEP.filter((k) => it?.[k] != null).map((k) => [k, it[k]]));
-  const prefsLS = () => ({ authors: LS.get('authors', []), srcOff: LS.get('srcOff', []), kind: LS.get('kind', 'tutto') });
+  const prefsLS = () => ({ authors: LS.get('authors', []), srcOff: LS.get('srcOff', []), kind: LS.get('kind', 'tutto'), share: LS.get('share', true) });
   let flushT;
   function schedule(ms = 4000) { clearTimeout(flushT); flushT = setTimeout(() => flush(), ms); }
   function enqueue(x) {
@@ -1378,7 +1388,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     enqueue({ ...o, at: new Date().toISOString() });
   }
   // k: identificativo dell'evento, così il servizio lo registra una volta sola anche se arriva due volte
-  function track(type, x = {}) { enqueue({ ev: 1, k: Date.now().toString(36) + Math.random().toString(36).slice(2, 10), type, at: new Date().toISOString(), ...x }); }
+  function track(type, x = {}) { if (S.share === false) return; enqueue({ ev: 1, k: Date.now().toString(36) + Math.random().toString(36).slice(2, 10), type, at: new Date().toISOString(), ...x }); }
 
   function flush(keepalive = false) {
     if (!logged() || !AC.q.length) return Promise.resolve();
@@ -1418,7 +1428,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       const add = AC.quiet ? [] : (v || []).filter((id) => !prevRead.has(id));
       prevRead = new Set(v || []);
       if (add.length) op({ op: 'read', ids: add });
-    } else if (!AC.quiet && (k === 'authors' || k === 'srcOff' || k === 'kind')) op({ op: 'prefs', prefs: prefsLS() });
+    } else if (!AC.quiet && (k === 'authors' || k === 'srcOff' || k === 'kind' || k === 'share')) op({ op: 'prefs', prefs: prefsLS() });
   };
 
   // dati dell'account sul dispositivo; le modifiche ancora in coda restano valide
@@ -1442,6 +1452,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     S.authors = Array.isArray(p.authors) ? p.authors : []; LS.set('authors', S.authors);
     S.off = new Set(p.srcOff || []); LS.set('srcOff', [...S.off]);
     if (p.kind) { S.kind = p.kind; LS.set('kind', S.kind); }
+    S.share = p.share !== false; LS.set('share', S.share);
     AC.quiet = false;
     rebuild(); renderSources(); renderFollow(); renderFeed(); renderSaved(); renderStat(); renderAuthorSearch();
     if (auChanged) updateFollowed(true);
@@ -1470,7 +1481,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     if (newRead.length) pending.push({ op: 'read', ids: newRead });
     const key = (a) => a.term || a.label;
     const srvAu = D.prefs?.authors || [], ks = new Set(srvAu.map(key));
-    const prefs = { authors: [...srvAu, ...S.authors.filter((a) => !ks.has(key(a)))], srcOff: D.prefs?.srcOff ?? [...S.off], kind: D.prefs?.kind ?? S.kind };
+    const prefs = { authors: [...srvAu, ...S.authors.filter((a) => !ks.has(key(a)))], srcOff: D.prefs?.srcOff ?? [...S.off], kind: D.prefs?.kind ?? S.kind, share: D.prefs?.share ?? S.share };
     if (!D.prefs || prefs.authors.length !== srvAu.length) pending.push({ op: 'prefs', prefs });
     applyData({ ...D, prefs }, pending);
     const at = new Date().toISOString();
@@ -1540,8 +1551,8 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
         <div class="scope" role="group" aria-label="Accedi o crea un account"><button type="button" data-av="login" aria-pressed="${!reg}">Accedi</button><button type="button" data-av="register" aria-pressed="${reg}">Crea account</button></div>
         <form class="form" data-f="${v}" novalidate>${emailField()}${pwField('password', reg ? 'Password (almeno 8 caratteri)' : 'Password', reg ? 'new-password' : 'current-password')}
           ${msg}<button class="btn-p" type="submit">${reg ? 'Crea account' : 'Accedi'}</button>
-          ${reg ? '<p class="foot">Con l\'account RheumWeek registra come usi l\'app (sezioni aperte, articoli letti e salvati, ricerche, autori seguiti) per capire cosa serve e migliorarla. Puoi eliminare l\'account e tutti i suoi dati quando vuoi.</p>' : '<button type="button" class="linkbtn" data-av="forgot">Password dimenticata?</button>'}
-        </form>`;
+          ${reg ? `<p class="foot">Con l'account RheumWeek registra come usi l'app (sezioni aperte, articoli letti e salvati, ricerche, autori seguiti) per capire cosa serve e migliorarla. Puoi disattivarlo dall'Account ed eliminare l'account con tutti i suoi dati quando vuoi. Creando l'account confermi di aver letto l'<a href="${PRIVACY}" target="_blank" rel="noopener">informativa privacy</a>.</p>` : '<button type="button" class="linkbtn" data-av="forgot">Password dimenticata?</button>'}
+        </form>${reg ? '' : `<p class="foot"><a href="${PRIVACY}" target="_blank" rel="noopener">Informativa privacy</a></p>`}`;
     } else if (v === 'forgot') {
       el.innerHTML = `<p class="acct-lead">Scrivi l'email del tuo account: riceverai un link per scegliere una password nuova.</p>
         <form class="form" data-f="forgot" novalidate>${emailField()}${msg}${AC.ok ? '' : '<button class="btn-p" type="submit">Chiedi il link</button>'}
@@ -1560,8 +1571,9 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
         <p class="stats"><span><b>${n}</b>${n === 1 ? 'salvato' : 'salvati'}</span><span><b>${na}</b>${na === 1 ? 'autore seguito' : 'autori seguiti'}</span><span><b>${nf || 'Tutte'}</b>${nf ? (nf === 1 ? 'fonte esclusa' : 'fonti escluse') : 'le fonti'}</span></p>
         ${msg ? `<div class="form">${msg}</div>` : ''}
         ${AC.user.admin ? `<a class="btn-p wide" href="${NATIVE ? SITE + 'admin.html' : 'admin.html'}" target="_blank" rel="noopener">${ico('chart')}Pannello sviluppatore</a>` : ''}
-        <div class="rows"><button type="button" data-av="password">Cambia password${ico('chev')}</button><button type="button" data-logout>Esci${ico('chev')}</button></div>
-        <button type="button" class="linkbtn danger" data-av="delete">Elimina account</button>`;
+        <div class="rows"><label class="sw"><span>Condividi l'attività<small>Articoli aperti, ricerche e sezioni visitate aiutano a capire cosa serve e a migliorare l'app.</small></span><input type="checkbox" data-share${S.share !== false ? ' checked' : ''}></label><button type="button" data-av="password">Cambia password${ico('chev')}</button><button type="button" data-logout>Esci${ico('chev')}</button></div>
+        <button type="button" class="linkbtn danger" data-av="delete">Elimina account</button>
+        <p class="foot"><a href="${PRIVACY}" target="_blank" rel="noopener">Informativa privacy</a></p>`;
     } else if (v === 'password') {
       el.innerHTML = `<form class="form" data-f="password" novalidate>${pwField('old', 'Password attuale', 'current-password')}${pwField('password', 'Password nuova (almeno 8 caratteri)', 'new-password')}${msg}
         <button class="btn-p" type="submit">Cambia password</button><p class="foot">Sugli altri dispositivi dovrai accedere di nuovo.</p><button type="button" class="linkbtn" data-av="me">${ico('left')} Indietro</button></form>`;
@@ -1592,8 +1604,10 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
         AC.msg = kind === 'register' ? (added ? `Account creato. ${added === 1 ? 'L\'articolo salvato' : `I ${added} articoli salvati`} su questo dispositivo ${added === 1 ? 'è già' : 'sono già'} nel tuo account.` : 'Account creato: da ora salvati e preferenze ti seguono su ogni dispositivo.')
           : added ? `Bentornato. ${added === 1 ? 'Un articolo salvato' : added + ' articoli salvati'} su questo dispositivo ${added === 1 ? 'è stato aggiunto' : 'sono stati aggiunti'} al tuo account.` : '';
       } else if (kind === 'forgot') {
-        await api('auth/reset/request', { email, device: deviceName() });
-        AC.ok = true; AC.msg = 'Richiesta inviata. Riceverai il link all\'indirizzo email dell\'account, di solito entro un giorno.';
+        const r = await api('auth/reset/request', { email, device: deviceName() });
+        AC.ok = true;
+        AC.msg = r.email ? 'Se questa email ha un account RheumWeek, ti è appena arrivato un link per scegliere una password nuova. Controlla anche lo spam.'
+          : 'Richiesta inviata. Riceverai il link all\'indirizzo email dell\'account, di solito entro un giorno.';
       } else if (kind === 'reset') {
         const r = await api('auth/reset', { token: AC.reset.token, authKey: await authKey(AC.reset.email, pass), device: deviceName() });
         signedIn(r); AC.reset = null;
@@ -1612,6 +1626,12 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   }
   $('#acct-btn').addEventListener('click', () => openAcct());
   acctSheet.addEventListener('submit', (e) => { e.preventDefault(); submitAcct(e.target); });
+  acctSheet.addEventListener('change', (e) => {
+    if (!e.target.matches('[data-share]')) return;
+    if (!e.target.checked) track('share_off'); // ultimo evento: da qui in poi niente attività
+    S.share = e.target.checked; LS.set('share', S.share);
+    if (S.share) track('share_on');
+  });
   acctSheet.addEventListener('click', (e) => {
     if (e.target === acctSheet || e.target.closest('[data-close]')) return closeAcct();
     const sh = e.target.closest('[data-show]');
