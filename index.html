@@ -260,6 +260,46 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
 .src .r{flex:none;font-size:13px;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
 .foot{margin:18px 0 0;font-size:13px;line-height:1.5;color:var(--mute)}
 
+/* ---------- account ---------- */
+.icon-btn.on{background:var(--ink);color:var(--bg);font:600 19px/1 var(--serif)}
+.acct-lead{margin:2px 0 16px;color:var(--ink2);font-size:15.5px;line-height:1.5;max-width:52ch}
+.form{display:grid;gap:14px;margin-top:16px}
+.fld>span{display:block;margin:0 0 6px;font-size:13px;font-weight:600;color:var(--mute)}
+.inp{width:100%;min-height:50px;padding:0 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--surf);font-size:16px;outline:none;transition:border-color .15s,background .15s}
+.inp:focus{border-color:var(--ink);background:var(--bg)}
+.pw{position:relative;display:block}
+.pw .inp{padding-right:84px}
+.pw .show{position:absolute;right:4px;top:50%;transform:translateY(-50%);min-height:42px;padding:0 12px;border:0;background:none;color:var(--acc);font-size:14px;font-weight:600;cursor:pointer}
+.form .btn-p{width:100%;min-height:52px;border-radius:26px;margin-top:2px}
+.form .btn-p:disabled{opacity:.6;cursor:default}
+.btn-p.danger{background:var(--red);color:#fff}
+.msg{margin:0;padding:11px 14px;border-radius:12px;background:var(--surf);font-size:14.5px;line-height:1.45;box-shadow:inset 3px 0 0 var(--red)}
+.msg.ok{box-shadow:inset 3px 0 0 var(--blue)}
+.linkbtn{justify-self:start;min-height:40px;padding:0;border:0;background:none;color:var(--acc);font-size:14.5px;font-weight:600;cursor:pointer}
+.linkbtn.danger{color:var(--red);margin-top:14px}
+.who{display:flex;align-items:center;gap:14px;margin:6px 0 4px}
+.who .av{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:600 25px/1 var(--serif)}
+.who b{display:block;font-size:16.5px;font-weight:600;word-break:break-all}
+.who small{display:block;margin-top:2px;font-size:13.5px;color:var(--mute)}
+.who small.ko{color:var(--red)}
+.stats{display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0 0;padding:14px 0;border-block:1px solid var(--line);font-size:14.5px;color:var(--mute)}
+.stats b{color:var(--ink);font:600 19px/1 var(--serif);margin-right:4px}
+.wide{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:18px;text-decoration:none}
+.wide .ico{width:19px;height:19px}
+.rows{margin-top:16px;border-top:1px solid var(--line)}
+.rows button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:54px;padding:0 2px;border:0;border-bottom:1px solid var(--line);background:none;font-size:16px;text-align:left;cursor:pointer}
+.rows .ico{width:18px;height:18px;color:var(--mute);transform:rotate(-90deg)}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:54px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:16px;cursor:pointer}
+.sw small{display:block;margin-top:2px;font-size:13px;line-height:1.4;color:var(--mute)}
+.sw input{flex:none;appearance:none;-webkit-appearance:none;width:46px;height:28px;margin:0;border-radius:14px;background:var(--line);position:relative;cursor:pointer;transition:background .15s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0 / .25);transition:transform .15s}
+.sw input:checked{background:var(--ink)}
+.sw input:checked::after{transform:translateX(18px)}
+.sw input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.foot a{color:var(--acc)}
+.hint{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 4px;padding:12px 14px;border-radius:14px;background:var(--surf);font-size:14px;line-height:1.4;color:var(--ink2)}
+.hint button{flex:none;min-height:38px;padding:0 4px;border:0;background:none;color:var(--acc);font-weight:600;font-size:14.5px;cursor:pointer}
+
 /* hover solo dove c'è un puntatore: sul telefono resterebbe acceso dopo il tocco */
 @media (hover:hover){
   .save:hover,.act:hover{background:var(--surf);color:var(--ink)}
@@ -289,6 +329,8 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.8v12.4c0 .6.6.9 1.1.6l9.6-6.2c.4-.3.4-.9 0-1.2L9.1 5.2c-.5-.3-1.1 0-1.1.6z"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-acct" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><circle cx="12" cy="10" r="3.2"/><path d="M6.4 18.3c1.3-2.2 3.3-3.4 5.6-3.4s4.3 1.2 5.6 3.4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4.5 19.5h15"/><path d="M7.5 16v-5M12 16V7M16.5 16v-3"/></symbol>
 </svg>
 
 <header class="hd">
@@ -297,6 +339,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path class="lb" d="M7 14H41"/><path class="lb" d="M7 25H41"/><path class="lr" d="M7 36H25"/></svg>
       <h1>RheumWeek</h1>
     </div>
+    <button class="icon-btn" id="acct-btn" type="button" aria-haspopup="dialog" aria-label="Accedi o crea un account"><svg class="ico"><use href="#i-acct"/></svg></button>
   </div>
   <div class="wrap">
     <div class="install" id="install" hidden>
@@ -354,6 +397,13 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   </div>
 </dialog>
 
+<dialog class="sheet" id="acct" aria-labelledby="acct-t">
+  <div class="sheet-in">
+    <div class="sheet-hd"><h2 id="acct-t">Account</h2><button class="icon-btn" type="button" data-close aria-label="Chiudi"><svg class="ico"><use href="#i-x"/></svg></button></div>
+    <div id="acct-body"></div>
+  </div>
+</dialog>
+
 <script>
 {
   const $ = (s) => document.querySelector(s);
@@ -371,7 +421,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   const SITE = 'https://marcovz00.github.io/reuma-feed/';
   const LS = {
     get(k, d) { try { const v = localStorage.getItem('rf_' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
-    set(k, v) { try { localStorage.setItem('rf_' + k, JSON.stringify(v)); } catch {} },
+    set(k, v) { try { localStorage.setItem('rf_' + k, JSON.stringify(v)); } catch {} LS.hook?.(k, v); }, // hook: sincronizzazione con l'account
   };
   const KINDS = [['tutto', 'Tutto'], ['evidenza', 'In evidenza'], ['rivista', 'Riviste'], ['lineeguida', 'Linee guida'], ['rct', 'RCT'], ['podcast', 'Podcast'], ['autori', 'Autori seguiti']];
   const S = {
@@ -379,6 +429,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     saved: LS.get('saved', {}), read: new Set(LS.get('read', [])), prevVisit: LS.get('lastVisit', null), open: new Set(),
     off: new Set(LS.get('srcOff', [])), // fonti escluse dal feed
     authors: LS.get('authors', []),       // autori seguiti
+    share: LS.get('share', true),         // con l'account: registra l'attività per migliorare l'app (si spegne da Account)
     yearOpen: new Set(), yearWeeks: {}, yearLoading: new Set(), archYears: [], // anni passati dell'archivio
     auItems: (LS.get('auCache', null) || {}).items || [],
     items: [],                            // feed + mesi precedenti caricati + articoli degli autori seguiti
@@ -817,9 +868,10 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
 
   function renderSaved() {
     const items = Object.values(S.saved).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    const acct = logged();
     $('#v-saved').innerHTML = items.length
-      ? `<div class="tools"><p class="count">${items.length} ${items.length === 1 ? 'salvato' : 'salvati'} su questo telefono</p></div>${items.map(row).join('')}`
-      : `<div class="empty"><h2>Niente di salvato</h2><p>Tocca Salva su un articolo per ritrovarlo qui.</p></div>`;
+      ? `<div class="tools">${acct ? '' : '<p class="hint">Con un account li ritrovi su ogni telefono e computer.<button type="button" data-acct>Accedi</button></p>'}<p class="count">${items.length} ${items.length === 1 ? 'salvato' : 'salvati'} ${acct ? 'nel tuo account' : 'su questo dispositivo'}</p></div>${items.map(row).join('')}`
+      : `<div class="empty"><h2>Niente di salvato</h2><p>Tocca Salva su un articolo per ritrovarlo qui.${acct ? '' : ' Con un account i salvati restano anche se cambi telefono.'}</p>${acct ? '' : '<button class="btn-p" type="button" data-acct>Accedi o crea un account</button>'}</div>`;
   }
 
   function renderStat() {
@@ -834,6 +886,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   const pagesEl = $('#pages');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function markTab(t) {
+    if (t !== S.tab && booted) track('tab', { title: TABN[t] });
     S.tab = t; LS.set('tab', t);
     for (const b of document.querySelectorAll('.tabs [data-tab]')) b.setAttribute('aria-selected', b.dataset.tab === t);
   }
@@ -856,7 +909,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   const ro = new ResizeObserver(() => { pagesEl.scrollLeft = Math.max(0, PAGES.indexOf(S.tab)) * pagesEl.clientWidth; });
   ro.observe(pagesEl);
   document.addEventListener('keydown', (e) => {
-    if ($('#sheet').open || e.target.closest('input, select, textarea, audio') || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+    if ($('#sheet').open || $('#acct').open || e.target.closest('input, select, textarea, audio') || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
     const t = PAGES[PAGES.indexOf(S.tab) + (e.key === 'ArrowRight' ? 1 : -1)];
     if (t) { e.preventDefault(); setTab(t); }
   });
@@ -1072,6 +1125,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     e.preventDefault();
     const q = $('#au-q').value.trim(); if (q.length < 2) return;
     $('#au-q').blur();
+    track('author_search', { title: q });
     findAuthor(q, false);
   });
   $('#v-authors-page').addEventListener('click', (e) => {
@@ -1084,13 +1138,14 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       const i = S.authors.findIndex((a) => a.term === spec.term);
       if (i >= 0) S.authors.splice(i, 1); else S.authors.push({ ...spec });
       LS.set('authors', S.authors);
+      track(i >= 0 ? 'unfollow' : 'follow', { title: spec.label });
       renderAuthorSearch(); renderFollow(); renderFeed(); updateFollowed(true);
       return;
     }
     const show = e.target.closest('[data-au-show]');
     if (show) { const a = S.authors[+show.dataset.auShow]; $('#au-q').value = a.kind === 'orcid' ? a.orcid : a.label; searchAuthor(a, false); return; }
     const del = e.target.closest('[data-au-del]');
-    if (del) { S.authors.splice(+del.dataset.auDel, 1); LS.set('authors', S.authors); renderFollow(); renderAuthorSearch(); renderFeed(); updateFollowed(true); }
+    if (del) { track('unfollow', { title: S.authors[+del.dataset.auDel]?.label }); S.authors.splice(+del.dataset.auDel, 1); LS.set('authors', S.authors); renderFollow(); renderAuthorSearch(); renderFeed(); updateFollowed(true); }
   });
 
   async function getJson(path) {
@@ -1118,6 +1173,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     }
   }
   async function load(force = false) {
+    if (logged()) pullAccount(); // salvati e preferenze dall'account, intanto che arriva il feed
     const [f, d] = await Promise.allSettled([getJson('data/feed.json'), getJson('data/digest.json')]);
     if (f.status === 'fulfilled' && Array.isArray(f.value.items)) S.feed = f.value;
     if (d.status === 'fulfilled') S.digest = d.value;
@@ -1132,6 +1188,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     setTab(S.tab, false);
     if (S.feed) LS.set('lastVisit', new Date().toISOString()); // i "nuovi" di questa sessione restano quelli calcolati all'apertura
     updateFollowed(force);
+    if (!booted) { booted = true; track('app', { data: { app: NATIVE ? 'android' : standalone ? 'web-app' : 'browser', tab: TABN[S.tab] } }); }
   }
 
   // ---------- foglio delle fonti ----------
@@ -1146,6 +1203,10 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   $('#open-src').addEventListener('click', openSheet);
 
   document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-acct]')) return openAcct();
+    // Highlights: anche gli articoli aperti da qui contano come attività
+    const hl = e.target.closest('.wk a[data-act="open"]');
+    if (hl) track('open', { item: hl.href, title: hl.textContent.trim(), data: { src: hl.closest('li')?.querySelector('.meta b')?.textContent || '', url: hl.href, from: 'Highlights' } });
     const tab = e.target.closest('[data-tab]'); if (tab) return setTab(tab.dataset.tab);
     const go = e.target.closest('[data-go]'); if (go) return setTab(go.dataset.go);
     if (e.target.closest('[data-open-src]')) return openSheet();
@@ -1155,21 +1216,24 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     const sort = e.target.closest('[data-pmsort]');
     if (sort) { if (S.pmSort !== sort.dataset.pmsort) { S.pmSort = sort.dataset.pmsort; S.pm && pmSearch(S.pm.q); } return; }
     const chip = e.target.closest('[data-kind]');
-    if (chip) { S.kind = chip.dataset.kind; S.limit = 40; LS.set('kind', S.kind); return renderFeed(); }
+    if (chip) { S.kind = chip.dataset.kind; S.limit = 40; LS.set('kind', S.kind); track('filter', { title: chip.textContent.trim() }); return renderFeed(); }
     const act = e.target.closest('[data-act]'); if (!act) return;
     const art = act.closest('[data-id]'); if (!art) return;
     const id = art.dataset.id;
     const it = S.items.find((x) => x.id === id) || S.pm?.results?.find((x) => x.id === id) || S.au?.results?.find((x) => x.id === id) || S.saved[id];
     if (!it) return;
-    if (act.dataset.act === 'open') { S.read.add(id); LS.set('read', [...S.read].slice(-3000)); art.classList.add('read'); art.querySelector('.new')?.remove(); renderStat(); return; }
+    const info = { item: id, title: dec(it.title), data: { src: it.srcName, url: it.url || it.pubmed, ...(art.closest('#v-saved') ? { from: 'Salvati' } : S.pm && art.closest('#list') && pmShown(localResults().length) ? { from: 'PubMed' } : art.closest('#au-res') ? { from: 'Autori' } : {}) } };
+    if (act.dataset.act === 'open') { track('open', info); S.read.add(id); LS.set('read', [...S.read].slice(-3000)); art.classList.add('read'); art.querySelector('.new')?.remove(); renderStat(); return; }
     e.preventDefault();
     if (act.dataset.act === 'toggle') {
+      if (!S.open.has(id)) track(it.kind === 'podcast' ? 'listen' : 'abstract', info);
       S.open.has(id) ? S.open.delete(id) : S.open.add(id);
       const next = Object.assign(document.createElement('template'), { innerHTML: row(it) }).content.firstElementChild;
       art.replaceWith(next);
       next.querySelector('[data-act="toggle"]')?.focus({ preventScroll: true }); // la tastiera resta sullo stesso pulsante
     }
     if (act.dataset.act === 'save') {
+      track(S.saved[id] ? 'unsave' : 'save', info);
       if (S.saved[id]) delete S.saved[id]; else S.saved[id] = it;
       LS.set('saved', S.saved);
       const inSaved = !!art.closest('#v-saved');
@@ -1178,14 +1242,22 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       renderSaved();
     }
   });
-  let qt;
-  $('#q').addEventListener('input', (e) => { clearTimeout(qt); qt = setTimeout(() => { S.q = e.target.value.trim(); S.limit = 40; pmSchedule(); renderFeed(); }, 150); });
+  let qt, qtrack, lastQ = '';
+  // per l'attività conta la ricerca "finita": Invio, oppure 2,5 secondi senza scrivere
+  const trackSearch = (q) => { clearTimeout(qtrack); if (q.length >= 3 && q !== lastQ) { lastQ = q; track('search', { title: q }); } };
+  $('#q').addEventListener('input', (e) => {
+    clearTimeout(qt); qt = setTimeout(() => { S.q = e.target.value.trim(); S.limit = 40; pmSchedule(); renderFeed(); }, 150);
+    clearTimeout(qtrack); qtrack = setTimeout(() => trackSearch(e.target.value.trim()), 2500);
+  });
   $('#q').addEventListener('keydown', (e) => { // Invio: chiude la tastiera e cerca subito su PubMed
     if (e.key !== 'Enter') return;
     e.preventDefault(); clearTimeout(qt);
     S.q = e.target.value.trim(); S.limit = 40; pmSchedule(true); renderFeed(); e.target.blur();
+    trackSearch(S.q);
   });
+  let srcT;
   function sourcesChanged() {
+    clearTimeout(srcT); srcT = setTimeout(() => track('sources', { title: S.off.size ? `${S.off.size} fonti escluse` : 'Tutte le fonti', data: { off: [...S.off] } }), 3000);
     LS.set('srcOff', [...S.off]);
     S.limit = 40;
     renderSources(); renderFeed(); renderStat();
@@ -1252,6 +1324,353 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   $('#install-go').addEventListener('click', () => bannerGo?.());
   $('#install-x').addEventListener('click', () => { if (bannerKey) LS.set(bannerKey, true); $('#install').hidden = true; });
 
+  // ---------- Account: salvati, autori seguiti, fonti e letti uguali su ogni dispositivo ----------
+  // Il servizio è un Cloudflare Worker (cartella api/). Il dispositivo non manda mai la password:
+  // ne ricava una «chiave di accesso» (PBKDF2) e manda quella. Le modifiche e l'attività vanno in una
+  // coda (salvata sul dispositivo) che si svuota appena c'è rete, quindi funziona anche offline.
+  const API = 'https://rheumweek.marco-vanzanelli00.workers.dev/api/';
+  const PRIVACY = NATIVE ? SITE + 'privacy.html' : 'privacy.html';
+  const TABN = { week: 'Highlights', feed: 'Feed', authors: 'Autori', saved: 'Salvati' };
+  const AC0 = LS.get('acct', null);
+  const AC = { token: AC0?.token || null, user: AC0?.user || null, q: LS.get('acctQ', []), at: LS.get('acctAt', null), err: '', view: '', msg: '', ok: false, email: '', quiet: false, flushing: null, pulledAt: 0, reset: null };
+  var booted = false; // var: lo legge markTab, definita prima
+  function logged() { return !!AC.token; }
+
+  function deviceName() {
+    if (NATIVE) return 'App Android';
+    const u = navigator.userAgent;
+    const os = /iphone|ipod/i.test(u) ? 'iPhone' : /ipad/i.test(u) || (/macintosh/i.test(u) && navigator.maxTouchPoints > 1) ? 'iPad'
+      : /android/i.test(u) ? 'Android' : /windows/i.test(u) ? 'Windows' : /mac os/i.test(u) ? 'Mac' : /cros/i.test(u) ? 'Chromebook' : /linux/i.test(u) ? 'Linux' : 'altro';
+    return (standalone ? 'App web · ' : 'Browser · ') + os;
+  }
+  async function authKey(email, password) {
+    const te = new TextEncoder();
+    const salt = await crypto.subtle.digest('SHA-256', te.encode('RheumWeek|' + email.trim().toLowerCase()));
+    const key = await crypto.subtle.importKey('raw', te.encode(password), 'PBKDF2', false, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 300000 }, key, 256);
+    return btoa(String.fromCharCode(...new Uint8Array(bits)));
+  }
+  async function api(path, body, { keepalive = false } = {}) {
+    let r;
+    try {
+      r = await fetch(API + path, {
+        method: body ? 'POST' : 'GET', cache: 'no-store', keepalive,
+        headers: { ...(body ? { 'Content-Type': 'application/json' } : {}), ...(AC.token ? { Authorization: 'Bearer ' + AC.token } : {}) },
+        body: body ? JSON.stringify(body) : undefined,
+      });
+    } catch { throw Object.assign(new Error('Nessuna connessione: riprova quando sei online.'), { net: true }); }
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      if (AC.token && (j.code === 'accesso' || j.code === 'sospeso')) lostSession(j.error);
+      throw Object.assign(new Error(j.error || 'Il servizio non risponde: riprova tra poco.'), { status: r.status, code: j.code });
+    }
+    return j;
+  }
+
+  // ---- coda: modifiche (op) e attività (ev) ----
+  const KEEP = ['id', 'src', 'kind', 'srcName', 'title', 'authors', 'aff', 'date', 'firstSeen', 'url', 'pubmed', 'summary', 'tags', 'types', 'score', 'highlight', 'audio', 'duration'];
+  const slim = (it) => Object.fromEntries(KEEP.filter((k) => it?.[k] != null).map((k) => [k, it[k]]));
+  const prefsLS = () => ({ authors: LS.get('authors', []), srcOff: LS.get('srcOff', []), kind: LS.get('kind', 'tutto'), share: LS.get('share', true) });
+  let flushT;
+  function schedule(ms = 4000) { clearTimeout(flushT); flushT = setTimeout(() => flush(), ms); }
+  function enqueue(x) {
+    if (!logged()) return;
+    AC.q.push(x);
+    if (AC.q.length > 4000) AC.q = AC.q.slice(-4000);
+    LS.set('acctQ', AC.q);
+    schedule(x.ev ? 8000 : 1500);
+  }
+  function op(o) {
+    if (!logged()) return;
+    const last = AC.q.at(-1);
+    if (o.op === 'read' && last?.op === 'read' && !AC.sending?.has(last)) { last.ids.push(...o.ids); LS.set('acctQ', AC.q); return schedule(1500); }
+    if (o.op === 'prefs') AC.q = AC.q.filter((x) => x.op !== 'prefs' || AC.sending?.has(x));
+    enqueue({ ...o, at: new Date().toISOString() });
+  }
+  // k: identificativo dell'evento, così il servizio lo registra una volta sola anche se arriva due volte
+  function track(type, x = {}) { if (S.share === false) return; enqueue({ ev: 1, k: Date.now().toString(36) + Math.random().toString(36).slice(2, 10), type, at: new Date().toISOString(), ...x }); }
+
+  function flush(keepalive = false) {
+    if (!logged() || !AC.q.length) return Promise.resolve();
+    if (AC.flushing) return AC.flushing;
+    clearTimeout(flushT);
+    return (AC.flushing = (async () => {
+      while (logged() && AC.q.length) {
+        const max = keepalive ? 45e3 : 400e3, part = []; // keepalive: il browser accetta al massimo 64 KB
+        let size = 0;
+        for (const x of AC.q) { const s = JSON.stringify(x).length; if (part.length && (size + s > max || part.length >= 300)) break; part.push(x); size += s; }
+        AC.sending = new Set(part);
+        let bad = false;
+        try {
+          await api('sync', { ops: part.filter((x) => !x.ev), events: part.filter((x) => x.ev).map(({ ev, ...e }) => e) }, { keepalive });
+        } catch (e) {
+          if (e.status === 400 || e.status === 413) bad = true; // dati non accettati: si scartano, per non bloccare la coda
+          else { AC.sending = null; AC.err = e.message; if (logged()) schedule(60e3); break; }
+        }
+        AC.q = AC.q.filter((x) => !AC.sending.has(x)); AC.sending = null; LS.set('acctQ', AC.q);
+        if (!bad) { AC.err = ''; AC.at = new Date().toISOString(); LS.set('acctAt', AC.at); }
+        if (keepalive) break;
+      }
+    })().finally(() => { AC.flushing = null; if ($('#acct').open && ['me', 'logout'].includes(AC.view)) renderAcct(); }));
+  }
+
+  // ogni modifica salvata sul dispositivo passa da LS.set: da qui le operazioni per l'account
+  let prevSaved = new Set(Object.keys(LS.get('saved', {}))), prevRead = new Set(LS.get('read', []));
+  LS.hook = (k, v) => {
+    if (k === 'saved') {
+      const now = v || {}, ids = new Set(Object.keys(now));
+      if (!AC.quiet) {
+        for (const id of ids) if (!prevSaved.has(id)) op({ op: 'save', item: slim(now[id]) });
+        for (const id of prevSaved) if (!ids.has(id)) op({ op: 'unsave', id });
+      }
+      prevSaved = ids;
+    } else if (k === 'read') {
+      const add = AC.quiet ? [] : (v || []).filter((id) => !prevRead.has(id));
+      prevRead = new Set(v || []);
+      if (add.length) op({ op: 'read', ids: add });
+    } else if (!AC.quiet && (k === 'authors' || k === 'srcOff' || k === 'kind' || k === 'share')) op({ op: 'prefs', prefs: prefsLS() });
+  };
+
+  // dati dell'account sul dispositivo; le modifiche ancora in coda restano valide
+  function applyData(D, pending = []) {
+    const saved = {};
+    for (const it of D.saved || []) if (it?.id) saved[it.id] = S.saved[it.id] || it;
+    let p = { authors: S.authors, srcOff: [...S.off], kind: S.kind, ...(D.prefs || {}) };
+    const read = new Set([...(D.read || []).slice().reverse(), ...S.read]);
+    for (const o of pending) {
+      if (o.ev) continue;
+      if (o.op === 'save') saved[o.item.id] = S.saved[o.item.id] || o.item;
+      else if (o.op === 'unsave') delete saved[o.id];
+      else if (o.op === 'read') for (const id of o.ids) read.add(id);
+      else if (o.op === 'prefs') p = { ...p, ...o.prefs };
+    }
+    const terms = (l) => (l || []).map((a) => a.term).join('|');
+    const auChanged = terms(p.authors) !== terms(S.authors);
+    AC.quiet = true;
+    S.saved = saved; LS.set('saved', saved);
+    S.read = new Set([...read].slice(-3000)); LS.set('read', [...S.read]);
+    S.authors = Array.isArray(p.authors) ? p.authors : []; LS.set('authors', S.authors);
+    S.off = new Set(p.srcOff || []); LS.set('srcOff', [...S.off]);
+    if (p.kind) { S.kind = p.kind; LS.set('kind', S.kind); }
+    S.share = p.share !== false; LS.set('share', S.share);
+    AC.quiet = false;
+    rebuild(); renderSources(); renderFollow(); renderFeed(); renderSaved(); renderStat(); renderAuthorSearch();
+    if (auChanged) updateFollowed(true);
+  }
+  async function pullAccount() {
+    if (!logged() || AC.pulling) return;
+    AC.pulling = true;
+    try {
+      await flush();
+      const r = await api('me');
+      AC.user = r.user; LS.set('acct', { token: AC.token, user: r.user });
+      applyData(r.data, AC.q);
+      AC.pulledAt = Date.now();
+    } catch {}
+    AC.pulling = false;
+    renderAcctBtn();
+  }
+  // dopo l'accesso: quello che c'è su questo dispositivo e manca nell'account si aggiunge all'account
+  function signedIn(r) {
+    AC.token = r.token; AC.user = r.user; AC.q = []; AC.err = '';
+    LS.set('acct', { token: r.token, user: r.user }); LS.set('acctQ', []);
+    const D = r.data || {}, pending = [];
+    const have = new Set((D.saved || []).map((x) => x.id));
+    for (const [id, it] of Object.entries(S.saved)) if (!have.has(id)) pending.push({ op: 'save', item: slim(it) });
+    const srvRead = new Set(D.read || []), newRead = [...S.read].filter((id) => !srvRead.has(id));
+    if (newRead.length) pending.push({ op: 'read', ids: newRead });
+    const key = (a) => a.term || a.label;
+    const srvAu = D.prefs?.authors || [], ks = new Set(srvAu.map(key));
+    const prefs = { authors: [...srvAu, ...S.authors.filter((a) => !ks.has(key(a)))], srcOff: D.prefs?.srcOff ?? [...S.off], kind: D.prefs?.kind ?? S.kind, share: D.prefs?.share ?? S.share };
+    if (!D.prefs || prefs.authors.length !== srvAu.length) pending.push({ op: 'prefs', prefs });
+    applyData({ ...D, prefs }, pending);
+    const at = new Date().toISOString();
+    for (const o of pending) enqueue({ ...o, at });
+    AC.pulledAt = Date.now();
+    renderAcctBtn(); renderSaved(); flush();
+    return pending.filter((o) => o.op === 'save').length;
+  }
+  function clearDevice() { // i dati restano nell'account: su questo dispositivo si riparte da zero
+    AC.quiet = true;
+    S.saved = {}; LS.set('saved', {});
+    S.read = new Set(); LS.set('read', []);
+    S.authors = []; LS.set('authors', []); S.auItems = []; LS.set('auCache', null);
+    S.off = new Set(); LS.set('srcOff', []);
+    AC.quiet = false;
+    rebuild(); renderSources(); renderFollow(); renderFeed(); renderSaved(); renderStat(); renderAuthorSearch();
+  }
+  function forget() {
+    AC.token = null; AC.user = null; AC.q = []; AC.err = ''; AC.at = null;
+    LS.set('acct', null); LS.set('acctQ', []); LS.set('acctAt', null);
+    renderAcctBtn(); renderSaved();
+  }
+  function lostSession(why) {
+    forget();
+    banner((why || 'Sessione scaduta.') + ' Salvati e preferenze sono al sicuro nell\'account: accedi di nuovo.', { go: 'Accedi', onGo: () => { $('#install').hidden = true; openAcct('login'); } });
+  }
+  async function logout(force) {
+    if (!force) {
+      await flush();
+      if (AC.q.some((x) => !x.ev)) { AC.view = 'logout'; return renderAcct(); }
+    }
+    try { await api('auth/logout', {}); } catch {}
+    forget(); clearDevice(); closeAcct();
+    banner('Sei uscito. Salvati e preferenze restano nel tuo account.');
+  }
+
+  // ---- foglio Account ----
+  const acctSheet = $('#acct');
+  function renderAcctBtn() {
+    const b = $('#acct-btn');
+    b.classList.toggle('on', logged());
+    if (logged()) { b.textContent = (AC.user?.email || '?')[0].toUpperCase(); b.setAttribute('aria-label', 'Account: ' + (AC.user?.email || '')); }
+    else { b.innerHTML = ico('acct'); b.setAttribute('aria-label', 'Accedi o crea un account'); }
+  }
+  function openAcct(view) {
+    AC.view = view || (logged() ? 'me' : 'login'); AC.msg = '';
+    renderAcct();
+    if (!acctSheet.open) {
+      if (acctSheet.showModal) acctSheet.showModal(); else acctSheet.setAttribute('open', '');
+      // al computer il cursore va nel primo campo; sul telefono niente tastiera finché non si tocca un campo
+      const i = acctSheet.querySelector('.inp');
+      if (i && matchMedia('(hover:hover)').matches) i.focus(); else document.activeElement?.blur();
+    }
+    if (logged() && AC.view === 'me') { flush(); if (Date.now() - AC.pulledAt > 60e3) pullAccount().then(() => { if (acctSheet.open && AC.view === 'me') renderAcct(); }); }
+  }
+  function closeAcct() { if (acctSheet.close) acctSheet.close(); else acctSheet.removeAttribute('open'); }
+  const pwField = (name, label, ac) => `<label class="fld"><span>${label}</span><span class="pw"><input class="inp" name="${name}" type="password" autocomplete="${ac}" required${ac === 'new-password' ? ' minlength="8"' : ''}><button type="button" class="show" data-show>Mostra</button></span></label>`;
+  const emailField = () => `<label class="fld"><span>Email</span><input class="inp" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required value="${esc(AC.email)}"></label>`;
+  const timeStr = (iso) => { const d = new Date(iso); const today = d.toDateString() === new Date().toDateString(); return (today ? 'alle ' : d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }) + ', ') + d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }); };
+  function renderAcct() {
+    const v = AC.view, el = $('#acct-body');
+    const msg = AC.msg ? `<p class="msg${AC.ok ? ' ok' : ''}" role="alert">${esc(AC.msg)}</p>` : '';
+    $('#acct-t').textContent = { forgot: 'Password dimenticata', password: 'Cambia password', delete: 'Elimina account', logout: 'Esci', reset: 'Password nuova' }[v] || 'Account';
+    if (v === 'login' || v === 'register') {
+      const reg = v === 'register';
+      el.innerHTML = `<p class="acct-lead">Con un account ritrovi salvati, autori seguiti, fonti scelte e articoli già letti su ogni telefono e computer.</p>
+        <div class="scope" role="group" aria-label="Accedi o crea un account"><button type="button" data-av="login" aria-pressed="${!reg}">Accedi</button><button type="button" data-av="register" aria-pressed="${reg}">Crea account</button></div>
+        <form class="form" data-f="${v}" novalidate>${emailField()}${pwField('password', reg ? 'Password (almeno 8 caratteri)' : 'Password', reg ? 'new-password' : 'current-password')}
+          ${msg}<button class="btn-p" type="submit">${reg ? 'Crea account' : 'Accedi'}</button>
+          ${reg ? `<p class="foot">Con l'account RheumWeek registra come usi l'app (sezioni aperte, articoli letti e salvati, ricerche, autori seguiti) per capire cosa serve e migliorarla. Puoi disattivarlo dall'Account ed eliminare l'account con tutti i suoi dati quando vuoi. Creando l'account confermi di aver letto l'<a href="${PRIVACY}" target="_blank" rel="noopener">informativa privacy</a>.</p>` : '<button type="button" class="linkbtn" data-av="forgot">Password dimenticata?</button>'}
+        </form>${reg ? '' : `<p class="foot"><a href="${PRIVACY}" target="_blank" rel="noopener">Informativa privacy</a></p>`}`;
+    } else if (v === 'forgot') {
+      el.innerHTML = `<p class="acct-lead">Scrivi l'email del tuo account: riceverai un link per scegliere una password nuova.</p>
+        <form class="form" data-f="forgot" novalidate>${emailField()}${msg}${AC.ok ? '' : '<button class="btn-p" type="submit">Chiedi il link</button>'}
+          <button type="button" class="linkbtn" data-av="login">${ico('left')} Torna all'accesso</button></form>`;
+    } else if (v === 'reset') {
+      const R = AC.reset || {};
+      el.innerHTML = R.email
+        ? `<p class="acct-lead">Scegli una password nuova per <b>${esc(R.email)}</b>.</p><form class="form" data-f="reset" novalidate>${pwField('password', 'Password nuova (almeno 8 caratteri)', 'new-password')}${msg}<button class="btn-p" type="submit">Salva e accedi</button></form>`
+        : R.error ? `<div class="form"><p class="msg" role="alert">${esc(R.error)}</p><button type="button" class="linkbtn" data-av="forgot">Chiedi un link nuovo</button></div>`
+        : '<p class="acct-lead">Controllo il link…</p>';
+    } else if (v === 'me' && logged()) {
+      const pend = AC.q.filter((x) => !x.ev).length;
+      const status = pend ? (AC.err ? `${pend} ${pend === 1 ? 'modifica' : 'modifiche'} da inviare: ${AC.err}` : 'Sincronizzazione…') : AC.at ? 'Sincronizzato ' + timeStr(AC.at) : 'Sincronizzato';
+      const n = Object.keys(S.saved).length, na = S.authors.length, nf = S.off.size;
+      el.innerHTML = `<div class="who"><span class="av" aria-hidden="true">${esc((AC.user.email || '?')[0].toUpperCase())}</span><div><b>${esc(AC.user.email)}</b><small${pend && AC.err ? ' class="ko"' : ''}>${esc(status)}</small></div></div>
+        <p class="stats"><span><b>${n}</b>${n === 1 ? 'salvato' : 'salvati'}</span><span><b>${na}</b>${na === 1 ? 'autore seguito' : 'autori seguiti'}</span><span><b>${nf || 'Tutte'}</b>${nf ? (nf === 1 ? 'fonte esclusa' : 'fonti escluse') : 'le fonti'}</span></p>
+        ${msg ? `<div class="form">${msg}</div>` : ''}
+        ${AC.user.admin ? `<a class="btn-p wide" href="${NATIVE ? SITE + 'admin.html' : 'admin.html'}" target="_blank" rel="noopener">${ico('chart')}Pannello sviluppatore</a>` : ''}
+        <div class="rows"><label class="sw"><span>Condividi l'attività<small>Articoli aperti, ricerche e sezioni visitate aiutano a capire cosa serve e a migliorare l'app.</small></span><input type="checkbox" data-share${S.share !== false ? ' checked' : ''}></label><button type="button" data-av="password">Cambia password${ico('chev')}</button><button type="button" data-logout>Esci${ico('chev')}</button></div>
+        <button type="button" class="linkbtn danger" data-av="delete">Elimina account</button>
+        <p class="foot"><a href="${PRIVACY}" target="_blank" rel="noopener">Informativa privacy</a></p>`;
+    } else if (v === 'password') {
+      el.innerHTML = `<form class="form" data-f="password" novalidate>${pwField('old', 'Password attuale', 'current-password')}${pwField('password', 'Password nuova (almeno 8 caratteri)', 'new-password')}${msg}
+        <button class="btn-p" type="submit">Cambia password</button><p class="foot">Sugli altri dispositivi dovrai accedere di nuovo.</p><button type="button" class="linkbtn" data-av="me">${ico('left')} Indietro</button></form>`;
+    } else if (v === 'delete') {
+      el.innerHTML = `<p class="acct-lead">Si cancellano per sempre l'account, i salvati e le preferenze nell'account e la sua attività. Su questo dispositivo i salvati restano.</p>
+        <form class="form" data-f="delete" novalidate>${pwField('password', 'Password, per conferma', 'current-password')}${msg}<button class="btn-p danger" type="submit">Elimina account</button><button type="button" class="linkbtn" data-av="me">${ico('left')} Indietro</button></form>`;
+    } else if (v === 'logout') {
+      const pend = AC.q.filter((x) => !x.ev).length;
+      el.innerHTML = `<p class="acct-lead">${pend} ${pend === 1 ? 'modifica non è ancora stata inviata' : 'modifiche non sono ancora state inviate'} all'account (${esc(AC.err || 'manca la rete')}). Se esci adesso, ${pend === 1 ? 'si perde' : 'si perdono'}.</p>
+        <div class="form"><button class="btn-p" type="button" data-av="me">Resta dentro</button><button type="button" class="linkbtn danger" data-logout-force>Esci comunque</button></div>`;
+    } else { AC.view = logged() ? 'me' : 'login'; return renderAcct(); }
+  }
+  async function submitAcct(f) {
+    const fd = new FormData(f), kind = f.dataset.f, btn = f.querySelector('[type=submit]');
+    const email = String(fd.get('email') || '').trim().toLowerCase(), pass = String(fd.get('password') || '');
+    if (fd.has('email')) AC.email = email;
+    AC.msg = ''; AC.ok = false;
+    if (btn) { btn.disabled = true; btn.textContent = 'Attendi…'; }
+    try {
+      if (fd.has('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) throw new Error('Scrivi un indirizzo email valido.');
+      if (['register', 'reset', 'password'].includes(kind) && pass.length < 8) throw new Error('La password deve avere almeno 8 caratteri.');
+      if ((kind === 'login' || kind === 'delete') && !pass) throw new Error('Scrivi la password.');
+      if (kind === 'login' || kind === 'register') {
+        const r = await api('auth/' + kind, { email, authKey: await authKey(email, pass), device: deviceName() });
+        const added = signedIn(r);
+        track('app', { data: { app: NATIVE ? 'android' : standalone ? 'web-app' : 'browser', tab: TABN[S.tab], after: kind } });
+        AC.view = 'me'; AC.ok = true;
+        AC.msg = kind === 'register' ? (added ? `Account creato. ${added === 1 ? 'L\'articolo salvato' : `I ${added} articoli salvati`} su questo dispositivo ${added === 1 ? 'è già' : 'sono già'} nel tuo account.` : 'Account creato: da ora salvati e preferenze ti seguono su ogni dispositivo.')
+          : added ? `Bentornato. ${added === 1 ? 'Un articolo salvato' : added + ' articoli salvati'} su questo dispositivo ${added === 1 ? 'è stato aggiunto' : 'sono stati aggiunti'} al tuo account.` : '';
+      } else if (kind === 'forgot') {
+        const r = await api('auth/reset/request', { email, device: deviceName() });
+        AC.ok = true;
+        AC.msg = r.email ? 'Se questa email ha un account RheumWeek, ti è appena arrivato un link per scegliere una password nuova. Controlla anche lo spam.'
+          : 'Richiesta inviata. Riceverai il link all\'indirizzo email dell\'account, di solito entro un giorno.';
+      } else if (kind === 'reset') {
+        const r = await api('auth/reset', { token: AC.reset.token, authKey: await authKey(AC.reset.email, pass), device: deviceName() });
+        signedIn(r); AC.reset = null;
+        AC.view = 'me'; AC.ok = true; AC.msg = 'Password nuova salvata: sei dentro.';
+      } else if (kind === 'password') {
+        await api('auth/password', { authKey: await authKey(AC.user.email, String(fd.get('old') || '')), newAuthKey: await authKey(AC.user.email, pass) });
+        AC.view = 'me'; AC.ok = true; AC.msg = 'Password cambiata.';
+      } else if (kind === 'delete') {
+        await api('account/delete', { authKey: await authKey(AC.user.email, pass) });
+        forget(); closeAcct();
+        return banner('Account eliminato, con i suoi dati. I salvati restano su questo dispositivo.');
+      }
+    } catch (e) { AC.msg = e.message; AC.ok = false; }
+    renderAcct();
+    if (!AC.ok) acctSheet.querySelector('.inp[name="password"], .inp')?.focus();
+  }
+  $('#acct-btn').addEventListener('click', () => openAcct());
+  acctSheet.addEventListener('submit', (e) => { e.preventDefault(); submitAcct(e.target); });
+  acctSheet.addEventListener('change', (e) => {
+    if (!e.target.matches('[data-share]')) return;
+    if (!e.target.checked) track('share_off'); // ultimo evento: da qui in poi niente attività
+    S.share = e.target.checked; LS.set('share', S.share);
+    if (S.share) track('share_on');
+  });
+  acctSheet.addEventListener('click', (e) => {
+    if (e.target === acctSheet || e.target.closest('[data-close]')) return closeAcct();
+    const sh = e.target.closest('[data-show]');
+    if (sh) { const i = sh.previousElementSibling; i.type = i.type === 'password' ? 'text' : 'password'; sh.textContent = i.type === 'password' ? 'Mostra' : 'Nascondi'; return; }
+    const av = e.target.closest('[data-av]');
+    if (av) { const em = acctSheet.querySelector('[name="email"]'); if (em) AC.email = em.value.trim(); AC.view = av.dataset.av; AC.msg = ''; AC.ok = false; renderAcct(); acctSheet.querySelector('.inp')?.focus(); return; }
+    if (e.target.closest('[data-logout]')) return logout(false);
+    if (e.target.closest('[data-logout-force]')) return logout(true);
+  });
+
+  // link per la password nuova (creato dal pannello sviluppatore): …/reuma-feed/#reset=<codice>
+  async function checkReset() {
+    const m = /[#&]reset=([0-9a-f]{64})/.exec(location.hash);
+    if (!m) return;
+    history.replaceState(null, '', location.pathname + location.search);
+    AC.reset = { token: m[1] };
+    openAcct('reset');
+    try {
+      const r = await api('auth/reset/check', { token: m[1] });
+      if (logged() && AC.user?.email !== r.email) AC.reset.error = `Sei dentro con ${AC.user.email}: esci prima di usare il link per ${r.email}.`;
+      else AC.reset.email = r.email;
+    } catch (e) { AC.reset.error = e.message; }
+    if (AC.view === 'reset') renderAcct();
+  }
+
+  // invia la coda quando si lascia l'app; al ritorno riprende salvati e preferenze dagli altri dispositivi
+  let hiddenSince = 0;
+  document.addEventListener('visibilitychange', () => {
+    if (!logged()) return;
+    if (document.hidden) { hiddenSince = Date.now(); flush(true); return; }
+    if (hiddenSince && Date.now() - hiddenSince > 30 * 60e3) track('app', { data: { app: NATIVE ? 'android' : standalone ? 'web-app' : 'browser', tab: TABN[S.tab], resume: true } });
+    if (Date.now() - AC.pulledAt > 5 * 60e3) pullAccount();
+    else flush();
+  });
+  addEventListener('online', () => flush());
+  addEventListener('pagehide', () => flush(true));
+  renderAcctBtn();
+  checkReset();
+
   if (NATIVE) nativeApp();
   else {
     if (ANDROID) {
@@ -1292,8 +1711,9 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
 
     // tasto Indietro: chiude il pannello aperto, altrimenti manda l'app in secondo piano
     App.addListener('backButton', () => {
-      const sh = $('#sheet');
-      if (sh.open || sh.hasAttribute('open')) { if (sh.close) sh.close(); else sh.removeAttribute('open'); return; }
+      for (const sh of [$('#acct'), $('#sheet')]) {
+        if (sh.open || sh.hasAttribute('open')) { if (sh.close) sh.close(); else sh.removeAttribute('open'); return; }
+      }
       App.minimizeApp();
     });
 

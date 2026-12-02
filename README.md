@@ -32,6 +32,52 @@ nell'app i salvati e gli autori seguiti nel browser.
   account Apple Developer e la parte iOS (`npx cap add ios`, da costruire su un Mac o con GitHub
   Actions su macOS). Su iPhone, per ora, si usa dal sito con «Aggiungi alla schermata Home».
 
+## Account e pannello sviluppatore
+
+Chi vuole può creare un account (email e password) dal pulsante in alto a destra: salvati, autori
+seguiti, fonti scelte, filtro del feed e articoli letti diventano uguali su ogni telefono e computer.
+Senza account l'app funziona come prima, con i dati solo sul dispositivo.
+
+- **Servizio.** Cartella `api/`: un Cloudflare Worker (`rheumweek`, all'indirizzo
+  `rheumweek.marco-vanzanelli00.workers.dev`) con un database D1 (`rheumweek`, solo Unione Europea).
+  Si pubblica da solo su Cloudflare (Workers Builds) quando cambia la cartella `api/` su `main`.
+  Le tabelle si creano da sole alla prima richiesta; ogni notte si puliscono sessioni scadute e
+  attività più vecchia di due anni.
+- **Password.** Non arriva mai al servizio: il dispositivo ne ricava una chiave (PBKDF2, 300.000
+  passaggi) e il servizio ne tiene solo l'impronta con un sale. Dopo 10 tentativi sbagliati in
+  15 minuti l'accesso a quell'email si blocca per 15 minuti.
+- **Sincronizzazione.** Ogni modifica va in una coda sul dispositivo e parte appena c'è rete, quindi
+  funziona anche offline. Al primo accesso, i salvati già presenti sul dispositivo si aggiungono
+  all'account. Uscendo, i dati spariscono dal dispositivo ma restano nell'account.
+- **Attività.** Solo per chi ha un account: aperture dell'app, sezioni, articoli aperti, abstract,
+  salvati, ricerche, autori seguiti, filtri e fonti. Si spegne da Account → «Condividi l'attività»
+  (accessi e cambi di password restano registrati per sicurezza).
+- **Informativa privacy:** `privacy.html`, collegata dal modulo di iscrizione e dall'Account. Se cambia
+  qualcosa nei dati raccolti, va aggiornata insieme alla data in cima.
+- **Pannello sviluppatore** (`admin.html`, link anche dall'Account se sei amministratore): persone
+  attive al giorno, iscrizioni, articoli più aperti e salvati, ricerche, autori seguiti, dispositivi,
+  elenco degli account con la cronologia di ciascuno. Il **primo account creato è l'amministratore**;
+  dal pannello se ne possono aggiungere altri, sospendere o eliminare account.
+- **Password dimenticata.** Dall'app si chiede un link (vale 72 ore, una volta). Con le email
+  automatiche attive arriva da solo; altrimenti la richiesta compare in cima al pannello, dove
+  «Crea il link» lo prepara e «Manda per email» apre la mail già scritta.
+
+### Attivare le email automatiche (Resend)
+
+Il codice è già pronto: password nuova mandata da sola ed email di benvenuto. Si accende così:
+
+1. Scegli il dominio da cui partono le email (per esempio `rheumweek.com`).
+2. Crea un account gratuito su [resend.com](https://resend.com) (3.000 email al mese, 100 al giorno),
+   aggiungi il dominio in **Domains** e inserisci i record DNS che Resend indica (se il dominio è su
+   Cloudflare, Resend può aggiungerli da solo).
+3. In Resend crea una chiave in **API Keys** con permesso «Sending access».
+4. Su Cloudflare: Workers → `rheumweek` → Settings → Variables and secrets → **Add**:
+   - `RESEND_API_KEY`, tipo *Secret*, con la chiave di Resend;
+   - `MAIL_FROM`, tipo *Text*, per esempio `RheumWeek <noreply@rheumweek.com>`;
+   - facoltativo `MAIL_REPLY_TO`, l'indirizzo dove arrivano le risposte.
+5. Fatto: dal pannello sviluppatore i link per la password partono da soli e lo dice accanto a ogni
+  richiesta. Senza queste impostazioni tutto funziona come prima, a mano.
+
 ## Modificare le fonti
 
 Tutte le fonti sono in `sources.json`:
