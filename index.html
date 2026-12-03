@@ -101,8 +101,7 @@ h1{font:600 25px/1.05 var(--serif);letter-spacing:-.015em;margin:0}
 .field .ico{width:19px;height:19px;color:var(--mute)}
 .field input{flex:1;min-height:43px;border:0;background:none;padding:0;font-size:16px;outline:none}
 .field input::placeholder{color:var(--mute);opacity:1}
-.srcbtn{display:inline-flex;align-items:center;gap:7px;min-height:46px;padding:0 14px 0 12px;border:0;border-radius:14px;background:var(--surf);font-size:15px;font-weight:600;cursor:pointer}
-.srcbtn .ico{width:20px;height:20px}
+.srcbtn{display:inline-flex;align-items:center;gap:7px;min-height:46px;padding:0 15px;border:0;border-radius:14px;background:var(--surf);font-size:15px;font-weight:600;cursor:pointer}
 .badge{font-size:12px;font-weight:700;line-height:20px;padding:0 7px;border-radius:10px;background:var(--ink);color:var(--bg)}
 .chips{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:calc(var(--gut) * -1);padding:0 var(--gut) 2px}
 .chips::-webkit-scrollbar{display:none}
@@ -209,14 +208,9 @@ details.arch-w .intro{margin:14px 0 0;font-size:15px;line-height:1.55;color:var(
 .switch input:checked{background:var(--ink)}
 .switch input:checked::before{transform:translateX(18px);background:var(--bg)}
 .lab{margin:0;font-size:13px;font-weight:600;color:var(--mute)}
-.follow{margin:8px 0 6px;padding:14px 0 16px;border-block:1px solid var(--line)}
-.follow .note{margin:10px 0 0;font-size:13px;color:var(--mute)}
-.flw{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.fchip{display:inline-flex;align-items:center;border-radius:19px;background:var(--surf)}
-.fchip button{min-height:38px;border:0;background:none;cursor:pointer;font-size:14.5px;font-weight:500;padding:0 4px 0 14px}
-.fchip small{color:var(--mute);font-weight:400}
-.fchip button+button{display:grid;place-items:center;width:38px;padding:0;color:var(--mute)}
-.fchip .ico{width:16px;height:16px;stroke-width:2.2}
+.follow{margin:4px 0 0;padding:10px 0 14px;border-bottom:1px solid var(--line)}
+.follow .chips{margin-top:9px}
+.wait{padding:22px 0}
 .help{color:var(--mute);font-size:15px;line-height:1.55;max-width:56ch}
 .help p{margin:14px 0 0}
 .help b{color:var(--ink);font-weight:600}
@@ -258,6 +252,18 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
 .src small{display:block;font-size:12px;color:var(--mute)}
 .src .ko{color:var(--acc)}
 .src .r{flex:none;font-size:13px;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.src .mine{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
+.src .mine label{flex:1;min-width:0;border:0}
+.src .del{flex:none;display:grid;place-items:center;width:40px;height:40px;margin-right:-8px;border:0;border-radius:50%;background:none;color:var(--mute);cursor:pointer}
+.src .del .ico{width:18px;height:18px;stroke-width:2.2}
+.addsrc{display:grid;gap:8px;padding:2px 0 18px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.addsrc .lab{display:block}
+.addsrc .hint,.addsrc .ok{margin:0;font-size:13.5px;line-height:1.45;color:var(--mute)}
+.addsrc .ok{color:var(--ink);font-weight:500}
+.addsrc .err{padding:0;margin:0;font-size:14px}
+.addsrc .cands li:last-child button{border-bottom:0}
+.addsrc .cands button:disabled{cursor:default}
+.addsrc .cands button:disabled small{color:var(--mute)}
 .foot{margin:18px 0 0;font-size:13px;line-height:1.5;color:var(--mute)}
 
 /* ---------- account ---------- */
@@ -330,7 +336,6 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20.5 3.5v5h-5"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
-  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="9.5" cy="17" r="2.3"/></symbol>
   <symbol id="i-week" viewBox="0 0 24 24"><path d="M10.5 2.5l2.3 5.7 5.7 2.3-5.7 2.3-2.3 5.7-2.3-5.7-5.7-2.3 5.7-2.3z"/><path d="M18.5 14.5l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></symbol>
   <symbol id="i-feed" viewBox="0 0 24 24"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></symbol>
   <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c.6-3.8 3.6-6 7.5-6s6.9 2.2 7.5 6"/></symbol>
@@ -367,7 +372,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     <div class="tools">
       <div class="bar">
         <label class="field"><svg class="ico"><use href="#i-search"/></svg><input id="q" type="search" enterkeyhint="search" placeholder="Cerca, anche su PubMed…" autocomplete="off" aria-label="Cerca nel feed e su PubMed"></label>
-        <button class="srcbtn" id="open-src" type="button" aria-haspopup="dialog"><svg class="ico"><use href="#i-sliders"/></svg>Fonti<span class="badge" id="src-badge" hidden></span></button>
+        <button class="srcbtn" id="open-src" type="button" aria-haspopup="dialog">Fonti<span class="badge" id="src-badge" hidden></span></button>
       </div>
       <div class="scope" id="scope" role="group" aria-label="Dove cercare" hidden></div>
       <div class="chips" id="kinds"></div>
@@ -379,7 +384,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
 
   <section class="page" data-page="authors" aria-label="Autori"><div class="wrap" id="v-authors-page">
     <form class="tools" id="au-form" autocomplete="off" role="search">
-      <div class="field"><svg class="ico"><use href="#i-search"/></svg><input id="au-q" type="search" enterkeyhint="search" placeholder="Cognome, ORCID…" aria-label="Cerca un autore"><button class="go" type="submit">Cerca</button></div>
+      <div class="field"><svg class="ico"><use href="#i-search"/></svg><input id="au-q" type="search" enterkeyhint="search" placeholder="Nome e cognome, ORCID…" aria-label="Cerca un autore"><button class="go" type="submit">Cerca</button></div>
     </form>
     <div id="au-follow"></div>
     <div id="au-res"></div>
@@ -401,6 +406,11 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
 <dialog class="sheet" id="sheet" aria-labelledby="sheet-t">
   <div class="sheet-in">
     <div class="sheet-hd"><h2 id="sheet-t">Fonti</h2><button class="icon-btn" type="button" data-close aria-label="Chiudi"><svg class="ico"><use href="#i-x"/></svg></button></div>
+    <form class="addsrc" id="add-src" autocomplete="off" role="search">
+      <label class="lab" for="add-q">Aggiungi una fonte</label>
+      <div class="field"><svg class="ico"><use href="#i-search"/></svg><input id="add-q" type="search" enterkeyhint="search" placeholder="Rivista, sito o podcast"><button class="go" type="submit">Cerca</button></div>
+      <div id="add-res"></div>
+    </form>
     <div class="mini-btns"><button type="button" data-all="1">Tutte</button><button type="button" data-all="0">Nessuna</button></div>
     <ul class="src" id="sources"></ul>
   </div>
@@ -438,6 +448,8 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     saved: LS.get('saved', {}), read: new Set(LS.get('read', [])), prevVisit: LS.get('lastVisit', null), open: new Set(),
     off: new Set(LS.get('srcOff', [])), // fonti escluse dal feed
     authors: LS.get('authors', []),       // autori seguiti
+    mine: LS.get('mySrc', []),            // fonti aggiunte da te (riviste, siti, podcast)
+    myItems: (LS.get('myCache', null) || {}).items || [],
     share: LS.get('share', true),         // con l'account: registra l'attività per migliorare l'app (attiva di default)
     yearOpen: new Set(), yearWeeks: {}, yearLoading: new Set(), archYears: [], // anni passati dell'archivio
     auItems: (LS.get('auCache', null) || {}).items || [],
@@ -681,7 +693,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   const localResults = () => { const l = S.items.filter(match); return S.q ? search(l, S.q) : l; };
 
   function renderFeed() {
-    const only = S.src && S.feed?.sources.find((s) => s.id === S.src);
+    const only = S.src && allSources().find((s) => s.id === S.src);
     $('#kinds').innerHTML = (only ? `<button class="chip only" type="button" data-clear-src aria-label="Solo ${esc(only.name)}: mostra tutte le fonti">Solo ${esc(only.short || only.name)}${ico('x')}</button>` : '')
       + (KINDS.some(([k]) => k === S.kind) ? '' : ((S.kind = 'tutto'), ''))
       + KINDS.filter(([k]) => k !== 'autori' || S.authors.length).map(([k, l]) => `<button class="chip" type="button" data-kind="${k}" aria-pressed="${S.kind === k}">${l}</button>`).join('');
@@ -696,7 +708,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     const shown = all.slice(0, S.limit);
     const first = S.items.at(-1)?.date;
     $('#count').textContent = all.length ? `${all.length} ${all.length === 1 ? 'elemento' : 'elementi'}${first ? ' da ' + monthName(first.slice(0, 7)) : ''}` : '';
-    const none = S.feed.sources.every((s) => S.off.has(s.id));
+    const none = allSources().every((s) => S.off.has(s.id));
     $('#list').innerHTML = shown.length ? shown.map(row).join('')
       : `<div class="empty"><h2>${none ? 'Nessuna fonte inclusa' : 'Niente da mostrare'}</h2><p>${none ? 'Apri Fonti e scegline almeno una.' : 'Nessun elemento con questi filtri. Prova un\'altra parola o torna a Tutto.'}</p>${none ? '<button class="btn-p" type="button" data-open-src>Scegli le fonti</button>' : ''}</div>`;
     // in fondo: altri elementi già scaricati, poi i mesi precedenti
@@ -771,14 +783,189 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   function renderSources() {
     if (!S.feed) return;
     const groups = ['Riviste', 'Linee guida', 'Notizie', 'Podcast'];
-    const list = [...S.feed.sources].sort((a, b) => groups.indexOf(a.group) - groups.indexOf(b.group));
+    const base = [...S.feed.sources].sort((a, b) => groups.indexOf(a.group) - groups.indexOf(b.group));
+    const mine = mySources(), list = [...mine, ...base];
     if (S.off.has(S.src)) S.src = '';
     const on = list.filter((s) => !S.off.has(s.id));
     $('#src-badge').hidden = on.length === list.length;
     $('#src-badge').textContent = `${on.length}/${list.length}`;
-    $('#sources').innerHTML = list.map((s) =>
-      `<li><label><input type="checkbox" data-src="${esc(s.id)}"${S.off.has(s.id) ? '' : ' checked'}><span class="nm">${esc(s.name)}${s.ok ? '' : '<small class="ko">Al momento non raggiungibile</small>'}</span></label></li>`
-    ).join('');
+    const li = (s) => `<li${s.mine ? ' class="mine"' : ''}><label><input type="checkbox" data-src="${esc(s.id)}"${S.off.has(s.id) ? '' : ' checked'}><span class="nm">${esc(s.name)}${!s.ok ? '<small class="ko">Al momento non raggiungibile</small>' : s.mine ? `<small>${esc(s.what)}</small>` : ''}</span></label>`
+      + (s.mine ? `<button type="button" class="del" data-src-del="${esc(s.id)}" aria-label="Togli ${esc(s.name)} dalle fonti" title="Togli dalle fonti">${ico('x')}</button>` : '') + '</li>';
+    $('#sources').innerHTML = (mine.length ? `<li class="g">Aggiunte da te</li>${mine.map(li).join('')}<li class="g">Fonti di RheumWeek</li>` : '') + base.map(li).join('');
+  }
+
+  // ---------- Fonti aggiunte da te (menu Fonti → «Aggiungi una fonte») ----------
+  // Riviste: si cercano nel catalogo della National Library of Medicine e i loro articoli degli ultimi 90 giorni
+  // arrivano da PubMed. Siti e podcast: il feed RSS lo legge il servizio RheumWeek (il browser non può leggere
+  // direttamente i feed di altri siti) e qui si tengono gli ultimi 90 giorni. Tutto scaricato dal dispositivo,
+  // aggiornato ogni 3 ore; con l'account le fonti aggiunte sono uguali su ogni dispositivo.
+  const MY = { err: {}, busy: false };
+  const hashStr = (x) => { let h = 2166136261; for (const c of String(x)) h = Math.imul(h ^ c.codePointAt(0), 16777619); return (h >>> 0).toString(36); };
+  const mySources = () => S.mine.map((s) => ({ id: s.id, name: s.name, short: s.short, mine: true, ok: !MY.err[s.id], what: s.type === 'pubmed' ? `Rivista · ${s.short}` : s.kind === 'podcast' ? 'Podcast' : 'Sito' }));
+  const allSources = () => [...(S.feed?.sources || []), ...mySources()];
+  const myKey = () => S.mine.map((s) => s.id).join('|');
+  const saveMine = (at) => LS.set('myCache', { key: myKey(), at: at || LS.get('myCache', null)?.at || new Date(0).toISOString(), items: S.myItems });
+
+  async function myPubmed(src) {
+    const { ids } = await esearch(src.query, { retmax: 40, reldate: 90 });
+    return (await efetch(ids)).map(({ authorList, ...it }) => ({ ...it, src: src.id, srcName: src.short, kind: src.kind, firstSeen: it.date }));
+  }
+  // un elemento figlio per nome, anche con prefisso (dc:date, content:encoded, itunes:duration)
+  const kid = (el, ...names) => [...el.children].find((c) => names.includes(c.localName) || names.includes(c.nodeName));
+  const kidText = (el, ...names) => (kid(el, ...names)?.textContent || '').trim();
+  const plainText = (html) => new DOMParser().parseFromString(html, 'text/html').body.textContent.replace(/\s+/g, ' ').trim();
+  function parseFeedXml(xml) {
+    const doc = new DOMParser().parseFromString(xml, 'application/xml');
+    if (doc.querySelector('parsererror')) throw new Error('Il feed di questo sito non si legge.');
+    const head = doc.getElementsByTagNameNS('*', 'channel')[0] || doc.documentElement;
+    const items = [...doc.getElementsByTagNameNS('*', 'item'), ...doc.getElementsByTagNameNS('*', 'entry')].map((x) => {
+      const links = [...x.children].filter((c) => c.localName === 'link');
+      const alt = links.find((l) => l.getAttribute('href') && (l.getAttribute('rel') || 'alternate') === 'alternate');
+      const encl = kid(x, 'enclosure') || links.find((l) => l.getAttribute('rel') === 'enclosure');
+      const eurl = encl?.getAttribute('url') || encl?.getAttribute('href') || '';
+      const guid = kid(x, 'guid');
+      const url = alt?.getAttribute('href') || links.map((l) => l.textContent.trim()).find(Boolean)
+        || (guid && guid.getAttribute('isPermaLink') !== 'false' && /^https?:/.test(guid.textContent.trim()) ? guid.textContent.trim() : '');
+      const when = Date.parse(kidText(x, 'pubDate', 'date', 'published', 'updated', 'issued'));
+      const body = kidText(x, 'description', 'summary') || kidText(x, 'encoded', 'content');
+      return {
+        title: plainText(kidText(x, 'title')), url, date: isNaN(when) ? null : new Date(when).toISOString(),
+        summary: body ? plainText(body).slice(0, 1500) : '',
+        audio: eurl && /audio|mpeg|mp3|m4a|aac/i.test((encl.getAttribute('type') || '') + eurl) ? eurl : '',
+        duration: kidText(x, 'duration'),
+      };
+    }).filter((x) => x.title);
+    return { title: plainText(kidText(head, 'title')), items };
+  }
+  async function readFeed(url) {
+    let r;
+    try { r = await fetch(API + 'feed?url=' + encodeURIComponent(url)); } catch { throw new Error('Nessuna connessione: riprova quando sei online.'); }
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.xml) throw new Error(j.error || 'Non riesco a leggere questo indirizzo.');
+    return { url: j.url || url, ...parseFeedXml(j.xml) };
+  }
+  function myRss(src, feed) {
+    const from = Date.now() - 90 * DAY;
+    return feed.items.filter((x) => !x.date || Date.parse(x.date) >= from).slice(0, 60).map((x) => ({
+      id: src.id + ':' + hashStr(x.url || x.title), src: src.id, srcName: src.short, kind: src.kind, title: x.title, authors: '',
+      date: x.date, firstSeen: x.date, url: https(x.url) ? x.url : '', summary: x.summary, types: [], tags: [], score: 0, highlight: false,
+      ...(https(x.audio) ? { audio: x.audio } : {}), ...(x.duration ? { duration: x.duration } : {}),
+    }));
+  }
+  async function updateMine(force) {
+    if (!S.mine.length) { if (S.myItems.length) { S.myItems = []; LS.set('myCache', null); rebuild(); renderFeed(); renderStat(); } return; }
+    const key = myKey(), c = LS.get('myCache', null);
+    if (MY.busy || (!force && c?.key === key && Date.now() - Date.parse(c.at) < 3 * 36e5)) return;
+    MY.busy = true;
+    const next = [];
+    let failed = false;
+    for (const s of S.mine) {
+      try { next.push(...(s.type === 'rss' ? myRss(s, await readFeed(s.url)) : await myPubmed(s))); delete MY.err[s.id]; }
+      catch { MY.err[s.id] = true; failed = true; next.push(...S.myItems.filter((i) => i.src === s.id)); } // senza rete restano i vecchi
+    }
+    MY.busy = false;
+    if (myKey() !== key) return updateMine(true); // nel frattempo hai aggiunto o tolto una fonte
+    S.myItems = next; saveMine(failed ? null : new Date().toISOString()); // se qualcosa non è arrivato si riprova alla prossima apertura
+    rebuild(); renderFeed(); renderStat(); renderSources();
+  }
+  async function addSource(src, items) {
+    if (S.mine.some((s) => s.id === src.id)) return;
+    S.mine.push(src); LS.set('mySrc', S.mine);
+    track('source_add', { title: src.name, data: { type: src.type, ref: src.query || src.url } });
+    S.myItems = [...S.myItems.filter((i) => i.src !== src.id), ...(items || [])];
+    rebuild(); renderSources(); renderFeed(); renderStat();
+    if (!items) {
+      try { const its = await myPubmed(src); if (S.mine.some((s) => s.id === src.id)) S.myItems.push(...its); delete MY.err[src.id]; }
+      catch { MY.err[src.id] = true; }
+      rebuild(); renderSources(); renderFeed(); renderStat();
+    }
+    saveMine();
+  }
+  function removeSource(id) {
+    const s = S.mine.find((x) => x.id === id); if (!s) return;
+    S.mine = S.mine.filter((x) => x.id !== id); LS.set('mySrc', S.mine);
+    S.myItems = S.myItems.filter((i) => i.src !== id); saveMine();
+    if (S.off.has(id)) { S.off.delete(id); LS.set('srcOff', [...S.off]); }
+    if (S.src === id) S.src = '';
+    track('source_remove', { title: s.name });
+    rebuild(); renderSources(); renderFeed(); renderStat(); renderAdd();
+  }
+
+  // ricerca di una rivista nel catalogo NLM: prima chi ha proprio quel nome, poi le riviste indicizzate in MEDLINE
+  const normT = (x) => norm(x).replace(/\(.*?\)/g, ' ').replace(/[^a-z0-9]+/g, ' ').replace(/^the /, '').trim();
+  async function findJournals(q) {
+    const clean = q.replace(/["\[\]()*]/g, ' ').replace(/\s+/g, ' ').trim();
+    const w = clean.split(' ').filter((x) => !/^(of|the|and|&|in|for|on)$/i.test(x));
+    if (!w.length) return [];
+    const term = `(${w.map((x) => x + '[Title]').join(' AND ')} OR "${clean}"[ta]) AND ncbijournals[filter]`;
+    const j = await (await eu(`esearch.fcgi?db=nlmcatalog&retmode=json&retmax=60&term=${encodeURIComponent(term)}`)).json();
+    const ids = j.esearchresult?.idlist || [];
+    if (!ids.length) return [];
+    const r = (await (await eu(`esummary.fcgi?db=nlmcatalog&retmode=json&id=${ids.join(',')}`)).json()).result || {};
+    const nq = normT(clean);
+    const all = (r.uids || []).map((u) => r[u]).filter((x) => x?.medlineta).map((x) => {
+      const t = (x.titlemainlist?.[0]?.title || x.medlineta).replace(/\s+[:=/].*$/, '').replace(/[.\s]+$/, '');
+      const title = t.charAt(0).toUpperCase() + t.slice(1), nt = normT(title);
+      return {
+        title, ta: x.medlineta, from: x.startyear, live: x.endyear === '9999', medline: x.currentindexingstatus === 'Y',
+        rheum: (x.broadheading || []).includes('Rheumatology'), fit: nt === nq || normT(x.medlineta) === nq ? 0 : nt.startsWith(nq) ? 1 : 2,
+      };
+    });
+    const live = all.filter((x) => x.live); // le riviste che hanno chiuso non portano articoli nuovi
+    return (live.length ? live : all).sort((a, b) => a.fit - b.fit || b.medline - a.medline || b.rheum - a.rheum || a.title.length - b.title.length).slice(0, 8);
+  }
+  const haveJournal = (j) => allSources().some((s) => s.short === j.ta || normT(s.name) === normT(j.title));
+  const haveFeed = (f) => S.mine.some((s) => s.url === f.url) || allSources().some((s) => f.title && normT(s.name) === normT(f.title));
+  const isUrl = (q) => !/\s/.test(q) && /^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}(:\d+)?([/?#]\S*)?$/i.test(q);
+  const ADD = { state: '', q: '', list: [], feed: null, msg: '', tok: 0 };
+  function renderAdd() {
+    const el = $('#add-res'), A = ADD;
+    const cand = (attr, have, title, sub) => `<li><button type="button" ${attr}${have ? ' disabled' : ''}><b>${esc(title)}</b><span>${esc(sub)}</span><small>${have ? 'Già tra le fonti' : 'Aggiungi'}</small></button></li>`;
+    if (A.state === 'loading') el.innerHTML = `<p class="hint">${isUrl(A.q) ? 'Leggo il sito…' : 'Cerco la rivista su PubMed…'}</p>`;
+    else if (A.state === 'error') el.innerHTML = `<p class="err">${esc(A.msg)}</p>`;
+    else if (A.state === 'journals') el.innerHTML = A.list.length
+      ? `<ul class="cands">${A.list.map((j, i) => cand(`data-add="${i}"`, haveJournal(j), j.title, `Rivista · ${j.ta}${j.from ? ' · dal ' + j.from : ''}`)).join('')}</ul>`
+      : `<p class="hint">Nessuna rivista trovata per «${esc(A.q)}». Prova con il nome completo o con l'abbreviazione di PubMed (per esempio «J Rheumatol»).</p>`;
+    else if (A.state === 'feed') {
+      const f = A.feed, n = f.items.length, pod = f.items.filter((x) => x.audio).length * 2 >= n;
+      const last = f.items.map((x) => x.date).filter(Boolean).sort().at(-1);
+      el.innerHTML = `<ul class="cands">${cand('data-add="feed"', haveFeed(f), f.title || new URL(f.url).hostname,
+        `${pod ? 'Podcast' : 'Sito'} · ${n} ${pod ? (n === 1 ? 'episodio' : 'episodi') : n === 1 ? 'articolo' : 'articoli'}${last ? `, l'ultimo ${rel(last)}` : ''}`)}</ul>`;
+    } else if (A.state === 'done') el.innerHTML = `<p class="ok">${esc(A.msg)}</p>`;
+    else el.innerHTML = '<p class="hint">Scrivi il nome di una rivista (la cerco su PubMed) oppure incolla l\'indirizzo di un sito o di un podcast.</p>';
+  }
+  $('#add-src').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const q = $('#add-q').value.trim(); if (q.length < 2) return;
+    $('#add-q').blur();
+    const tok = ++ADD.tok;
+    Object.assign(ADD, { state: 'loading', q, list: [], feed: null, msg: '' }); renderAdd();
+    let next;
+    try {
+      if (isUrl(q)) {
+        const f = await readFeed(/^https?:\/\//i.test(q) ? q : 'https://' + q);
+        if (!f.items.length) throw new Error('Ho trovato il feed, ma per ora è vuoto.');
+        next = { state: 'feed', feed: f };
+      } else next = { state: 'journals', list: await findJournals(q) };
+    } catch (err) {
+      next = { state: 'error', msg: isUrl(q) ? err.message : 'Non riesco a contattare PubMed: ' + err.message + '. Riprova tra poco.' };
+    }
+    if (tok !== ADD.tok) return; // nel frattempo è partita un'altra ricerca
+    Object.assign(ADD, next); renderAdd();
+  });
+  function addPicked(b) {
+    let src, items;
+    if (b.dataset.add === 'feed') {
+      const f = ADD.feed, n = f.items.length, name = f.title || new URL(f.url).hostname.replace(/^www\./, '');
+      src = { id: 'my-' + hashStr(f.url), type: 'rss', name, short: name.length > 30 ? name.slice(0, 29) + '…' : name, url: f.url, kind: f.items.filter((x) => x.audio).length * 2 >= n ? 'podcast' : 'notizia' };
+      items = myRss(src, f);
+    } else {
+      const j = ADD.list[+b.dataset.add];
+      src = { id: 'my-' + hashStr(j.ta), type: 'pubmed', name: j.title, short: j.ta, query: `"${j.ta}"[ta]`, kind: 'rivista' };
+    }
+    addSource(src, items);
+    ADD.state = 'done'; ADD.msg = `Aggiunta: ${src.name}. I nuovi contenuti compaiono nel Feed.`; ADD.tok++;
+    $('#add-q').value = ''; renderAdd();
   }
 
   // Periodo come titolo: "9–29 novembre" e l'anno vanno a capo solo tra un blocco e l'altro, mai a metà
@@ -896,6 +1083,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function markTab(t) {
     if (t !== S.tab && booted) track('tab', { title: TABN[t] });
+    if (t !== S.tab && booted) { if (t === 'authors') ensureAf(); else renderFollow(); }
     S.tab = t; LS.set('tab', t);
     for (const b of document.querySelectorAll('.tabs [data-tab]')) b.setAttribute('aria-selected', b.dataset.tab === t);
   }
@@ -978,8 +1166,11 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     const order = new Map(ids.map((id, i) => ['pmid:' + id, i]));
     return arts.sort((x, y) => (order.get(x.id) ?? 0) - (order.get(y.id) ?? 0));
   }
-  // Accetta: cognome anche incompleto ("Dejac"), cognome e iniziali ("Dejaco C"), "Cognome, Nome" oppure un ORCID.
-  // Su PubMed le virgolette cercano il nome esatto e l'asterisco (dopo almeno 4 caratteri) tutte le varianti.
+  // Accetta: cognome anche incompleto ("Dejac"), cognome e iniziali ("Dejaco C", "C Dejaco"), "Cognome, Nome",
+  // nome e cognome in qualsiasi ordine ("Josef Smolen", "Smolen Josef", "Désirée van der Heijde") oppure un ORCID.
+  // Senza virgola non si sa dove finisce il nome: si cercano insieme tutte le letture possibili e poi si sceglie
+  // tra gli autori trovati davvero. Su PubMed le virgolette cercano il nome esatto e l'asterisco (dopo almeno
+  // 4 caratteri) tutte le varianti; una lettura che non esiste viene semplicemente ignorata.
   const trunc = (x, field) => (x.length >= 4 ? `"${x}*"[${field}]` : /\s/.test(x) ? `"${x}"[${field}]` : `${x}[${field}]`);
   function parseAuthor(input) {
     const s = input.replace(/["\[\]()*]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -990,14 +1181,28 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       if (fore) return { kind: 'fau', last: plain(last), fore: plain(fore), label: `${last}, ${fore}`, term: trunc(`${last}, ${fore}`, 'fau') };
       return { kind: 'prefix', last: plain(last), label: last, term: trunc(last, 'au') };
     }
-    // iniziali: ultima parola di 1-2 lettere, oppure di 3 lettere scritta in maiuscolo ("Smolen JS")
-    const m = s.match(/^(.+?)\s+([A-Za-z]{1,2}|[A-Z]{3})$/);
-    if (m) { const init = m[2].toUpperCase(); return { kind: 'au', last: plain(m[1]), init, label: `${m[1]} ${init}`, term: trunc(`${m[1]} ${init}`, 'au') }; }
-    return { kind: 'prefix', last: plain(s), label: s, term: trunc(s, 'au') };
+    const w = s.replace(/\./g, ' ').split(' ').filter(Boolean);
+    if (w.length < 2) return { kind: 'prefix', last: plain(s), label: s, term: trunc(s, 'au') };
+    // iniziali: parole di 1-2 lettere, oppure di 3 lettere scritte in maiuscolo ("JS", "J S", "JSS")
+    const ini = (p) => p.every((x) => /^[A-Za-z]{1,2}$/.test(x) || /^[A-Z]{3}$/.test(x)) && p.join('').length <= 3;
+    const au = (last, init) => ({ kind: 'au', last: plain(last), init, label: `${last} ${init}`, term: trunc(`${last} ${init}`, 'au') });
+    const fau = (last, fore) => ({ kind: 'fau', last: plain(last), fore: plain(fore), label: `${last}, ${fore}`, term: trunc(`${last}, ${fore}`, 'fau') });
+    const opts = [];
+    for (let i = 1; i < w.length; i++) {
+      const a = w.slice(0, i), b = w.slice(i), A = a.join(' '), B = b.join(' ');
+      if (ini(b)) opts.push(au(A, b.join('').toUpperCase()));   // Smolen JS
+      if (ini(a)) opts.push(au(B, a.join('').toUpperCase()));   // JS Smolen
+      if (!ini(a)) opts.push(fau(B, A));                        // Josef Smolen
+      if (!ini(b)) opts.push(fau(A, B));                        // Smolen Josef
+    }
+    opts.push({ kind: 'prefix', last: plain(s), label: s, term: trunc(s, 'au') }); // cognome di più parole: «van der Heijde»
+    const uniq = [...new Map(opts.map((o) => [o.term, o])).values()];
+    return uniq.length === 1 ? uniq[0] : { kind: 'any', opts: uniq, label: s, term: '(' + uniq.map((o) => o.term).join(' OR ') + ')' };
   }
   const authorTerm = (a) => a.term; // tutti gli articoli dell'autore, di qualsiasi area
   const isAuthor = (f, x) =>
-    f.kind === 'orcid' ? x.orcid === f.orcid
+    f.kind === 'any' ? f.opts.some((o) => isAuthor(o, x))
+    : f.kind === 'orcid' ? x.orcid === f.orcid
     : f.kind === 'fau' ? x.last === f.last && (!f.fore || x.fore.startsWith(f.fore))
     : f.kind === 'prefix' ? x.last.startsWith(f.last)
     : x.last === f.last && (!f.init || x.init.startsWith(f.init));
@@ -1011,15 +1216,15 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     return items;
   }
 
-  // Feed = feed del sito + articoli recenti degli autori seguiti (marcati con il loro nome)
+  // Feed = feed del sito + fonti aggiunte da te + articoli recenti degli autori seguiti (marcati con il loro nome)
   function rebuild() {
     const seen = new Set();
-    const base = [...(S.feed?.items || []), ...S.old].filter((i) => !seen.has(i.id) && seen.add(i.id));
+    const base = [...(S.feed?.items || []), ...S.old, ...S.myItems].filter((i) => !seen.has(i.id) && seen.add(i.id));
     for (const it of base) it.followed = undefined;
     const byId = new Map(base.map((i) => [i.id, i]));
     const extra = [];
     for (const a of S.auItems) { const ex = byId.get(a.id); if (ex) ex.followed = a.followed; else extra.push(a); }
-    S.items = extra.length || S.old.length ? [...base, ...extra].sort((x, y) => (y.date || '').localeCompare(x.date || '')) : base;
+    S.items = extra.length || S.old.length || S.myItems.length ? [...base, ...extra].sort((x, y) => (y.date || '').localeCompare(x.date || '')) : base;
   }
   async function updateFollowed(force) {
     if (!S.authors.length) { if (S.auItems.length) { S.auItems = []; LS.set('auCache', null); rebuild(); renderFeed(); renderStat(); } return; }
@@ -1037,38 +1242,172 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
         return { ...it, followed: who };
       }).filter(Boolean);
       LS.set('auCache', { key, at: new Date().toISOString(), items: S.auItems });
-      rebuild(); renderFeed(); renderStat(); renderFollow();
+      rebuild(); renderFeed(); renderStat(); renderAuthorSearch();
     } catch { /* senza rete restano gli articoli già scaricati */ }
   }
 
+  // ---------- Ordine degli autori seguiti: prima quelli che leggi di più ----------
+  // Punti per autore, tenuti su questo dispositivo: articolo aperto 3 (1 se già letto), abstract 1,5, salvato 3,
+  // e 0,1 al secondo mentre un suo articolo resta fermo sullo schermo (al massimo 40 secondi per articolo).
+  // I punti si dimezzano ogni 60 giorni, così pesa di più quello che leggi adesso.
+  const HALF = 60 * DAY;
+  const RANK = LS.get('auRank', null) || {};
+  let rankT = null;
+  function saveRank() { clearTimeout(rankT); rankT = null; LS.set('auRank', RANK); }
+  function bump(labels, pts) {
+    const now = Date.now();
+    let hit = false;
+    for (const l of labels || []) {
+      const a = S.authors.find((x) => x.label === l); if (!a) continue;
+      const [s = 0, t = now] = RANK[a.term] || [];
+      RANK[a.term] = [s * 0.5 ** ((now - t) / HALF) + pts, now];
+      hit = true;
+    }
+    if (hit) rankT ??= setTimeout(saveRank, 5000);
+  }
+  const rankOf = (a) => { const [s = 0, t = 0] = RANK[a.term] || []; return s * 0.5 ** ((Date.now() - t) / HALF); };
+  const ranked = () => S.authors.map((a, i) => [a, rankOf(a), i]).sort((x, y) => y[1] - x[1] || x[2] - y[2]).map((x) => x[0]);
+  // la prima volta parte da quello che hai già letto e salvato tra gli articoli scaricati
+  if (!LS.get('auRank', null)) for (const it of S.auItems) { const p = (S.read.has(it.id) ? 3 : 0) + (S.saved[it.id] ? 3 : 0); if (p) bump(it.followed, p); }
+  // tempo passato sugli articoli: conta solo mentre usi l'app (tocchi o scorri nell'ultimo minuto scarso)
+  let lastUse = Date.now();
+  for (const t of ['pointerdown', 'keydown', 'wheel', 'touchmove', 'scroll']) addEventListener(t, () => { lastUse = Date.now(); }, { passive: true, capture: true });
+  const dwell = new Map();
+  setInterval(() => {
+    if (document.hidden || !S.authors.length || Date.now() - lastUse > 45e3) return;
+    const page = pagesEl.children[PAGES.indexOf(S.tab)]; if (!page) return;
+    const H = innerHeight;
+    for (const art of page.querySelectorAll('article.it')) {
+      if (!art.querySelector('.tag-au')) continue;
+      const r = art.getBoundingClientRect();
+      if (r.bottom <= 0 || r.top >= H || Math.min(r.bottom, H) - Math.max(r.top, 0) < Math.min(r.height, H) / 2) continue;
+      const id = art.dataset.id, n = dwell.get(id) || 0;
+      if (n >= 40) continue;
+      const it = findItem(id, art); if (!it?.followed?.length) continue;
+      dwell.set(id, n + 1); bump(it.followed, 0.1);
+    }
+  }, 1000);
+  document.addEventListener('visibilitychange', () => { if (document.hidden && rankT) saveRank(); });
+
+  // ---------- Pagina Autori: tutti gli articoli degli autori seguiti, dal più recente ----------
+  // In alto la fila degli autori (Tutti + uno per autore, scorre di lato); toccandone uno si vedono solo i suoi.
+  // Gli articoli arrivano da PubMed a pagine di 40; intanto si mostrano quelli già scaricati per il Feed.
+  const AF = { sel: null, data: {}, limit: 40, shown: [] };
+  const afKey = () => (AF.sel ? AF.sel.term : S.authors.map(authorTerm).join(' OR '));
+  function afList() {
+    if (!AF.sel && !S.authors.length) return [];
+    const D = AF.data[afKey()], seen = new Set(), out = [];
+    const cached = AF.sel ? S.auItems.filter((i) => i.followed?.includes(AF.sel.label)) : S.auItems;
+    for (const it of [...(D?.items || []), ...cached]) if (!seen.has(it.id)) { seen.add(it.id); out.push(it); }
+    return out.sort((x, y) => (y.date || '').localeCompare(x.date || ''));
+  }
+  async function afFetch() {
+    const key = afKey(); if (!key) return;
+    const D = (AF.data[key] ||= { items: [], next: 0, count: null, done: false, loading: false, error: '', at: Date.now() });
+    if (D.loading || D.done) return;
+    D.loading = true; D.error = ''; renderAuthorSearch();
+    const need = AF.sel ? [AF.sel] : S.authors.slice();
+    const pool = AF.sel && !S.authors.some((a) => a.term === AF.sel.term) ? [...S.authors, AF.sel] : S.authors.slice();
+    try {
+      const { count, ids } = await esearch(key, { retmax: 40, retstart: D.next });
+      const arts = await efetch(ids);
+      D.count = count; D.next += ids.length; D.done = !ids.length || D.next >= count;
+      const have = new Set(D.items.map((i) => i.id));
+      for (const it of arts) {
+        const has = (f) => it.authorList.some((x) => isAuthor(f, x));
+        if (have.has(it.id) || !need.some(has)) continue;
+        const who = pool.filter(has);
+        withAff([it], AF.sel || who[0]);
+        D.items.push({ ...it, followed: who.map((f) => f.label) });
+      }
+    } catch (e) {
+      D.error = 'Non riesco a contattare PubMed: ' + e.message + '. Riprova tra poco.';
+    }
+    D.loading = false;
+    if (AF.data[key] === D && afKey() === key && !S.au) renderAuthorSearch();
+  }
+  // all'apertura della pagina e quando cambia l'autore scelto: scarica la prima pagina (di nuovo dopo 3 ore)
+  function ensureAf() {
+    if (S.au) return;
+    const key = afKey(); if (!key) return;
+    const D = AF.data[key];
+    if (D && !D.loading && (Date.now() - D.at > 3 * 36e5 || (D.error && !D.items.length))) delete AF.data[key];
+    if (!AF.data[key]) afFetch();
+  }
+  async function afMore() {
+    const D = AF.data[afKey()], n = afList().length;
+    AF.limit += 40;
+    if (n < AF.limit && !D?.done && !D?.loading) await afFetch(); else renderAuthorSearch();
+  }
+
+  // fila degli autori seguiti, in ordine di lettura. Si ricostruisce solo quando la pagina non si vede,
+  // così l'ordine non cambia mentre la stai usando.
   function renderFollow() {
-    const n = (label) => S.auItems.filter((i) => i.followed?.includes(label)).length;
-    $('#au-follow').innerHTML = S.authors.length
-      ? `<div class="follow"><p class="lab">Autori che segui</p><div class="flw">${S.authors.map((a, i) => `<span class="fchip"><button type="button" data-au-show="${i}">${esc(a.label)} <small>${n(a.label)}</small></button><button type="button" data-au-del="${i}" aria-label="Smetti di seguire ${esc(a.label)}">${ico('x')}</button></span>`).join('')}</div><p class="note">I loro articoli degli ultimi 4 mesi compaiono nel Feed.</p></div>`
+    const list = ranked();
+    $('#au-follow').innerHTML = list.length
+      ? `<div class="follow"><p class="lab">Autori seguiti</p><div class="chips" role="group" aria-label="Mostra gli articoli di">`
+        + `<button class="chip" type="button" data-af-sel="">Tutti</button>`
+        + list.map((a) => `<button class="chip" type="button" data-af-sel="${esc(a.term)}">${esc(a.label)}</button>`).join('')
+        + '</div></div>'
       : '';
+    markChips();
+  }
+  function markChips() {
+    for (const b of document.querySelectorAll('#au-follow [data-af-sel]')) b.setAttribute('aria-pressed', !S.au && b.dataset.afSel === (AF.sel?.term || ''));
   }
   function renderAuthorSearch() {
-    const el = $('#au-res'), A = S.au;
-    if (!A) {
-      el.innerHTML = '';
+    if (S.au) renderSearch(); else renderFollowed();
+    markChips();
+  }
+  function renderFollowed() {
+    const el = $('#au-res');
+    if (!S.authors.length && !AF.sel) {
+      AF.shown = [];
+      el.innerHTML = '<div class="empty"><h2>Nessun autore seguito</h2><p>Cerca un autore per nome e cognome, per cognome e iniziali o per ORCID e tocca «Segui»: qui troverai tutti i suoi articoli, dal più recente.</p></div>';
       return;
     }
+    const D = AF.data[afKey()], all = afList(), shown = all.slice(0, AF.limit);
+    AF.shown = shown;
+    let head = '';
+    if (AF.sel) {
+      const f = S.authors.some((a) => a.term === AF.sel.term);
+      head = `<div class="au-head"><div><h2>${esc(AF.sel.label)}</h2><p class="count">${D?.count != null ? `${D.count.toLocaleString('it-IT')} ${D.count === 1 ? 'articolo' : 'articoli'} su PubMed` : D?.loading ? 'Ricerca in corso…' : ''}</p></div>`
+        + `<button type="button" class="btn-p" data-af-follow aria-pressed="${f}">${f ? 'Segui già' : 'Segui'}</button></div>`;
+    }
+    const more = all.length > AF.limit || (D && !D.done);
+    el.innerHTML = head
+      + (shown.length ? shown.map(row).join('')
+        : !D || D.loading ? '<p class="count wait">Cerco gli articoli su PubMed…</p>'
+        : D.error ? '' : '<div class="empty"><p>Nessun articolo trovato su PubMed.</p></div>')
+      + (D?.error ? `<p class="err">${esc(D.error)}</p>` : '')
+      + (more ? `<button class="more" type="button" data-af-more>${all.length > AF.limit ? 'Mostra altri' : D?.loading ? 'Caricamento…' : D?.error ? 'Riprova' : 'Mostra altri'}</button>` : '');
+  }
+  function renderSearch() {
+    const el = $('#au-res'), A = S.au;
     if (A.error) { el.innerHTML = `<p class="err">${esc(A.error)}</p>`; return; }
     if (A.picking) {
       if (A.loading) { el.innerHTML = `<div class="au-head"><div><h2>${esc(A.query)}</h2><p class="count">Cerco gli autori…</p></div></div>`; return; }
       el.innerHTML = A.cands.length
         ? `<div class="au-head"><div><h2>Quale autore?</h2><p class="count">${A.cands.length} ${A.cands.length === 1 ? 'autore' : 'autori'} per «${esc(A.query)}»</p></div></div>
           <ul class="cands">${A.cands.map((c, i) => `<li><button type="button" data-au-pick="${i}"><b>${esc(c.spec.label)}</b><span>${esc(c.aff ? (c.aff.length > 150 ? c.aff.slice(0, 150) + '…' : c.aff) : 'Affiliazione non indicata')}</span><small>${c.n} ${c.n === 1 ? 'articolo recente' : 'articoli recenti'}${c.orcid ? ', con ORCID' : ''}</small></button></li>`).join('')}</ul>
-          <p class="help">Elenco ricavato dai 100 articoli più recenti. Se non vedi chi cerchi, scrivi anche il nome: «Cognome, Nome».</p>`
-        : `<div class="empty"><h2>Nessun autore</h2><p>Nessun autore trovato per «${esc(A.query)}». Controlla il cognome.</p></div>`;
+          <p class="help">Elenco ricavato dai 100 articoli più recenti. Se non vedi chi cerchi, scrivi nome e cognome (per esempio «Josef Smolen»).</p>`
+        : `<div class="empty"><h2>Nessun autore</h2><p>Nessun autore trovato per «${esc(A.query)}». Controlla come è scritto il nome.</p></div>`;
       return;
     }
     const followed = S.authors.some((a) => a.term === A.spec.term);
     el.innerHTML = `${A.from ? `<button type="button" class="back" data-au-back>${ico('left')}Altri autori per «${esc(A.from.query)}»</button>` : ''}
       <div class="au-head"><div><h2>${esc(A.spec.label)}</h2><p class="count">${A.loading && !A.results.length ? 'Ricerca in corso…' : `${A.count.toLocaleString('it-IT')} ${A.count === 1 ? 'articolo' : 'articoli'} su PubMed`}</p></div>
       ${A.count || followed ? `<button type="button" class="btn-p" data-au-follow aria-pressed="${followed}">${followed ? 'Segui già' : 'Segui'}</button>` : ''}</div>
-      ${A.results.length ? A.results.map(row).join('') : A.loading ? '' : '<div class="empty"><p>Nessun articolo trovato. Prova con il nome completo (Cognome, Nome).</p></div>'}
+      ${A.results.length ? A.results.map(row).join('') : A.loading ? '' : '<div class="empty"><p>Nessun articolo trovato. Prova con nome e cognome completi.</p></div>'}
       ${A.results.length < A.count ? `<button class="more" type="button" data-au-more>${A.loading ? 'Caricamento…' : 'Mostra altri'}</button>` : ''}`;
+  }
+  function toggleFollow(spec) {
+    const i = S.authors.findIndex((a) => a.term === spec.term);
+    if (i >= 0) S.authors.splice(i, 1); else S.authors.push({ ...spec });
+    LS.set('authors', S.authors);
+    track(i >= 0 ? 'unfollow' : 'follow', { title: spec.label });
+    renderFollow(); renderAuthorSearch(); renderFeed(); updateFollowed(true);
+    if (!S.au) ensureAf();
   }
   // Raggruppa gli autori che corrispondono alla ricerca nei 100 articoli più recenti
   function candidates(arts, spec) {
@@ -1091,7 +1430,8 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       if (same.length === 1) { same[0].n += g.n; same[0].aff ||= g.aff; same[0].orcid ||= g.orcid; groups.delete(g.key); }
     }
     // chi ha esattamente il cognome scritto viene prima di chi lo ha solo come inizio (Rossi prima di Rossini)
-    const exact = (g) => (g.last === spec.last ? 0 : 1);
+    const lasts = new Set((spec.opts || [spec]).map((o) => o.last));
+    const exact = (g) => (lasts.has(g.last) ? 0 : 1);
     return [...groups.values()].sort((a, b) => exact(a) - exact(b) || b.n - a.n).slice(0, 15).map((g) => ({
       ...g,
       spec: g.first
@@ -1137,24 +1477,30 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     track('author_search', { title: q });
     findAuthor(q, false);
   });
+  // svuotando il campo di ricerca si torna agli articoli degli autori seguiti
+  $('#au-q').addEventListener('input', (e) => { if (!e.target.value.trim() && S.au) { S.au = null; renderAuthorSearch(); ensureAf(); } });
   $('#v-authors-page').addEventListener('click', (e) => {
+    const sel = e.target.closest('[data-af-sel]');
+    if (sel) {
+      // un autore della fila: solo i suoi articoli; toccandolo di nuovo (o «Tutti») si torna a tutti
+      const t = sel.dataset.afSel, a = t && S.authors.find((x) => x.term === t), wasSearch = !!S.au;
+      S.au = null; $('#au-q').value = '';
+      AF.sel = a && (wasSearch || AF.sel?.term !== t) ? { ...a } : null;
+      AF.limit = 40;
+      renderAuthorSearch(); ensureAf();
+      // l'ovale scelto tutto in vista, se era tagliato dal bordo
+      const row = sel.parentElement, r = sel.getBoundingClientRect(), c = row.getBoundingClientRect();
+      if (r.right > c.right - 12) row.scrollBy({ left: r.right - c.right + 28, behavior: reduce ? 'auto' : 'smooth' });
+      else if (r.left < c.left + 12) row.scrollBy({ left: r.left - c.left - 28, behavior: reduce ? 'auto' : 'smooth' });
+      return;
+    }
+    if (e.target.closest('[data-af-more]')) { afMore(); return; }
+    if (e.target.closest('[data-af-follow]')) { toggleFollow(AF.sel); return; }
     if (e.target.closest('[data-au-more]')) { if (!S.au.loading) searchAuthor(S.au.spec, S.au.rheum, true); return; }
     const pick = e.target.closest('[data-au-pick]');
     if (pick) { const P = S.au; searchAuthor(P.cands[+pick.dataset.auPick].spec, P.rheum, false, P); $('#v-authors-page').closest('.page').scrollTo({ top: 0 }); return; }
     if (e.target.closest('[data-au-back]')) { S.au = S.au.from; renderAuthorSearch(); return; }
-    if (e.target.closest('[data-au-follow]')) {
-      const { spec, rheum } = S.au;
-      const i = S.authors.findIndex((a) => a.term === spec.term);
-      if (i >= 0) S.authors.splice(i, 1); else S.authors.push({ ...spec });
-      LS.set('authors', S.authors);
-      track(i >= 0 ? 'unfollow' : 'follow', { title: spec.label });
-      renderAuthorSearch(); renderFollow(); renderFeed(); updateFollowed(true);
-      return;
-    }
-    const show = e.target.closest('[data-au-show]');
-    if (show) { const a = S.authors[+show.dataset.auShow]; $('#au-q').value = a.kind === 'orcid' ? a.orcid : a.label; searchAuthor(a, false); return; }
-    const del = e.target.closest('[data-au-del]');
-    if (del) { track('unfollow', { title: S.authors[+del.dataset.auDel]?.label }); S.authors.splice(+del.dataset.auDel, 1); LS.set('authors', S.authors); renderFollow(); renderAuthorSearch(); renderFeed(); updateFollowed(true); }
+    if (e.target.closest('[data-au-follow]')) toggleFollow(S.au.spec);
   });
 
   async function getJson(path) {
@@ -1187,6 +1533,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     if (f.status === 'fulfilled' && Array.isArray(f.value.items)) S.feed = f.value;
     if (d.status === 'fulfilled') S.digest = d.value;
     S.archive = null; // l'archivio si riscarica alla prossima apertura
+    if (force) AF.data = {};
     if (!S.feed) {
       $('#list').innerHTML = '<p class="err">Il feed non si è caricato. Controlla la connessione e trascina verso il basso per riprovare.</p>';
     }
@@ -1195,22 +1542,35 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     if (!PAGES.includes(S.tab)) S.tab = S.digest?.items?.length ? 'week' : 'feed';
     renderWeek(); renderFeed(); renderSaved(); renderAuthorSearch();
     setTab(S.tab, false);
+    if (S.tab === 'authors') ensureAf();
     if (S.feed) LS.set('lastVisit', new Date().toISOString()); // i "nuovi" di questa sessione restano quelli calcolati all'apertura
-    updateFollowed(force);
+    updateFollowed(force); updateMine(force);
     if (!booted) { booted = true; track('app', { data: { app: NATIVE ? 'android' : standalone ? 'web-app' : 'browser', tab: TABN[S.tab] } }); }
   }
 
   // ---------- foglio delle fonti ----------
   const sheet = $('#sheet');
-  const openSheet = () => { if (sheet.showModal) sheet.showModal(); else sheet.setAttribute('open', ''); };
+  const openSheet = () => {
+    if (['done', 'error'].includes(ADD.state)) ADD.state = '';
+    renderAdd();
+    if (sheet.showModal) sheet.showModal(); else sheet.setAttribute('open', '');
+  };
   sheet.addEventListener('click', (e) => {
     if (e.target === sheet || e.target.closest('[data-close]')) return sheet.close ? sheet.close() : sheet.removeAttribute('open');
+    const add = e.target.closest('[data-add]'); if (add) return add.disabled || addPicked(add);
+    const del = e.target.closest('[data-src-del]'); if (del) return removeSource(del.dataset.srcDel);
     const b = e.target.closest('[data-all]'); if (!b || !S.feed) return;
-    S.off = new Set(b.dataset.all === '1' ? [] : S.feed.sources.map((s) => s.id));
+    S.off = new Set(b.dataset.all === '1' ? [] : allSources().map((s) => s.id));
     sourcesChanged();
   });
   $('#open-src').addEventListener('click', openSheet);
 
+  // l'articolo di una riga: nella pagina Autori quello della lista che si vede, altrimenti dal feed, dalle ricerche o dai salvati
+  function findItem(id, art) {
+    const f = (l) => l?.find((x) => x.id === id);
+    return (art?.closest('#au-res') && (f(AF.shown) || f(S.au?.results)))
+      || f(S.items) || f(S.pm?.results) || f(S.au?.results) || f(AF.shown) || S.saved[id];
+  }
   document.addEventListener('click', (e) => {
     if (e.target.closest('[data-acct]')) return openAcct();
     // Highlights: anche gli articoli aperti da qui contano come attività
@@ -1229,13 +1589,13 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     const act = e.target.closest('[data-act]'); if (!act) return;
     const art = act.closest('[data-id]'); if (!art) return;
     const id = art.dataset.id;
-    const it = S.items.find((x) => x.id === id) || S.pm?.results?.find((x) => x.id === id) || S.au?.results?.find((x) => x.id === id) || S.saved[id];
+    const it = findItem(id, art);
     if (!it) return;
     const info = { item: id, title: dec(it.title), data: { src: it.srcName, url: it.url || it.pubmed, ...(art.closest('#v-saved') ? { from: 'Salvati' } : S.pm && art.closest('#list') && pmShown(localResults().length) ? { from: 'PubMed' } : art.closest('#au-res') ? { from: 'Autori' } : {}) } };
-    if (act.dataset.act === 'open') { track('open', info); S.read.add(id); LS.set('read', [...S.read].slice(-3000)); art.classList.add('read'); art.querySelector('.new')?.remove(); renderStat(); return; }
+    if (act.dataset.act === 'open') { track('open', info); bump(it.followed, S.read.has(id) ? 1 : 3); S.read.add(id); LS.set('read', [...S.read].slice(-3000)); art.classList.add('read'); art.querySelector('.new')?.remove(); renderStat(); return; }
     e.preventDefault();
     if (act.dataset.act === 'toggle') {
-      if (!S.open.has(id)) track(it.kind === 'podcast' ? 'listen' : 'abstract', info);
+      if (!S.open.has(id)) { track(it.kind === 'podcast' ? 'listen' : 'abstract', info); bump(it.followed, 1.5); }
       S.open.has(id) ? S.open.delete(id) : S.open.add(id);
       const next = Object.assign(document.createElement('template'), { innerHTML: row(it) }).content.firstElementChild;
       art.replaceWith(next);
@@ -1243,6 +1603,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     }
     if (act.dataset.act === 'save') {
       track(S.saved[id] ? 'unsave' : 'save', info);
+      if (!S.saved[id]) bump(it.followed, 3);
       if (S.saved[id]) delete S.saved[id]; else S.saved[id] = it;
       LS.set('saved', S.saved);
       const inSaved = !!art.closest('#v-saved');
@@ -1379,7 +1740,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   // ---- coda: modifiche (op) e attività (ev) ----
   const KEEP = ['id', 'src', 'kind', 'srcName', 'title', 'authors', 'aff', 'date', 'firstSeen', 'url', 'pubmed', 'summary', 'tags', 'types', 'score', 'highlight', 'audio', 'duration'];
   const slim = (it) => Object.fromEntries(KEEP.filter((k) => it?.[k] != null).map((k) => [k, it[k]]));
-  const prefsLS = () => ({ authors: LS.get('authors', []), srcOff: LS.get('srcOff', []), kind: LS.get('kind', 'tutto'), share: LS.get('share', true) });
+  const prefsLS = () => ({ authors: LS.get('authors', []), srcOff: LS.get('srcOff', []), kind: LS.get('kind', 'tutto'), share: LS.get('share', true), mySrc: LS.get('mySrc', []) });
   let flushT;
   function schedule(ms = 4000) { clearTimeout(flushT); flushT = setTimeout(() => flush(), ms); }
   function enqueue(x) {
@@ -1437,14 +1798,14 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       const add = AC.quiet ? [] : (v || []).filter((id) => !prevRead.has(id));
       prevRead = new Set(v || []);
       if (add.length) op({ op: 'read', ids: add });
-    } else if (!AC.quiet && (k === 'authors' || k === 'srcOff' || k === 'kind' || k === 'share')) op({ op: 'prefs', prefs: prefsLS() });
+    } else if (!AC.quiet && ['authors', 'srcOff', 'kind', 'share', 'mySrc'].includes(k)) op({ op: 'prefs', prefs: prefsLS() });
   };
 
   // dati dell'account sul dispositivo; le modifiche ancora in coda restano valide
   function applyData(D, pending = []) {
     const saved = {};
     for (const it of D.saved || []) if (it?.id) saved[it.id] = S.saved[it.id] || it;
-    let p = { authors: S.authors, srcOff: [...S.off], kind: S.kind, ...(D.prefs || {}) };
+    let p = { authors: S.authors, srcOff: [...S.off], kind: S.kind, mySrc: S.mine, ...(D.prefs || {}) };
     const read = new Set([...(D.read || []).slice().reverse(), ...S.read]);
     for (const o of pending) {
       if (o.ev) continue;
@@ -1455,6 +1816,8 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     }
     const terms = (l) => (l || []).map((a) => a.term).join('|');
     const auChanged = terms(p.authors) !== terms(S.authors);
+    const ids = (l) => (l || []).map((x) => x.id).join('|');
+    const myChanged = ids(p.mySrc) !== ids(S.mine);
     AC.quiet = true;
     S.saved = saved; LS.set('saved', saved);
     S.read = new Set([...read].slice(-3000)); LS.set('read', [...S.read]);
@@ -1462,9 +1825,12 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     S.off = new Set(p.srcOff || []); LS.set('srcOff', [...S.off]);
     if (p.kind) { S.kind = p.kind; LS.set('kind', S.kind); }
     S.share = p.share !== false; LS.set('share', S.share);
+    S.mine = Array.isArray(p.mySrc) ? p.mySrc : []; LS.set('mySrc', S.mine);
+    if (myChanged) { const keep = new Set(S.mine.map((x) => x.id)); S.myItems = S.myItems.filter((i) => keep.has(i.src)); }
     AC.quiet = false;
     rebuild(); renderSources(); renderFollow(); renderFeed(); renderSaved(); renderStat(); renderAuthorSearch();
-    if (auChanged) updateFollowed(true);
+    if (auChanged) { updateFollowed(true); if (S.tab === 'authors') ensureAf(); }
+    if (myChanged) updateMine(true);
   }
   async function pullAccount() {
     if (!logged() || AC.pulling) return;
@@ -1504,6 +1870,8 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     S.saved = {}; LS.set('saved', {});
     S.read = new Set(); LS.set('read', []);
     S.authors = []; LS.set('authors', []); S.auItems = []; LS.set('auCache', null);
+    AF.sel = null; AF.data = {}; for (const k in RANK) delete RANK[k]; LS.set('auRank', null);
+    S.mine = []; LS.set('mySrc', []); S.myItems = []; LS.set('myCache', null);
     S.off = new Set(); LS.set('srcOff', []);
     AC.quiet = false;
     rebuild(); renderSources(); renderFollow(); renderFeed(); renderSaved(); renderStat(); renderAuthorSearch();

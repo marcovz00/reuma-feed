@@ -6,6 +6,8 @@
      fonti scelte, filtro del feed e articoli già letti su ogni telefono e computer.
    - Tiene traccia dell'attività degli account (app aperta, sezioni, articoli aperti,
      salvati, ricerche, autori seguiti…) per il pannello sviluppatore (admin.html).
+   - Fonti aggiunte dagli utenti: legge per l'app i feed RSS di siti e podcast (GET /api/feed),
+     che il browser da solo non può leggere. Non salva niente.
    - Pannello sviluppatore: solo per gli account amministratori. Il primo account
      creato è amministratore.
    - Password dimenticata: chi la chiede dall'app riceve per email un link (valido 72 ore)
@@ -398,9 +400,19 @@ function preferenze(p) {
   if (Array.isArray(p.srcOff)) x.srcOff = p.srcOff.filter((s) => typeof s === 'string' && s.length <= 80).slice(0, 300);
   if (typeof p.kind === 'string' && p.kind.length <= 30) x.kind = p.kind;
   if (typeof p.share === 'boolean') x.share = p.share; // condivide l'attività (falso: l'app non la manda)
+  if (Array.isArray(p.mySrc)) x.mySrc = p.mySrc.filter(fonteValida).slice(0, 60).map((f) => ({
+    id: f.id, type: f.type, name: f.name, short: typeof f.short === 'string' ? f.short.slice(0, 80) : f.name.slice(0, 80),
+    kind: ['rivista', 'notizia', 'podcast'].includes(f.kind) ? f.kind : f.type === 'pubmed' ? 'rivista' : 'notizia',
+    ...(f.type === 'pubmed' ? { query: f.query } : { url: f.url }),
+  }));
   const s = JSON.stringify(x);
   return s.length <= MAX_PREFS ? s : null;
 }
+// fonte aggiunta dall'utente: una rivista (ricerca PubMed) oppure un sito o un podcast (indirizzo del feed)
+const fonteValida = (f) => !!f && typeof f === 'object' && typeof f.id === 'string' && f.id.length <= 40
+  && typeof f.name === 'string' && f.name.length > 0 && f.name.length <= 200
+  && (f.type === 'pubmed' ? typeof f.query === 'string' && f.query.length <= 300
+    : f.type === 'rss' && typeof f.url === 'string' && f.url.length <= 1000 && /^https?:\/\//i.test(f.url));
 const quando = (v, ora) => { const t = Date.parse(v); return Number.isFinite(t) ? Math.min(ora, Math.max(ora - 30 * GIORNO, t)) : ora; };
 
 // L'app manda le modifiche (ops) e l'attività (events) in coda, anche dopo un periodo offline.
@@ -590,12 +602,66 @@ async function adminElimina(request, env) {
   return json({ ok: true });
 }
 
+/* ================= fonti aggiunte dagli utenti: siti e podcast ================= */
+// Il browser non può leggere i feed RSS di altri siti (CORS): l'app li legge passando da qui.
+// Restituisce solo feed RSS/Atom (non pagine qualsiasi); se riceve la pagina di un sito cerca il feed
+// che la pagina indica (<link rel="alternate" type="application/rss+xml">). Nulla viene salvato:
+// la risposta resta 30 minuti nella cache di Cloudflare.
+const MAX_FEED = 5e6;
+const eFeed = (t) => /^﻿?\s*(<\?xml[^>]*\?>\s*)?(<!--[\s\S]*?-->\s*|<\?[^>]*\?>\s*|<!DOCTYPE[^>]*>\s*)*<(rss|feed|rdf:RDF)[\s>]/i.test(t.slice(0, 20000));
+async function scaricaFeed(href) {
+  let r;
+  try {
+    r = await fetch(href, {
+      redirect: 'follow', signal: AbortSignal.timeout(15000),
+      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; RheumWeek/1.0; +https://marcovz00.github.io/reuma-feed/)', Accept: 'application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.9, text/html;q=0.8, */*;q=0.5' },
+    });
+  } catch { throw new Errore(502, 'sito', 'Il sito non risponde: controlla l\'indirizzo o riprova più tardi.'); }
+  if (!r.ok) throw new Errore(502, 'sito', `Il sito ha risposto con un errore (${r.status}).`);
+  if (+(r.headers.get('content-length') || 0) > MAX_FEED) throw new Errore(413, 'grande', 'Questa pagina è troppo grande.');
+  const text = await r.text();
+  if (text.length > MAX_FEED) throw new Errore(413, 'grande', 'Questa pagina è troppo grande.');
+  return { url: r.url || href, text };
+}
+function trovaFeed(html, base) {
+  for (const [tag] of html.matchAll(/<link\b[^>]*>/gi)) {
+    if (!/\brel\s*=\s*["']?[^"'>]*alternate/i.test(tag) || !/\btype\s*=\s*["']?application\/(rss|atom)\+xml/i.test(tag)) continue;
+    const h = /\bhref\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/i.exec(tag);
+    const v = h && (h[1] || h[2] || h[3]).replace(/&amp;/g, '&');
+    if (v) { try { return new URL(v, base).href; } catch {} }
+  }
+  return null;
+}
+async function leggiFeed(url, ctx) {
+  let dest;
+  try { dest = new URL(url.searchParams.get('url') || ''); } catch { throw new Errore(400, 'indirizzo', 'Indirizzo non valido.'); }
+  if (!/^https?:$/.test(dest.protocol) || dest.username || dest.password || !/\.[a-z]{2,}$/i.test(dest.hostname))
+    throw new Errore(400, 'indirizzo', 'Indirizzo non valido.');
+  const chiave = new Request('https://feed.rheumweek.cache/?u=' + encodeURIComponent(dest.href));
+  const cache = caches.default;
+  const vecchia = await cache.match(chiave);
+  if (vecchia) return vecchia;
+  let r = await scaricaFeed(dest.href);
+  if (!eFeed(r.text)) {
+    const altro = trovaFeed(r.text, r.url);
+    if (!altro) throw new Errore(422, 'nofeed', 'In questa pagina non trovo un feed RSS. Prova con l\'indirizzo del feed (spesso finisce con /feed o /rss).');
+    r = await scaricaFeed(altro);
+    if (!eFeed(r.text)) throw new Errore(422, 'nofeed', 'L\'indirizzo del feed indicato dal sito non contiene un feed RSS.');
+  }
+  const risposta = new Response(JSON.stringify({ url: r.url, xml: r.text }), {
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=1800', ...CORS },
+  });
+  ctx.waitUntil(cache.put(chiave, risposta.clone()));
+  return risposta;
+}
+
 /* =============================== ingresso =============================== */
 
 async function instrada(request, env, ctx) {
   const url = new URL(request.url), p = url.pathname, m = request.method;
   if (m === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
   if (p === '/' || p === '/api' || p === '/api/') return json({ ok: true, servizio: 'RheumWeek' });
+  if (m === 'GET' && p === '/api/feed') return leggiFeed(url, ctx); // non usa il database
   await prepara(env);
 
   if (m === 'GET') {
