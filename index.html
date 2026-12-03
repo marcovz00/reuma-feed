@@ -299,11 +299,10 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
 .sw input:checked{background:var(--ink)}
 .sw input:checked::after{transform:translateX(18px)}
 .sw input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-/* link all'informativa: inchiostro con la sottolineatura blu, come un segno a matita */
-.foot a,.legal span{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:1.5px;text-underline-offset:4px}
-.legal{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin-top:8px;font-size:14.5px;text-decoration:none}
-.legal .ico{width:19px;height:19px;color:var(--mute)}
-@media (hover:hover){.foot a:hover,.legal:hover span{text-decoration-thickness:2.5px}}
+/* link all'informativa: testo inchiostro in neretto, senza sottolineatura né icona */
+.foot a,.legal{color:var(--ink);font-weight:600;text-decoration:none}
+.legal{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-size:14.5px}
+@media (hover:hover){.foot a:hover,.legal:hover{color:var(--acc)}}
 .hint{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 4px;padding:12px 14px;border-radius:14px;background:var(--surf);font-size:14px;line-height:1.4;color:var(--ink2)}
 .hint button{flex:none;min-height:38px;padding:0 4px;border:0;background:none;color:var(--acc);font-weight:600;font-size:14.5px;cursor:pointer}
 
@@ -330,7 +329,6 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="9.5" cy="17" r="2.3"/></symbol>
   <symbol id="i-week" viewBox="0 0 24 24"><path d="M10.5 2.5l2.3 5.7 5.7 2.3-5.7 2.3-2.3 5.7-2.3-5.7-5.7-2.3 5.7-2.3z"/><path d="M18.5 14.5l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></symbol>
   <symbol id="i-feed" viewBox="0 0 24 24"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></symbol>
-  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h7.2l4.3 4.3v12.2c0 .3-.2.5-.5.5H7c-.3 0-.5-.2-.5-.5V4c0-.3.2-.5.5-.5z"/><path d="M14 3.5v4.5h4.5M9.5 12.5h6M9.5 16h4"/></symbol>
   <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c.6-3.8 3.6-6 7.5-6s6.9 2.2 7.5 6"/></symbol>
   <symbol id="i-mark" viewBox="0 0 24 24"><path d="M6.5 4.5c0-.6.4-1 1-1h9c.6 0 1 .4 1 1v15.8l-5.5-3.9-5.5 3.9z"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol>
@@ -1559,7 +1557,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
         <form class="form" data-f="${v}" novalidate>${emailField()}${pwField('password', reg ? 'Password (almeno 8 caratteri)' : 'Password', reg ? 'new-password' : 'current-password')}
           ${msg}<button class="btn-p" type="submit">${reg ? 'Crea account' : 'Accedi'}</button>
           ${reg ? `<p class="foot">Con l'account RheumWeek registra come usi l'app (sezioni aperte, articoli letti e salvati, ricerche, autori seguiti) per capire cosa serve e migliorarla. Puoi disattivarlo dall'Account ed eliminare l'account con tutti i suoi dati quando vuoi. Creando l'account confermi di aver letto l'<a href="${PRIVACY}" target="_blank" rel="noopener">informativa privacy</a>.</p>` : '<button type="button" class="linkbtn" data-av="forgot">Password dimenticata?</button>'}
-        </form>${reg ? '' : `<a class="legal" href="${PRIVACY}" target="_blank" rel="noopener">${ico('doc')}<span>Informativa privacy</span></a>`}`;
+        </form>${reg ? '' : `<a class="legal" href="${PRIVACY}" target="_blank" rel="noopener">Informativa privacy</a>`}`;
     } else if (v === 'forgot') {
       el.innerHTML = `<p class="acct-lead">Scrivi l'email del tuo account: riceverai un link per scegliere una password nuova.</p>
         <form class="form" data-f="forgot" novalidate>${emailField()}${msg}${AC.ok ? '' : '<button class="btn-p" type="submit">Chiedi il link</button>'}
@@ -1580,7 +1578,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
         ${AC.user.admin ? `<a class="btn-p wide" href="${NATIVE ? SITE + 'admin.html' : 'admin.html'}" target="_blank" rel="noopener">${ico('chart')}Pannello sviluppatore</a>` : ''}
         <div class="rows"><label class="sw"><span>Condividi l'attività<small>Articoli aperti, ricerche e sezioni visitate aiutano a capire cosa serve e a migliorare l'app.</small></span><input type="checkbox" data-share${S.share !== false ? ' checked' : ''}></label><button type="button" data-av="password">Cambia password${ico('chev')}</button><button type="button" data-logout>Esci${ico('chev')}</button></div>
         <button type="button" class="linkbtn danger" data-av="delete">Elimina account</button>
-        <a class="legal" href="${PRIVACY}" target="_blank" rel="noopener">${ico('doc')}<span>Informativa privacy</span></a>`;
+        <a class="legal" href="${PRIVACY}" target="_blank" rel="noopener">Informativa privacy</a>`;
     } else if (v === 'password') {
       el.innerHTML = `<form class="form" data-f="password" novalidate>${pwField('old', 'Password attuale', 'current-password')}${pwField('password', 'Password nuova (almeno 8 caratteri)', 'new-password')}${msg}
         <button class="btn-p" type="submit">Cambia password</button><p class="foot">Sugli altri dispositivi dovrai accedere di nuovo.</p><button type="button" class="linkbtn" data-av="me">${ico('left')} Indietro</button></form>`;
