@@ -434,7 +434,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     saved: LS.get('saved', {}), read: new Set(LS.get('read', [])), prevVisit: LS.get('lastVisit', null), open: new Set(),
     off: new Set(LS.get('srcOff', [])), // fonti escluse dal feed
     authors: LS.get('authors', []),       // autori seguiti
-    share: LS.get('share', true),         // con l'account: registra l'attività per migliorare l'app (si spegne da Account)
+    share: LS.get('share', true),         // con l'account: registra l'attività per migliorare l'app (attiva di default)
     yearOpen: new Set(), yearWeeks: {}, yearLoading: new Set(), archYears: [], // anni passati dell'archivio
     auItems: (LS.get('auCache', null) || {}).items || [],
     items: [],                            // feed + mesi precedenti caricati + articoli degli autori seguiti
@@ -1545,18 +1545,16 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   function closeAcct() { if (acctSheet.close) acctSheet.close(); else acctSheet.removeAttribute('open'); }
   const pwField = (name, label, ac) => `<label class="fld"><span>${label}</span><span class="pw"><input class="inp" name="${name}" type="password" autocomplete="${ac}" required${ac === 'new-password' ? ' minlength="8"' : ''}><button type="button" class="show" data-show>Mostra</button></span></label>`;
   const emailField = () => `<label class="fld"><span>Email</span><input class="inp" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required value="${esc(AC.email)}"></label>`;
-  const timeStr = (iso) => { const d = new Date(iso); const today = d.toDateString() === new Date().toDateString(); return (today ? 'alle ' : d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }) + ', ') + d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }); };
   function renderAcct() {
     const v = AC.view, el = $('#acct-body');
     const msg = AC.msg ? `<p class="msg${AC.ok ? ' ok' : ''}" role="alert">${esc(AC.msg)}</p>` : '';
     $('#acct-t').textContent = { forgot: 'Password dimenticata', password: 'Cambia password', delete: 'Elimina account', logout: 'Esci', reset: 'Password nuova' }[v] || 'Account';
     if (v === 'login' || v === 'register') {
       const reg = v === 'register';
-      el.innerHTML = `<p class="acct-lead">Con un account ritrovi salvati, autori seguiti, fonti scelte e articoli già letti su ogni telefono e computer.</p>
-        <div class="scope" role="group" aria-label="Accedi o crea un account"><button type="button" data-av="login" aria-pressed="${!reg}">Accedi</button><button type="button" data-av="register" aria-pressed="${reg}">Crea account</button></div>
+      el.innerHTML = `<div class="scope" role="group" aria-label="Accedi o crea un account"><button type="button" data-av="login" aria-pressed="${!reg}">Accedi</button><button type="button" data-av="register" aria-pressed="${reg}">Crea account</button></div>
         <form class="form" data-f="${v}" novalidate>${emailField()}${pwField('password', reg ? 'Password (almeno 8 caratteri)' : 'Password', reg ? 'new-password' : 'current-password')}
           ${msg}<button class="btn-p" type="submit">${reg ? 'Crea account' : 'Accedi'}</button>
-          ${reg ? `<p class="foot">Con l'account RheumWeek registra come usi l'app (sezioni aperte, articoli letti e salvati, ricerche, autori seguiti) per capire cosa serve e migliorarla. Puoi disattivarlo dall'Account ed eliminare l'account con tutti i suoi dati quando vuoi. Creando l'account confermi di aver letto l'<a href="${PRIVACY}" target="_blank" rel="noopener">informativa privacy</a>.</p>` : '<button type="button" class="linkbtn" data-av="forgot">Password dimenticata?</button>'}
+          ${reg ? `<p class="foot">Con l'account RheumWeek registra come usi l'app (sezioni aperte, articoli letti e salvati, ricerche, autori seguiti) per capire cosa serve e migliorarla. Puoi eliminare l'account con tutti i suoi dati quando vuoi. Creando l'account confermi di aver letto l'<a href="${PRIVACY}" target="_blank" rel="noopener">informativa privacy</a>.</p>` : '<button type="button" class="linkbtn" data-av="forgot">Password dimenticata?</button>'}
         </form>${reg ? '' : `<a class="legal" href="${PRIVACY}" target="_blank" rel="noopener">Informativa privacy</a>`}`;
     } else if (v === 'forgot') {
       el.innerHTML = `<p class="acct-lead">Scrivi l'email del tuo account: riceverai un link per scegliere una password nuova.</p>
@@ -1570,13 +1568,13 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
         : '<p class="acct-lead">Controllo il link…</p>';
     } else if (v === 'me' && logged()) {
       const pend = AC.q.filter((x) => !x.ev).length;
-      const status = pend ? (AC.err ? `${pend} ${pend === 1 ? 'modifica' : 'modifiche'} da inviare: ${AC.err}` : 'Sincronizzazione…') : AC.at ? 'Sincronizzato ' + timeStr(AC.at) : 'Sincronizzato';
-      const n = Object.keys(S.saved).length, na = S.authors.length, nf = S.off.size;
-      el.innerHTML = `<div class="who"><span class="av" aria-hidden="true">${esc((AC.user.email || '?')[0].toUpperCase())}</span><div><b>${esc(AC.user.email)}</b><small${pend && AC.err ? ' class="ko"' : ''}>${esc(status)}</small></div></div>
-        <p class="stats"><span><b>${n}</b>${n === 1 ? 'salvato' : 'salvati'}</span><span><b>${na}</b>${na === 1 ? 'autore seguito' : 'autori seguiti'}</span><span><b>${nf || 'Tutte'}</b>${nf ? (nf === 1 ? 'fonte esclusa' : 'fonti escluse') : 'le fonti'}</span></p>
+      const status = pend ? (AC.err ? `${pend} ${pend === 1 ? 'modifica' : 'modifiche'} da inviare: ${AC.err}` : 'Sincronizzazione…') : '';
+      const n = Object.keys(S.saved).length, na = S.authors.length;
+      el.innerHTML = `<div class="who"><span class="av" aria-hidden="true">${esc((AC.user.email || '?')[0].toUpperCase())}</span><div><b>${esc(AC.user.email)}</b>${status ? `<small${pend && AC.err ? ' class="ko"' : ''}>${esc(status)}</small>` : ''}</div></div>
+        <p class="stats"><span><b>${n}</b>${n === 1 ? 'salvato' : 'salvati'}</span><span><b>${na}</b>${na === 1 ? 'autore seguito' : 'autori seguiti'}</span></p>
         ${msg ? `<div class="form">${msg}</div>` : ''}
         ${AC.user.admin ? `<a class="btn-p wide" href="${NATIVE ? SITE + 'admin.html' : 'admin.html'}" target="_blank" rel="noopener">${ico('chart')}Pannello sviluppatore</a>` : ''}
-        <div class="rows"><label class="sw"><span>Condividi l'attività<small>Articoli aperti, ricerche e sezioni visitate aiutano a capire cosa serve e a migliorare l'app.</small></span><input type="checkbox" data-share${S.share !== false ? ' checked' : ''}></label><button type="button" data-av="password">Cambia password${ico('chev')}</button><button type="button" data-logout>Esci${ico('chev')}</button></div>
+        <div class="rows"><button type="button" data-av="password">Cambia password${ico('chev')}</button><button type="button" data-logout>Esci${ico('chev')}</button></div>
         <button type="button" class="linkbtn danger" data-av="delete">Elimina account</button>
         <a class="legal" href="${PRIVACY}" target="_blank" rel="noopener">Informativa privacy</a>`;
     } else if (v === 'password') {
