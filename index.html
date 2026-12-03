@@ -280,6 +280,9 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
 .msg.ok{box-shadow:inset 3px 0 0 var(--blue)}
 .linkbtn{justify-self:start;min-height:40px;padding:0;border:0;background:none;color:var(--acc);font-size:14.5px;font-weight:600;cursor:pointer}
 .linkbtn.danger{color:var(--red);margin-top:14px}
+/* fondo della pagina Account: informativa a sinistra, Elimina account in basso a destra */
+.acct-end{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px}
+.acct-end .legal,.acct-end .linkbtn{margin-top:0}
 .who{display:flex;align-items:center;gap:14px;margin:6px 0 4px}
 .who .av{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:600 25px/1 var(--serif)}
 .who b{display:block;font-size:16.5px;font-weight:600;word-break:break-all}
@@ -290,6 +293,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
 .wide{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:18px;text-decoration:none}
 .wide .ico{width:19px;height:19px}
 .rows{margin-top:16px;border-top:1px solid var(--line)}
+.stats + .rows{margin-top:0;border-top:0} /* una sola linea tra riepilogo e voci */
 .rows button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:54px;padding:0 2px;border:0;border-bottom:1px solid var(--line);background:none;font-size:16px;text-align:left;cursor:pointer}
 .rows .ico{width:18px;height:18px;color:var(--mute);transform:rotate(-90deg)}
 .sw{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:54px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:16px;cursor:pointer}
@@ -1575,8 +1579,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
         ${msg ? `<div class="form">${msg}</div>` : ''}
         ${AC.user.admin ? `<a class="btn-p wide" href="${NATIVE ? SITE + 'admin.html' : 'admin.html'}" target="_blank" rel="noopener">${ico('chart')}Pannello sviluppatore</a>` : ''}
         <div class="rows"><button type="button" data-av="password">Cambia password${ico('chev')}</button><button type="button" data-logout>Esci${ico('chev')}</button></div>
-        <button type="button" class="linkbtn danger" data-av="delete">Elimina account</button>
-        <a class="legal" href="${PRIVACY}" target="_blank" rel="noopener">Informativa privacy</a>`;
+        <div class="acct-end"><a class="legal" href="${PRIVACY}" target="_blank" rel="noopener">Informativa privacy</a><button type="button" class="linkbtn danger" data-av="delete">Elimina account</button></div>`;
     } else if (v === 'password') {
       el.innerHTML = `<form class="form" data-f="password" novalidate>${pwField('old', 'Password attuale', 'current-password')}${pwField('password', 'Password nuova (almeno 8 caratteri)', 'new-password')}${msg}
         <button class="btn-p" type="submit">Cambia password</button><p class="foot">Sugli altri dispositivi dovrai accedere di nuovo.</p><button type="button" class="linkbtn" data-av="me">${ico('left')} Indietro</button></form>`;
