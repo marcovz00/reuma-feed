@@ -289,19 +289,25 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
 /* fondo della pagina Account: informativa a sinistra, Elimina account in basso a destra */
 .acct-end{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px}
 .acct-end .legal,.acct-end .linkbtn{margin-top:0}
-.who{display:flex;align-items:center;gap:14px;margin:6px 0 4px}
-.who .av{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:600 25px/1 var(--serif)}
-.who b{display:block;font-size:16.5px;font-weight:600;word-break:break-all}
-.who small{display:block;margin-top:2px;font-size:13.5px;color:var(--mute)}
+/* pagina Account con accesso: chi sei, poi voci raggruppate come l'indice di una rivista */
+.who{display:flex;align-items:center;gap:14px;margin:4px 0 6px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.who .av{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:500 27px/1 var(--serif)}
+.who div{min-width:0}
+.who b{display:block;font-size:17px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.who small{display:block;font-size:13px;color:var(--mute)}
+.who b + small{margin-top:3px}
 .who small.ko{color:var(--red)}
-.stats{display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0 0;padding:14px 0;border-block:1px solid var(--line);font-size:14.5px;color:var(--mute)}
-.stats b{color:var(--ink);font:600 19px/1 var(--serif);margin-right:4px}
-.wide{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:18px;text-decoration:none}
-.wide .ico{width:19px;height:19px}
-.rows{margin-top:16px;border-top:1px solid var(--line)}
-.stats + .rows{margin-top:0;border-top:0} /* una sola linea tra riepilogo e voci */
-.rows button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:54px;padding:0 2px;border:0;border-bottom:1px solid var(--line);background:none;font-size:16px;text-align:left;cursor:pointer}
-.rows .ico{width:18px;height:18px;color:var(--mute);transform:rotate(-90deg)}
+.who + .form{margin-top:14px}
+.grp{margin:24px 0 2px;font-size:13px;font-weight:600;color:var(--mute)}
+.rows{border-top:1px solid var(--line)}
+.rows button,.rows a{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:54px;padding:0 2px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font-size:16px;text-align:left;text-decoration:none;cursor:pointer}
+.rows .r{display:flex;align-items:center;gap:8px;color:var(--mute)}
+.rows .r b{font:600 19px/1 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
+.rows .ico{width:18px;height:18px;color:var(--mute)}
+.rows button .r .ico:last-child{transform:rotate(-90deg)}
+@media (hover:hover){.rows button:hover,.rows a:hover{background:var(--surf)}}
+.btn-p.out{width:100%;min-height:50px;margin-top:26px;background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+@media (hover:hover){.btn-p.out:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}}
 .sw{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:54px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:16px;cursor:pointer}
 .sw small{display:block;margin-top:2px;font-size:13px;line-height:1.4;color:var(--mute)}
 .sw input{flex:none;appearance:none;-webkit-appearance:none;width:46px;height:28px;margin:0;border-radius:14px;background:var(--line);position:relative;cursor:pointer;transition:background .15s}
@@ -1892,7 +1898,6 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     }
     try { await api('auth/logout', {}); } catch {}
     forget(); clearDevice(); closeAcct();
-    banner('Sei uscito. Salvati e preferenze restano nel tuo account.');
   }
 
   // ---- foglio Account ----
@@ -1942,11 +1947,16 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       const pend = AC.q.filter((x) => !x.ev).length;
       const status = pend ? (AC.err ? `${pend} ${pend === 1 ? 'modifica' : 'modifiche'} da inviare: ${AC.err}` : 'Sincronizzazione…') : '';
       const n = Object.keys(S.saved).length, na = S.authors.length;
-      el.innerHTML = `<div class="who"><span class="av" aria-hidden="true">${esc((AC.user.email || '?')[0].toUpperCase())}</span><div><b>${esc(AC.user.email)}</b>${status ? `<small${pend && AC.err ? ' class="ko"' : ''}>${esc(status)}</small>` : ''}</div></div>
-        <p class="stats"><span><b>${n}</b>${n === 1 ? 'salvato' : 'salvati'}</span><span><b>${na}</b>${na === 1 ? 'autore seguito' : 'autori seguiti'}</span></p>
+      const ADMIN = NATIVE ? SITE + 'admin.html' : 'admin.html';
+      const row = (attrs, label, right) => `<button type="button" ${attrs}><span>${label}</span><span class="r">${right}${ico('chev')}</span></button>`;
+      el.innerHTML = `<div class="who"><span class="av" aria-hidden="true">${esc((AC.user.email || '?')[0].toUpperCase())}</span><div><small>Hai accesso con</small><b>${esc(AC.user.email)}</b>${status ? `<small${pend && AC.err ? ' class="ko"' : ''}>${esc(status)}</small>` : ''}</div></div>
         ${msg ? `<div class="form">${msg}</div>` : ''}
-        ${AC.user.admin ? `<a class="btn-p wide" href="${NATIVE ? SITE + 'admin.html' : 'admin.html'}" target="_blank" rel="noopener">${ico('chart')}Pannello sviluppatore</a>` : ''}
-        <div class="rows"><button type="button" data-av="password">Cambia password${ico('chev')}</button><button type="button" data-logout>Esci${ico('chev')}</button></div>
+        <h3 class="grp">Nel tuo account</h3>
+        <div class="rows">${row('data-go="saved"', 'Salvati', `<b>${n}</b>`)}${row('data-go="authors"', 'Autori seguiti', `<b>${na}</b>`)}</div>
+        ${AC.user.admin ? `<h3 class="grp">Sviluppatore</h3><div class="rows"><a href="${ADMIN}" target="_blank" rel="noopener"><span>Pannello sviluppatore</span><span class="r">${ico('chart')}</span></a></div>` : ''}
+        <h3 class="grp">Accesso</h3>
+        <div class="rows">${row('data-av="password"', 'Cambia password', '')}</div>
+        <button type="button" class="btn-p out" data-logout>Esci</button>
         <div class="acct-end"><a class="legal" href="${PRIVACY}" target="_blank" rel="noopener">Informativa privacy</a><button type="button" class="linkbtn danger" data-av="delete">Elimina account</button></div>`;
     } else if (v === 'password') {
       el.innerHTML = `<form class="form" data-f="password" novalidate>${pwField('old', 'Password attuale', 'current-password')}${pwField('password', 'Password nuova (almeno 8 caratteri)', 'new-password')}${msg}
@@ -2012,6 +2022,8 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     if (sh) { const i = sh.previousElementSibling; i.type = i.type === 'password' ? 'text' : 'password'; sh.textContent = i.type === 'password' ? 'Mostra' : 'Nascondi'; return; }
     const av = e.target.closest('[data-av]');
     if (av) { const em = acctSheet.querySelector('[name="email"]'); if (em) AC.email = em.value.trim(); AC.view = av.dataset.av; AC.msg = ''; AC.ok = false; renderAcct(); acctSheet.querySelector('.inp')?.focus(); return; }
+    const go = e.target.closest('[data-go]');
+    if (go) { closeAcct(); return setTab(go.dataset.go); }
     if (e.target.closest('[data-logout]')) return logout(false);
     if (e.target.closest('[data-logout-force]')) return logout(true);
   });
