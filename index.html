@@ -289,24 +289,26 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
 .acct-end{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px}
 .acct-end .legal,.acct-end .linkbtn{margin-top:0}
 /* pagina Account con accesso: chi sei, poi voci raggruppate come l'indice di una rivista */
-.who{display:flex;align-items:center;gap:14px;margin:4px 0 6px;padding-bottom:18px;border-bottom:1px solid var(--line)}
-.who .av{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:500 27px/1 var(--serif)}
-.who div{min-width:0}
-.who b{display:block;font-size:17px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
-.who small{display:block;font-size:13px;color:var(--mute)}
-.who b + small{margin-top:3px}
+.who{display:flex;align-items:center;gap:14px;margin:4px 0 0;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.who .av{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:500 23px/1 var(--serif)}
+.who div{flex:1;min-width:0}
+.who b{display:block;font-size:16.5px;font-weight:600;line-height:1.3;overflow-wrap:break-word}
+.who small{display:block;margin-top:3px;font-size:13px;color:var(--mute)}
 .who small.ko{color:var(--red)}
 .who + .form{margin-top:14px}
-.grp{margin:24px 0 2px;font-size:13px;font-weight:600;color:var(--mute)}
-.rows{border-top:1px solid var(--line)}
+/* Esci: piccolo, accanto all'email */
+.out-btn{flex:none;min-height:34px;padding:0 13px;border:1.5px solid var(--line);border-radius:17px;background:none;color:var(--ink);font-size:14px;font-weight:600;cursor:pointer}
+@media (hover:hover){.out-btn:hover{border-color:var(--ink)}}
+/* salvati e autori seguiti: solo numeri da leggere, non si toccano */
+.nums{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.nums p{margin:0;padding:16px 2px;font-size:14px;color:var(--mute)}
+.nums p + p{padding-left:18px;border-left:1px solid var(--line)}
+.nums b{display:block;margin-bottom:4px;font:500 30px/1 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
 .rows button,.rows a{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:54px;padding:0 2px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font-size:16px;text-align:left;text-decoration:none;cursor:pointer}
 .rows .r{display:flex;align-items:center;gap:8px;color:var(--mute)}
-.rows .r b{font:600 19px/1 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
 .rows .ico{width:18px;height:18px;color:var(--mute)}
 .rows button .r .ico:last-child{transform:rotate(-90deg)}
 @media (hover:hover){.rows button:hover,.rows a:hover{background:var(--surf)}}
-.btn-p.out{width:100%;min-height:50px;margin-top:26px;background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
-@media (hover:hover){.btn-p.out:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}}
 .sw{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:54px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:16px;cursor:pointer}
 .sw small{display:block;margin-top:2px;font-size:13px;line-height:1.4;color:var(--mute)}
 .sw input{flex:none;appearance:none;-webkit-appearance:none;width:46px;height:28px;margin:0;border-radius:14px;background:var(--line);position:relative;cursor:pointer;transition:background .15s}
@@ -1954,14 +1956,10 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       const n = Object.keys(S.saved).length, na = S.authors.length;
       const ADMIN = NATIVE ? SITE + 'admin.html' : 'admin.html';
       const row = (attrs, label, right) => `<button type="button" ${attrs}><span>${label}</span><span class="r">${right}${ico('chev')}</span></button>`;
-      el.innerHTML = `<div class="who"><span class="av" aria-hidden="true">${esc((AC.user.email || '?')[0].toUpperCase())}</span><div><small>Hai accesso con</small><b>${esc(AC.user.email)}</b>${status ? `<small${pend && AC.err ? ' class="ko"' : ''}>${esc(status)}</small>` : ''}</div></div>
+      el.innerHTML = `<div class="who"><span class="av" aria-hidden="true">${esc((AC.user.email || '?')[0].toUpperCase())}</span><div><b>${esc(AC.user.email).replace('@', '<wbr>@')}</b>${status ? `<small${pend && AC.err ? ' class="ko"' : ''}>${esc(status)}</small>` : ''}</div><button type="button" class="out-btn" data-logout>Esci</button></div>
         ${msg ? `<div class="form">${msg}</div>` : ''}
-        <h3 class="grp">Nel tuo account</h3>
-        <div class="rows">${row('data-go="saved"', 'Salvati', `<b>${n}</b>`)}${row('data-go="authors"', 'Autori seguiti', `<b>${na}</b>`)}</div>
-        ${AC.user.admin ? `<h3 class="grp">Sviluppatore</h3><div class="rows"><a href="${ADMIN}" target="_blank" rel="noopener"><span>Pannello sviluppatore</span><span class="r">${ico('chart')}</span></a></div>` : ''}
-        <h3 class="grp">Accesso</h3>
-        <div class="rows">${row('data-av="password"', 'Cambia password', '')}</div>
-        <button type="button" class="btn-p out" data-logout>Esci</button>
+        <div class="nums"><p><b>${n}</b>${n === 1 ? 'salvato' : 'salvati'}</p><p><b>${na}</b>${na === 1 ? 'autore seguito' : 'autori seguiti'}</p></div>
+        <div class="rows">${AC.user.admin ? `<a href="${ADMIN}" target="_blank" rel="noopener"><span>Pannello sviluppatore</span><span class="r">${ico('chart')}</span></a>` : ''}${row('data-av="password"', 'Cambia password', '')}</div>
         <div class="acct-end"><a class="legal" href="${PRIVACY}" target="_blank" rel="noopener">Informativa privacy</a><button type="button" class="linkbtn danger" data-av="delete">Elimina account</button></div>`;
     } else if (v === 'password') {
       el.innerHTML = `<form class="form" data-f="password" novalidate>${pwField('old', 'Password attuale', 'current-password')}${pwField('password', 'Password nuova (almeno 8 caratteri)', 'new-password')}${msg}
@@ -2027,8 +2025,6 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     if (sh) { const i = sh.previousElementSibling; i.type = i.type === 'password' ? 'text' : 'password'; sh.textContent = i.type === 'password' ? 'Mostra' : 'Nascondi'; return; }
     const av = e.target.closest('[data-av]');
     if (av) { const em = acctSheet.querySelector('[name="email"]'); if (em) AC.email = em.value.trim(); AC.view = av.dataset.av; AC.msg = ''; AC.ok = false; renderAcct(); acctSheet.querySelector('.inp')?.focus(); return; }
-    const go = e.target.closest('[data-go]');
-    if (go) { closeAcct(); return setTab(go.dataset.go); }
     if (e.target.closest('[data-logout]')) return logout(false);
     if (e.target.closest('[data-logout-force]')) return logout(true);
   });
