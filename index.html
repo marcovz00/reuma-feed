@@ -77,6 +77,12 @@ h1{font:600 25px/1.05 var(--serif);letter-spacing:-.015em;margin:0}
 .install{display:flex;gap:10px;align-items:center;margin:0 0 10px;padding:10px 6px 10px 14px;border-radius:14px;background:var(--surf);font-size:14px;line-height:1.4}
 .install p{margin:0;flex:1}
 .install button{flex:none;min-height:40px;padding:0 10px;border:0;background:none;color:var(--acc);font-weight:600;cursor:pointer}
+/* nuova versione dell'app Android: resta nel foglio Account (e c'è un pallino sul pulsante) finché non si aggiorna */
+.upd{display:flex;gap:10px;align-items:center;margin:2px 0 18px;padding:10px 6px 10px 14px;border-radius:14px;background:var(--surf);font-size:14px;line-height:1.4}
+.upd p{margin:0;flex:1}
+.upd button{flex:none;min-height:40px;padding:0 10px;border:0;background:none;color:var(--acc);font-size:14px;font-weight:600;cursor:pointer}
+#acct-btn{position:relative}
+#acct-btn.has-upd::after{content:"";position:absolute;top:-2px;right:-2px;width:11px;height:11px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px var(--bg)}
 
 /* ---------- sezioni affiancate: si scorre a destra e sinistra ---------- */
 .pages{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
@@ -1910,11 +1916,19 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
 
   // ---- foglio Account ----
   const acctSheet = $('#acct');
+  // versione nuova dell'APK (solo nell'app Android): chiuso l'avviso, si ritrova nel foglio Account finché non si aggiorna
+  const apkUpd = () => (NATIVE ? LS.get('apkUpd', null) : null);
+  function setApkUpd(u) {
+    LS.set('apkUpd', u || null);
+    renderAcctBtn();
+    if (acctSheet.open) renderAcct();
+  }
   function renderAcctBtn() {
-    const b = $('#acct-btn');
+    const b = $('#acct-btn'), upd = apkUpd() ? ' (è pronta una versione nuova dell\'app)' : '';
     b.className = logged() ? 'icon-btn on' : 'login-btn';
-    if (logged()) { b.textContent = (AC.user?.email || '?')[0].toUpperCase(); b.setAttribute('aria-label', 'Account: ' + (AC.user?.email || '')); }
-    else { b.textContent = 'Accedi'; b.setAttribute('aria-label', 'Accedi o crea un account'); }
+    b.classList.toggle('has-upd', !!upd);
+    if (logged()) { b.textContent = (AC.user?.email || '?')[0].toUpperCase(); b.setAttribute('aria-label', 'Account: ' + (AC.user?.email || '') + upd); }
+    else { b.textContent = 'Accedi'; b.setAttribute('aria-label', 'Accedi o crea un account' + upd); }
   }
   function openAcct(view) {
     AC.view = view || (logged() ? 'me' : 'login'); AC.msg = '';
@@ -1973,6 +1987,8 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       el.innerHTML = `<p class="acct-lead">${pend} ${pend === 1 ? 'modifica non è ancora stata inviata' : 'modifiche non sono ancora state inviate'} all'account (${esc(AC.err || 'manca la rete')}). Se esci adesso, ${pend === 1 ? 'si perde' : 'si perdono'}.</p>
         <div class="form"><button class="btn-p" type="button" data-av="me">Resta dentro</button><button type="button" class="linkbtn danger" data-logout-force>Esci comunque</button></div>`;
     } else { AC.view = logged() ? 'me' : 'login'; return renderAcct(); }
+    const u = apkUpd();
+    if (u && ['login', 'register', 'me'].includes(v)) el.insertAdjacentHTML('afterbegin', `<div class="upd"><p>È pronta la versione ${esc(u.versionName)} dell'app.</p><button type="button" data-apk>Scarica</button></div>`);
   }
   async function submitAcct(f) {
     const fd = new FormData(f), kind = f.dataset.f, btn = f.querySelector('[type=submit]');
@@ -2028,6 +2044,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     if (av) { const em = acctSheet.querySelector('[name="email"]'); if (em) AC.email = em.value.trim(); AC.view = av.dataset.av; AC.msg = ''; AC.ok = false; renderAcct(); acctSheet.querySelector('.inp')?.focus(); return; }
     if (e.target.closest('[data-logout]')) return logout(false);
     if (e.target.closest('[data-logout-force]')) return logout(true);
+    if (e.target.closest('[data-apk]')) { const u = apkUpd(); if (u) location.href = u.url; }
   });
 
   // link per la password nuova (creato dal pannello sviluppatore): …/reuma-feed/#reset=<codice>
@@ -2135,10 +2152,14 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
         }
       } catch (e) { console.warn('Aggiornamento interfaccia non riuscito', e); }
       try {
-        const [a, info] = await Promise.all([fetch(SITE + 'app/android.json?t=' + Date.now(), { cache: 'no-store' }).then((x) => x.json()), App.getInfo()]);
-        if (+a.versionCode > +info.build && $('#install').hidden) { // non copre un altro avviso già aperto
-          banner(`È pronta la versione ${a.versionName} dell'app.`, { go: 'Scarica', key: 'skipApk' + a.versionCode, onGo: () => { location.href = a.url; } });
-        }
+        const info = await App.getInfo(), old = LS.get('apkUpd', null);
+        if (old && +old.versionCode <= +info.build) setApkUpd(null); // già aggiornata (vale anche senza rete)
+        const a = await (await fetch(SITE + 'app/android.json?t=' + Date.now(), { cache: 'no-store' })).json();
+        if (+a.versionCode > +info.build) {
+          setApkUpd({ versionCode: +a.versionCode, versionName: a.versionName, url: a.url });
+          if ($('#install').hidden) // non copre un altro avviso già aperto
+            banner(`È pronta la versione ${a.versionName} dell'app.`, { go: 'Scarica', key: 'skipApk' + a.versionCode, onGo: () => { location.href = a.url; } });
+        } else if (LS.get('apkUpd', null)) setApkUpd(null);
       } catch {}
     }
     checkUpdates();
