@@ -169,6 +169,8 @@ h1{font:600 25px/1.05 var(--serif);letter-spacing:-.015em;margin:0}
 .wk{list-style:none;margin:0;padding:0}
 .wk li{position:relative;padding:22px 0;border-bottom:1px solid var(--line)}
 .wk li[data-lv]::before{top:24px;bottom:22px}
+.wk .save{position:absolute;top:11px;right:-10px;margin:0}
+.wk .meta{padding-right:36px}
 .wk h3{font:600 21.5px/1.22 var(--serif);letter-spacing:-.01em;margin:8px 0 10px;text-wrap:pretty}
 .wk p{margin:0}
 .why{font-size:16px;line-height:1.5;margin-bottom:8px!important}
@@ -513,12 +515,21 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     }).join('');
   }
 
+  const saveBtn = (saved) => `<button class="save" data-act="save" aria-pressed="${saved}" aria-label="Salva" title="${saved ? 'Salvato: tocca per togliere' : 'Salva'}">${ico('mark')}</button>`;
+  // l'articolo di una notizia degli Highlights: quello del feed se c'è, altrimenti ricostruito dalla notizia
+  function hlItem(id) {
+    const weeks = [S.digest, ...(S.archive || []), ...Object.values(S.yearWeeks || {}).flat()];
+    for (const w of weeks) {
+      const x = w?.items?.find((y) => y.id === id); if (!x) continue;
+      return { id, src: 'highlights', kind: 'rivista', srcName: x.source, title: x.original || x.title, url: x.url, date: w.period?.to || w.period?.from || '', summary: x.summary || '' };
+    }
+  }
   function row(it) {
     const saved = !!S.saved[it.id], open = S.open.has(it.id), pod = it.kind === 'podcast';
     const audio = https(it.audio), d = it.duration && dur(it.duration), pm = https(it.pubmed) && it.url !== it.pubmed;
     return `<article class="it${S.read.has(it.id) ? ' read' : ''}"${lvAttr(lvl(it))} data-id="${esc(it.id)}">
       <div class="meta">${isNew(it) ? '<span class="new" role="img" aria-label="Nuovo"></span>' : ''}<b>${esc(it.srcName)}</b><span>${esc(rel(it.date))}</span>${d ? `<span>${esc(d)}</span>` : ''}</div>
-      <button class="save" data-act="save" aria-pressed="${saved}" aria-label="Salva" title="${saved ? 'Salvato: tocca per togliere' : 'Salva'}">${ico('mark')}</button>
+      ${saveBtn(saved)}
       <h3>${link(it.url || it.pubmed, it.title)}</h3>
       ${it.authors ? `<p class="au">${esc(it.authors)}</p>` : ''}
       ${it.aff ? `<p class="aff">${esc(it.aff)}</p>` : ''}
@@ -983,8 +994,9 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     return `${nw(`${f.getDate()} ${month(f)}${sameYear ? '' : ' ' + f.getFullYear()} –`)} ${nw(`${t.getDate()} ${month(t)} ${t.getFullYear()}`)}`;
   }
   function weekItems(items) {
-    return `<ul class="wk">${(items || []).map((x) => `<li${lvAttr(lvDigest(x))}>
+    return `<ul class="wk">${(items || []).map((x) => `<li${lvAttr(lvDigest(x))}${x.id ? ` data-id="${esc(x.id)}"` : ''}>
       <div class="meta"><b>${esc(x.source)}</b></div>
+      ${x.id ? saveBtn(!!S.saved[x.id]) : ''}
       <h3>${link(x.url, x.title)}</h3>
       ${x.why ? `<p class="why">${esc(x.why)}</p>` : ''}
       ${x.summary ? `<p class="s">${esc(x.summary)}</p>` : ''}
@@ -1572,13 +1584,13 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   function findItem(id, art) {
     const f = (l) => l?.find((x) => x.id === id);
     return (art?.closest('#au-res') && (f(AF.shown) || f(S.au?.results)))
-      || f(S.items) || f(S.pm?.results) || f(S.au?.results) || f(AF.shown) || S.saved[id];
+      || f(S.items) || f(S.pm?.results) || f(S.au?.results) || f(AF.shown) || S.saved[id] || hlItem(id);
   }
   document.addEventListener('click', (e) => {
     if (e.target.closest('[data-acct]')) return openAcct();
     // Highlights: anche gli articoli aperti da qui contano come attività
     const hl = e.target.closest('.wk a[data-act="open"]');
-    if (hl) track('open', { item: hl.href, title: hl.textContent.trim(), data: { src: hl.closest('li')?.querySelector('.meta b')?.textContent || '', url: hl.href, from: 'Highlights' } });
+    if (hl) return track('open', { item: hl.href, title: hl.textContent.trim(), data: { src: hl.closest('li')?.querySelector('.meta b')?.textContent || '', url: hl.href, from: 'Highlights' } });
     const tab = e.target.closest('[data-tab]'); if (tab) return setTab(tab.dataset.tab);
     const go = e.target.closest('[data-go]'); if (go) return setTab(go.dataset.go);
     if (e.target.closest('[data-open-src]')) return openSheet();
@@ -1594,7 +1606,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     const id = art.dataset.id;
     const it = findItem(id, art);
     if (!it) return;
-    const info = { item: id, title: dec(it.title), data: { src: it.srcName, url: it.url || it.pubmed, ...(art.closest('#v-saved') ? { from: 'Salvati' } : S.pm && art.closest('#list') && pmShown(localResults().length) ? { from: 'PubMed' } : art.closest('#au-res') ? { from: 'Autori' } : {}) } };
+    const info = { item: id, title: dec(it.title), data: { src: it.srcName, url: it.url || it.pubmed, ...(art.closest('#v-saved') ? { from: 'Salvati' } : art.closest('.wk') ? { from: 'Highlights' } : S.pm && art.closest('#list') && pmShown(localResults().length) ? { from: 'PubMed' } : art.closest('#au-res') ? { from: 'Autori' } : {}) } };
     if (act.dataset.act === 'open') { track('open', info); bump(it.followed, S.read.has(id) ? 1 : 3); S.read.add(id); LS.set('read', [...S.read].slice(-3000)); art.classList.add('read'); art.querySelector('.new')?.remove(); renderStat(); return; }
     e.preventDefault();
     if (act.dataset.act === 'toggle') {
@@ -1609,8 +1621,10 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       if (!S.saved[id]) bump(it.followed, 3);
       if (S.saved[id]) delete S.saved[id]; else S.saved[id] = it;
       LS.set('saved', S.saved);
-      const inSaved = !!art.closest('#v-saved');
-      if (!inSaved) art.outerHTML = row(it);
+      const inSaved = !!art.closest('#v-saved'), on = !!S.saved[id];
+      for (const b of document.querySelectorAll(`.wk [data-id="${CSS.escape(id)}"] > .save`)) b.outerHTML = saveBtn(on); // Highlights, anche nelle settimane precedenti
+      if (art.closest('.wk')) document.querySelector(`#list [data-id="${CSS.escape(id)}"]`)?.replaceWith(Object.assign(document.createElement('template'), { innerHTML: row(it) }).content);
+      else if (!inSaved) art.outerHTML = row(it);
       else document.querySelector(`#list [data-id="${CSS.escape(id)}"]`)?.replaceWith(Object.assign(document.createElement('template'), { innerHTML: row(it) }).content);
       renderSaved();
     }
