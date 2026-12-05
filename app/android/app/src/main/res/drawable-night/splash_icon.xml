@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Logo NewsRheum «la notizia»: riga rossa a margine, titolo in inchiostro, due righe di testo blu (avvio, tema scuro: il titolo diventa chiaro sul fondo blu notte) -->
+<!-- Logo NewsRheum «R.»: riga rossa a margine, la R di Spectral e il pallino blu (avvio, tema scuro: la R diventa chiara sul fondo blu notte) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path android:pathData="M35.40,36.00L35.40,72.00" android:strokeColor="#FF6A5C" android:strokeWidth="6.00" android:strokeLineCap="round"/>
-    <path android:pathData="M45.00,40.20L72.60,40.20" android:strokeColor="#E9EDF6" android:strokeWidth="6.00" android:strokeLineCap="round"/>
-    <path android:pathData="M45.00,54.00L72.60,54.00" android:strokeColor="#7D9CFF" android:strokeWidth="3.84" android:strokeLineCap="round"/>
-    <path android:pathData="M45.00,67.80L63.00,67.80" android:strokeColor="#7D9CFF" android:strokeWidth="3.84" android:strokeLineCap="round"/>
+    <path android:pathData="M35.11,37.2L35.11,70.8" android:strokeColor="#FF6A5C" android:strokeWidth="3.84" android:strokeLineCap="round"/>
+    <path android:pathData="M42.05 67.82V67.17L45.44 65.5V43.22L42.05 41.55V40.9H54.58Q58.86 40.9 61.33 42.67Q63.8 44.45 63.8 47.55Q63.8 49.83 62.27 51.52Q60.74 53.22 58.25 54.16L65.88 65.58L68.73 67.17V67.82H61.1L53.39 55.38H50.54V65.46L53.6 67.17V67.82ZM52.62 43.14H50.54V53.3H52.86Q55.39 53.3 56.96 51.85Q58.53 50.4 58.53 48.16Q58.53 45.79 56.98 44.47Q55.43 43.14 52.62 43.14Z" android:fillColor="#E9EDF6"/>
+    <path android:pathData="M65.9,64.81A4.46,4.46 0 1,1 74.81,64.81A4.46,4.46 0 1,1 65.9,64.81Z" android:fillColor="#7D9CFF"/>
 </vector>

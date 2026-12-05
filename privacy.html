@@ -25,10 +25,10 @@ a{color:var(--acc)}
 .top a{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
 .logo{width:28px;height:28px}
 .logo path{fill:none;stroke-linecap:round}
-/* logo «la notizia»: riga rossa a margine, titolo in inchiostro, due righe di testo blu */
-.logo .lr{stroke:var(--red);stroke-width:5}
-.logo .li{stroke:var(--ink);stroke-width:5}
-.logo .lb{stroke:var(--blue);stroke-width:3.2}
+/* logo «R.»: riga rossa a margine, la R di Spectral e il pallino blu */
+.logo .lr{stroke:var(--red);stroke-width:3.2}
+.logo .lR{fill:var(--ink);stroke:none}
+.logo .ld{fill:var(--blue)}
 .top b{font:600 22px/1 var(--serif);letter-spacing:-.015em}
 main{padding-bottom:60px}
 h1{font:500 clamp(32px,7vw,42px)/1.08 var(--serif);letter-spacing:-.02em;margin:32px 0 8px}
@@ -49,7 +49,7 @@ th{color:var(--mute);font-size:13px;font-weight:600;border-top:0}
 </style>
 </head>
 <body>
-<header class="top"><div><a href="./"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path class="lr" d="M9 9V39"/><path class="li" d="M17 12.5H40"/><path class="lb" d="M17 24H40"/><path class="lb" d="M17 35.5H32"/></svg><b>NewsRheum</b></a></div></header>
+<header class="top"><div><a href="./"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path class="lr" d="M8.26 9.7V37.7"/><path class="lR" d="M14.04 35.22V34.68L16.86 33.28V14.72L14.04 13.32V12.78H24.48Q28.05 12.78 30.11 14.26Q32.16 15.74 32.16 18.32Q32.16 20.23 30.89 21.64Q29.61 23.05 27.54 23.83L33.9 33.35L36.28 34.68V35.22H29.92L23.49 24.85H21.11V33.25L23.66 34.68V35.22ZM22.85 14.65H21.11V23.12H23.05Q25.16 23.12 26.47 21.91Q27.78 20.7 27.78 18.83Q27.78 16.86 26.49 15.75Q25.19 14.65 22.85 14.65Z"/><circle class="ld" cx="37.63" cy="32.71" r="3.71"/></svg><b>NewsRheum</b></a></div></header>
 <main>
 <h1>Informativa privacy</h1>
 <p class="upd">Aggiornata il 3 dicembre 2026</p>

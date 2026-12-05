@@ -39,10 +39,10 @@ button,input,select{font:inherit;color:inherit}
 .brand{flex:1;display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit}
 .logo{width:28px;height:28px;flex:none}
 .logo path{fill:none;stroke-linecap:round}
-/* logo «la notizia»: riga rossa a margine, titolo in inchiostro, due righe di testo blu */
-.logo .lr{stroke:var(--red);stroke-width:5}
-.logo .li{stroke:var(--ink);stroke-width:5}
-.logo .lb{stroke:var(--blue);stroke-width:3.2}
+/* logo «R.»: riga rossa a margine, la R di Spectral e il pallino blu */
+.logo .lr{stroke:var(--red);stroke-width:3.2}
+.logo .lR{fill:var(--ink);stroke:none}
+.logo .ld{fill:var(--blue)}
 .brand b{font:600 23px/1 var(--serif);letter-spacing:-.015em}
 .brand span{font-size:13.5px;color:var(--mute);padding-left:11px;border-left:1px solid var(--line)}
 .me{font-size:13.5px;color:var(--mute);text-align:right}
@@ -190,7 +190,7 @@ dialog.panel::backdrop{background:rgb(18 23 38 / .45)}
 </svg>
 
 <header class="hd"><div class="wrap top">
-  <a class="brand" href="./"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path class="lr" d="M9 9V39"/><path class="li" d="M17 12.5H40"/><path class="lb" d="M17 24H40"/><path class="lb" d="M17 35.5H32"/></svg><b>NewsRheum</b><span>Pannello sviluppatore</span></a>
+  <a class="brand" href="./"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path class="lr" d="M8.26 9.7V37.7"/><path class="lR" d="M14.04 35.22V34.68L16.86 33.28V14.72L14.04 13.32V12.78H24.48Q28.05 12.78 30.11 14.26Q32.16 15.74 32.16 18.32Q32.16 20.23 30.89 21.64Q29.61 23.05 27.54 23.83L33.9 33.35L36.28 34.68V35.22H29.92L23.49 24.85H21.11V33.25L23.66 34.68V35.22ZM22.85 14.65H21.11V23.12H23.05Q25.16 23.12 26.47 21.91Q27.78 20.7 27.78 18.83Q27.78 16.86 26.49 15.75Q25.19 14.65 22.85 14.65Z"/><circle class="ld" cx="37.63" cy="32.71" r="3.71"/></svg><b>NewsRheum</b><span>Pannello sviluppatore</span></a>
   <div class="me" id="me"></div>
   <button class="btn" id="out" type="button" hidden>Esci</button>
 </div></header>
