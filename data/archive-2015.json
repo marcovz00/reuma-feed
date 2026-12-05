@@ -5,359 +5,340 @@
     "from": "2015-12-28",
     "to": "2015-12-31"
    },
-   "intro": "Nessun biomarcatore permette ancora di personalizzare la scelta del biologico; HLA-DRB1*13 protegge dalla comparsa dell'artrite reumatoide ACPA positiva.",
+   "intro": "No biomarker yet allows the choice of biologic to be personalized; HLA-DRB1*13 protects against the onset of ACPA-positive rheumatoid arthritis.",
    "items": [
     {
      "id": "pmid:26715775",
-     "title": "AR: nessun biomarcatore guida ancora la scelta del biologico",
-     "why": "Pochi predittori confermati.",
-     "summary": "In 57 studi nessun marcatore replicato aveva un valore predittivo utile.",
+     "title": "RA: no biomarker yet guides the choice of biologic",
+     "why": "Few confirmed predictors.",
+     "summary": "In 57 studies no replicated marker had useful predictive value.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/kev421",
      "tags": [
       "Revisione sistematica"
-     ],
-     "original": "Personalized biological treatment for rheumatoid arthritis: a systematic review with a focus on clinical applicability."
+     ]
     },
     {
      "id": "pmid:26715653",
-     "title": "HLA-DRB1*13 protegge dalla comparsa dell'AR ACPA positiva",
-     "why": "Agisce nella fase pre-artrite.",
-     "summary": "Proteggeva chi era ACPA positivo dallo sviluppare l'artrite, senza cambiare il decorso.",
+     "title": "HLA-DRB1*13 protects against the onset of ACPA-positive RA",
+     "why": "It acts in the pre-arthritis phase.",
+     "summary": "It protected ACPA-positive people from developing arthritis, without changing the disease course.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2015-207802",
-     "tags": [],
-     "original": "Protective effect of HLA-DRB1*13 alleles during specific phases in the development of ACPA-positive RA."
+     "tags": []
     },
     {
      "id": "pmid:26714268",
-     "title": "Sclerodermia: gli anticorpi anti-IFI-16 si associano alla gangrena digitale",
-     "why": "Un possibile biomarcatore.",
-     "summary": "Erano presenti nel 18% dei pazienti contro il 2% dei controlli.",
+     "title": "Scleroderma: anti-IFI-16 antibodies are associated with digital gangrene",
+     "why": "A possible biomarker.",
+     "summary": "They were present in 18% of patients vs 2% of controls.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.39558",
-     "tags": [],
-     "original": "Anti-Interferon-Inducible Protein 16 Antibodies Associate With Digital Gangrene in Patients With Scleroderma."
+     "tags": []
     },
     {
      "id": "pmid:26714180",
-     "title": "Artrite autoimmune: BAMBI regola l'equilibrio tra Treg e Th17",
-     "why": "Un 'reostato' del TGFβ.",
-     "summary": "I topi senza BAMBI erano protetti dall'artrite sperimentale.",
+     "title": "Autoimmune arthritis: BAMBI regulates the balance between Tregs and Th17 cells",
+     "why": "A TGFβ \"rheostat\".",
+     "summary": "Mice without BAMBI were protected from experimental arthritis.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.39557",
-     "tags": [],
-     "original": "Bone Morphogenetic Protein and Activin Membrane-Bound Inhibitor, a Transforming Growth Factor β Rheostat That Controls Murine Treg Cell/Th17 Cell Differentiation and the Development of Autoimmune Arthritis by Reducing Interleukin-2 Signaling."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2015-12-21",
     "to": "2015-12-27"
    },
-   "intro": "I primi criteri di classificazione per la malattia di Behçet pediatrica; i campi elettromagnetici pulsati riducono il dolore dell'artrosi del ginocchio.",
+   "intro": "The first classification criteria for pediatric Behçet's disease; pulsed electromagnetic fields reduce knee osteoarthritis pain.",
    "items": [
     {
      "id": "pmid:26698843",
-     "title": "Malattia di Behçet pediatrica: i primi criteri di classificazione (PEDBD)",
-     "why": "Per i futuri trial.",
-     "summary": "Dalla coorte internazionale di 219 bambini sono stati derivati criteri di consenso.",
+     "title": "Pediatric Behçet's disease: the first classification criteria (PEDBD)",
+     "why": "For future trials.",
+     "summary": "Consensus criteria were derived from the international cohort of 219 children.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2015-208491",
      "tags": [
       "Linea guida"
-     ],
-     "original": "Consensus classification criteria for paediatric Behçet's disease from a prospective observational cohort: PEDBD."
+     ]
     },
     {
      "id": "pmid:26705327",
-     "title": "Artrosi del ginocchio: i campi elettromagnetici pulsati riducono il dolore",
-     "why": "Un piccolo trial.",
-     "summary": "Dopo un mese dolore e WOMAC miglioravano più che con placebo.",
+     "title": "Knee osteoarthritis: pulsed electromagnetic fields reduce pain",
+     "why": "A small trial.",
+     "summary": "After one month pain and WOMAC improved more than with placebo.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/kev426",
      "tags": [
       "RCT"
-     ],
-     "original": "Pulsed electromagnetic fields in knee osteoarthritis: a double blind, placebo-controlled, randomized clinical trial."
+     ]
     },
     {
      "id": "pmid:26691952",
-     "title": "Sjögren: le raccomandazioni EULAR-SS per la diagnosi precoce",
-     "why": "Quando esordisce con sintomi sistemici.",
-     "summary": "Indicazioni per riconoscerla anche prima della secchezza.",
+     "title": "Sjögren's: the EULAR-SS recommendations for early diagnosis",
+     "why": "When it starts with systemic symptoms.",
+     "summary": "Guidance for recognizing it even before dryness appears.",
      "source": "Expert Rev Clin Immunol",
      "url": "https://doi.org/10.1586/1744666X.2016.1109449",
      "tags": [
       "Linea guida"
-     ],
-     "original": "Early diagnosis of primary Sjögren's syndrome: EULAR-SS task force clinical recommendations."
+     ]
     },
     {
      "id": "pmid:26698852",
-     "title": "Arterite a cellule giganti: bloccare l'interferone-γ riduce i macrofagi nelle arterie",
-     "why": "Un possibile bersaglio.",
-     "summary": "Nelle arterie in coltura calavano le chemochine CXCL9, CXCL10 e CXCL11.",
+     "title": "Giant cell arteritis: blocking interferon-γ reduces macrophages in the arteries",
+     "why": "A possible target.",
+     "summary": "In cultured arteries the chemokines CXCL9, CXCL10 and CXCL11 decreased.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2015-208371",
-     "tags": [],
-     "original": "Blocking interferon γ reduces expression of chemokines CXCL9, CXCL10 and CXCL11 and decreases macrophage infiltration in ex vivo cultured arteries from patients with giant cell arteritis."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2015-12-14",
     "to": "2015-12-20"
    },
-   "intro": "Peficitinib efficace in monoterapia nell'artrite reumatoide; l'ecografia delle ghiandole salivari nella Sjögren.",
+   "intro": "Peficitinib is effective as monotherapy in rheumatoid arthritis; salivary gland ultrasound in Sjögren's.",
    "items": [
     {
      "id": "pmid:26672064",
-     "title": "AR: peficitinib da solo è efficace",
-     "why": "Nei pazienti giapponesi.",
-     "summary": "Le dosi da 50, 100 e 150 mg davano ACR20 più alti del placebo a 12 settimane.",
+     "title": "RA: peficitinib alone is effective",
+     "why": "In Japanese patients.",
+     "summary": "The 50, 100 and 150 mg doses gave higher ACR20 than placebo at 12 weeks.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2015-208279",
      "tags": [
       "RCT",
       "Fase 2"
-     ],
-     "original": "Efficacy and safety of the oral Janus kinase inhibitor peficitinib (ASP015K) monotherapy in patients with moderate to severe rheumatoid arthritis in Japan: a 12-week, randomised, double-blind, placebo-controlled phase IIb study."
+     ]
     },
     {
      "id": "pmid:26660203",
-     "title": "Artrite psoriasica: le prove sulle terapie per l'aggiornamento EULAR",
-     "why": "Nuovi farmaci efficaci.",
-     "summary": "Ustekinumab, secukinumab e apremilast si aggiungevano agli anti-TNF.",
+     "title": "Psoriatic arthritis: the evidence on therapies for the EULAR update",
+     "why": "New effective drugs.",
+     "summary": "Ustekinumab, secukinumab and apremilast joined the TNF inhibitors.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2015-208466",
      "tags": [
       "Linea guida",
       "Revisione sistematica"
-     ],
-     "original": "Pharmacological treatment of psoriatic arthritis: a systematic literature review for the 2015 update of the EULAR recommendations for the management of psoriatic arthritis."
+     ]
     },
     {
      "id": "pmid:26667216",
-     "title": "Sjögren: l'ecografia delle ghiandole salivari è utile",
-     "why": "Ma va standardizzata.",
-     "summary": "In 31 studi era valida, con definizioni molto variabili.",
+     "title": "Sjögren's: salivary gland ultrasound is useful",
+     "why": "But it needs standardizing.",
+     "summary": "In 31 studies it was valid, with widely varying definitions.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/kev385",
      "tags": [
       "Revisione sistematica"
-     ],
-     "original": "Is salivary gland ultrasonography a useful tool in Sjögren's syndrome? A systematic review."
+     ]
     },
     {
      "id": "pmid:26662931",
-     "title": "Corea del Sud: un quinto dell'infliximab è biosimilare",
-     "why": "I primi 15 mesi.",
-     "summary": "L'introduzione del biosimilare modificava l'uso degli altri anti-TNF.",
+     "title": "South Korea: a fifth of infliximab is biosimilar",
+     "why": "The first 15 months.",
+     "summary": "The introduction of the biosimilar changed the use of other TNF inhibitors.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.39546",
      "tags": [
       "Regolatorio"
-     ],
-     "original": "Brief Report: Utilization of the First Biosimilar Infliximab Since Its Approval in South Korea."
+     ]
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2015-12-07",
     "to": "2015-12-13"
    },
-   "intro": "L'EULAR aggiorna le raccomandazioni sull'artrite psoriasica; tocilizumab ben tollerato nella pratica nell'artrite giovanile sistemica.",
+   "intro": "EULAR updates its recommendations on psoriatic arthritis; tocilizumab is well tolerated in practice in systemic juvenile arthritis.",
    "items": [
     {
      "id": "pmid:26644232",
-     "title": "Artrite psoriasica: l'aggiornamento EULAR 2015",
-     "why": "Il riferimento europeo di allora.",
-     "summary": "Dai FANS ai DMARD convenzionali, poi biologici (anti-TNF, anti-IL-12/23, anti-IL-17) o apremilast.",
+     "title": "Psoriatic arthritis: the 2015 EULAR update",
+     "why": "The European reference at the time.",
+     "summary": "From NSAIDs to conventional DMARDs, then biologics (TNF, IL-12/23 or IL-17 inhibitors) or apremilast.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2015-208337",
      "tags": [
       "Linea guida"
-     ],
-     "original": "European League Against Rheumatism (EULAR) recommendations for the management of psoriatic arthritis with pharmacological therapies: 2015 update."
+     ]
     },
     {
      "id": "pmid:26644233",
-     "title": "Artrite idiopatica giovanile sistemica: tocilizumab ben tollerato nella pratica",
-     "why": "Primi dati dal mondo reale.",
-     "summary": "In 417 pazienti giapponesi sicurezza ed efficacia erano accettabili.",
+     "title": "Systemic juvenile idiopathic arthritis: tocilizumab is well tolerated in practice",
+     "why": "First real-world data.",
+     "summary": "In 417 Japanese patients safety and efficacy were acceptable.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2015-207818",
-     "tags": [],
-     "original": "Tocilizumab in systemic juvenile idiopathic arthritis in a real-world clinical setting: results from 1 year of postmarketing surveillance follow-up of 417 patients in Japan."
+     "tags": []
     },
     {
      "id": "pmid:26643772",
-     "title": "Sclerosi sistemica: i criteri 2013 più sensibili nei pazienti turchi",
-     "why": "Soprattutto nelle fasi iniziali.",
-     "summary": "Con malattia da meno di 3 anni la sensibilità era del 92,7% contro il 78,1%.",
+     "title": "Systemic sclerosis: the 2013 criteria are more sensitive in Turkish patients",
+     "why": "Especially in the early stages.",
+     "summary": "With disease of less than 3 years sensitivity was 92.7% vs 78.1%.",
      "source": "Clin Rheumatol",
      "url": "https://doi.org/10.1007/s10067-015-3138-0",
-     "tags": [],
-     "original": "Performance of the new American College of Rheumatology classification criteria in Turkish systemic sclerosis patients: a multicenter study."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2015-11-30",
     "to": "2015-12-06"
    },
-   "intro": "Nelle vasculiti PR3 il rituximab funziona meglio della ciclofosfamide; ridurre l'indice glicemico abbassa l'acido urico.",
+   "intro": "In PR3 vasculitis rituximab works better than cyclophosphamide; lowering the glycemic index lowers uric acid.",
    "items": [
     {
      "id": "pmid:26621483",
-     "title": "Vasculiti ANCA PR3: il rituximab funziona meglio della ciclofosfamide (RAVE)",
-     "why": "Il tipo di ANCA guida la scelta.",
-     "summary": "La remissione completa a 6 mesi era del 65% contro il 48%.",
+     "title": "PR3 ANCA vasculitis: rituximab works better than cyclophosphamide (RAVE)",
+     "why": "ANCA type guides the choice.",
+     "summary": "Complete remission at 6 months was 65% vs 48%.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2015-208073",
      "tags": [
       "RCT"
-     ],
-     "original": "Clinical outcomes of treatment of anti-neutrophil cytoplasmic antibody (ANCA)-associated vasculitis based on ANCA type."
+     ]
     },
     {
      "id": "pmid:26628580",
-     "title": "Artrite idiopatica giovanile sistemica: canakinumab e tocilizumab più efficaci di rilonacept",
-     "why": "Una meta-analisi di rete.",
-     "summary": "Tutti i biologici erano efficaci rispetto al placebo nei 5 trial.",
+     "title": "Systemic juvenile idiopathic arthritis: canakinumab and tocilizumab more effective than rilonacept",
+     "why": "A network meta-analysis.",
+     "summary": "All biologics were effective compared with placebo in the 5 trials.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/kev382",
      "tags": [
       "RCT",
       "Meta-analisi"
-     ],
-     "original": "Efficacy and safety of biological agents for systemic juvenile idiopathic arthritis: a systematic review and meta-analysis of randomized trials."
+     ]
     },
     {
      "id": "pmid:26636424",
-     "title": "Ridurre l'indice glicemico abbassa l'acido urico (OmniCarb)",
-     "why": "Una possibile strategia per la gotta.",
-     "summary": "Nel trial con 163 persone l'uricemia calava con carboidrati a basso indice.",
+     "title": "Lowering the glycemic index lowers uric acid (OmniCarb)",
+     "why": "A possible strategy for gout.",
+     "summary": "In the trial with 163 people serum urate fell with low-index carbohydrates.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.39527",
      "tags": [
       "RCT"
-     ],
-     "original": "Effects of Lowering Glycemic Index of Dietary Carbohydrate on Plasma Uric Acid Levels: The OmniCarb Randomized Clinical Trial."
+     ]
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2015-11-23",
     "to": "2015-11-29"
    },
-   "intro": "Gli ACPA causano dolore articolare anche senza infiammazione; la risonanza vede l'infiammazione prima dell'artrite.",
+   "intro": "ACPA cause joint pain even without inflammation; MRI sees inflammation before arthritis.",
    "items": [
     {
      "id": "pmid:26613766",
-     "title": "AR: gli ACPA provocano dolore anche senza infiammazione",
-     "why": "Una nuova via del dolore.",
-     "summary": "Nei topi gli anticorpi inducevano dolore tramite CXCL1/IL-8 rilasciato dagli osteoclasti.",
+     "title": "RA: ACPA cause pain even without inflammation",
+     "why": "A new pain pathway.",
+     "summary": "In mice the antibodies induced pain via CXCL1/IL-8 released by osteoclasts.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2015-208094",
-     "tags": [],
-     "original": "Autoantibodies to citrullinated proteins induce joint pain independent of inflammation via a chemokine-dependent mechanism."
+     "tags": []
     },
     {
      "id": "pmid:26613769",
-     "title": "Artralgia sospetta: l'infiammazione alla risonanza precede l'artrite",
-     "why": "Indipendentemente dagli ACPA.",
-     "summary": "L'87% di chi sviluppava artrite lo faceva entro 20 settimane.",
+     "title": "Clinically suspect arthralgia: inflammation on MRI precedes arthritis",
+     "why": "Regardless of ACPA.",
+     "summary": "87% of those who developed arthritis did so within 20 weeks.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2015-208138",
-     "tags": [],
-     "original": "Clinical factors, anticitrullinated peptide antibodies and MRI-detected subclinical inflammation in relation to progression from clinically suspect arthralgia to arthritis."
+     "tags": []
     },
     {
      "id": "pmid:26613768",
-     "title": "AR: tocilizumab e adalimumab cambiano i lipidi in modo diverso",
-     "why": "Effetti non equivalenti.",
-     "summary": "LDL e HDL aumentavano di più con tocilizumab, mentre altri marcatori di rischio calavano.",
+     "title": "RA: tocilizumab and adalimumab change lipids differently",
+     "why": "Effects that are not equivalent.",
+     "summary": "LDL and HDL rose more with tocilizumab, while other risk markers fell.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2015-207872",
      "tags": [
       "RCT"
-     ],
-     "original": "Comparison of lipid and lipid-associated cardiovascular risk marker changes after treatment with tocilizumab or adalimumab in patients with rheumatoid arthritis."
+     ]
     },
     {
      "id": "pmid:26613767",
-     "title": "Persone sane: segni di infiammazione in ecografia sono comuni",
-     "why": "Soprattutto ai piedi.",
-     "summary": "Versamenti e ispessimenti sinoviali erano frequenti nelle piccole articolazioni.",
+     "title": "Healthy people: signs of inflammation on ultrasound are common",
+     "why": "Especially in the feet.",
+     "summary": "Effusions and synovial thickening were frequent in small joints.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2015-208103",
-     "tags": [],
-     "original": "Prevalence of ultrasound synovial inflammatory findings in healthy subjects."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2015-11-16",
     "to": "2015-11-22"
    },
-   "intro": "Il denosumab frena le erosioni nell'artrite reumatoide; la colchicina si associa a meno eventi cardiovascolari nella gotta.",
+   "intro": "Denosumab slows erosions in rheumatoid arthritis; colchicine is associated with fewer cardiovascular events in gout.",
    "items": [
     {
      "id": "pmid:26585988",
-     "title": "AR: il denosumab frena le erosioni (DRIVE)",
-     "why": "Un'opzione per chi rischia il danno.",
-     "summary": "Aggiunto al metotrexato riduceva la progressione delle erosioni a 12 mesi.",
+     "title": "RA: denosumab slows erosions (DRIVE)",
+     "why": "An option for those at risk of damage.",
+     "summary": "Added to methotrexate it reduced erosion progression at 12 months.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2015-208052",
      "tags": [
       "RCT",
       "Fase 2"
-     ],
-     "original": "Effect of denosumab on Japanese patients with rheumatoid arthritis: a dose-response study of AMG 162 (Denosumab) in patients with RheumatoId arthritis on methotrexate to Validate inhibitory effect on bone Erosion (DRIVE)-a 12-month, multicentre, randomised, double-blind, placebo-controlled, phase II clinical trial."
+     ]
     },
     {
      "id": "pmid:26582823",
-     "title": "Gotta: la colchicina si associa a meno eventi cardiovascolari",
-     "why": "Prima dei trial cardiologici.",
-     "summary": "Gli eventi erano 28 negli utilizzatori contro 82 nei non utilizzatori.",
+     "title": "Gout: colchicine is associated with fewer cardiovascular events",
+     "why": "Before the cardiology trials.",
+     "summary": "There were 28 events in users vs 82 in non-users.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2015-207984",
-     "tags": [],
-     "original": "Effects of colchicine on risk of cardiovascular events and mortality among patients with gout: a cohort study using electronic medical records linked with Medicare claims."
+     "tags": []
     },
     {
      "id": "pmid:26590174",
-     "title": "AR: l'ecografia mostra la risposta all'abatacept già dalla prima settimana (APPRAISE)",
-     "why": "Uno strumento oggettivo di monitoraggio.",
-     "summary": "Il punteggio power Doppler migliorava in modo continuo fino a 24 settimane.",
+     "title": "RA: ultrasound shows the response to abatacept from the first week (APPRAISE)",
+     "why": "An objective monitoring tool.",
+     "summary": "The power Doppler score improved steadily up to 24 weeks.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2015-207709",
      "tags": [
       "Fase 3"
-     ],
-     "original": "Value of ultrasonography as a marker of early response to abatacept in patients with rheumatoid arthritis and an inadequate response to methotrexate: results from the APPRAISE study."
+     ]
     },
     {
      "id": "pmid:26581344",
-     "title": "Nefrite lupica: cosa danneggia il rene",
-     "why": "Oltre l'immunosoppressione.",
-     "summary": "La review discute i fattori di danno e le future classificazioni molecolari.",
+     "title": "Lupus nephritis: what damages the kidney",
+     "why": "Beyond immunosuppression.",
+     "summary": "The review discusses damage factors and future molecular classifications.",
      "source": "Nat Rev Rheumatol",
      "url": "https://doi.org/10.1038/nrrheum.2015.159",
      "tags": [
       "Review"
-     ],
-     "original": "What is damaging the kidney in lupus nephritis?"
+     ]
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
