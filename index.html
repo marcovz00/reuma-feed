@@ -447,7 +447,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     get(k, d) { try { const v = localStorage.getItem('rf_' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
     set(k, v) { try { localStorage.setItem('rf_' + k, JSON.stringify(v)); } catch {} LS.hook?.(k, v); }, // hook: sincronizzazione con l'account
   };
-  const KINDS = [['tutto', 'Tutto'], ['evidenza', 'In evidenza'], ['rivista', 'Riviste'], ['lineeguida', 'Linee guida'], ['rct', 'RCT'], ['podcast', 'Podcast'], ['autori', 'Autori seguiti']];
+  const KINDS = [['tutto', 'Tutto'], ['evidenza', 'In evidenza'], ['rivista', 'Riviste'], ['lineeguida', 'Linee guida'], ['rct', 'RCT'], ['podcast', 'Podcast']];
   const S = {
     feed: null, digest: null, tab: LS.get('tab', null), kind: LS.get('kind', 'tutto'), src: '', q: '', limit: 40,
     saved: LS.get('saved', {}), read: new Set(LS.get('read', [])), prevVisit: LS.get('lastVisit', null), open: new Set(),
@@ -691,7 +691,6 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     if (k === 'lineeguida' && !(it.kind === 'lineeguida' || (it.tags || []).includes('Linea guida'))) return false;
     if (k === 'rct' && !((it.tags || []).includes('RCT') || (it.types || []).some((t) => /randomized controlled trial/i.test(t)))) return false;
     if (['rivista', 'podcast'].includes(k) && it.kind !== k) return false;
-    if (k === 'autori' && !it.followed?.length) return false;
     if (S.src && it.src !== S.src) return false;
     return true;
   }
@@ -701,9 +700,8 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     const only = S.src && allSources().find((s) => s.id === S.src);
     $('#kinds').innerHTML = (only ? `<button class="chip only" type="button" data-clear-src aria-label="Solo ${esc(only.name)}: mostra tutte le fonti">Solo ${esc(only.short || only.name)}${ico('x')}</button>` : '')
       + (KINDS.some(([k]) => k === S.kind) ? '' : ((S.kind = 'tutto'), ''))
-      + KINDS.filter(([k]) => k !== 'autori' || S.authors.length).map(([k, l]) => `<button class="chip" type="button" data-kind="${k}" aria-pressed="${S.kind === k}">${l}</button>`).join('');
+      + KINDS.map(([k, l]) => `<button class="chip" type="button" data-kind="${k}" aria-pressed="${S.kind === k}">${l}</button>`).join('');
     if (!S.feed) return;
-    if (S.kind === 'autori' && !S.authors.length) S.kind = 'tutto';
     const all = localResults();
     const P = S.pm, pmOn = pmShown(all.length);
     $('#scope').hidden = !P;
