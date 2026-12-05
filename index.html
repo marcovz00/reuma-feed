@@ -719,8 +719,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       + `<button type="button" data-scope="pubmed" aria-pressed="${pmOn}">Tutto PubMed <small>${P.count == null ? (P.error ? '!' : '…') : P.count.toLocaleString('it-IT')}</small></button>`;
     if (pmOn) return renderPubmed(P);
     const shown = all.slice(0, S.limit);
-    const first = S.items.at(-1)?.date;
-    $('#count').textContent = all.length ? `${all.length} ${all.length === 1 ? 'elemento' : 'elementi'}${first ? ' da ' + monthName(first.slice(0, 7)) : ''}` : '';
+    $('#count').textContent = '';
     const none = allSources().every((s) => S.off.has(s.id));
     $('#list').innerHTML = shown.length ? shown.map(row).join('')
       : `<div class="empty"><h2>${none ? 'Nessuna fonte inclusa' : 'Niente da mostrare'}</h2><p>${none ? 'Apri Fonti e scegline almeno una.' : 'Nessun elemento con questi filtri. Prova un\'altra parola o torna a Tutto.'}</p>${none ? '<button class="btn-p" type="button" data-open-src>Scegli le fonti</button>' : ''}</div>`;
