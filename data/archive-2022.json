@@ -5,410 +5,390 @@
     "from": "2022-12-26",
     "to": "2022-12-31"
    },
-   "intro": "L'anno si chiude con i nuovi criteri delle vasculiti ANCA confrontati con i precedenti e con il punteggio multi-biomarcatore nell'artrite reumatoide.",
+   "intro": "The year closes with the new ANCA vasculitis criteria compared with previous ones and the multi-biomarker score in rheumatoid arthritis.",
    "items": [
     {
      "id": "pmid:36575983",
-     "title": "AR: il punteggio multi-biomarcatore riflette l'attività e predice la progressione",
-     "why": "Un possibile marcatore oggettivo.",
-     "summary": "In 32 studi il punteggio MBDA si correlava moderatamente agli indici clinici e prediceva in modo affidabile la progressione radiografica.",
+     "title": "RA: the multi-biomarker score reflects activity and predicts progression",
+     "why": "A possible objective marker.",
+     "summary": "In 32 studies the MBDA score correlated moderately with clinical indices and reliably predicted radiographic progression.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/keac715",
      "tags": [
       "Meta-analisi"
-     ],
-     "original": "Multibiomarker disease activity score: an objective tool for monitoring rheumatoid arthritis? A systematic review and meta-analysis."
+     ]
     },
     {
      "id": "pmid:36579374",
-     "title": "Vasculiti ANCA: usare i criteri 2022 insieme ai precedenti",
-     "why": "Riduce le discordanze nella classificazione.",
-     "summary": "Gli autori suggeriscono di considerare entrambi i set per migliorare l'accuratezza nei casi sospetti.",
+     "title": "ANCA vasculitis: use the 2022 criteria together with previous ones",
+     "why": "Reduces discrepancies in classification.",
+     "summary": "The authors suggest considering both sets to improve accuracy in suspected cases.",
      "source": "Yonsei Med J",
      "url": "https://doi.org/10.3349/ymj.2022.0435",
-     "tags": [],
-     "original": "Comparison of the 2022 ACR/EULAR Classification Criteria for Antineutrophil Cytoplasmic Antibody-Associated Vasculitis with Previous Criteria."
+     "tags": []
     },
     {
      "id": "pmid:36572507",
-     "title": "Sindrome antisintetasi: un nuovo autoanticorpo, anti-Ly",
-     "why": "La spettrometria di massa scopre e rileva anticorpi rari.",
-     "summary": "Con l'immunoprecipitazione e la spettrometria di massa è stata scoperta una nuova specificità e rilevate quelle note.",
+     "title": "Antisynthetase syndrome: a new autoantibody, anti-Ly",
+     "why": "Mass spectrometry discovers and detects rare antibodies.",
+     "summary": "Using immunoprecipitation and mass spectrometry, a new specificity was discovered and known ones were detected.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/ard-2022-222686",
-     "tags": [],
-     "original": "Mass spectrometry-based identification of new anti-Ly and known antisynthetase autoantibodies."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2022-12-19",
     "to": "2022-12-25"
    },
-   "intro": "L'infliximab sottocute sembra più efficace di quello endovena; i dermatologi con l'ecografia individuano meglio l'artrite psoriasica.",
+   "intro": "Subcutaneous infliximab appears more effective than intravenous; dermatologists using ultrasound better identify psoriatic arthritis.",
    "items": [
     {
      "id": "pmid:36534825",
-     "title": "AR: infliximab sottocute più efficace di quello endovena a 30 settimane",
-     "why": "Un vantaggio della formulazione sottocute.",
-     "summary": "Nell'analisi post hoc di 339 pazienti i punteggi di attività erano migliori con il sottocute a 30 settimane, con differenze ridotte dopo il passaggio.",
+     "title": "RA: subcutaneous infliximab more effective than intravenous at 30 weeks",
+     "why": "An advantage of the subcutaneous formulation.",
+     "summary": "In the post hoc analysis of 339 patients, activity scores were better with subcutaneous dosing at 30 weeks, with smaller differences after the switch.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/keac689",
      "tags": [
       "RCT",
       "Fase 3"
-     ],
-     "original": "Efficacy of subcutaneous vs intravenous infliximab in rheumatoid arthritis: a post-hoc analysis of a randomized phase III trial."
+     ]
     },
     {
      "id": "pmid:36548379",
-     "title": "Psoriasi con artralgie: l'ecografia fatta dai dermatologi migliora lo screening dell'artrite psoriasica",
-     "why": "Potrebbe ridurre invii inutili al reumatologo.",
-     "summary": "Su 140 pazienti, il 13,6% aveva un'artrite psoriasica; con l'ecografia i dermatologi formati la individuavano con più precisione.",
+     "title": "Psoriasis with arthralgia: ultrasound performed by dermatologists improves screening for psoriatic arthritis",
+     "why": "Could reduce unnecessary rheumatology referrals.",
+     "summary": "Of 140 patients, 13.6% had psoriatic arthritis; with ultrasound, trained dermatologists identified it more accurately.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/keac702",
      "tags": [
       "RCT"
-     ],
-     "original": "Prospective double-blind study on the value of musculoskeletal ultrasound by dermatologists as a screening instrument for psoriatic arthritis."
+     ]
     },
     {
      "id": "pmid:36533851",
-     "title": "Vasculiti ANCA: proteine nel sangue distinguono le forme anti-MPO e anti-PR3 prima dei sintomi",
-     "why": "Il primo studio sui marcatori presintomatici.",
-     "summary": "Cinque proteine differivano tra le due forme nei campioni raccolti prima della malattia.",
+     "title": "ANCA vasculitis: blood proteins distinguish anti-MPO and anti-PR3 forms before symptoms",
+     "why": "The first study of presymptomatic markers.",
+     "summary": "Five proteins differed between the two forms in samples collected before disease onset.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.42425",
-     "tags": [],
-     "original": "Protein Profiling in Presymptomatic Individuals Separates Myeloperoxidase-Antineutrophil Cytoplasmic Antibody and Proteinase 3-Antineutrophil Cytoplasmic Antibody Vasculitides."
+     "tags": []
     },
     {
      "id": "pmid:36543526",
-     "title": "AR: il metotrexato si accumula in modo diverso nei globuli rossi e nei leucociti",
-     "why": "Utile per il monitoraggio del farmaco.",
-     "summary": "In 43 pazienti i profili di accumulo dei poliglutammati differivano tra le due cellule, con la via orale e sottocute.",
+     "title": "RA: methotrexate accumulates differently in red and white blood cells",
+     "why": "Useful for drug monitoring.",
+     "summary": "In 43 patients the accumulation profiles of polyglutamates differed between the two cell types, with oral and subcutaneous administration.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/ard-2022-223398",
-     "tags": [],
-     "original": "Pharmacokinetics of oral and subcutaneous methotrexate in red and white blood cells in patients with early rheumatoid arthritis: the methotrexate monitoring trial."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2022-12-12",
     "to": "2022-12-18"
    },
-   "intro": "Dopo lo steroide ponte iniziale nell'artrite reumatoide pochi pazienti continuano a usarlo; un coniugato anti-TNF-steroide promettente.",
+   "intro": "After initial bridging steroids in rheumatoid arthritis few patients continue to use them; a promising anti-TNF–steroid conjugate.",
    "items": [
     {
      "id": "pmid:36526336",
-     "title": "AR: dopo lo steroide ponte pochi continuano a usarlo",
-     "why": "Rassicura sull'uso iniziale.",
-     "summary": "Nei bracci dei trial, la probabilità di usare ancora steroide era del 18% un mese dopo la fine del ponte e del 7% da 6 a 18 mesi.",
+     "title": "RA: after bridging steroids few continue to use them",
+     "why": "Reassuring about initial use.",
+     "summary": "In trial arms, the probability of still using steroids was 18% one month after the end of bridging and 7% from 6 to 18 months.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/ard-2022-223443",
      "tags": [
       "Meta-analisi"
-     ],
-     "original": "Individual patient data meta-analysis on continued use of glucocorticoids after their initiation as bridging therapy in patients with rheumatoid arthritis."
+     ]
     },
     {
      "id": "pmid:36512671",
-     "title": "AR: ABBV-3373, un coniugato anti-TNF e modulatore del recettore dei glucocorticoidi",
-     "why": "Un nuovo concetto terapeutico.",
-     "summary": "In 48 pazienti il DAS28-PCR a 12 settimane calava più che con i dati storici dell'adalimumab (-2,65 contro -2,13).",
+     "title": "RA: ABBV-3373, a conjugate of an anti-TNF antibody and a glucocorticoid receptor modulator",
+     "why": "A new therapeutic concept.",
+     "summary": "In 48 patients DAS28-CRP at 12 weeks fell more than with historical adalimumab data (−2.65 vs −2.13).",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.42415",
      "tags": [
       "RCT",
       "Fase 2"
-     ],
-     "original": "Efficacy and Safety of ABBV-3373, a Novel Anti-Tumor Necrosis Factor Glucocorticoid Receptor Modulator Antibody-Drug Conjugate, in Adults with Moderate-to-Severe Rheumatoid Arthritis Despite Methotrexate Therapy: A Randomized, Double-Blind, Active-Controlled Proof-of-Concept Phase IIa Trial."
+     ]
     },
     {
      "id": "pmid:36514807",
-     "title": "Artralgia sospetta: il rischio genetico cresce lungo il percorso verso l'AR",
-     "why": "La genetica conta anche nelle fasi precoci.",
-     "summary": "Il punteggio di rischio poligenico aumentava dai pazienti con artralgia a quelli che sviluppavano AR, anche negli ACPA negativi.",
+     "title": "Clinically suspect arthralgia: genetic risk increases along the path to RA",
+     "why": "Genetics also matters in the early phases.",
+     "summary": "The polygenic risk score increased from patients with arthralgia to those who developed RA, including in ACPA-negative people.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.42323",
-     "tags": [],
-     "original": "The Role of Genetics in Clinically Suspect Arthralgia and Rheumatoid Arthritis Development: A Large Cross-Sectional Study."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2022-12-05",
     "to": "2022-12-11"
    },
-   "intro": "Le linee guida su artrosi di anca e ginocchio concordano: educazione, perdita di peso ed esercizio sono la base.",
+   "intro": "Guidelines on hip and knee osteoarthritis agree: education, weight loss and exercise are the foundation.",
    "items": [
     {
      "id": "pmid:36474466",
-     "title": "Artrosi di anca e ginocchio: le linee guida ACR, OARSI e VA/DoD a confronto",
-     "why": "Sono in gran parte d'accordo.",
-     "summary": "Tutte considerano centrali educazione, perdita di peso nei pazienti in sovrappeso, esercizio e programmi di autogestione.",
+     "title": "Hip and knee osteoarthritis: the ACR, OARSI and VA/DoD guidelines compared",
+     "why": "They largely agree.",
+     "summary": "All consider education, weight loss in overweight patients, exercise and self-management programs to be central.",
      "source": "Osteoarthr Cartil Open",
      "url": "https://doi.org/10.1016/j.ocarto.2021.100232",
      "tags": [
       "Linea guida"
-     ],
-     "original": "Non-surgical management of hip and knee osteoarthritis; comparison of ACR/AF and OARSI 2019 and VA/DoD 2020 guidelines."
+     ]
     },
     {
      "id": "pmid:36495186",
-     "title": "Artrosi del ginocchio: differenze tra uomini e donne nei fattori di rischio",
-     "why": "Servono studi migliori.",
-     "summary": "In 27 studi alcuni fattori di rischio differivano per sesso, ma i dati di buona qualità erano pochi.",
+     "title": "Knee osteoarthritis: differences between men and women in risk factors",
+     "why": "Better studies are needed.",
+     "summary": "In 27 studies some risk factors differed by sex, but good-quality data were few.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/keac688",
      "tags": [
       "Revisione sistematica"
-     ],
-     "original": "A systematic review of the sex differences in risk factors for knee osteoarthritis."
+     ]
     },
     {
      "id": "pmid:36471023",
-     "title": "Fibromialgia: un modello basato sulla regolazione delle emozioni",
-     "why": "Un'ipotesi che integra aspetti biologici e psicologici.",
-     "summary": "La review propone un ruolo centrale della rete cerebrale della salienza e della regolazione emotiva.",
+     "title": "Fibromyalgia: a model based on emotion regulation",
+     "why": "A hypothesis that integrates biological and psychological aspects.",
+     "summary": "The review proposes a central role for the brain's salience network and emotion regulation.",
      "source": "Nat Rev Rheumatol",
      "url": "https://doi.org/10.1038/s41584-022-00873-6",
      "tags": [
       "Review"
-     ],
-     "original": "Emotion regulation and the salience network: a hypothetical integrative model of fibromyalgia."
+     ]
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2022-11-28",
     "to": "2022-12-04"
    },
-   "intro": "Nell'artrite reumatoide anti-TNF e tripla terapia riducono allo stesso modo l'infiammazione delle arterie; il vaccino riduce il long COVID nei pazienti reumatologici.",
+   "intro": "In rheumatoid arthritis, TNF inhibitors and triple therapy reduce arterial inflammation equally; vaccination reduces long COVID in rheumatology patients.",
    "items": [
     {
      "id": "pmid:36450449",
-     "title": "AR: anti-TNF e tripla terapia riducono allo stesso modo l'infiammazione arteriosa",
-     "why": "Entrambe le strategie migliorano il rischio cardiovascolare.",
-     "summary": "In 115 pazienti entrambe miglioravano l'infiammazione vascolare in modo clinicamente importante, senza vantaggi dell'anti-TNF.",
+     "title": "RA: TNF inhibitors and triple therapy reduce arterial inflammation equally",
+     "why": "Both strategies improve cardiovascular risk.",
+     "summary": "In 115 patients both improved vascular inflammation to a clinically important degree, with no advantage for the TNF inhibitor.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/ard-2022-223302",
      "tags": [
       "RCT"
-     ],
-     "original": "Reducing cardiovascular risk with immunomodulators: a randomised active comparator trial among patients with rheumatoid arthritis."
+     ]
     },
     {
      "id": "pmid:36442978",
-     "title": "Malattie reumatiche: i vaccinati hanno meno long COVID",
-     "why": "Un altro beneficio della vaccinazione.",
-     "summary": "Su 280 pazienti infettati, chi aveva completato il ciclo vaccinale aveva meno sintomi persistenti dopo l'infezione.",
+     "title": "Rheumatic diseases: vaccinated patients have less long COVID",
+     "why": "Another benefit of vaccination.",
+     "summary": "Among 280 infected patients, those who had completed the vaccine course had fewer persistent symptoms after infection.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/ard-2022-223439",
-     "tags": [],
-     "original": "Impact of vaccination on postacute sequelae of SARS CoV-2 infection in patients with rheumatic diseases."
+     "tags": []
     },
     {
      "id": "pmid:36442979",
-     "title": "Rischio cardiovascolare in molte malattie reumatiche: rivedere le raccomandazioni EULAR?",
-     "why": "Il rischio riguarda più malattie del previsto.",
-     "summary": "Nel feed non è disponibile l'abstract: apri l'articolo per il commento.",
+     "title": "Cardiovascular risk in many rheumatic diseases: time to revise the EULAR recommendations?",
+     "why": "The risk concerns more diseases than expected.",
+     "summary": "The abstract is not available in the feed: open the article for the commentary.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/ard-2022-223315",
-     "tags": [],
-     "original": "Patients with a range of rheumatic diseases are at increased risk of cardiovascular disorders towards a re-evaluation of the European League against Rheumatism (EULAR)'s recommendations for cardiovascular risk management?"
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2022-11-21",
     "to": "2022-11-27"
    },
-   "intro": "Le prove sugli steroidi per le raccomandazioni EULAR sull'artrite reumatoide; i criteri EULAR/ACR del lupus funzionano bene nella pratica.",
+   "intro": "The evidence on steroids for the EULAR recommendations on rheumatoid arthritis; the EULAR/ACR lupus criteria perform well in practice.",
    "items": [
     {
      "id": "pmid:36410794",
-     "title": "AR: la maggior parte dei pazienti riesce a sospendere lo steroide entro 1-2 anni",
-     "why": "La base delle raccomandazioni EULAR sull'uso a breve termine.",
-     "summary": "Confermata l'efficacia dei glucocorticoidi e i loro rischi noti; nei trial la maggior parte dei pazienti li sospendeva entro 12-24 mesi.",
+     "title": "RA: most patients manage to stop steroids within 1–2 years",
+     "why": "The basis of the EULAR recommendations on short-term use.",
+     "summary": "The efficacy of glucocorticoids and their known risks were confirmed; in trials most patients stopped them within 12–24 months.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/ard-2022-223358",
      "tags": [
       "Revisione sistematica"
-     ],
-     "original": "Efficacy, duration of use and safety of glucocorticoids: a systematic literature review informing the 2022 update of the EULAR recommendations for the management of rheumatoid arthritis."
+     ]
     },
     {
      "id": "pmid:36428838",
-     "title": "Lupus: i criteri EULAR/ACR 2019 più sensibili nella pratica",
-     "why": "Confermano le prestazioni in una grande coorte.",
-     "summary": "Sensibilità dell'86,6% contro il 76,7% dei criteri ACR 1997.",
+     "title": "Lupus: the 2019 EULAR/ACR criteria are more sensitive in practice",
+     "why": "They confirm their performance in a large cohort.",
+     "summary": "Sensitivity of 86.6% vs 76.7% for the ACR 1997 criteria.",
      "source": "Diagnostics (Basel)",
      "url": "https://doi.org/10.3390/diagnostics12112778",
-     "tags": [],
-     "original": "Performance of the New 2019 European Alliance of Associations for Rheumatology/American College of Rheumatology Systemic Lupus Erythematosus Classification Criteria in a Large Unicentric Cohort."
+     "tags": []
     },
     {
      "id": "pmid:36414376",
-     "title": "Articolazioni: una mappa dei fibroblasti sinoviali e dei loro progenitori",
-     "why": "Un atlante cellulare per capire salute e danno articolare.",
-     "summary": "Nel topo i fibroblasti del rivestimento derivano dall'interzona embrionale e comprendono progenitori.",
+     "title": "Joints: a map of synovial fibroblasts and their progenitors",
+     "why": "A cellular atlas for understanding joint health and damage.",
+     "summary": "In mice, lining fibroblasts derive from the embryonic interzone and include progenitors.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/ard-2021-221682",
-     "tags": [],
-     "original": "Taxonomy of fibroblasts and progenitors in the synovial joint at single-cell resolution."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2022-11-14",
     "to": "2022-11-20"
    },
-   "intro": "Il tocilizumab abbassa l'emoglobina glicata nell'arterite a cellule giganti; le prove di sicurezza dietro le raccomandazioni EULAR sull'artrite reumatoide.",
+   "intro": "Tocilizumab lowers glycated hemoglobin in giant cell arteritis; the safety evidence behind the EULAR recommendations on rheumatoid arthritis.",
    "items": [
     {
      "id": "pmid:36383175",
-     "title": "Arterite a cellule giganti: il tocilizumab riduce l'emoglobina glicata",
-     "why": "Un beneficio metabolico inatteso.",
-     "summary": "Nei 209 pazienti di GiACTA l'HbA1c calava di 0,5 punti con tocilizumab e di 0,1 con solo steroide, indipendentemente dalla dose di glucocorticoidi.",
+     "title": "Giant cell arteritis: tocilizumab reduces glycated hemoglobin",
+     "why": "An unexpected metabolic benefit.",
+     "summary": "In the 209 GiACTA patients, HbA1c fell by 0.5 points with tocilizumab and by 0.1 with steroids alone, regardless of glucocorticoid dose.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.42405",
      "tags": [
       "RCT"
-     ],
-     "original": "The Effects of Daily Prednisone and Tocilizumab on Hemoglobin A1c During the Treatment of Giant Cell Arteritis."
+     ]
     },
     {
      "id": "pmid:36376026",
-     "title": "AR: le prove sulla sicurezza dei DMARD per le raccomandazioni EULAR 2022",
-     "why": "Resta aperta la questione dei JAK inibitori diversi dal tofacitinib.",
-     "summary": "Confermato il profilo dei biologici; non è chiaro se l'eccesso di tumori ed eventi cardiovascolari del tofacitinib valga per gli altri JAK inibitori.",
+     "title": "RA: the evidence on DMARD safety for the 2022 EULAR recommendations",
+     "why": "The question of JAK inhibitors other than tofacitinib remains open.",
+     "summary": "The profile of biologics was confirmed; it is unclear whether the excess of cancers and cardiovascular events seen with tofacitinib applies to the other JAK inhibitors.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/ard-2022-223357",
      "tags": [
       "Revisione sistematica"
-     ],
-     "original": "Safety of synthetic and biological DMARDs: a systematic literature review informing the 2022 update of the EULAR recommendations for the management of rheumatoid arthritis."
+     ]
     },
     {
      "id": "pmid:36376028",
-     "title": "Artrosi: geni diversi tra chi arriva alla protesi e chi no",
-     "why": "Una base genetica della gravità.",
-     "summary": "Delle 52 varianti associate ad artrosi di ginocchio o anca, la maggior parte riguardava i pazienti operati.",
+     "title": "Osteoarthritis: different genes in those who end up with joint replacement and those who do not",
+     "why": "A genetic basis for severity.",
+     "summary": "Of the 52 variants associated with knee or hip osteoarthritis, most concerned patients who had surgery.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/ard-2022-223199",
-     "tags": [],
-     "original": "Genome-wide association meta-analysis of knee and hip osteoarthritis uncovers genetic differences between patients treated with joint replacement and patients without joint replacement."
+     "tags": []
     },
     {
      "id": "pmid:36382396",
-     "title": "Vasculiti ANCA: una critica ai nuovi criteri di classificazione",
-     "why": "Un invito alla cautela nell'uso.",
-     "summary": "Gli autori notano che i criteri non sono stati validati in coorti indipendenti.",
+     "title": "ANCA vasculitis: a critique of the new classification criteria",
+     "why": "A call for caution in their use.",
+     "summary": "The authors note that the criteria have not been validated in independent cohorts.",
      "source": "Curr Opin Rheumatol",
      "url": "https://doi.org/10.1097/BOR.0000000000000916",
      "tags": [
       "Review"
-     ],
-     "original": "2022 American College of Rheumatology/European Alliance of Associations for Rheumatology classification criteria sets for three types of antineutrophilic cytoplasmic antibody-associated vasculitis."
+     ]
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2022-11-07",
     "to": "2022-11-13"
    },
-   "intro": "Escono l'aggiornamento EULAR 2022 sulla terapia dell'artrite reumatoide e i criteri ACR/EULAR per arterite a cellule giganti e Takayasu.",
+   "intro": "The 2022 EULAR update on rheumatoid arthritis treatment and the ACR/EULAR criteria for giant cell arteritis and Takayasu arteritis are out.",
    "items": [
     {
      "id": "pmid:36357155",
-     "title": "AR: l'aggiornamento 2022 delle raccomandazioni EULAR sui DMARD",
-     "why": "Il riferimento europeo, con più cautela sui JAK inibitori.",
-     "summary": "5 principi e 11 raccomandazioni su metotrexato e altri DMARD convenzionali, glucocorticoidi, biologici e JAK inibitori, questi ultimi da considerare tenendo conto dei fattori di rischio.",
+     "title": "RA: the 2022 update of the EULAR recommendations on DMARDs",
+     "why": "The European reference, with more caution on JAK inhibitors.",
+     "summary": "5 principles and 11 recommendations on methotrexate and other conventional DMARDs, glucocorticoids, biologics and JAK inhibitors, the latter to be considered taking risk factors into account.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/ard-2022-223356",
      "tags": [
       "Linea guida"
-     ],
-     "original": "EULAR recommendations for the management of rheumatoid arthritis with synthetic and biological disease-modifying antirheumatic drugs: 2022 update."
+     ]
     },
     {
      "id": "pmid:36351706",
-     "title": "Arterite a cellule giganti: i criteri di classificazione ACR/EULAR 2022",
-     "why": "Il nuovo standard per la ricerca.",
-     "summary": "L'età di almeno 50 anni è requisito assoluto; seguono criteri pesati clinici, di laboratorio, di imaging e bioptici, validati su 238 casi.",
+     "title": "Giant cell arteritis: the 2022 ACR/EULAR classification criteria",
+     "why": "The new standard for research.",
+     "summary": "Age of at least 50 years is an absolute requirement; weighted clinical, laboratory, imaging and biopsy criteria follow, validated on 238 cases.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/ard-2022-223480",
      "tags": [
       "Linea guida"
-     ],
-     "original": "2022 American College of Rheumatology/EULAR classification criteria for giant cell arteritis."
+     ]
     },
     {
      "id": "pmid:36351705",
-     "title": "Arterite di Takayasu: i criteri di classificazione ACR/EULAR 2022",
-     "why": "Validati per gli studi clinici.",
-     "summary": "Servono età fino a 60 anni e prove di vasculite all'imaging, poi criteri pesati; validati su 146 casi.",
+     "title": "Takayasu arteritis: the 2022 ACR/EULAR classification criteria",
+     "why": "Validated for clinical studies.",
+     "summary": "Age up to 60 years and imaging evidence of vasculitis are required, followed by weighted criteria; validated on 146 cases.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/ard-2022-223482",
      "tags": [
       "Linea guida"
-     ],
-     "original": "2022 American College of Rheumatology/EULAR classification criteria for Takayasu arteritis."
+     ]
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2022-10-31",
     "to": "2022-11-06"
    },
-   "intro": "Le raccomandazioni EULAR 2022 su screening e profilassi delle infezioni croniche e opportunistiche; sospendere il metotrexato migliora la risposta al vaccino COVID.",
+   "intro": "The 2022 EULAR recommendations on screening and prophylaxis of chronic and opportunistic infections; holding methotrexate improves the response to the COVID vaccine.",
    "items": [
     {
      "id": "pmid:36328476",
-     "title": "Infezioni croniche e opportunistiche: le raccomandazioni EULAR 2022 su screening e profilassi",
-     "why": "Uniformano tubercolosi, epatiti, Pneumocystis e altro.",
-     "summary": "4 principi e 8 raccomandazioni, da discutere con il paziente e con gli altri specialisti, su screening e prevenzione delle infezioni.",
+     "title": "Chronic and opportunistic infections: the 2022 EULAR recommendations on screening and prophylaxis",
+     "why": "They standardize the approach to tuberculosis, hepatitis, Pneumocystis and more.",
+     "summary": "4 principles and 8 recommendations, to be discussed with the patient and other specialists, on screening for and preventing infections.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/ard-2022-223335",
      "tags": [
       "Linea guida",
       "Revisione sistematica"
-     ],
-     "original": "2022 EULAR recommendations for screening and prophylaxis of chronic and opportunistic infections in adults with autoimmune inflammatory rheumatic diseases."
+     ]
     },
     {
      "id": "pmid:36320825",
-     "title": "Artriti e vaccino COVID: sospendere il metotrexato aumenta gli anticorpi (MIVAC)",
-     "why": "Basta una pausa dopo la seconda dose.",
-     "summary": "Sospendere il farmaco dopo entrambe le dosi o solo dopo la seconda aumentava gli anticorpi; la pausa solo dopo la seconda dava risposte simili.",
+     "title": "Arthritis and COVID vaccine: holding methotrexate increases antibodies (MIVAC)",
+     "why": "A pause after the second dose is enough.",
+     "summary": "Holding the drug after both doses or only after the second increased antibodies; a pause only after the second dose gave similar responses.",
      "source": "Lancet Rheumatol",
      "url": "https://doi.org/10.1016/S2665-9913(22)00228-4",
      "tags": [
       "RCT"
-     ],
-     "original": "Withholding methotrexate after vaccination with ChAdOx1 nCov19 in patients with rheumatoid or psoriatic arthritis in India (MIVAC I and II): results of two, parallel, assessor-masked, randomised controlled trials."
+     ]
     },
     {
      "id": "pmid:36311745",
-     "title": "Lupus: i criteri SLICC 2012 ed EULAR/ACR 2019 più accurati di ACR 1997",
-     "why": "Una meta-analisi che conferma le prestazioni dei criteri moderni.",
-     "summary": "In 9 studi con 6.404 pazienti i due set più recenti avevano una migliore capacità diagnostica, anche nelle fasi iniziali.",
+     "title": "Lupus: the SLICC 2012 and EULAR/ACR 2019 criteria are more accurate than ACR 1997",
+     "why": "A meta-analysis confirming the performance of modern criteria.",
+     "summary": "In 9 studies with 6,404 patients the two more recent sets had better diagnostic ability, including in early stages.",
      "source": "Front Immunol",
      "url": "https://doi.org/10.3389/fimmu.2022.1023451",
-     "tags": [],
-     "original": "Diagnostic accuracy of the European League against rheumatism/American College of Rheumatology-2019 versus the Systemic Lupus International Collaborating Clinics-2012 versus the ACR-1997 classification criteria in adult systemic lupus erythematosus: A systematic review and meta-analysis."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
