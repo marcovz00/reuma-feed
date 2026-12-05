@@ -5,201 +5,190 @@
     "from": "2020-12-28",
     "to": "2020-12-31"
    },
-   "intro": "L'anno si chiude con l'attività fisica contro la stanchezza nelle vasculiti e una riflessione sul concetto di spondiloartrite assiale.",
+   "intro": "The year closes with physical activity against fatigue in vasculitis and a reflection on the concept of axial spondyloarthritis.",
    "items": [
     {
      "id": "pmid:33369680",
-     "title": "Vasculiti ANCA: l'attività fisica guidata contro la stanchezza è accettabile",
-     "why": "Prepara un trial definitivo.",
-     "summary": "Lo studio di fattibilità mostrava buona accettazione, ma reclutamento e aderenza vanno migliorati.",
+     "title": "ANCA vasculitis: supervised physical activity against fatigue is acceptable",
+     "why": "Paves the way for a definitive trial.",
+     "summary": "The feasibility study showed good acceptance, but recruitment and adherence need to improve.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/keaa890",
      "tags": [
       "RCT"
-     ],
-     "original": "Management of fatigue with physical activity and behavioural change support in vasculitis: a feasibility study."
+     ]
     },
     {
      "id": "pmid:33361770",
-     "title": "Spondiloartrite assiale: concetto, classificazione e implicazioni per la terapia",
-     "why": "Come è cambiata la malattia dal 1984.",
-     "summary": "La review ripercorre l'evoluzione del concetto grazie a imaging, terapie e genetica e anticipa la revisione dei criteri.",
+     "title": "Axial spondyloarthritis: concept, classification and implications for therapy",
+     "why": "How the disease has changed since 1984.",
+     "summary": "The review traces the evolution of the concept through imaging, therapies and genetics and anticipates the revision of the criteria.",
      "source": "Nat Rev Rheumatol",
      "url": "https://doi.org/10.1038/s41584-020-00552-4",
      "tags": [
       "Review"
-     ],
-     "original": "Axial spondyloarthritis: concept, construct, classification and implications for therapy."
+     ]
     },
     {
      "id": "pmid:33369221",
-     "title": "Spondilite anchilosante: come agisce la variante di RUNX3",
-     "why": "Un meccanismo nei linfociti T CD8.",
-     "summary": "L'allele di rischio legava di più alcuni fattori di trascrizione, tra cui IRF5.",
+     "title": "Ankylosing spondylitis: how the RUNX3 variant acts",
+     "why": "A mechanism in CD8 T cells.",
+     "summary": "The risk allele bound certain transcription factors more strongly, including IRF5.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.41628",
-     "tags": [],
-     "original": "Functional Genomic Analysis of a RUNX3 Polymorphism Associated With Ankylosing Spondylitis."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2020-12-21",
     "to": "2020-12-27"
    },
-   "intro": "I punti EULAR sulla mancata aderenza alla terapia; l'idrossiclorochina assunta prima non protegge dalla mortalità per COVID.",
+   "intro": "The EULAR points on non-adherence to treatment; prior hydroxychloroquine use does not protect against COVID mortality.",
    "items": [
     {
      "id": "pmid:33355152",
-     "title": "Aderenza alla terapia: i punti da considerare EULAR",
-     "why": "Strumenti pratici per prevenirla e affrontarla.",
-     "summary": "4 principi e 9 punti: valutare regolarmente l'aderenza senza colpevolizzare, costruire fiducia e adattare le soluzioni al paziente.",
+     "title": "Treatment adherence: the EULAR points to consider",
+     "why": "Practical tools for preventing and addressing it.",
+     "summary": "4 principles and 9 points: assess adherence regularly without blame, build trust and tailor solutions to the patient.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2020-218986",
      "tags": [
       "Review"
-     ],
-     "original": "2020 EULAR points to consider for the prevention, screening, assessment and management of non-adherence to treatment in people with rheumatic and musculoskeletal diseases for use in clinical practice."
+     ]
     },
     {
      "id": "pmid:33349815",
-     "title": "Idrossiclorochina e COVID: nessuna protezione dalla mortalità (OpenSAFELY)",
-     "why": "Non sostiene l'uso preventivo.",
-     "summary": "Tra quasi 195.000 persone con AR o lupus in Inghilterra, chi assumeva idrossiclorochina non aveva una mortalità per COVID diversa.",
+     "title": "Hydroxychloroquine and COVID: no protection against mortality (OpenSAFELY)",
+     "why": "Does not support preventive use.",
+     "summary": "Among almost 195,000 people with RA or lupus in England, those taking hydroxychloroquine had no different COVID mortality.",
      "source": "Lancet Rheumatol",
      "url": "https://doi.org/10.1016/S2665-9913(20)30378-7",
-     "tags": [],
-     "original": "Effect of pre-exposure use of hydroxychloroquine on COVID-19 mortality: a population-based cohort study in patients with rheumatoid arthritis or systemic lupus erythematosus using the OpenSAFELY platform."
+     "tags": []
     },
     {
      "id": "pmid:33350170",
-     "title": "Interstiziopatia della sclerosi sistemica: un punteggio di proteine interferoniche predice la risposta",
-     "why": "Identifica chi beneficia di più degli immunosoppressori.",
-     "summary": "Un punteggio più alto prediceva una migliore risposta a micofenolato e ciclofosfamide.",
+     "title": "Systemic sclerosis-associated interstitial lung disease: an interferon protein score predicts response",
+     "why": "Identifies who benefits most from immunosuppressants.",
+     "summary": "A higher score predicted a better response to mycophenolate and cyclophosphamide.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.41627",
-     "tags": [],
-     "original": "Predictive Significance of Serum Interferon-Inducible Protein Score for Response to Treatment in Systemic Sclerosis-Related Interstitial Lung Disease."
+     "tags": []
     },
     {
      "id": "pmid:33345197",
-     "title": "Prevotella nell'intestino si associa al rischio genetico di AR",
-     "why": "Il genotipo potrebbe modellare il microbiota prima della malattia.",
-     "summary": "Nelle persone sane la presenza di Prevotella si correlava al punteggio di rischio genetico per l'AR.",
+     "title": "Gut Prevotella is associated with genetic risk of RA",
+     "why": "Genotype could shape the microbiota before the disease.",
+     "summary": "In healthy people the presence of Prevotella correlated with the genetic risk score for RA.",
      "source": "Lancet Rheumatol",
      "url": "https://doi.org/10.1016/S2665-9913(20)30064-3",
-     "tags": [],
-     "original": "Associations between gut microbiota and genetic risk for rheumatoid arthritis in the absence of disease: a cross-sectional study."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2020-12-14",
     "to": "2020-12-20"
    },
-   "intro": "Secukinumab funziona nell'artrite psoriasica con interessamento assiale; un consenso definisce la resistenza alla colchicina nella febbre mediterranea.",
+   "intro": "Secukinumab works in psoriatic arthritis with axial involvement; a consensus defines colchicine resistance in familial Mediterranean fever.",
    "items": [
     {
      "id": "pmid:33334727",
-     "title": "Artrite psoriasica assiale: secukinumab efficace (MAXIMISE)",
-     "why": "Il primo trial dedicato a questa forma.",
-     "summary": "In 498 pazienti l'ASAS20 a 12 settimane era del 63% con 300 mg e del 66% con 150 mg, molto più che con placebo.",
+     "title": "Axial psoriatic arthritis: secukinumab is effective (MAXIMISE)",
+     "why": "The first trial dedicated to this form.",
+     "summary": "In 498 patients ASAS20 at 12 weeks was 63% with 300 mg and 66% with 150 mg, far more than with placebo.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2020-218808",
      "tags": [
       "RCT",
       "Fase 3"
-     ],
-     "original": "Secukinumab in patients with psoriatic arthritis and axial manifestations: results from the double-blind, randomised, phase 3 MAXIMISE trial."
+     ]
     },
     {
      "id": "pmid:33331943",
-     "title": "Febbre mediterranea familiare: come definire resistenza e intolleranza alla colchicina",
-     "why": "Guida il passaggio alle terapie anti-IL-1.",
-     "summary": "Il consenso ha concordato otto punti, tra cui attacchi ricorrenti nonostante la dose massima tollerata.",
+     "title": "Familial Mediterranean fever: how to define colchicine resistance and intolerance",
+     "why": "Guides the switch to IL-1 inhibitors.",
+     "summary": "The consensus agreed on eight points, including recurrent attacks despite the maximum tolerated dose.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/keaa863",
      "tags": [
       "Linea guida"
-     ],
-     "original": "Defining colchicine resistance/intolerance in patients with familial Mediterranean fever: a modified-Delphi consensus approach."
+     ]
     },
     {
      "id": "pmid:33310728",
-     "title": "Artrite reumatoide: 11 nuovi geni di rischio tra asiatici ed europei",
-     "why": "Aggiorna l'architettura genetica della malattia.",
-     "summary": "La grande meta-analisi ha confermato 71 loci non HLA noti e ne ha trovati 11 nuovi.",
+     "title": "Rheumatoid arthritis: 11 new risk genes across Asians and Europeans",
+     "why": "Updates the genetic architecture of the disease.",
+     "summary": "The large meta-analysis confirmed 71 known non-HLA loci and found 11 new ones.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2020-219065",
-     "tags": [],
-     "original": "Large-scale meta-analysis across East Asian and European populations updated genetic architecture and variant-driven biology of rheumatoid arthritis, identifying 11 novel susceptibility loci."
+     "tags": []
     },
     {
      "id": "pmid:33331922",
-     "title": "Sindrome di Sjögren: l'ambito della linea guida BSR",
-     "why": "Prepara il nuovo documento britannico.",
-     "summary": "Il documento descrive cosa coprirà la linea guida e come verrà sviluppata.",
+     "title": "Sjögren's syndrome: the scope of the BSR guideline",
+     "why": "Prepares the new British document.",
+     "summary": "The document describes what the guideline will cover and how it will be developed.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/keaa870",
-     "tags": [],
-     "original": "The management of Sjögren's syndrome: British Society for Rheumatology guideline scope."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2020-12-07",
     "to": "2020-12-13"
    },
-   "intro": "Nel Regno Unito molti pazienti con lupus hanno ancora malattia attiva e troppi steroidi; nella pandemia le malattie reumatiche sistemiche aumentano i ricoveri per COVID.",
+   "intro": "In the UK many patients with lupus still have active disease and too many steroids; during the pandemic, systemic rheumatic diseases increase COVID hospitalizations.",
    "items": [
     {
      "id": "pmid:33291150",
-     "title": "Lupus nel Regno Unito: troppa malattia attiva e troppi steroidi",
-     "why": "Un'opportunità per migliorare le cure.",
-     "summary": "Nell'audit su 1.003 pazienti il 28,5% aveva malattia attiva nonostante la lunga durata; lo screening della nefrite era migliore nelle cliniche dedicate.",
+     "title": "Lupus in the UK: too much active disease and too many steroids",
+     "why": "An opportunity to improve care.",
+     "summary": "In the audit of 1,003 patients, 28.5% had active disease despite long duration; nephritis screening was better in dedicated clinics.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/keaa759",
      "tags": [
       "Linea guida"
-     ],
-     "original": "BSR guideline on the management of adults with systemic lupus erythematosus (SLE) 2018: baseline multi-centre audit in the UK."
+     ]
     },
     {
      "id": "pmid:33305544",
-     "title": "Malattie reumatiche sistemiche: più ricoveri e complicanze da COVID",
-     "why": "In gran parte per le comorbidità.",
-     "summary": "Su 2.379 pazienti confrontati con oltre 142.000 controlli, il rischio di ricovero, terapia intensiva, insufficienza renale e trombosi era più alto.",
+     "title": "Systemic rheumatic diseases: more COVID hospitalizations and complications",
+     "why": "Largely because of comorbidities.",
+     "summary": "Among 2,379 patients compared with over 142,000 controls, the risk of hospitalization, intensive care, kidney failure and thrombosis was higher.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.41619",
-     "tags": [],
-     "original": "COVID-19 Outcomes in Patients With Systemic Autoimmune Rheumatic Diseases Compared to the General Population: A US Multicenter, Comparative Cohort Study."
+     "tags": []
     },
     {
      "id": "pmid:33293273",
-     "title": "COVID-19: il razionale per la colchicina",
-     "why": "Un farmaco economico e disponibile ovunque.",
-     "summary": "La review sostiene il ruolo della colchicina nel frenare l'attivazione dell'immunità innata.",
+     "title": "COVID-19: the rationale for colchicine",
+     "why": "A cheap drug available everywhere.",
+     "summary": "The review supports a role for colchicine in curbing innate immune activation.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2020-219174",
      "tags": [
       "Review"
-     ],
-     "original": "Anti-inflammatory therapy for COVID-19 infection: the case for colchicine."
+     ]
     },
     {
      "id": "pmid:33305541",
-     "title": "Miosite giovanile e lupus: firme cutanee simili ma distinte",
-     "why": "L'interferone domina entrambe.",
-     "summary": "Le lesioni cutanee della miosite giovanile mostravano una forte firma interferonica.",
+     "title": "Juvenile myositis and lupus: similar but distinct skin signatures",
+     "why": "Interferon dominates both.",
+     "summary": "The skin lesions of juvenile myositis showed a strong interferon signature.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.41615",
-     "tags": [],
-     "original": "Comparison of Lesional Juvenile Myositis and Lupus Skin Reveals Overlapping Yet Unique Disease Pathophysiology."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
