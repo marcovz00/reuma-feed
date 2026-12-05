@@ -5,291 +5,276 @@
     "from": "2024-12-23",
     "to": "2024-12-29"
    },
-   "intro": "L'anno si chiude con la sclerosi sistemica: chi risponde al rituximab nell'interstiziopatia e il rischio aterosclerotico nel lupus.",
+   "intro": "The year closes with systemic sclerosis: who responds to rituximab in interstitial lung disease, and atherosclerotic risk in lupus.",
    "items": [
     {
      "id": "pmid:39718799",
-     "title": "Interstiziopatia della sclerosi sistemica: anche una PCR lievemente alta predice la risposta al rituximab (DESIRES)",
-     "why": "Un marcatore semplice per scegliere i pazienti.",
-     "summary": "L'analisi con apprendimento automatico individuava in PCR e KL-6 i fattori che distinguevano chi migliorava la FVC; bastavano lievi aumenti della PCR.",
+     "title": "Systemic sclerosis-associated interstitial lung disease: even mildly elevated CRP predicts response to rituximab (DESIRES)",
+     "why": "A simple marker for selecting patients.",
+     "summary": "Machine learning analysis identified CRP and KL-6 as the factors that distinguished those whose FVC improved; mild CRP elevations were enough.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/keae716",
      "tags": [
       "RCT"
-     ],
-     "original": "Predictors of rituximab efficacy in systemic sclerosis-associated interstitial lung disease: machine-learning analysis of the DESIRES trial."
+     ]
     },
     {
      "id": "pmid:39721769",
-     "title": "Lupus: placche carotidee che progrediscono il doppio, meno con fattori di rischio controllati e remissione",
-     "why": "Due obiettivi concreti per proteggere le arterie.",
-     "summary": "In 10 anni il rischio di progressione delle placche era 2,3 volte quello dei controlli, ridotto del 32% con fattori di rischio a bersaglio e dalla remissione prolungata; la tripla positività antifosfolipidi aumentava gli eventi.",
+     "title": "Lupus: carotid plaques progress twice as fast, less with controlled risk factors and remission",
+     "why": "Two concrete targets for protecting the arteries.",
+     "summary": "Over 10 years the risk of plaque progression was 2.3 times that of controls, reduced by 32% with risk factors at target and by sustained remission; triple antiphospholipid positivity increased events.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.43097",
-     "tags": [],
-     "original": "Atherosclerotic Plaque Progression and Incident Cardiovascular Events in a 10-Year Prospective Study of Patients With Systemic Lupus Erythematosus: The Impact of Persistent Cardiovascular Risk Factor Target Attainment and Sustained DORIS Remission."
+     "tags": []
     },
     {
      "id": "pmid:39721751",
-     "title": "Sclerosi sistemica: nessuna prova di anticorpi funzionali contro i recettori di angiotensina ed endotelina",
-     "why": "Ridimensiona un'ipotesi patogenetica molto citata.",
-     "summary": "Le IgG purificate dei pazienti non attivavano i recettori AT1 ed ETA né ne alteravano la segnalazione.",
+     "title": "Systemic sclerosis: no evidence of functional antibodies against angiotensin and endothelin receptors",
+     "why": "Scales back a widely cited pathogenic hypothesis.",
+     "summary": "Purified IgG from patients did not activate AT1 and ETA receptors or alter their signaling.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.43099",
-     "tags": [],
-     "original": "Absence of Functional Autoantibodies Targeting Angiotensin II Receptor Type 1 and Endothelin-1 Type A Receptor in Circulation and Purified IgG From Patients With Systemic Sclerosis."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2024-12-16",
     "to": "2024-12-22"
    },
-   "intro": "Raccomandazioni europee di esperti sulla sclerosi sistemica; il punteggio dei criteri EULAR/ACR del lupus come indicatore di gravità.",
+   "intro": "European expert recommendations on systemic sclerosis; the EULAR/ACR lupus criteria score as an indicator of severity.",
    "items": [
     {
      "id": "pmid:39706907",
-     "title": "Sclerosi sistemica: raccomandazioni europee di esperti su malattia e complicanze",
-     "why": "Una guida pratica per gli specialisti.",
-     "summary": "Nel feed non è disponibile l'abstract: apri l'articolo per leggere le raccomandazioni.",
+     "title": "Systemic sclerosis: European expert recommendations on the disease and its complications",
+     "why": "Practical guidance for specialists.",
+     "summary": "The abstract is not available in the feed: open the article to read the recommendations.",
      "source": "Nat Rev Rheumatol",
      "url": "https://doi.org/10.1038/s41584-024-01205-6",
      "tags": [
       "Linea guida"
-     ],
-     "original": "European expert recommendations for managing systemic sclerosis and its complications."
+     ]
     },
     {
      "id": "pmid:39689033",
-     "title": "Sindrome da antifosfolipidi primaria: uno su sei esce dai nuovi criteri, ma resta a rischio",
-     "why": "I criteri non vanno usati per la diagnosi.",
-     "summary": "Su 205 pazienti, il 16,6% non soddisfaceva i criteri 2023, soprattutto per IgM isolate; un quarto di loro ha avuto una nuova trombosi.",
+     "title": "Primary antiphospholipid syndrome: one in six falls outside the new criteria, but remains at risk",
+     "why": "Criteria should not be used for diagnosis.",
+     "summary": "Of 205 patients, 16.6% did not meet the 2023 criteria, mainly because of isolated IgM; a quarter of them had a new thrombosis.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/keae665",
-     "tags": [],
-     "original": "Insights into the 2023 ACR/EULAR antiphospholipid syndrome classification criteria: findings from a cohort of 205 patients with primary APS."
+     "tags": []
     },
     {
      "id": "pmid:39680252",
-     "title": "Spondiloartrite assiale: verso l'aggiornamento delle raccomandazioni ACR/SAA/SPARTAN",
-     "why": "Anticipa una linea guida più semplice e unificata.",
-     "summary": "I membri SPARTAN sostengono di trattare la spondiloartrite assiale come un'unica entità e chiedono un documento più facile da usare.",
+     "title": "Axial spondyloarthritis: toward the update of the ACR/SAA/SPARTAN recommendations",
+     "why": "Anticipates a simpler, unified guideline.",
+     "summary": "SPARTAN members argue for treating axial spondyloarthritis as a single entity and call for an easier-to-use document.",
      "source": "Curr Rheumatol Rep",
      "url": "https://doi.org/10.1007/s11926-024-01170-9",
      "tags": [
       "Review"
-     ],
-     "original": "Updating the 2019 ACR/SAA/SPARTAN Recommendations for the Treatment of Ankylosing Spondylitis and Nonradiographic Axial Spondyloarthritis (SPARTAN 2024 Annual Meeting Proceedings)."
+     ]
     },
     {
      "id": "pmid:39701604",
-     "title": "Lupus: il punteggio dei criteri EULAR/ACR predice ricoveri e costi",
-     "why": "Uno strumento di gravità oltre la classificazione.",
-     "summary": "Chi aveva un punteggio di 19 o più tendeva ad avere più ricoveri nei mesi successivi e costi più alti.",
+     "title": "Lupus: the EULAR/ACR criteria score predicts hospital admissions and costs",
+     "why": "A severity tool beyond classification.",
+     "summary": "Patients with a score of 19 or more tended to have more admissions in the following months and higher costs.",
      "source": "Lupus",
      "url": "https://doi.org/10.1177/09612033241310071",
-     "tags": [],
-     "original": "2019 EULAR/ACR classification criteria for SLE score predicts future lupus hospital admission and costs."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2024-12-09",
     "to": "2024-12-15"
    },
-   "intro": "Il metotrexato non alza la pressione; la mupirocina riduce l'infiammazione delle lesioni del lupus cutaneo agendo sugli stafilococchi.",
+   "intro": "Methotrexate does not raise blood pressure; mupirocin reduces inflammation in cutaneous lupus lesions by acting on staphylococci.",
    "items": [
     {
      "id": "pmid:39657237",
-     "title": "Metotrexato a basse dosi: nessun effetto rilevante sulla pressione",
-     "why": "Rassicura chi ha rischio cardiovascolare.",
-     "summary": "Nel trial su pazienti con rischio cardiovascolare senza malattie reumatiche, la pressione cambiava di meno di 1 mmHg rispetto al placebo.",
+     "title": "Low-dose methotrexate: no relevant effect on blood pressure",
+     "why": "Reassuring for patients with cardiovascular risk.",
+     "summary": "In the trial of patients with cardiovascular risk without rheumatic diseases, blood pressure changed by less than 1 mmHg compared with placebo.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/keae604",
      "tags": [
       "RCT"
-     ],
-     "original": "Blood pressure changes during methotrexate treatment: results from a randomized placebo-controlled trial among patients with cardiovascular risk."
+     ]
     },
     {
      "id": "pmid:39648343",
-     "title": "Lupus cutaneo: la mupirocina locale riduce interferone e infiammazione nelle lesioni",
-     "why": "Un antibiotico topico potrebbe affiancare le terapie.",
-     "summary": "Ridurre gli stafilococchi sulle lesioni si accompagnava a un calo della firma interferonica e dei geni infiammatori.",
+     "title": "Cutaneous lupus: topical mupirocin reduces interferon and inflammation in lesions",
+     "why": "A topical antibiotic could complement therapies.",
+     "summary": "Reducing staphylococci on the lesions was accompanied by a decrease in the interferon signature and inflammatory genes.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.43079",
      "tags": [
       "RCT"
-     ],
-     "original": "Topical Mupirocin Treatment Reduces Interferon and Myeloid Signatures in Cutaneous Lupus Erythematous Lesions Through Targeting of Staphylococcus Species."
+     ]
     },
     {
      "id": "pmid:39660556",
-     "title": "Sindrome da antifosfolipidi: molti pazienti del registro START2 escono dai nuovi criteri",
-     "why": "Conferma l'impatto dei criteri 2023.",
-     "summary": "Molti pazienti classificati come sindrome da antifosfolipidi nel registro non soddisfacevano i criteri ACR/EULAR, soprattutto per il dominio clinico.",
+     "title": "Antiphospholipid syndrome: many START2 registry patients fall outside the new criteria",
+     "why": "Confirms the impact of the 2023 criteria.",
+     "summary": "Many patients classified as having antiphospholipid syndrome in the registry did not meet the ACR/EULAR criteria, mainly because of the clinical domain.",
      "source": "Int J Lab Hematol",
      "url": "https://doi.org/10.1111/ijlh.14416",
-     "tags": [],
-     "original": "Impact of the 2023 ACR/EULAR Classification Criteria on START2 Antiphospholipid Registry."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2024-12-02",
     "to": "2024-12-08"
    },
-   "intro": "L'infliximab non aiuta la lombalgia con alterazioni di Modic; il trapianto autologo di staminali dà buoni risultati a lungo termine nella sclerosi sistemica diffusa.",
+   "intro": "Infliximab does not help low back pain with Modic changes; autologous stem cell transplantation gives good long-term results in diffuse systemic sclerosis.",
    "items": [
     {
      "id": "pmid:39624017",
-     "title": "Lombalgia cronica con alterazioni di Modic di tipo 1: l'infliximab non funziona",
-     "why": "Chiude l'ipotesi di un'infiammazione trattabile con anti-TNF.",
-     "summary": "In 128 pazienti l'infliximab non riduceva la disabilità a 5 mesi rispetto al placebo.",
+     "title": "Chronic low back pain with Modic type 1 changes: infliximab does not work",
+     "why": "Closes the hypothesis of inflammation treatable with TNF inhibitors.",
+     "summary": "In 128 patients infliximab did not reduce disability at 5 months compared with placebo.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.43073",
      "tags": [
       "RCT"
-     ],
-     "original": "Efficacy of a Tumor Necrosis Factor Inhibitor in Chronic Low-Back Pain With Modic Type 1 Changes: A Randomized Controlled Trial."
+     ]
     },
     {
      "id": "pmid:39624016",
-     "title": "Sclerosi sistemica diffusa: buoni esiti a lungo termine dopo trapianto autologo non mieloablativo",
-     "why": "Conferma il ruolo del trapianto nei pazienti selezionati.",
-     "summary": "A 5 anni la sopravvivenza era dell'85% e quella libera da eventi del 75%; un filtrato renale basso prima del trapianto si associava a esiti peggiori.",
+     "title": "Diffuse systemic sclerosis: good long-term outcomes after non-myeloablative autologous transplantation",
+     "why": "Confirms the role of transplantation in selected patients.",
+     "summary": "At 5 years survival was 85% and event-free survival 75%; low kidney function before transplantation was associated with worse outcomes.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.43072",
-     "tags": [],
-     "original": "Autologous Nonmyeloablative Hematopoietic Stem Cell Transplantation for Diffuse Cutaneous Systemic Sclerosis: Identifying Disease Risk Factors for Toxicity and Long-Term Outcomes in a Prospective, Single-Arm Trial."
+     "tags": []
     },
     {
      "id": "pmid:39624015",
-     "title": "Vasculite ANCA pediatrica: il rene si spegne, ma spesso resta un danno",
-     "why": "La funzione renale alla diagnosi predice quella a un anno.",
-     "summary": "In 145 bambini l'83% raggiungeva l'inattività renale a 12 mesi, ma il 42% aveva un danno renale permanente.",
+     "title": "Pediatric ANCA vasculitis: kidney disease becomes inactive, but damage often remains",
+     "why": "Kidney function at diagnosis predicts function at one year.",
+     "summary": "In 145 children, 83% achieved renal inactivity at 12 months, but 42% had permanent kidney damage.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.43071",
-     "tags": [],
-     "original": "Evaluating Renal Disease in Pediatric-Onset Antineutrophil Cytoplasmic Antibody-Associated Vasculitis: Disease Course, Outcomes, and Predictors of Outcome."
+     "tags": []
     },
     {
      "id": "pmid:39624020",
-     "title": "Spondiloartriti: con upadacitinib poche uveiti e malattie intestinali nuove",
-     "why": "Rassicura sulle manifestazioni extra-articolari.",
-     "summary": "Nei trial su artrite psoriasica e spondiloartrite assiale uveite e malattia infiammatoria intestinale erano rare; l'uveite era numericamente meno frequente con upadacitinib che con placebo.",
+     "title": "Spondyloarthritis: few new cases of uveitis and bowel disease with upadacitinib",
+     "why": "Reassuring about extra-articular manifestations.",
+     "summary": "In psoriatic arthritis and axial spondyloarthritis trials, uveitis and inflammatory bowel disease were rare; uveitis was numerically less frequent with upadacitinib than with placebo.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.43069",
-     "tags": [],
-     "original": "Development of Extramusculoskeletal Manifestations in Upadacitinib-Treated Patients With Psoriatic Arthritis or Axial Spondyloarthritis."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2024-11-25",
     "to": "2024-12-01"
    },
-   "intro": "Abatacept non supera il placebo nelle miositi, e cenerimod manca l'obiettivo nel lupus.",
+   "intro": "Abatacept does not beat placebo in myositis, and cenerimod misses its goal in lupus.",
    "items": [
     {
      "id": "pmid:39609094",
-     "title": "Miositi: abatacept sottocute non supera il placebo (fase 3)",
-     "why": "Resta un possibile beneficio nelle forme non dermatomiositiche.",
-     "summary": "In 148 pazienti il miglioramento a 24 settimane era simile con abatacept e placebo; l'analisi per sottotipo suggeriva un vantaggio nelle miositi diverse dalla dermatomiosite.",
+     "title": "Myositis: subcutaneous abatacept does not beat placebo (phase 3)",
+     "why": "A possible benefit remains in non-dermatomyositis forms.",
+     "summary": "In 148 patients the improvement at 24 weeks was similar with abatacept and placebo; subtype analysis suggested an advantage in myositis other than dermatomyositis.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.43066",
      "tags": [
       "RCT",
       "Fase 3"
-     ],
-     "original": "Efficacy and Safety of Subcutaneous Abatacept Plus Standard Treatment for Active Idiopathic Inflammatory Myopathy: Phase 3 Randomized Controlled Trial."
+     ]
     },
     {
      "id": "pmid:39586304",
-     "title": "Lupus: cenerimod non raggiunge l'obiettivo principale (CARE)",
-     "why": "La dose più alta viene comunque studiata in fase 3.",
-     "summary": "In 427 pazienti randomizzati a quattro dosi o placebo l'obiettivo principale non è stato raggiunto; il farmaco era ben tollerato per 12 mesi.",
+     "title": "Lupus: cenerimod misses its primary endpoint (CARE)",
+     "why": "The highest dose is nevertheless being studied in phase 3.",
+     "summary": "In 427 patients randomized to four doses or placebo the primary endpoint was not met; the drug was well tolerated for 12 months.",
      "source": "Lancet Rheumatol",
      "url": "https://doi.org/10.1016/S2665-9913(24)00246-7",
      "tags": [
       "RCT",
       "Fase 2"
-     ],
-     "original": "Cenerimod, a sphingosine-1-phosphate receptor modulator, versus placebo in patients with moderate-to-severe systemic lupus erythematosus (CARE): an international, double-blind, randomised, placebo-controlled, phase 2 trial."
+     ]
     },
     {
      "id": "pmid:39609038",
-     "title": "Artrite reumatoide: modificare un solo aminoacido dell'HLA induce tolleranza nei topi",
-     "why": "Un'idea di terapia genica per una tolleranza mirata.",
-     "summary": "Sostituire la lisina in posizione 71 di DRβ1*04:01 bloccava il legame del collagene e rendeva i topi resistenti all'artrite, senza reazioni contro i trapianti.",
+     "title": "Rheumatoid arthritis: changing a single HLA amino acid induces tolerance in mice",
+     "why": "A gene therapy idea for targeted tolerance.",
+     "summary": "Replacing the lysine at position 71 of DRβ1*04:01 blocked collagen binding and made the mice resistant to arthritis, without reactions against transplants.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.43067",
-     "tags": [],
-     "original": "Substitution of Glutamic Acid at Position 71 of DRβ1*04:01 and Collagen-Specific Tolerance Without Alloreactivity."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2024-11-18",
     "to": "2024-11-24"
    },
-   "intro": "Ianalumab mantiene l'efficacia a un anno nella malattia di Sjögren; nel lupus gli anticorpi antifosfolipidi aumentano il rischio di emorragia alveolare.",
+   "intro": "Ianalumab maintains efficacy at one year in Sjögren's disease; in lupus, antiphospholipid antibodies increase the risk of alveolar hemorrhage.",
    "items": [
     {
      "id": "pmid:39557617",
-     "title": "Malattia di Sjögren: ianalumab 300 mg efficace e sicuro a 52 settimane",
-     "why": "Uno dei candidati più promettenti per una malattia senza terapie approvate.",
-     "summary": "Nello studio di fase 2b con 190 pazienti, la dose di 300 mg manteneva l'efficacia fino a un anno con un buon profilo di sicurezza fino a due anni.",
+     "title": "Sjögren's disease: ianalumab 300 mg is effective and safe at 52 weeks",
+     "why": "One of the most promising candidates for a disease with no approved therapies.",
+     "summary": "In the phase 2b study of 190 patients, the 300 mg dose maintained efficacy up to one year with a good safety profile up to two years.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.43059",
      "tags": [
       "RCT",
       "Fase 2"
-     ],
-     "original": "Safety and Efficacy of Ianalumab in Patients With Sjögren's Disease: 52-Week Results From a Randomized, Placebo-Controlled, Phase 2b Dose-Ranging Study."
+     ]
     },
     {
      "id": "pmid:39558618",
-     "title": "Lupus: gli anticorpi antifosfolipidi aumentano il rischio di emorragia alveolare",
-     "why": "Un segnale da tenere presente in caso di sintomi respiratori.",
-     "summary": "In 9 studi con 7.746 pazienti il rischio era più alto nei positivi, soprattutto con lupus anticoagulant e anticardiolipina IgG.",
+     "title": "Lupus: antiphospholipid antibodies increase the risk of alveolar hemorrhage",
+     "why": "A signal to bear in mind in case of respiratory symptoms.",
+     "summary": "In 9 studies with 7,746 patients the risk was higher in positive patients, especially with lupus anticoagulant and IgG anticardiolipin.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/keae632",
      "tags": [
       "Meta-analisi"
-     ],
-     "original": "Association between antiphospholipid antibodies and diffuse alveolar haemorrhage risk in systemic lupus erythematosus: a systematic review and meta-analysis."
+     ]
     },
     {
      "id": "pmid:39576683",
-     "title": "AR: un'app per l'autogestione non aumenta l'autoefficacia (AEGORA)",
-     "why": "Il monitoraggio a distanza però non ha effetti negativi.",
-     "summary": "In 122 pazienti l'app non migliorava l'autoefficacia rispetto alle cure abituali, ma il monitoraggio dei sintomi era utile e non aumentava la catastrofizzazione del dolore.",
+     "title": "RA: a self-management app does not increase self-efficacy (AEGORA)",
+     "why": "Remote monitoring, however, has no negative effects.",
+     "summary": "In 122 patients the app did not improve self-efficacy compared with usual care, but symptom monitoring was useful and did not increase pain catastrophizing.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/keae638",
      "tags": [
       "RCT"
-     ],
-     "original": "A mobile app to support self-management and remotely monitor disease impact in rheumatoid arthritis: the randomized controlled AEGORA trial."
+     ]
     },
     {
      "id": "pmid:39576675",
-     "title": "AR in anti-TNF: i promemoria via SMS o e-mail non aumentano le vaccinazioni antinfluenzali",
-     "why": "Probabilmente perché la copertura era già alta.",
-     "summary": "In 446 pazienti randomizzati i promemoria non cambiavano in modo significativo la quota di vaccinati.",
+     "title": "RA on TNF inhibitors: SMS or email reminders do not increase flu vaccination",
+     "why": "Probably because coverage was already high.",
+     "summary": "In 446 randomized patients the reminders did not significantly change the proportion vaccinated.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/keae599",
      "tags": [
       "RCT"
-     ],
-     "original": "Do SMS/e-mail reminders increase influenza vaccination of rheumatoid arthritis patients under anti-TNF: a nested randomized controlled trial in the ART e-cohort."
+     ]
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
