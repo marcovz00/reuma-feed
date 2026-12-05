@@ -102,7 +102,6 @@ h1{font:600 25px/1.05 var(--serif);letter-spacing:-.015em;margin:0}
 .field input{flex:1;min-height:43px;border:0;background:none;padding:0;font-size:16px;outline:none}
 .field input::placeholder{color:var(--mute);opacity:1}
 .srcbtn{display:inline-flex;align-items:center;gap:7px;min-height:46px;padding:0 15px;border:0;border-radius:14px;background:var(--surf);font-size:15px;font-weight:600;cursor:pointer}
-.badge{font-size:12px;font-weight:700;line-height:20px;padding:0 7px;border-radius:10px;background:var(--ink);color:var(--bg)}
 .chips{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:calc(var(--gut) * -1);padding:0 var(--gut) 2px}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 15px;border-radius:19px;border:1px solid var(--line);background:var(--bg);font-size:14.5px;font-weight:500;cursor:pointer}
@@ -379,7 +378,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     <div class="tools">
       <div class="bar">
         <label class="field"><svg class="ico"><use href="#i-search"/></svg><input id="q" type="search" enterkeyhint="search" placeholder="Cerca, anche su PubMed…" autocomplete="off" aria-label="Cerca nel feed e su PubMed"></label>
-        <button class="srcbtn" id="open-src" type="button" aria-haspopup="dialog">Fonti<span class="badge" id="src-badge" hidden></span></button>
+        <button class="srcbtn" id="open-src" type="button" aria-haspopup="dialog">Fonti</button>
       </div>
       <div class="scope" id="scope" role="group" aria-label="Dove cercare" hidden></div>
       <div class="chips" id="kinds"></div>
@@ -800,9 +799,6 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     const base = [...S.feed.sources].sort((a, b) => groups.indexOf(a.group) - groups.indexOf(b.group));
     const mine = mySources(), list = [...mine, ...base];
     if (S.off.has(S.src)) S.src = '';
-    const on = list.filter((s) => !S.off.has(s.id));
-    $('#src-badge').hidden = on.length === list.length;
-    $('#src-badge').textContent = `${on.length}/${list.length}`;
     const li = (s) => `<li${s.mine ? ' class="mine"' : ''}><label><input type="checkbox" data-src="${esc(s.id)}"${S.off.has(s.id) ? '' : ' checked'}><span class="nm">${esc(s.name)}${!s.ok ? '<small class="ko">Al momento non raggiungibile</small>' : s.mine ? `<small>${esc(s.what)}</small>` : ''}</span></label>`
       + (s.mine ? `<button type="button" class="del" data-src-del="${esc(s.id)}" aria-label="Togli ${esc(s.name)} dalle fonti" title="Togli dalle fonti">${ico('x')}</button>` : '') + '</li>';
     $('#sources').innerHTML = (mine.length ? `<li class="g">Aggiunte da te</li>${mine.map(li).join('')}<li class="g">Fonti di RheumWeek</li>` : '') + base.map(li).join('');
