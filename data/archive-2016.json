@@ -5,173 +5,164 @@
     "from": "2016-12-26",
     "to": "2016-12-31"
    },
-   "intro": "Baricitinib aumenta i lipidi in modo dose-dipendente; i rischi di eventi avversi gravi tra i farmaci per l'artrite reumatoide.",
+   "intro": "Baricitinib increases lipids in a dose-dependent way; the risks of serious adverse events across rheumatoid arthritis drugs.",
    "items": [
     {
      "id": "pmid:28029752",
-     "title": "AR: baricitinib aumenta i lipidi",
-     "why": "L'HDL più alto si associava a migliori risultati.",
-     "summary": "LDL, HDL e trigliceridi aumentavano in modo dose-dipendente nelle prime 12 settimane.",
+     "title": "RA: baricitinib increases lipids",
+     "why": "Higher HDL was associated with better results.",
+     "summary": "LDL, HDL and triglycerides increased in a dose-dependent way in the first 12 weeks.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.40036",
      "tags": [
       "RCT",
       "Fase 2"
-     ],
-     "original": "Effects of Baricitinib on Lipid, Apolipoprotein, and Lipoprotein Particle Profiles in a Phase IIb Study of Patients With Active Rheumatoid Arthritis."
+     ]
     },
     {
      "id": "pmid:28013201",
-     "title": "AR: eventi avversi gravi diversi tra biologici e JAK inibitori",
-     "why": "Con prove di bassa certezza.",
-     "summary": "Nella meta-analisi di 117 trial certolizumab aveva più eventi gravi di abatacept, adalimumab ed etanercept.",
+     "title": "RA: serious adverse events differ between biologics and JAK inhibitors",
+     "why": "With low-certainty evidence.",
+     "summary": "In the meta-analysis of 117 trials certolizumab had more serious events than abatacept, adalimumab and etanercept.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/kew442",
      "tags": [
       "Meta-analisi"
-     ],
-     "original": "Risk of serious adverse effects of biological and targeted drugs in patients with rheumatoid arthritis: a systematic review meta-analysis."
+     ]
     },
     {
      "id": "pmid:28028154",
-     "title": "AR: tofacitinib modifica di poco i valori del sangue",
-     "why": "Cambiamenti che si stabilizzano.",
-     "summary": "Neutrofili e linfociti calavano e l'emoglobina aumentava, poi si stabilizzavano.",
+     "title": "RA: tofacitinib changes blood counts slightly",
+     "why": "Changes that stabilize.",
+     "summary": "Neutrophils and lymphocytes fell and hemoglobin rose, then stabilized.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/kew329",
      "tags": [
       "Fase 3"
-     ],
-     "original": "Analysis of haematological changes in tofacitinib-treated patients with rheumatoid arthritis across phase 3 and long-term extension studies."
+     ]
     },
     {
      "id": "pmid:28013207",
-     "title": "Sjögren: i disturbi del sonno sono comuni",
-     "why": "Cercare le apnee notturne.",
-     "summary": "Risvegli notturni e apnee ostruttive sembravano frequenti.",
+     "title": "Sjögren's: sleep disturbances are common",
+     "why": "Look for sleep apnea.",
+     "summary": "Night-time awakenings and obstructive apnea seemed frequent.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/kew443",
      "tags": [
       "Revisione sistematica"
-     ],
-     "original": "An investigation into the prevalence of sleep disturbances in primary Sjögren's syndrome: a systematic review of the literature."
+     ]
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2016-12-19",
     "to": "2016-12-25"
    },
-   "intro": "L'EULAR definisce l'artralgia sospetta per artrite reumatoide; l'idrossiclorochina nel lupus cutaneo.",
+   "intro": "EULAR defines arthralgia suspicious for rheumatoid arthritis; hydroxychloroquine in cutaneous lupus.",
    "items": [
     {
      "id": "pmid:27991858",
-     "title": "Artralgia sospetta di evoluzione in AR: la definizione EULAR",
-     "why": "Per riconoscere i pazienti a rischio.",
-     "summary": "Sette caratteristiche, tra cui sintomi da meno di un anno, rigidità mattutina e difficoltà a stringere il pugno.",
+     "title": "Arthralgia suspicious for progression to RA: the EULAR definition",
+     "why": "To recognize at-risk patients.",
+     "summary": "Seven features, including symptoms for less than a year, morning stiffness and difficulty making a fist.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2016-209846",
      "tags": [
       "Linea guida"
-     ],
-     "original": "EULAR definition of arthralgia suspicious for progression to rheumatoid arthritis."
+     ]
     },
     {
      "id": "pmid:28007756",
-     "title": "Fratture da fragilità dopo i 50 anni: le raccomandazioni EULAR/EFORT",
-     "why": "Prevenire la frattura successiva.",
-     "summary": "Un coordinatore deve valutare il rischio di tutti i pazienti fratturati e avviare la terapia.",
+     "title": "Fragility fractures after age 50: the EULAR/EFORT recommendations",
+     "why": "Preventing the next fracture.",
+     "summary": "A coordinator should assess the risk of all patients with fractures and start therapy.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2016-210289",
      "tags": [
       "Linea guida"
-     ],
-     "original": "EULAR/EFORT recommendations for management of patients older than 50 years with a fragility fracture and prevention of subsequent fractures."
+     ]
     },
     {
      "id": "pmid:27992698",
-     "title": "Lupus cutaneo: il trial sull'idrossiclorochina",
-     "why": "Sostiene il suo uso.",
-     "summary": "Il punteggio CLASI migliorava in entrambi i gruppi; altri esiti favorivano l'idrossiclorochina.",
+     "title": "Cutaneous lupus: the hydroxychloroquine trial",
+     "why": "Supports its use.",
+     "summary": "The CLASI score improved in both groups; other outcomes favored hydroxychloroquine.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.40018",
      "tags": [
       "RCT",
       "Fase 3"
-     ],
-     "original": "Effects of Hydroxychloroquine in Patients With Cutaneous Lupus Erythematosus: A Multicenter, Double-Blind, Randomized, Parallel-Group Trial."
+     ]
     },
     {
      "id": "pmid:27997346",
-     "title": "Spondiloartrite assiale: i FANS funzionano allo stesso modo nelle due forme",
-     "why": "Ma non cambiano PCR e risonanza in 4 settimane.",
-     "summary": "Pochi pazienti accettavano le dosi massime e il 40% restava candidato agli anti-TNF.",
+     "title": "Axial spondyloarthritis: NSAIDs work the same way in both forms",
+     "why": "But they do not change CRP and MRI in 4 weeks.",
+     "summary": "Few patients accepted the maximum doses, and 40% remained candidates for TNF inhibitors.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/kew367",
-     "tags": [],
-     "original": "Efficiency of treatment with non-steroidal anti-inflammatory drugs according to current recommendations in patients with radiographic and non-radiographic axial spondyloarthritis."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2016-12-12",
     "to": "2016-12-18"
    },
-   "intro": "L'EULAR aggiorna le raccomandazioni sulla sclerosi sistemica e sull'artrite precoce; secukinumab mantiene l'efficacia a 2 anni.",
+   "intro": "EULAR updates its recommendations on systemic sclerosis and early arthritis; secukinumab maintains efficacy at 2 years.",
    "items": [
     {
      "id": "pmid:27941129",
-     "title": "Sclerosi sistemica: l'aggiornamento EULAR 2016 delle raccomandazioni",
-     "why": "Il riferimento europeo di allora.",
-     "summary": "Indicazioni per Raynaud, ulcere digitali, ipertensione polmonare, pelle, polmone, crisi renale e intestino.",
+     "title": "Systemic sclerosis: the 2016 EULAR update of the recommendations",
+     "why": "The European reference at the time.",
+     "summary": "Guidance for Raynaud's, digital ulcers, pulmonary hypertension, skin, lung, renal crisis and the gut.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2016-209909",
      "tags": [
       "Linea guida",
       "Revisione sistematica"
-     ],
-     "original": "Update of EULAR recommendations for the treatment of systemic sclerosis."
+     ]
     },
     {
      "id": "pmid:27979873",
-     "title": "Artrite precoce: l'aggiornamento EULAR 2016",
-     "why": "Dal riconoscimento alla terapia.",
-     "summary": "Invio rapido al reumatologo, metotrexato come prima scelta e trattamento per obiettivi.",
+     "title": "Early arthritis: the 2016 EULAR update",
+     "why": "From recognition to treatment.",
+     "summary": "Rapid referral to a rheumatologist, methotrexate as first choice and treat-to-target.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2016-210602",
      "tags": [
       "Linea guida"
-     ],
-     "original": "2016 update of the EULAR recommendations for the management of early arthritis."
+     ]
     },
     {
      "id": "pmid:27965257",
-     "title": "Spondilite anchilosante: secukinumab efficace a 2 anni (MEASURE 1)",
-     "why": "Con bassa progressione radiografica.",
-     "summary": "L'ASAS20 a 104 settimane era intorno al 70%.",
+     "title": "Ankylosing spondylitis: secukinumab is effective at 2 years (MEASURE 1)",
+     "why": "With low radiographic progression.",
+     "summary": "ASAS20 at 104 weeks was around 70%.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2016-209730",
      "tags": [
       "RCT",
       "Fase 3"
-     ],
-     "original": "Effect of secukinumab on clinical and radiographic outcomes in ankylosing spondylitis: 2-year results from the randomised phase III MEASURE 1 study."
+     ]
     },
     {
      "id": "pmid:27965259",
-     "title": "Sjögren: come standardizzare la biopsia delle ghiandole salivari",
-     "why": "Per classificazione e trial.",
-     "summary": "Una guida di consenso su prelievo e lettura istologica.",
+     "title": "Sjögren's: how to standardize salivary gland biopsy",
+     "why": "For classification and trials.",
+     "summary": "A consensus guide on sampling and histological reading.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2016-210448",
      "tags": [
       "Linea guida"
-     ],
-     "original": "Standardisation of labial salivary gland histopathology in clinical trials in primary Sjögren's syndrome."
+     ]
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
