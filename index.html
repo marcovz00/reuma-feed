@@ -139,7 +139,6 @@ h1{font:600 25px/1.05 var(--serif);letter-spacing:-.015em;margin:0}
 .aff{margin:3px 0 0;font-size:12.5px;line-height:1.35;color:var(--mute)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
 .tag{font-size:12px;line-height:22px;padding:0 8px;border-radius:6px;background:var(--surf);font-weight:500;white-space:nowrap}
-.tag-hi{background:none;box-shadow:inset 0 0 0 1px var(--red);color:var(--red);font-weight:700}
 .tag-au{background:none;box-shadow:inset 0 0 0 1px var(--acc);color:var(--acc);font-weight:600}
 .sum{margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--surf);font-size:15px;line-height:1.6}
 .sum p{margin:0 0 .65em}
@@ -481,10 +480,11 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   // Importanza in tre livelli, dal punteggio delle regole fisse: 2–3 blu sottile, 4 rossa sottile (= In evidenza), 5 e più rossa spessa
   const lvl = (it) => { const s = +it.score || 0; return s >= 5 ? 3 : s >= 4 ? 2 : s >= 2 ? 1 : 0; };
   const lvAttr = (l) => (l ? ` data-lv="${l}"` : '');
-  // Highlights: il livello dell'articolo originale nel feed; se non c'è più, dal tipo di studio. Mai sotto il blu: sono già scelti.
+  // Highlights: il livello scritto nel riepilogo; per le settimane vecchie quello dell'articolo nel feed o, se non c'è più, dal tipo di studio. Mai sotto il blu: sono già scelti.
   let byIdCache = null;
   const byId = () => byIdCache?.src === S.feed ? byIdCache.map : (byIdCache = { src: S.feed, map: new Map((S.feed?.items || []).map((i) => [i.id, i])) }).map;
   const lvDigest = (x) => {
+    if ([1, 2, 3].includes(+x.level)) return +x.level; // livello deciso nel riepilogo dallo studio originale
     const f = byId().get(x.id), l = f ? lvl(f) : 0;
     if (l) return l;
     const t = (x.tags || []).join(' ');
@@ -515,7 +515,6 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
 
   function row(it) {
     const saved = !!S.saved[it.id], open = S.open.has(it.id), pod = it.kind === 'podcast';
-    const tags = [...new Set([...(it.highlight ? ['In evidenza'] : []), ...(it.tags || [])])].filter((t) => !(pod && t === 'Podcast'));
     const audio = https(it.audio), d = it.duration && dur(it.duration), pm = https(it.pubmed) && it.url !== it.pubmed;
     return `<article class="it${S.read.has(it.id) ? ' read' : ''}"${lvAttr(lvl(it))} data-id="${esc(it.id)}">
       <div class="meta">${isNew(it) ? '<span class="new" role="img" aria-label="Nuovo"></span>' : ''}<b>${esc(it.srcName)}</b><span>${esc(rel(it.date))}</span>${d ? `<span>${esc(d)}</span>` : ''}</div>
@@ -523,7 +522,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       <h3>${link(it.url || it.pubmed, it.title)}</h3>
       ${it.authors ? `<p class="au">${esc(it.authors)}</p>` : ''}
       ${it.aff ? `<p class="aff">${esc(it.aff)}</p>` : ''}
-      ${tags.length || it.followed?.length ? `<div class="tags">${(it.followed || []).map((a) => `<span class="tag tag-au">${esc(a)}</span>`).join('')}${tags.map((t) => `<span class="tag${t === 'In evidenza' ? ' tag-hi' : ''}">${esc(t)}</span>`).join('')}</div>` : ''}
+      ${it.followed?.length ? `<div class="tags">${it.followed.map((a) => `<span class="tag tag-au">${esc(a)}</span>`).join('')}</div>` : ''}
       ${open ? `<div class="sum">${it.summary ? abstract(it.summary) : '<p class="none">Nessun testo disponibile.</p>'}${audio ? `<audio controls preload="none" src="${esc(audio)}"></audio>` : ''}</div>` : ''}
       ${it.summary || audio || pm ? `<div class="acts">
         ${it.summary || audio ? `<button class="act" data-act="toggle" aria-expanded="${open}">${ico(pod && audio && !open ? 'play' : 'chev')}<span>${open ? 'Chiudi' : pod ? 'Ascolta' : 'Abstract'}</span></button>` : ''}
@@ -987,7 +986,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   }
   function weekItems(items) {
     return `<ul class="wk">${(items || []).map((x) => `<li${lvAttr(lvDigest(x))}>
-      <div class="meta"><b>${esc(x.source)}</b>${(x.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+      <div class="meta"><b>${esc(x.source)}</b></div>
       <h3>${link(x.url, x.title)}</h3>
       ${x.why ? `<p class="why">${esc(x.why)}</p>` : ''}
       ${x.summary ? `<p class="s">${esc(x.summary)}</p>` : ''}

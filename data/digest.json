@@ -4,60 +4,26 @@
   "from": "2026-11-23",
   "to": "2026-11-29"
  },
- "intro": "Settimana dominata dalle code dell'ACR 2026: confronti diretti tra biologici (bimekizumab contro risankizumab, rituximab contro azatioprina nella EGPA), nuove terapie per Sjögren e gonartrosi, e grandi coorti su zoster con JAK inibitori, rischio cardiovascolare nel lupus e gravidanza nella connettivite indifferenziata.",
+ "intro": "Settimana di grandi trial: fase 3 di ianalumab nello Sjögren e di retatrutide nella gonartrosi, il primo RCT sul mantenimento nella EGPA e il confronto diretto bimekizumab–risankizumab nella PsA. Poi grandi coorti su zoster con i JAK inibitori, rischio cardiovascolare e sospensione degli steroidi nel lupus.",
  "items": [
   {
    "id": "pmid:43009604",
-   "title": "Granulomatosi eosinofila con poliangioite: rituximab non è superiore all'azatioprina nel mantenimento della remissione",
-   "why": "Riguarda la scelta della terapia di mantenimento nella EGPA, dove il rituximab viene spesso preferito.",
-   "summary": "Research highlight di Nature Reviews Rheumatology su uno studio di confronto tra rituximab e azatioprina per mantenere la remissione nella EGPA: il rituximab non è risultato superiore. Il feed riporta solo il titolo; disegno, popolazione e numeri sono nell'articolo originale.",
-   "source": "Nat Rev Rheumatol",
-   "url": "https://doi.org/10.1038/s41584-026-01465-4",
+   "level": 3,
+   "title": "EGPA: nel mantenimento il rituximab non è superiore all'azatioprina (trial MAINRITSEG)",
+   "why": "Primo RCT sulla terapia di mantenimento nella EGPA: l'azatioprina resta un'opzione valida rispetto al rituximab.",
+   "summary": "Trial di fase 3 francese, randomizzato, in doppio cieco e double-dummy (36 centri, 98 pazienti con EGPA andati in remissione da meno di un anno, alla diagnosi o dopo una recidiva). Rituximab 500 mg e.v. ogni 6 mesi per 18 mesi contro azatioprina, con riduzione standardizzata del prednisone. Il rituximab non è risultato superiore nella durata della remissione con prednisone ≤7,5 mg/die, l'endpoint primario.",
+   "source": "JAMA",
+   "url": "https://doi.org/10.1001/jama.2026.15278",
    "tags": [
+    "RCT",
+    "Fase 3",
     "Vasculite"
    ],
-   "original": "Rituximab not superior to azathioprine for EGPA remission maintenance."
-  },
-  {
-   "id": "mxp:94fe2846a333",
-   "title": "Artrite psoriasica: nel confronto diretto bimekizumab supera risankizumab",
-   "why": "È un confronto testa a testa tra due biologici già disponibili per la PsA e aiuta nella scelta del trattamento.",
-   "summary": "Studio presentato all'ACR Convergence 2026 di Orlando: bimekizumab ha migliorato l'artrite psoriasica in un numero maggiore di pazienti rispetto a risankizumab. La notizia non riporta numeri né il disegno dettagliato dello studio.",
-   "source": "Medical Xpress",
-   "url": "https://medicalxpress.com/news/2026-11-trial-reveals-immune-dampening-drug.html",
-   "tags": [
-    "Notizia",
-    "Confronto diretto"
-   ],
-   "original": "Head-to-head trial reveals better immune-dampening drug for psoriatic arthritis"
-  },
-  {
-   "id": "pmid:43009603",
-   "title": "Malattia di Sjögren: ianalumab riduce l'attività di malattia",
-   "why": "Lo Sjögren non ha ancora terapie mirate approvate: un risultato positivo può cambiare le opzioni disponibili.",
-   "summary": "Research highlight di Nature Reviews Rheumatology: ianalumab ha ridotto l'attività di malattia nella malattia di Sjögren. Il feed riporta solo il titolo; per disegno dello studio ed entità dell'effetto va consultato l'articolo.",
-   "source": "Nat Rev Rheumatol",
-   "url": "https://doi.org/10.1038/s41584-026-01466-3",
-   "tags": [
-    "Nuovo farmaco"
-   ],
-   "original": "Ianalumab reduces Sjögren disease activity."
-  },
-  {
-   "id": "pmid:43073351",
-   "title": "Artrosi del ginocchio: retatrutide riduce dolore e peso",
-   "why": "Conferma il ruolo dei nuovi farmaci incretinici come possibile terapia dell'artrosi nei pazienti con obesità.",
-   "summary": "Research highlight di Nature Reviews Rheumatology: il retatrutide ha ridotto sia il dolore da gonartrosi sia il peso corporeo. Il feed riporta solo il titolo; dati e disegno degli studi sono nell'articolo.",
-   "source": "Nat Rev Rheumatol",
-   "url": "https://doi.org/10.1038/s41584-026-01467-2",
-   "tags": [
-    "Artrosi",
-    "Obesità"
-   ],
-   "original": "Retatrutide reduces knee OA pain and weight."
+   "original": "Rituximab vs Azathioprine for Eosinophilic Granulomatosis With Polyangiitis Maintenance Therapy"
   },
   {
    "id": "pmid:43021635",
+   "level": 1,
    "title": "Artrite reumatoide: con i JAK inibitori il rischio di herpes zoster è circa doppio rispetto agli anti-TNF",
    "why": "Dati nazionali su larga scala che rafforzano l'indicazione a valutare la vaccinazione anti-zoster prima di avviare un JAK inibitore.",
    "summary": "Studio nazionale svedese (2014–2024) su 77.694 pazienti con AR e controlli della popolazione generale. L'incidenza di zoster è stata 0,6/1000 anni-persona nella popolazione, 1,5 nell'AR naïve ai b/tsDMARD, 2,0 con anti-TNF, 2,4 con altri biologici e 5,1 con JAK inibitori. Rispetto agli anti-TNF l'HR aggiustato è stato 1,9 (IC 95% 1,2–3,0) per i JAKi e 0,9 (0,6–1,3) per i biologici non anti-TNF.",
@@ -65,12 +31,115 @@
    "url": "https://doi.org/10.1093/rheumatology/keag642",
    "tags": [
     "Coorte",
-    "Sicurezza"
+    "Sicurezza",
+    "Artrite reumatoide"
    ],
    "original": "Herpes zoster in rheumatoid arthritis and in relation to biologic/targeted synthetic disease modifying anti-rheumatic drugs: a Swedish national study."
   },
   {
+   "id": "pmid:43009603",
+   "level": 3,
+   "title": "Sjögren: ianalumab riduce l'attività di malattia in due trial di fase 3 (NEPTUNUS-1 e -2)",
+   "why": "Può diventare la prima terapia mirata per la malattia di Sjögren, che oggi non ha farmaci sistemici approvati.",
+   "summary": "Due trial di fase 3 randomizzati, in doppio cieco, controllati con placebo, di 52 settimane, su 779 adulti con Sjögren attivo (275 in NEPTUNUS-1, 504 in NEPTUNUS-2). Ianalumab, anticorpo che depleta i linfociti B e blocca il recettore di BAFF, 300 mg sottocute al mese ha ridotto l'ESSDAI a 48 settimane più del placebo in entrambi gli studi, con differenze modeste (in NEPTUNUS-2 −6,5 contro −5,5 punti). Non è stato dimostrato un beneficio su sintomi e funzione ghiandolare.",
+   "source": "NEJM",
+   "url": "https://doi.org/10.1056/NEJMoa2601088",
+   "tags": [
+    "RCT",
+    "Fase 3",
+    "Sjögren"
+   ]
+  },
+  {
+   "id": "pmid:43081945",
+   "level": 1,
+   "title": "LES in remissione: sospendere gli steroidi non aumenta le riacutizzazioni",
+   "why": "Sostiene la sospensione completa dei glucocorticoidi rispetto al mantenimento a basse dosi nei pazienti in remissione.",
+   "summary": "Studio osservazionale su 541 pazienti: 358 dei 480 andati in remissione hanno sospeso lo steroide. Il rischio di riacutizzazione è risultato simile a quello di chi proseguiva a basse dosi (HR 0,73; IC 95% 0,45–1,17), anche nell'analisi con propensity score. Dopo la sospensione rash, artrite o miosite, leucopenia e vasculite erano associati a un rischio maggiore di riacutizzazione.",
+   "source": "Rheumatology",
+   "url": "https://doi.org/10.1093/rheumatology/keag665",
+   "tags": [
+    "Coorte",
+    "Lupus"
+   ],
+   "original": "Glucocorticoid discontinuation and flare risk in remitted systemic lupus erythematosus: a propensity score-matched cohort study."
+  },
+  {
+   "id": "pmid:43020702",
+   "level": 1,
+   "title": "Artrite reumatoide: validato un nuovo obiettivo terapeutico, la «bassa attività infiammatoria» (RALI)",
+   "why": "Propone un target treat-to-target meno influenzato da dolore e comorbidità rispetto alla remissione tradizionale.",
+   "summary": "Usando 3 trial (960 pazienti) e il registro VARA (3.423 pazienti) sono state definite soglie RALI sugli score modificati (M-DAS28 <1,4, M-SDAI ≤3, M-CDAI ≤2). La RALI era più frequente della remissione tradizionale (in VARA 44,0% vs 32,1% con DAS28), prediceva la progressione radiografica in modo simile ed era un predittore più forte di eventi cardiovascolari e mortalità.",
+   "source": "ARD",
+   "url": "https://doi.org/10.1016/j.ard.2026.10.3165",
+   "tags": [
+    "Validazione",
+    "Artrite reumatoide"
+   ],
+   "original": "Validation of rheumatoid arthritis low inflammatory activity: a novel clinical target quantifying inflammatory disease activity."
+  },
+  {
+   "id": "mxp:94fe2846a333",
+   "level": 2,
+   "title": "Artrite psoriasica: nel confronto diretto BE BOLD bimekizumab supera risankizumab",
+   "why": "Primo RCT testa a testa tra un anti-IL-17A/F e un anti-IL-23 nella PsA: utile per scegliere il biologico, ma i dati sono ancora solo da congresso.",
+   "summary": "Trial di fase 3b randomizzato, in doppio cieco, su 553 adulti con PsA attiva, naïve ai biologici o dopo un anti-TNF. Endpoint primario a 16 settimane: ACR50 nel 49,1% con bimekizumab contro 38,0% con risankizumab (p=0,0058); a 24 settimane, presentate all'ACR 2026, il vantaggio resta (54,9% contro 43,8%, analisi esplorativa). Eventi avversi complessivi simili, infezioni da Candida più frequenti con bimekizumab. Non ancora pubblicato su rivista.",
+   "source": "Abstract EULAR e ACR 2026",
+   "url": "https://doi.org/10.1136/annrheumdis-2026-eular.LBA_B.10",
+   "tags": [
+    "Confronto diretto",
+    "Fase 3b",
+    "Abstract congresso"
+   ]
+  },
+  {
+   "id": "pmid:43094050",
+   "level": 1,
+   "title": "Artrite reumatoide: rischio cardiovascolare simile con inibitori dell'IL-6R e anti-TNF",
+   "why": "Un dato rassicurante su numeri ampi, che resta però incerto nei pazienti con malattia cardiovascolare già presente.",
+   "summary": "Coorte nazionale di 12.175 pazienti (4.053 trattamenti con inibitori dell'IL-6R, 11.478 con anti-TNF): HR per eventi cardiovascolari maggiori 1,10 (IC 95% 0,81–1,48). Nei pazienti con malattia cardiovascolare pregressa la stima è imprecisa (HR 1,67; 0,82–3,39) e compatibile con un aumento clinicamente rilevante; servono analisi con follow-up più lungo.",
+   "source": "Rheumatology",
+   "url": "https://doi.org/10.1093/rheumatology/keag663",
+   "tags": [
+    "Coorte",
+    "Rischio CV",
+    "Artrite reumatoide"
+   ],
+   "original": "Major adverse cardiovascular events in interleukin-6 receptor inhibitors versus tumour necrosis factor inhibitors for rheumatoid arthritis: a national cohort study."
+  },
+  {
+   "id": "pmid:43058980",
+   "level": 1,
+   "title": "Lupus: l'eccesso di infarto è legato alla coronaropatia ostruttiva, non al MINOCA",
+   "why": "Sostiene una prevenzione cardiovascolare attiva dell'aterosclerosi coronarica nei pazienti con LES.",
+   "summary": "Coorte nazionale svedese con 3.894 pazienti con LES incidente e 38.168 controlli appaiati, follow-up mediano 7 anni. Il LES si associava a un rischio aumentato di infarto (HR 2,4; IC 95% 2,0–2,9) e di infarto con coronaropatia ostruttiva (HR 2,4), ma non di infarto con coronarie non ostruite (MINOCA; HR 0,9; IC 95% 0,4–2,2).",
+   "source": "Rheumatology",
+   "url": "https://doi.org/10.1093/rheumatology/keag657",
+   "tags": [
+    "Coorte",
+    "Rischio CV",
+    "Lupus"
+   ],
+   "original": "Risk of myocardial infarction subtypes in systemic lupus erythematosus: a matched nationwide cohort study."
+  },
+  {
+   "id": "pmid:43073351",
+   "level": 3,
+   "title": "Gonartrosi con obesità: retatrutide riduce dolore e peso in due trial di fase 3",
+   "why": "Rafforza la perdita di peso farmacologica come terapia dell'artrosi del ginocchio nei pazienti con obesità.",
+   "summary": "Due trial di fase 3 randomizzati contro placebo (TRIUMPH-4, 445 pazienti; TRIUMPH-1-OA, 574) in adulti senza diabete con gonartrosi dolorosa e BMI ≥27. Retatrutide, agonista settimanale di GIP, GLP-1 e glucagone, ha ridotto il dolore più del placebo insieme a un forte calo di peso: a 68 settimane in TRIUMPH-4 il WOMAC dolore (scala 0–10) è sceso di 3,96 punti con 9 mg e 3,74 con 12 mg, contro 2,12 con placebo.",
+   "source": "NEJM",
+   "url": "https://doi.org/10.1056/NEJMoa2610676",
+   "tags": [
+    "RCT",
+    "Fase 3",
+    "Artrosi"
+   ],
+   "original": "Retatrutide Once Weekly in Adults with Knee Osteoarthritis Pain and Obesity"
+  },
+  {
    "id": "pmid:43094442",
+   "level": 1,
    "title": "Gravidanza nella connettivite indifferenziata: esiti e fattori predittivi nello studio italiano P-RHEUM.it",
    "why": "Indica che complementemia bassa e coinvolgimento mucocutaneo, spesso sottovalutati, predicono gli esiti ostetrici avversi.",
    "summary": "Coorte prospettica in 19 centri italiani (2018–2023), 175 gravidanze in 173 donne con UCTD. Riacutizzazioni lievi nel 13,1% delle gravidanze, esiti avversi nel 25,7%, nati vivi 95,7% (parti pretermine 14,8%). Le riacutizzazioni erano predette da fumo, anti-SSB/La e etnia non caucasica; gli esiti avversi da precedente parto pretermine, coinvolgimento mucocutaneo e complemento basso (HR 2,2 per entrambi).",
@@ -81,82 +150,6 @@
     "Gravidanza"
    ],
    "original": "Pregnancy in undifferentiated connective tissue disease: maternal disease course and outcomes in the prospective multicentre P-RHEUM.it study."
-  },
-  {
-   "id": "pmid:43058980",
-   "title": "Lupus: l'eccesso di infarto è legato alla coronaropatia ostruttiva, non al MINOCA",
-   "why": "Sostiene una prevenzione cardiovascolare attiva dell'aterosclerosi coronarica nei pazienti con LES.",
-   "summary": "Coorte nazionale svedese con 3.894 pazienti con LES incidente e 38.168 controlli appaiati, follow-up mediano 7 anni. Il LES si associava a un rischio aumentato di infarto (HR 2,4; IC 95% 2,0–2,9) e di infarto con coronaropatia ostruttiva (HR 2,4), ma non di infarto con coronarie non ostruite (MINOCA; HR 0,9; IC 95% 0,4–2,2).",
-   "source": "Rheumatology",
-   "url": "https://doi.org/10.1093/rheumatology/keag657",
-   "tags": [
-    "Coorte",
-    "Rischio CV"
-   ],
-   "original": "Risk of myocardial infarction subtypes in systemic lupus erythematosus: a matched nationwide cohort study."
-  },
-  {
-   "id": "pmid:43020702",
-   "title": "Artrite reumatoide: validato un nuovo obiettivo terapeutico, la «bassa attività infiammatoria» (RALI)",
-   "why": "Propone un target treat-to-target meno influenzato da dolore e comorbidità rispetto alla remissione tradizionale.",
-   "summary": "Usando 3 trial (960 pazienti) e il registro VARA (3.423 pazienti) sono state definite soglie RALI sugli score modificati (M-DAS28 <1,4, M-SDAI ≤3, M-CDAI ≤2). La RALI era più frequente della remissione tradizionale (in VARA 44,0% vs 32,1% con DAS28), prediceva la progressione radiografica in modo simile ed era un predittore più forte di eventi cardiovascolari e mortalità.",
-   "source": "ARD",
-   "url": "https://doi.org/10.1016/j.ard.2026.10.3165",
-   "tags": [
-    "Validazione",
-    "Treat-to-target"
-   ],
-   "original": "Validation of rheumatoid arthritis low inflammatory activity: a novel clinical target quantifying inflammatory disease activity."
-  },
-  {
-   "id": "pmid:43081936",
-   "title": "Spondiloartrite assiale: antibiotici ripetuti nell'infanzia associati a un rischio doppio nei soggetti HLA-B27 positivi",
-   "why": "Suggerisce un possibile ruolo di infezioni o microbioma nell'esordio della axSpA, ipotesi da verificare.",
-   "summary": "Analisi UK Biobank su 10.528 adulti HLA-B27 positivi, 206 con axSpA. L'uso prolungato o ricorrente di antibiotici nell'infanzia/adolescenza si associava a odds doppie di axSpA (OR 2,02; IC 95% 1,42–2,89), con stime coerenti nelle analisi di sensibilità; in uno scenario sfavorevole di bias di ricordo l'associazione si attenuava (OR 1,42; 0,69–2,61). Gli autori chiedono di distinguere l'effetto degli antibiotici da quello delle infezioni.",
-   "source": "Rheumatology",
-   "url": "https://doi.org/10.1093/rheumatology/keag667",
-   "tags": [
-    "Coorte",
-    "Spondiloartrite"
-   ],
-   "original": "Association of self-reported long-term or recurrent childhood antibiotic use and axial spondyloarthritis among HLA-B27-positive individuals."
-  },
-  {
-   "id": "mxp:35994a565912",
-   "title": "Malattie infiammatorie intestinali: i FANS potrebbero essere sicuri in alcuni casi",
-   "why": "Il dolore muscoloscheletrico è frequente nelle IBD e nelle spondiloartriti enteropatiche, ma i FANS vengono spesso evitati per paura di riacutizzazioni.",
-   "summary": "Fino a metà degli adulti con IBD ha dolore muscoloscheletrico e i dati sulla sicurezza dei FANS sono contrastanti, tanto che le raccomandazioni dell'American College of Gastroenterology invitano alla cautela. Nuovi dati suggeriscono che in alcuni casi di IBD il loro uso possa essere sicuro; la notizia non riporta disegno né numeri dello studio.",
-   "source": "Medical Xpress",
-   "url": "https://medicalxpress.com/news/2026-11-nsaids-safe-ibd-cases.html",
-   "tags": [
-    "Notizia",
-    "Sicurezza"
-   ],
-   "original": "Use of NSAIDs may be safe in certain IBD cases, say new findings"
-  },
-  {
-   "id": "pmid:43094050",
-   "title": "Artrite reumatoide: rischio cardiovascolare simile con inibitori dell'IL-6R e anti-TNF",
-   "why": "Un dato rassicurante su numeri ampi, che resta però incerto nei pazienti con malattia cardiovascolare già presente.",
-   "summary": "Coorte nazionale di 12.175 pazienti (4.053 trattamenti con inibitori dell'IL-6R, 11.478 con anti-TNF): HR per eventi cardiovascolari maggiori 1,10 (IC 95% 0,81–1,48). Nei pazienti con malattia cardiovascolare pregressa la stima è imprecisa (HR 1,67; 0,82–3,39) e compatibile con un aumento clinicamente rilevante; servono analisi con follow-up più lungo.",
-   "source": "Rheumatology",
-   "url": "https://doi.org/10.1093/rheumatology/keag663",
-   "tags": [
-    "Coorte"
-   ],
-   "original": "Major adverse cardiovascular events in interleukin-6 receptor inhibitors versus tumour necrosis factor inhibitors for rheumatoid arthritis: a national cohort study."
-  },
-  {
-   "id": "pmid:43081945",
-   "title": "LES in remissione: sospendere gli steroidi non aumenta le riacutizzazioni",
-   "why": "Sostiene la sospensione completa dei glucocorticoidi rispetto al mantenimento a basse dosi nei pazienti in remissione.",
-   "summary": "Studio osservazionale su 541 pazienti: 358 dei 480 andati in remissione hanno sospeso lo steroide. Il rischio di riacutizzazione è risultato simile a quello di chi proseguiva a basse dosi (HR 0,73; IC 95% 0,45–1,17), anche nell'analisi con propensity score. Dopo la sospensione rash, artrite o miosite, leucopenia e vasculite erano associati a un rischio maggiore di riacutizzazione.",
-   "source": "Rheumatology",
-   "url": "https://doi.org/10.1093/rheumatology/keag665",
-   "tags": [
-    "Coorte"
-   ],
-   "original": "Glucocorticoid discontinuation and flare risk in remitted systemic lupus erythematosus: a propensity score-matched cohort study."
   }
  ]
 }
