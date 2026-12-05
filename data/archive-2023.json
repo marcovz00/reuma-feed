@@ -5,41 +5,39 @@
     "from": "2023-12-25",
     "to": "2023-12-31"
    },
-   "intro": "L'anno si chiude con il monitoraggio digitale nell'artrite reumatoide e lo screening dell'ipertensione polmonare nella sclerosi sistemica.",
+   "intro": "The year closes with digital monitoring in rheumatoid arthritis and pulmonary hypertension screening in systemic sclerosis.",
    "items": [
     {
      "id": "pmid:38152927",
-     "title": "AR: monitoraggio digitale e consulenza a distanza migliorano l'autogestione",
-     "why": "Un intervento semplice con effetti misurabili.",
-     "summary": "In 131 pazienti il punteggio di attivazione del paziente migliorava con l'intervento, con effetti positivi anche sulla gestione dei sintomi.",
+     "title": "RA: digital monitoring and remote counseling improve self-management",
+     "why": "A simple intervention with measurable effects.",
+     "summary": "In 131 patients the patient activation score improved with the intervention, with positive effects also on symptom management.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/kead709",
      "tags": [
       "RCT"
-     ],
-     "original": "Effect of digital monitoring and counselling on self-management ability in patients with rheumatoid arthritis: a randomised controlled trial."
+     ]
     },
     {
      "id": "pmid:38146100",
-     "title": "Sclerosi sistemica: l'algoritmo DETECT resta valido con la nuova definizione di ipertensione polmonare",
-     "why": "Lo screening non va cambiato.",
-     "summary": "Con la definizione ESC/ERS 2022 la sensibilità scendeva all'88,2%, ma la specificità migliorava.",
+     "title": "Systemic sclerosis: the DETECT algorithm remains valid with the new definition of pulmonary hypertension",
+     "why": "Screening does not need to change.",
+     "summary": "With the 2022 ESC/ERS definition sensitivity fell to 88.2%, but specificity improved.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.42791",
-     "tags": [],
-     "original": "Performance of DETECT Pulmonary Arterial Hypertension Algorithm According to the Hemodynamic Definition of Pulmonary Arterial Hypertension in the 2022 European Society of Cardiology and the European Respiratory Society Guidelines."
+     "tags": []
     },
     {
      "id": "pmid:38146102",
-     "title": "Dermatomiosite anti-MDA5: l'interferone lambda 3 predice la prognosi dell'interstiziopatia",
-     "why": "Un biomarcatore per identificare i pazienti a rischio.",
-     "summary": "I livelli di IFNλ3 erano particolarmente alti nei pazienti anti-MDA5 e si associavano a esiti peggiori.",
+     "title": "Anti-MDA5 dermatomyositis: interferon lambda 3 predicts the prognosis of interstitial lung disease",
+     "why": "A biomarker for identifying patients at risk.",
+     "summary": "IFNλ3 levels were particularly high in anti-MDA5 patients and were associated with worse outcomes.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.42785",
-     "tags": [],
-     "original": "Prognostic Role of Interferon-λ3 in Anti-Melanoma Differentiation-Associated Gene 5-Positive Dermatomyositis-Associated Interstitial Lung Disease."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
