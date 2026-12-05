@@ -2137,7 +2137,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       try {
         const [a, info] = await Promise.all([fetch(SITE + 'app/android.json?t=' + Date.now(), { cache: 'no-store' }).then((x) => x.json()), App.getInfo()]);
         if (+a.versionCode > +info.build && $('#install').hidden) { // non copre un altro avviso già aperto
-          banner(`È pronta la versione ${a.versionName} dell'app: scaricala e installala sopra quella che hai.`, { go: 'Scarica', key: 'skipApk' + a.versionCode, onGo: () => { location.href = a.url; } });
+          banner(`È pronta la versione ${a.versionName} dell'app.`, { go: 'Scarica', key: 'skipApk' + a.versionCode, onGo: () => { location.href = a.url; } });
         }
       } catch {}
     }
