@@ -5,519 +5,491 @@
     "from": "2017-12-25",
     "to": "2017-12-31"
    },
-   "intro": "Adalimumab efficace nell'uveite giovanile cronica; bimekizumab conferma il ruolo di IL-17F nell'artrite psoriasica.",
+   "intro": "Adalimumab is effective in chronic juvenile uveitis; bimekizumab confirms the role of IL-17F in psoriatic arthritis.",
    "items": [
     {
      "id": "pmid:29275333",
-     "title": "Uveite anteriore cronica giovanile: adalimumab efficace (ADJUVITE)",
-     "why": "Quando non bastano colliri e metotrexato.",
-     "summary": "A 2 mesi rispondevano 9 su 16 con adalimumab contro 3 su 15 con placebo.",
+     "title": "Chronic juvenile anterior uveitis: adalimumab is effective (ADJUVITE)",
+     "why": "When eye drops and methotrexate are not enough.",
+     "summary": "At 2 months 9 of 16 responded with adalimumab vs 3 of 15 with placebo.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2017-212089",
      "tags": [
       "RCT",
       "Fase 3"
-     ],
-     "original": "ADJUVITE: a double-blind, randomised, placebo-controlled trial of adalimumab in early onset, chronic, juvenile idiopathic arthritis-associated anterior uveitis."
+     ]
     },
     {
      "id": "pmid:29275332",
-     "title": "Artrite psoriasica: bloccare anche IL-17F con bimekizumab",
-     "why": "IL-17F guida l'infiammazione cronica.",
-     "summary": "Il doppio blocco riduceva l'infiammazione più del solo IL-17A in laboratorio e mostrava efficacia nel piccolo trial.",
+     "title": "Psoriatic arthritis: also blocking IL-17F with bimekizumab",
+     "why": "IL-17F drives chronic inflammation.",
+     "summary": "Dual blockade reduced inflammation more than IL-17A alone in the laboratory and showed efficacy in the small trial.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2017-212127",
      "tags": [
       "RCT"
-     ],
-     "original": "Dual IL-17A and IL-17F neutralisation by bimekizumab in psoriatic arthritis: evidence from preclinical experiments and a randomised placebo-controlled clinical trial that IL-17F contributes to human chronic tissue inflammation."
+     ]
     },
     {
      "id": "pmid:29275334",
-     "title": "Sjögren: il rituximab migliora l'ecografia delle ghiandole salivari (TRACTISS)",
-     "why": "L'ecografia come biomarcatore.",
-     "summary": "Il punteggio ecografico migliorava rispetto al placebo, anche se il trial principale era negativo.",
+     "title": "Sjögren's: rituximab improves salivary gland ultrasound (TRACTISS)",
+     "why": "Ultrasound as a biomarker.",
+     "summary": "The ultrasound score improved compared with placebo, although the main trial was negative.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2017-212268",
      "tags": [
       "RCT",
       "Fase 3"
-     ],
-     "original": "Effect of rituximab on a salivary gland ultrasound score in primary Sjögren's syndrome: results of the TRACTISS randomised double-blind multicentre substudy."
+     ]
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2017-12-18",
     "to": "2017-12-24"
    },
-   "intro": "Il celecoxib ha un rischio pari o minore di ibuprofene e naprossene in artrosi e artrite reumatoide; l'artrosi del ginocchio si divide in due sottogruppi molecolari.",
+   "intro": "Celecoxib has a risk equal to or lower than ibuprofen and naproxen in osteoarthritis and rheumatoid arthritis; knee osteoarthritis divides into two molecular subgroups.",
    "items": [
     {
      "id": "pmid:29266879",
-     "title": "Artrosi e AR: celecoxib sicuro quanto o più di ibuprofene e naprossene (PRECISION)",
-     "why": "Per cuore, stomaco e reni.",
-     "summary": "Nell'artrosi gli eventi cardiovascolari maggiori erano meno frequenti con celecoxib che con ibuprofene.",
+     "title": "Osteoarthritis and RA: celecoxib is as safe as or safer than ibuprofen and naproxen (PRECISION)",
+     "why": "For the heart, stomach and kidneys.",
+     "summary": "In osteoarthritis major cardiovascular events were less frequent with celecoxib than with ibuprofen.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.40400",
      "tags": [
       "RCT"
-     ],
-     "original": "Differences in Safety of Nonsteroidal Antiinflammatory Drugs in Patients With Osteoarthritis and Patients With Rheumatoid Arthritis: A Randomized Clinical Trial."
+     ]
     },
     {
      "id": "pmid:29273645",
-     "title": "Artrosi del ginocchio: due sottogruppi molecolari distinti",
-     "why": "Una base per stratificare i trial.",
-     "summary": "L'analisi dell'espressione genica della cartilagine separava due gruppi con vie patogenetiche diverse.",
+     "title": "Knee osteoarthritis: two distinct molecular subgroups",
+     "why": "A basis for stratifying trials.",
+     "summary": "Gene expression analysis of cartilage separated two groups with different pathogenic pathways.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2017-212603",
-     "tags": [],
-     "original": "Stratification of knee osteoarthritis: two major patient subgroups identified by genome-wide expression analysis of articular cartilage."
+     "tags": []
     },
     {
      "id": "pmid:29259050",
-     "title": "AR: il biosimilare LBEC0101 equivale a etanercept",
-     "why": "Efficacia e sicurezza simili.",
-     "summary": "In 374 pazienti la riduzione del DAS28 a 24 settimane era equivalente.",
+     "title": "RA: the biosimilar LBEC0101 is equivalent to etanercept",
+     "why": "Similar efficacy and safety.",
+     "summary": "In 374 patients the reduction in DAS28 at 24 weeks was equivalent.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2017-212172",
      "tags": [
       "RCT",
       "Fase 3"
-     ],
-     "original": "Phase III, multicentre, double-blind, randomised, parallel-group study to evaluate the similarities between LBEC0101 and etanercept reference product in terms of efficacy and safety in patients with active rheumatoid arthritis inadequately responding to methotrexate."
+     ]
     },
     {
      "id": "pmid:29263468",
-     "title": "Gotta: i criteri ACR/EULAR 2015 più accurati nei pazienti cinesi",
-     "why": "Rispetto ai criteri del 1977.",
-     "summary": "Sensibilità e specificità maggiori indipendentemente dalla durata.",
+     "title": "Gout: the 2015 ACR/EULAR criteria are more accurate in Chinese patients",
+     "why": "Compared with the 1977 criteria.",
+     "summary": "Higher sensitivity and specificity regardless of disease duration.",
      "source": "Beijing Da Xue Xue Bao Yi Xue Ban",
      "url": "https://pubmed.ncbi.nlm.nih.gov/29263468/",
-     "tags": [],
-     "original": "[Performance of the 2015 ACR/EULAR classification criteria compared with other classification criteria for diagnosis of gout in Chinese patients]."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2017-12-11",
     "to": "2017-12-17"
    },
-   "intro": "Le preferenze dei pazienti con artrite reumatoide formano profili distinti; i biologici riducono le protesi di ginocchio.",
+   "intro": "The preferences of patients with rheumatoid arthritis form distinct profiles; biologics reduce knee replacements.",
    "items": [
     {
      "id": "pmid:29247126",
-     "title": "AR: le preferenze dei pazienti formano cinque profili",
-     "why": "Sostiene la decisione condivisa.",
-     "summary": "Nell'indagine su 1.273 pazienti le preferenze sulle terapie variavano molto.",
+     "title": "RA: patient preferences form five profiles",
+     "why": "Supports shared decision-making.",
+     "summary": "In the survey of 1,273 patients, treatment preferences varied widely.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2017-212407",
-     "tags": [],
-     "original": "Preference phenotypes to facilitate shared decision-making in rheumatoid arthritis."
+     "tags": []
     },
     {
      "id": "pmid:29247125",
-     "title": "AR: dopo l'arrivo dei biologici meno protesi di ginocchio",
-     "why": "L'anca aveva già iniziato a calare.",
-     "summary": "Nel 1996 le protesi erano 3 volte (anca) e 14 volte (ginocchio) più frequenti che nella popolazione.",
+     "title": "RA: fewer knee replacements after the arrival of biologics",
+     "why": "Hip replacements had already started to fall.",
+     "summary": "In 1996 replacements were 3 times (hip) and 14 times (knee) more frequent than in the population.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2017-212424",
-     "tags": [],
-     "original": "Incidence of hip and knee replacement in patients with rheumatoid arthritis following the introduction of biological DMARDs: an interrupted time-series analysis using nationwide Danish healthcare registers."
+     "tags": []
     },
     {
      "id": "pmid:29244162",
-     "title": "Artrite psoriasica: i nuovi biologici a confronto",
-     "why": "Secukinumab sembra il più favorevole a breve termine.",
-     "summary": "Nella meta-analisi di rete secukinumab, ustekinumab e ixekizumab erano superiori al placebo.",
+     "title": "Psoriatic arthritis: the new biologics compared",
+     "why": "Secukinumab seems the most favorable in the short term.",
+     "summary": "In the network meta-analysis secukinumab, ustekinumab and ixekizumab were superior to placebo.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/kex452",
      "tags": [
       "Meta-analisi"
-     ],
-     "original": "Efficacy and safety of biologics targeting interleukin-6, -12/23 and -17 pathways for peripheral psoriatic arthritis: a network meta-analysis."
+     ]
     },
     {
      "id": "pmid:29247128",
-     "title": "Gotta nei polinesiani: meno DNA mitocondriale",
-     "why": "Un legame con l'inflammasoma.",
-     "summary": "Un minor numero di copie si associava alla gotta in chi aveva iperuricemia.",
+     "title": "Gout in Polynesians: less mitochondrial DNA",
+     "why": "A link with the inflammasome.",
+     "summary": "A lower copy number was associated with gout in those with hyperuricemia.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2017-212416",
-     "tags": [],
-     "original": "Mitochondrial genetic variation and gout in Māori and Pacific people living in Aotearoa New Zealand."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2017-12-04",
     "to": "2017-12-10"
    },
-   "intro": "La leflunomide in gravidanza non aumenta in modo significativo gli esiti avversi; l'accesso ai biologici nella spondiloartrite varia molto tra i paesi.",
+   "intro": "Leflunomide in pregnancy does not significantly increase adverse outcomes; access to biologics in spondyloarthritis varies widely across countries.",
    "items": [
     {
      "id": "pmid:29222350",
-     "title": "Leflunomide in gravidanza: nessun aumento significativo di malformazioni",
-     "why": "Ma con pochi casi la prudenza resta.",
-     "summary": "In 51 gravidanze esposte nel primo trimestre non c'erano più malformazioni o aborti.",
+     "title": "Leflunomide in pregnancy: no significant increase in malformations",
+     "why": "But with few cases caution remains.",
+     "summary": "In 51 pregnancies exposed in the first trimester there were no more malformations or miscarriages.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2017-212078",
-     "tags": [],
-     "original": "Leflunomide use during pregnancy and the risk of adverse pregnancy outcomes."
+     "tags": []
     },
     {
      "id": "pmid:29222349",
-     "title": "Spondiloartrite: l'uso dei biologici varia molto tra paesi (ASAS-COMOSPA)",
-     "why": "Indipendentemente da clinica ed economia.",
-     "summary": "In 3.370 pazienti di 22 paesi il 38% usava biologici, con grandi differenze.",
+     "title": "Spondyloarthritis: biologic use varies widely between countries (ASAS-COMOSPA)",
+     "why": "Regardless of clinical and economic factors.",
+     "summary": "Among 3,370 patients from 22 countries, 38% used biologics, with large differences.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2017-212457",
-     "tags": [],
-     "original": "Inequity in biological DMARD prescription for spondyloarthritis across the globe: results from the ASAS-COMOSPA study."
+     "tags": []
     },
     {
      "id": "pmid:29217620",
-     "title": "AR con precedente tumore: i biologici non aumentano i secondi tumori",
-     "why": "Un dato rassicurante.",
-     "summary": "Nella coorte danese il rischio non era maggiore con i biologici.",
+     "title": "RA with previous cancer: biologics do not increase second cancers",
+     "why": "Reassuring data.",
+     "summary": "In the Danish cohort the risk was not higher with biologics.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2017-212086",
-     "tags": [],
-     "original": "Risk of second malignant neoplasm and mortality in patients with rheumatoid arthritis treated with biological DMARDs: a Danish population-based cohort study."
+     "tags": []
     },
     {
      "id": "pmid:29208023",
-     "title": "Sjögren: i criteri 2016 e 2002 concordano, e l'ecografia aiuta",
-     "why": "Aumenterebbe la sensibilità.",
-     "summary": "In 290 pazienti l'accordo era eccellente; i criteri 2016 classificavano alcuni pazienti senza secchezza.",
+     "title": "Sjögren's: the 2016 and 2002 criteria agree, and ultrasound helps",
+     "why": "It would increase sensitivity.",
+     "summary": "In 290 patients agreement was excellent; the 2016 criteria classified some patients without dryness.",
      "source": "Arthritis Res Ther",
      "url": "https://doi.org/10.1186/s13075-017-1475-x",
-     "tags": [],
-     "original": "Comparison of 2002 AECG and 2016 ACR/EULAR classification criteria and added value of salivary gland ultrasonography in a patient cohort with suspected primary Sjögren's syndrome."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2017-11-27",
     "to": "2017-12-03"
    },
-   "intro": "Tocilizumab nella Takayasu refrattaria manca l'obiettivo principale ma con segnali favorevoli; GRAPPA e OMERACT sugli obiettivi nell'artrite psoriasica.",
+   "intro": "Tocilizumab in refractory Takayasu arteritis misses its primary endpoint but with favorable signals; GRAPPA and OMERACT on targets in psoriatic arthritis.",
    "items": [
     {
      "id": "pmid:29191819",
-     "title": "Arterite di Takayasu refrattaria: tocilizumab non raggiunge l'obiettivo principale (TAKT)",
-     "why": "Ma i dati vanno a suo favore.",
-     "summary": "In 36 pazienti il tempo alla recidiva tendeva a essere più lungo, senza significatività.",
+     "title": "Refractory Takayasu arteritis: tocilizumab misses its primary endpoint (TAKT)",
+     "why": "But the data lean in its favor.",
+     "summary": "In 36 patients time to relapse tended to be longer, without significance.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2017-211878",
      "tags": [
       "RCT",
       "Fase 3"
-     ],
-     "original": "Efficacy and safety of tocilizumab in patients with refractory Takayasu arteritis: results from a randomised, double-blind, placebo-controlled, phase 3 trial in Japan (the TAKT study)."
+     ]
     },
     {
      "id": "pmid:29193765",
-     "title": "Artrite psoriasica: GRAPPA e OMERACT sugli obiettivi di terapia",
-     "why": "VLDA o MDA come bersaglio.",
-     "summary": "Nessun consenso su una misura continua, ma accordo sull'obiettivo di minima attività.",
+     "title": "Psoriatic arthritis: GRAPPA and OMERACT on treatment targets",
+     "why": "VLDA or MDA as the target.",
+     "summary": "No consensus on a continuous measure, but agreement on minimal disease activity as the target.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.40391",
      "tags": [
       "Linea guida"
-     ],
-     "original": "Group for Research and Assessment of Psoriasis and Psoriatic Arthritis/Outcome Measures in Rheumatology Consensus-Based Recommendations and Research Agenda for Use of Composite Measures and Treatment Targets in Psoriatic Arthritis."
+     ]
     },
     {
      "id": "pmid:29177080",
-     "title": "Miositi: come sono stati costruiti i criteri EULAR/ACR",
-     "why": "Un punteggio di probabilità.",
-     "summary": "Il modello basato sulla probabilità aveva le migliori prestazioni.",
+     "title": "Myositis: how the EULAR/ACR criteria were built",
+     "why": "A probability score.",
+     "summary": "The probability-based model had the best performance.",
      "source": "RMD Open",
      "url": "https://doi.org/10.1136/rmdopen-2017-000507",
      "tags": [
       "Linea guida"
-     ],
-     "original": "EULAR/ACR classification criteria for adult and juvenile idiopathic inflammatory myopathies and their major subgroups: a methodology report."
+     ]
     },
     {
      "id": "pmid:29185957",
-     "title": "Granulomatosi con poliangioite: i criteri provvisori 2017 nei pazienti coreani",
-     "why": "Cambiano alcune classificazioni.",
-     "summary": "Il 10% dei casi prima classificati usciva e alcuni con altre vasculiti entravano.",
+     "title": "Granulomatosis with polyangiitis: the 2017 provisional criteria in Korean patients",
+     "why": "Some classifications change.",
+     "summary": "10% of previously classified cases dropped out, and some with other vasculitides came in.",
      "source": "Clin Exp Rheumatol",
      "url": "https://pubmed.ncbi.nlm.nih.gov/29185957/",
-     "tags": [],
-     "original": "The utility of the ACR/EULAR 2017 provisional classification criteria for granulomatosis with polyangiitis in Korean patients with antineutrophil cytoplasmic antibody-associated vasculitis."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2017-11-20",
     "to": "2017-11-26"
    },
-   "intro": "Ridurre il metotrexato in chi è in tocilizumab non fa perdere la risposta; la gotta costa molte giornate di lavoro.",
+   "intro": "Reducing methotrexate in patients on tocilizumab does not lose the response; gout costs many working days.",
    "items": [
     {
      "id": "pmid:29155973",
-     "title": "AR in tocilizumab: ridurre il metotrexato è non inferiore",
-     "why": "Meno farmaci, stessa risposta.",
-     "summary": "Pur interrotto presto, lo studio soddisfaceva i criteri di non inferiorità per la risposta EULAR.",
+     "title": "RA on tocilizumab: tapering methotrexate is non-inferior",
+     "why": "Fewer drugs, same response.",
+     "summary": "Although stopped early, the study met the non-inferiority criteria for EULAR response.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/kex358",
      "tags": [
       "RCT"
-     ],
-     "original": "Tapering versus steady-state methotrexate in combination with tocilizumab for rheumatoid arthritis: a randomized, double-blind trial."
+     ]
     },
     {
      "id": "pmid:29170202",
-     "title": "Gotta: più assenze dal lavoro",
-     "why": "Un costo per la società.",
-     "summary": "Anche correggendo per comorbidità e condizioni sociali, le assenze erano più frequenti.",
+     "title": "Gout: more absences from work",
+     "why": "A cost to society.",
+     "summary": "Even after adjusting for comorbidities and social conditions, absences were more frequent.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2017-212063",
-     "tags": [],
-     "original": "Work disability in gout: a population-based case-control study."
+     "tags": []
     },
     {
      "id": "pmid:29170203",
-     "title": "Fratture vertebrali: un nuovo locus indipendente dalla densità ossea",
-     "why": "Un rischio non misurato dalla densitometria.",
-     "summary": "Una variante sul cromosoma 2q13 aumentava il rischio di fratture vertebrali cliniche.",
+     "title": "Vertebral fractures: a new locus independent of bone density",
+     "why": "A risk not measured by densitometry.",
+     "summary": "A variant on chromosome 2q13 increased the risk of clinical vertebral fractures.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2017-212469",
-     "tags": [],
-     "original": "Identification of a novel locus on chromosome 2q13, which predisposes to clinical vertebral fractures independently of bone density."
+     "tags": []
     },
     {
      "id": "pmid:29167154",
-     "title": "AR: come applicare la valutazione del rischio cardiovascolare",
-     "why": "Una collaborazione con i medici di famiglia.",
-     "summary": "Con un promemoria al medico di base l'88% dei pazienti veniva valutato.",
+     "title": "RA: how to implement cardiovascular risk assessment",
+     "why": "A collaboration with family doctors.",
+     "summary": "With a reminder to the primary care physician, 88% of patients were assessed.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2017-212392",
      "tags": [
       "Review"
-     ],
-     "original": "Implementation of the EULAR cardiovascular risk management guideline in patients with rheumatoid arthritis: results of a successful collaboration between primary and secondary care."
+     ]
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2017-11-13",
     "to": "2017-11-19"
    },
-   "intro": "Iniziare con il solo metotrexato e aggiungere un anti-TNF dopo dà risultati simili a lungo termine; molti pazienti in allopurinolo hanno ancora depositi di urato.",
+   "intro": "Starting with methotrexate alone and adding a TNF inhibitor later gives similar long-term results; many patients on allopurinol still have urate deposits.",
    "items": [
     {
      "id": "pmid:29146743",
-     "title": "AR precoce: metotrexato prima e anti-TNF dopo funziona quasi come iniziare insieme (OPTIMA)",
-     "why": "Con un piccolo aumento del danno radiografico.",
-     "summary": "A lungo termine i risultati clinici erano simili, ma partire con il solo metotrexato lasciava accumulare un po' di danno.",
+     "title": "Early RA: methotrexate first and TNF inhibitor later works almost as well as starting together (OPTIMA)",
+     "why": "With a small increase in radiographic damage.",
+     "summary": "In the long term clinical results were similar, but starting with methotrexate alone allowed some damage to accumulate.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2017-211871",
      "tags": [
       "RCT"
-     ],
-     "original": "Testing treat-to-target outcomes with initial methotrexate monotherapy compared with initial tumour necrosis factor inhibitor (adalimumab) plus methotrexate in early rheumatoid arthritis."
+     ]
     },
     {
      "id": "pmid:29146741",
-     "title": "Gotta in allopurinolo: il 69% ha ancora depositi di urato alla TC",
-     "why": "Anche senza tofi palpabili.",
-     "summary": "Depositi più frequenti con uricemia più alta e malattia più grave.",
+     "title": "Gout on allopurinol: 69% still have urate deposits on CT",
+     "why": "Even without palpable tophi.",
+     "summary": "Deposits were more frequent with higher serum urate and more severe disease.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2017-212046",
-     "tags": [],
-     "original": "Presence of monosodium urate crystal deposition by dual-energy CT in patients with gout treated with allopurinol."
+     "tags": []
     },
     {
      "id": "pmid:29149289",
-     "title": "AR: i pazienti dei trial sono diversi da quelli dei registri",
-     "why": "L'efficacia dei trial potrebbe non riflettere la pratica.",
-     "summary": "Nei registri erano più anziani, con malattia più lunga e più farmaci precedenti.",
+     "title": "RA: trial patients differ from registry patients",
+     "why": "Trial efficacy may not reflect practice.",
+     "summary": "In registries patients were older, with longer disease and more prior drugs.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/kex394",
      "tags": [
       "RCT",
       "Meta-analisi"
-     ],
-     "original": "Rheumatoid arthritis patients treated in trial and real world settings: comparison of randomized trials with registries."
+     ]
     },
     {
      "id": "pmid:29136340",
-     "title": "Vasculiti cutanee: la nomenclatura dermatologica",
-     "why": "Un'aggiunta alla classificazione di Chapel Hill.",
-     "summary": "Nomi e definizioni standard per le forme cutanee.",
+     "title": "Cutaneous vasculitis: the dermatologic nomenclature",
+     "why": "An addendum to the Chapel Hill classification.",
+     "summary": "Standard names and definitions for the cutaneous forms.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.40375",
      "tags": [
       "Linea guida"
-     ],
-     "original": "Nomenclature of Cutaneous Vasculitis: Dermatologic Addendum to the 2012 Revised International Chapel Hill Consensus Conference Nomenclature of Vasculitides."
+     ]
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2017-11-06",
     "to": "2017-11-12"
    },
-   "intro": "Aumentare gradualmente il febuxostat previene gli attacchi come la colchicina; i criteri 2013 identificano meglio la sclerosi sistemica con ipertensione polmonare.",
+   "intro": "Gradually increasing febuxostat prevents flares as well as colchicine; the 2013 criteria better identify systemic sclerosis with pulmonary hypertension.",
    "items": [
     {
      "id": "pmid:29102957",
-     "title": "Gotta: aumentare gradualmente il febuxostat previene gli attacchi come la colchicina (FORTUNE-1)",
-     "why": "Un'alternativa alla profilassi.",
-     "summary": "Gli attacchi erano circa il 20% con dose crescente o colchicina, contro il 36% con dose fissa.",
+     "title": "Gout: gradually increasing febuxostat prevents flares as well as colchicine (FORTUNE-1)",
+     "why": "An alternative to prophylaxis.",
+     "summary": "Flares occurred in about 20% with dose escalation or colchicine, vs 36% with a fixed dose.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2017-211574",
      "tags": [
       "RCT"
-     ],
-     "original": "Stepwise dose increase of febuxostat is comparable with colchicine prophylaxis for the prevention of gout flares during the initial phase of urate-lowering therapy: results from FORTUNE-1, a prospective, multicentre randomised study."
+     ]
     },
     {
      "id": "pmid:29126717",
-     "title": "Sclerosi sistemica con ipertensione polmonare: i criteri 2013 sono più accurati",
-     "why": "Tutti i pazienti vanno sottoposti a screening.",
-     "summary": "Il 93% soddisfaceva i criteri 2013 contro il 63% di quelli del 1980.",
+     "title": "Systemic sclerosis with pulmonary hypertension: the 2013 criteria are more accurate",
+     "why": "All patients should be screened.",
+     "summary": "93% met the 2013 criteria vs 63% with the 1980 ones.",
      "source": "Semin Arthritis Rheum",
      "url": "https://doi.org/10.1016/j.semarthrit.2017.10.006",
-     "tags": [],
-     "original": "2013 ACR/EULAR systemic sclerosis classification criteria in patients with associated pulmonary arterial hypertension."
+     "tags": []
     },
     {
      "id": "pmid:29127093",
-     "title": "Spondilite anchilosante: un punteggio TC dei sindesmofiti",
-     "why": "Misura bene la neoformazione ossea.",
-     "summary": "Il punteggio CTSS era affidabile; la progressione maggiore era nel tratto toracico.",
+     "title": "Ankylosing spondylitis: a CT syndesmophyte score",
+     "why": "Measures new bone formation well.",
+     "summary": "The CTSS score was reliable; the greatest progression was in the thoracic spine.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2017-212553",
-     "tags": [],
-     "original": "Development of the CT Syndesmophyte Score (CTSS) in patients with ankylosing spondylitis: data from the SIAS cohort."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2017-10-30",
     "to": "2017-11-05"
    },
-   "intro": "Tocilizumab frena le erosioni più del metotrexato nell'artrite reumatoide precoce; artrite psoriasica e rischio di uveite e Crohn.",
+   "intro": "Tocilizumab slows erosions more than methotrexate in early rheumatoid arthritis; psoriatic arthritis and the risk of uveitis and Crohn's disease.",
    "items": [
     {
      "id": "pmid:29095992",
-     "title": "AR precoce: tocilizumab frena le erosioni più del metotrexato (U-Act-Early)",
-     "why": "Soprattutto ai piedi.",
-     "summary": "La progressione delle erosioni era minore con le strategie basate su tocilizumab.",
+     "title": "Early RA: tocilizumab slows erosions more than methotrexate (U-Act-Early)",
+     "why": "Especially in the feet.",
+     "summary": "Erosion progression was lower with tocilizumab-based strategies.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/kex386",
      "tags": [
       "RCT"
-     ],
-     "original": "Radiographic joint damage in early rheumatoid arthritis patients: comparing tocilizumab- and methotrexate-based treat-to-target strategies."
+     ]
     },
     {
      "id": "pmid:29092855",
-     "title": "Artrite psoriasica: più uveite e malattia di Crohn",
-     "why": "Ma non colite ulcerosa.",
-     "summary": "Il rischio di uveite era più di tre volte quello della popolazione generale.",
+     "title": "Psoriatic arthritis: more uveitis and Crohn's disease",
+     "why": "But not ulcerative colitis.",
+     "summary": "The risk of uveitis was more than three times that of the general population.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2017-212328",
-     "tags": [],
-     "original": "Risk of uveitis and inflammatory bowel disease in people with psoriatic arthritis: a population-based cohort study."
+     "tags": []
     },
     {
      "id": "pmid:29097373",
-     "title": "AR e protesi: meno revisioni ma più infezioni",
-     "why": "I biologici non aumentano il rischio.",
-     "summary": "Rispetto all'artrosi, i pazienti con AR avevano più infezioni protesiche e mortalità; gli steroidi aumentavano il rischio.",
+     "title": "RA and joint replacement: fewer revisions but more infections",
+     "why": "Biologics do not increase the risk.",
+     "summary": "Compared with osteoarthritis, patients with RA had more prosthetic infections and higher mortality; steroids increased the risk.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2017-212339",
-     "tags": [],
-     "original": "Predictors of revision, prosthetic joint infection and mortality following total hip or total knee arthroplasty in patients with rheumatoid arthritis: a nationwide cohort study using Danish healthcare registers."
+     "tags": []
     },
     {
      "id": "pmid:29088579",
-     "title": "Artrosi del ginocchio: il triamcinolone a microsfere manca l'obiettivo principale",
-     "why": "Ma segnali di effetto prolungato.",
-     "summary": "A 12 settimane la differenza dal placebo non era significativa.",
+     "title": "Knee osteoarthritis: microsphere triamcinolone misses its primary endpoint",
+     "why": "But with signals of a prolonged effect.",
+     "summary": "At 12 weeks the difference from placebo was not significant.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.40364",
      "tags": [
       "RCT",
       "Fase 2"
-     ],
-     "original": "Brief Report: A Phase IIb Trial of a Novel Extended-Release Microsphere Formulation of Triamcinolone Acetonide for Intraarticular Injection in Knee Osteoarthritis."
+     ]
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2017-10-23",
     "to": "2017-10-29"
    },
-   "intro": "Escono i criteri EULAR/ACR 2017 per le miositi; atacicept mostra segnali di efficacia nel lupus molto attivo.",
+   "intro": "The 2017 EULAR/ACR criteria for myositis are out; atacicept shows signals of efficacy in highly active lupus.",
    "items": [
     {
      "id": "pmid:29079590",
-     "title": "Miositi: i criteri di classificazione EULAR/ACR 2017",
-     "why": "Lo standard per adulti e bambini.",
-     "summary": "Elementi pesati e facilmente disponibili, con e senza biopsia muscolare, e classificazione dei sottogruppi.",
+     "title": "Myositis: the 2017 EULAR/ACR classification criteria",
+     "why": "The standard for adults and children.",
+     "summary": "Weighted, readily available items, with and without muscle biopsy, and classification of subgroups.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2017-211468",
      "tags": [
       "Linea guida"
-     ],
-     "original": "2017 European League Against Rheumatism/American College of Rheumatology classification criteria for adult and juvenile idiopathic inflammatory myopathies and their major subgroups."
+     ]
     },
     {
      "id": "pmid:29073347",
-     "title": "Lupus: atacicept mostra segnali, soprattutto nei pazienti molto attivi (ADDRESS II)",
-     "why": "Un risultato di fase 2 da confermare.",
-     "summary": "Nella popolazione totale c'era una tendenza a più risposte SRI-4, più chiara nei pazienti con alta attività e sierologia positiva.",
+     "title": "Lupus: atacicept shows signals, especially in highly active patients (ADDRESS II)",
+     "why": "A phase 2 result to be confirmed.",
+     "summary": "In the overall population there was a trend toward more SRI-4 responses, clearer in patients with high activity and positive serology.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.40360",
      "tags": [
       "RCT",
       "Fase 2"
-     ],
-     "original": "Efficacy and Safety of Atacicept in Patients With Systemic Lupus Erythematosus: Results of a Twenty-Four-Week, Multicenter, Randomized, Double-Blind, Placebo-Controlled, Parallel-Arm, Phase IIb Study."
+     ]
     },
     {
      "id": "pmid:29066464",
-     "title": "Sclerosi sistemica: tocilizumab nella fase aperta (faSScinate)",
-     "why": "Più infezioni gravi.",
-     "summary": "Il punteggio cutaneo migliorava e la FVC si stabilizzava anche in chi passava dal placebo.",
+     "title": "Systemic sclerosis: tocilizumab in the open-label phase (faSScinate)",
+     "why": "More serious infections.",
+     "summary": "The skin score improved and FVC stabilized, including in those switched from placebo.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2017-211682",
      "tags": [
       "RCT"
-     ],
-     "original": "Safety and efficacy of subcutaneous tocilizumab in systemic sclerosis: results from the open-label period of a phase II randomised controlled trial (faSScinate)."
+     ]
     },
     {
      "id": "pmid:29073351",
-     "title": "Sclerosi sistemica diffusa precoce: belimumab non significativamente migliore",
-     "why": "Un piccolo studio pilota.",
-     "summary": "Il punteggio cutaneo migliorava in entrambi i gruppi, senza differenza significativa.",
+     "title": "Early diffuse systemic sclerosis: belimumab not significantly better",
+     "why": "A small pilot study.",
+     "summary": "The skin score improved in both groups, with no significant difference.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.40358",
      "tags": [
       "RCT"
-     ],
-     "original": "Belimumab for the Treatment of Early Diffuse Systemic Sclerosis: Results of a Randomized, Double-Blind, Placebo-Controlled, Pilot Trial."
+     ]
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
