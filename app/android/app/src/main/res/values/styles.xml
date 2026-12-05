@@ -16,10 +16,10 @@
         <item name="android:windowBackground">@color/app_background</item>
     </style>
 
-    <!-- Avvio: fondo dell'app con il logo (tre righe) -->
+    <!-- Avvio: fondo dell'app con il logo; splash_icon ha i colori del tema scuro in drawable-night -->
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/splash_background</item>
-        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_icon</item>
         <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
         <item name="android:background">@drawable/splash</item>
     </style>

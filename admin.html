@@ -39,8 +39,10 @@ button,input,select{font:inherit;color:inherit}
 .brand{flex:1;display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit}
 .logo{width:28px;height:28px;flex:none}
 .logo path{fill:none;stroke-linecap:round}
-.logo .lb{stroke:var(--blue);stroke-width:4}
+/* logo «la notizia»: riga rossa a margine, titolo in inchiostro, due righe di testo blu */
 .logo .lr{stroke:var(--red);stroke-width:5}
+.logo .li{stroke:var(--ink);stroke-width:5}
+.logo .lb{stroke:var(--blue);stroke-width:3.2}
 .brand b{font:600 23px/1 var(--serif);letter-spacing:-.015em}
 .brand span{font-size:13.5px;color:var(--mute);padding-left:11px;border-left:1px solid var(--line)}
 .me{font-size:13.5px;color:var(--mute);text-align:right}
@@ -188,7 +190,7 @@ dialog.panel::backdrop{background:rgb(18 23 38 / .45)}
 </svg>
 
 <header class="hd"><div class="wrap top">
-  <a class="brand" href="./"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path class="lb" d="M7 14H41"/><path class="lb" d="M7 25H41"/><path class="lr" d="M7 36H25"/></svg><b>NewsRheum</b><span>Pannello sviluppatore</span></a>
+  <a class="brand" href="./"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path class="lr" d="M9 9V39"/><path class="li" d="M17 12.5H40"/><path class="lb" d="M17 24H40"/><path class="lb" d="M17 35.5H32"/></svg><b>NewsRheum</b><span>Pannello sviluppatore</span></a>
   <div class="me" id="me"></div>
   <button class="btn" id="out" type="button" hidden>Esci</button>
 </div></header>

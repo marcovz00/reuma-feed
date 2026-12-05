@@ -32,8 +32,10 @@ a{color:var(--acc)}
 .brand{display:flex;align-items:center;gap:11px;margin:0 0 28px;text-decoration:none;color:inherit}
 .logo{width:30px;height:30px;flex:none}
 .logo path{fill:none;stroke-linecap:round}
-.logo .lb{stroke:var(--blue);stroke-width:4}
+/* logo «la notizia»: riga rossa a margine, titolo in inchiostro, due righe di testo blu */
 .logo .lr{stroke:var(--red);stroke-width:5}
+.logo .li{stroke:var(--ink);stroke-width:5}
+.logo .lb{stroke:var(--blue);stroke-width:3.2}
 .brand b{font:600 25px/1.05 var(--serif);letter-spacing:-.015em}
 h1{font:600 32px/1.1 var(--serif);letter-spacing:-.02em;margin:0 0 10px}
 .lead{color:var(--ink2);margin:0 0 30px;font-size:17px}
@@ -58,7 +60,7 @@ ol li::marker{font-family:var(--serif);font-weight:600;color:var(--mute)}
 <body>
 <div class="wrap">
   <a class="brand" href="./">
-    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path class="lb" d="M7 14H41"/><path class="lb" d="M7 25H41"/><path class="lr" d="M7 36H25"/></svg>
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path class="lr" d="M9 9V39"/><path class="li" d="M17 12.5H40"/><path class="lb" d="M17 24H40"/><path class="lb" d="M17 35.5H32"/></svg>
     <b>NewsRheum</b>
   </a>
 

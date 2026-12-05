@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Logo NewsRheum: tre righe dritte, due blu e una rossa corta -->
+<!-- Logo NewsRheum «la notizia»: riga rossa a margine, titolo in inchiostro, due righe di testo blu -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path android:pathData="M33.6,40.8L74.4,40.8" android:strokeColor="#2D5BD7" android:strokeWidth="4.8" android:strokeLineCap="round"/>
-    <path android:pathData="M33.6,54.0L74.4,54.0" android:strokeColor="#2D5BD7" android:strokeWidth="4.8" android:strokeLineCap="round"/>
-    <path android:pathData="M33.6,67.2L55.2,67.2" android:strokeColor="#D7312A" android:strokeWidth="6.0" android:strokeLineCap="round"/>
+    <path android:pathData="M35.40,36.00L35.40,72.00" android:strokeColor="#D7312A" android:strokeWidth="6.00" android:strokeLineCap="round"/>
+    <path android:pathData="M45.00,40.20L72.60,40.20" android:strokeColor="#1E2A4A" android:strokeWidth="6.00" android:strokeLineCap="round"/>
+    <path android:pathData="M45.00,54.00L72.60,54.00" android:strokeColor="#2D5BD7" android:strokeWidth="3.84" android:strokeLineCap="round"/>
+    <path android:pathData="M45.00,67.80L63.00,67.80" android:strokeColor="#2D5BD7" android:strokeWidth="3.84" android:strokeLineCap="round"/>
 </vector>

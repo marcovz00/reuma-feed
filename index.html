@@ -63,8 +63,10 @@ svg{flex:none}
 .brand{flex:1;display:flex;align-items:center;gap:11px}
 .logo{width:30px;height:30px;flex:none}
 .logo path{fill:none;stroke-linecap:round}
-.logo .lb{stroke:var(--blue);stroke-width:4}
+/* logo «la notizia»: riga rossa a margine, titolo in inchiostro, due righe di testo blu */
 .logo .lr{stroke:var(--red);stroke-width:5}
+.logo .li{stroke:var(--ink);stroke-width:5}
+.logo .lb{stroke:var(--blue);stroke-width:3.2}
 h1{font:600 25px/1.05 var(--serif);letter-spacing:-.015em;margin:0}
 .icon-btn{width:44px;height:44px;border-radius:50%;border:0;background:var(--surf);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
 .icon-btn .ico{width:20px;height:20px}
@@ -363,7 +365,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
 <header class="hd">
   <div class="wrap top">
     <div class="brand">
-      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path class="lb" d="M7 14H41"/><path class="lb" d="M7 25H41"/><path class="lr" d="M7 36H25"/></svg>
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path class="lr" d="M9 9V39"/><path class="li" d="M17 12.5H40"/><path class="lb" d="M17 24H40"/><path class="lb" d="M17 35.5H32"/></svg>
       <h1>NewsRheum</h1>
     </div>
     <button class="login-btn" id="acct-btn" type="button" aria-haspopup="dialog" aria-label="Accedi o crea un account">Accedi</button>
