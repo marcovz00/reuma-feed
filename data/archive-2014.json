@@ -5,533 +5,505 @@
     "from": "2014-12-29",
     "to": "2014-12-31"
    },
-   "intro": "Adalimumab efficace nella spondiloartrite periferica non psoriasica; la saliva rispecchia lo stato delle ghiandole nella Sjögren.",
+   "intro": "Adalimumab is effective in non-psoriatic peripheral spondyloarthritis; saliva reflects the state of the glands in Sjögren's.",
    "items": [
     {
      "id": "pmid:25545240",
-     "title": "Spondiloartrite periferica non psoriasica: adalimumab efficace (ABILITY-2)",
-     "why": "Per chi non risponde ai FANS.",
-     "summary": "In 165 pazienti migliorava segni, sintomi e funzione rispetto al placebo.",
+     "title": "Non-psoriatic peripheral spondyloarthritis: adalimumab is effective (ABILITY-2)",
+     "why": "For those not responding to NSAIDs.",
+     "summary": "In 165 patients it improved signs, symptoms and function compared with placebo.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.39008",
      "tags": [
       "RCT",
       "Fase 3"
-     ],
-     "original": "Randomized controlled trial of adalimumab in patients with nonpsoriatic peripheral spondyloarthritis."
+     ]
     },
     {
      "id": "pmid:25545990",
-     "title": "Sjögren: le proteine della saliva rispecchiano le ghiandole",
-     "why": "Possibili biomarcatori diagnostici.",
-     "summary": "61 proteine erano alterate e firme di 4-6 proteine distinguevano i pazienti.",
+     "title": "Sjögren's: salivary proteins mirror the glands",
+     "why": "Possible diagnostic biomarkers.",
+     "summary": "61 proteins were altered, and signatures of 4–6 proteins distinguished patients.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.39015",
-     "tags": [],
-     "original": "High fidelity between saliva proteomics and the biologic state of salivary glands defines biomarker signatures for primary Sjögren's syndrome."
+     "tags": []
     },
     {
      "id": "pmid:25546553",
-     "title": "Sjögren: i fattori reumatoidi dei linfomi MALT sono rari nelle ghiandole",
-     "why": "Il repertorio è diverso.",
-     "summary": "Le ghiandole contenevano uno o due cloni B espansi, raramente con quei fattori reumatoidi.",
+     "title": "Sjögren's: the rheumatoid factors of MALT lymphomas are rare in the glands",
+     "why": "The repertoire is different.",
+     "summary": "The glands contained one or two expanded B-cell clones, rarely with those rheumatoid factors.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.39002",
-     "tags": [],
-     "original": "Stereotypic rheumatoid factors that are frequently expressed in mucosa-associated lymphoid tissue-type lymphomas are rare in the labial salivary glands of patients with Sjögren's syndrome."
+     "tags": []
     },
     {
      "id": "pmid:25546822",
-     "title": "Lupus nel topo: una molecola di un verme parassita protegge il rene",
-     "why": "Un'idea per nuovi farmaci.",
-     "summary": "ES-62 riduceva ANA e proteinuria agendo su MyD88.",
+     "title": "Lupus in mice: a molecule from a parasitic worm protects the kidney",
+     "why": "An idea for new drugs.",
+     "summary": "ES-62 reduced ANA and proteinuria by acting on MyD88.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.39004",
-     "tags": [],
-     "original": "The parasitic worm product ES-62 targets myeloid differentiation factor 88-dependent effector mechanisms to suppress antinuclear antibody production and proteinuria in MRL/lpr mice."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2014-12-22",
     "to": "2014-12-28"
    },
-   "intro": "Adalimumab mantiene mobilità e funzione per 5 anni nella spondilite anchilosante; la risonanza funzionale vede l'effetto del naprossene sul dolore.",
+   "intro": "Adalimumab maintains mobility and function for 5 years in ankylosing spondylitis; functional MRI shows the effect of naproxen on pain.",
    "items": [
     {
      "id": "pmid:25541333",
-     "title": "Spondilite anchilosante: adalimumab mantiene mobilità e funzione per 5 anni",
-     "why": "La mobilità spinale conta per la funzione.",
-     "summary": "I miglioramenti di mobilità, attività e qualità di vita si mantenevano.",
+     "title": "Ankylosing spondylitis: adalimumab maintains mobility and function for 5 years",
+     "why": "Spinal mobility matters for function.",
+     "summary": "Improvements in mobility, activity and quality of life were maintained.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/keu438",
      "tags": [
       "RCT",
       "Fase 3"
-     ],
-     "original": "Maintenance of improvement in spinal mobility, physical function and quality of life in patients with ankylosing spondylitis after 5 years in a clinical trial of adalimumab."
+     ]
     },
     {
      "id": "pmid:25533872",
-     "title": "Artrosi della mano: la risonanza funzionale mostra l'effetto del naprossene",
-     "why": "Un possibile segnale precoce per i nuovi farmaci.",
-     "summary": "Il naprossene riduceva l'attività delle aree cerebrali del dolore rispetto al placebo.",
+     "title": "Hand osteoarthritis: functional MRI shows the effect of naproxen",
+     "why": "A possible early signal for new drugs.",
+     "summary": "Naproxen reduced activity in brain pain areas compared with placebo.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.38987",
      "tags": [
       "RCT"
-     ],
-     "original": "Pharmacologic modulation of hand pain in osteoarthritis: a double-blind placebo-controlled functional magnetic resonance imaging study using naproxen."
+     ]
     },
     {
      "id": "pmid:25533750",
-     "title": "Il metotrexato previene l'osteolisi da particelle delle protesi nel topo",
-     "why": "Tramite il recettore A2A.",
-     "summary": "Il farmaco riduceva l'erosione ossea attorno alle particelle.",
+     "title": "Methotrexate prevents prosthetic particle osteolysis in mice",
+     "why": "Via the A2A receptor.",
+     "summary": "The drug reduced bone erosion around the particles.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.38971",
-     "tags": [],
-     "original": "Brief Report: Methotrexate Prevents Wear Particle-Induced Inflammatory Osteolysis in Mice Via Activation of Adenosine A2A Receptor."
+     "tags": []
     },
     {
      "id": "pmid:25536487",
-     "title": "Artrosi: le cellule progenitrici della cartilagine",
-     "why": "Un potenziale terapeutico.",
-     "summary": "La review discute origine e ruolo di queste cellule nella riparazione.",
+     "title": "Osteoarthritis: cartilage progenitor cells",
+     "why": "A therapeutic potential.",
+     "summary": "The review discusses the origin and role of these cells in repair.",
      "source": "Nat Rev Rheumatol",
      "url": "https://doi.org/10.1038/nrrheum.2014.200",
      "tags": [
       "Review"
-     ],
-     "original": "Origin and function of cartilage stem/progenitor cells in osteoarthritis."
+     ]
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2014-12-15",
     "to": "2014-12-21"
    },
-   "intro": "Certolizumab riduce sinovite e osteite alla risonanza già nelle prime settimane; con tocilizumab i bambini con artrite sistemica recuperano la crescita.",
+   "intro": "Certolizumab reduces synovitis and osteitis on MRI within the first weeks; with tocilizumab children with systemic arthritis catch up on growth.",
    "items": [
     {
      "id": "pmid:25512675",
-     "title": "AR: certolizumab riduce sinovite e osteite alla risonanza",
-     "why": "Indica i tempi migliori per l'imaging nei trial.",
-     "summary": "Le riduzioni erano significative a 16 settimane, con risonanze ripetute dalla prima settimana.",
+     "title": "RA: certolizumab reduces synovitis and osteitis on MRI",
+     "why": "It indicates the best timing for imaging in trials.",
+     "summary": "Reductions were significant at 16 weeks, with repeated MRI from the first week.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2014-206359",
      "tags": [
       "RCT",
       "Fase 3"
-     ],
-     "original": "MRI assessment of early response to certolizumab pegol in rheumatoid arthritis: a randomised, double-blind, placebo-controlled phase IIIb study applying MRI at weeks 0, 1, 2, 4, 8 and 16."
+     ]
     },
     {
      "id": "pmid:25504861",
-     "title": "Artrite idiopatica giovanile sistemica: con tocilizumab la crescita recupera",
-     "why": "E migliora il bilancio osseo.",
-     "summary": "La velocità di crescita superava la norma, con IGF-1 normalizzato.",
+     "title": "Systemic juvenile idiopathic arthritis: growth catches up with tocilizumab",
+     "why": "And bone balance improves.",
+     "summary": "Growth velocity exceeded normal, with IGF-1 normalized.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.38984",
      "tags": [
       "RCT",
       "Fase 3"
-     ],
-     "original": "Catch-up growth during tocilizumab therapy for systemic juvenile idiopathic arthritis: results from a phase III trial."
+     ]
     },
     {
      "id": "pmid:25526976",
-     "title": "Biologici: il consenso spagnolo sull'ottimizzazione",
-     "why": "Reumatologi e farmacisti ospedalieri insieme.",
-     "summary": "Raccomandazioni su come ridurre o allungare le dosi in AR, spondilite e artrite psoriasica.",
+     "title": "Biologics: the Spanish consensus on optimization",
+     "why": "Rheumatologists and hospital pharmacists together.",
+     "summary": "Recommendations on how to reduce or space out doses in RA, spondylitis and psoriatic arthritis.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/keu461",
      "tags": [
       "Linea guida"
-     ],
-     "original": "Spanish Rheumatology Society and Hospital Pharmacy Society Consensus on recommendations for biologics optimization in patients with rheumatoid arthritis, ankylosing spondylitis and psoriatic arthritis."
+     ]
     },
     {
      "id": "pmid:25520476",
-     "title": "Artrosi della mano: l'ecografia degli osteofiti è affidabile",
-     "why": "Quella della cartilagine no.",
-     "summary": "Il gruppo OMERACT raccomanda il punteggio degli osteofiti ma non quello della cartilagine.",
+     "title": "Hand osteoarthritis: ultrasound of osteophytes is reliable",
+     "why": "Ultrasound of cartilage is not.",
+     "summary": "The OMERACT group recommends osteophyte scoring but not cartilage scoring.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2014-206289",
-     "tags": [],
-     "original": "Global ultrasound assessment of structural lesions in osteoarthritis: a reliability study by the OMERACT ultrasonography group on scoring cartilage and osteophytes in finger joints."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2014-12-08",
     "to": "2014-12-14"
    },
-   "intro": "La sinovite precede l'artrosi del ginocchio; le vaccinazioni nei pazienti con malattie reumatiche autoimmuni.",
+   "intro": "Synovitis precedes knee osteoarthritis; vaccinations in patients with autoimmune rheumatic diseases.",
    "items": [
     {
      "id": "pmid:25488799",
-     "title": "Artrosi del ginocchio: la sinovite la precede",
-     "why": "Versamento e sinovite di Hoffa predicono la comparsa.",
-     "summary": "Nelle ginocchia che sviluppavano artrosi la sinovite era presente già prima.",
+     "title": "Knee osteoarthritis: synovitis precedes it",
+     "why": "Effusion and Hoffa synovitis predict onset.",
+     "summary": "In knees that developed osteoarthritis, synovitis was already present beforehand.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2014-205894",
-     "tags": [],
-     "original": "Synovitis in knee osteoarthritis: a precursor of disease?"
+     "tags": []
     },
     {
      "id": "pmid:25486980",
-     "title": "Vaccinazioni nelle malattie reumatiche autoimmuni",
-     "why": "Efficacia e sicurezza.",
-     "summary": "La review discute i vaccini, con attenzione ai pazienti in biologico.",
+     "title": "Vaccinations in autoimmune rheumatic diseases",
+     "why": "Efficacy and safety.",
+     "summary": "The review discusses vaccines, with attention to patients on biologics.",
      "source": "Nat Rev Rheumatol",
      "url": "https://doi.org/10.1038/nrrheum.2014.206",
      "tags": [
       "Review"
-     ],
-     "original": "Vaccination of patients with autoimmune inflammatory rheumatic diseases."
+     ]
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2014-12-01",
     "to": "2014-12-07"
    },
-   "intro": "Certolizumab mantiene i benefici per due anni nella spondiloartrite assiale; il nitisinone riduce l'acido omogentisico nell'alcaptonuria.",
+   "intro": "Certolizumab maintains its benefits for two years in axial spondyloarthritis; nitisinone reduces homogentisic acid in alkaptonuria.",
    "items": [
     {
      "id": "pmid:25470228",
-     "title": "Spondiloartrite assiale: certolizumab efficace a 96 settimane (RAPID-axSpA)",
-     "why": "Nelle forme radiografica e non radiografica.",
-     "summary": "I miglioramenti ASAS si mantenevano senza nuovi segnali di sicurezza.",
+     "title": "Axial spondyloarthritis: certolizumab is effective at 96 weeks (RAPID-axSpA)",
+     "why": "In radiographic and non-radiographic forms.",
+     "summary": "ASAS improvements were maintained with no new safety signals.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.38973",
      "tags": [
       "RCT",
       "Fase 3"
-     ],
-     "original": "Effect of certolizumab pegol over ninety-six weeks in patients with axial spondyloarthritis: results from a phase III randomized trial."
+     ]
     },
     {
      "id": "pmid:25475116",
-     "title": "Alcaptonuria: il nitisinone riduce l'acido omogentisico (SONIA 1)",
-     "why": "La base del trial successivo.",
-     "summary": "L'escrezione urinaria calava in modo dose-dipendente, con buona tollerabilità.",
+     "title": "Alkaptonuria: nitisinone reduces homogentisic acid (SONIA 1)",
+     "why": "The basis of the subsequent trial.",
+     "summary": "Urinary excretion fell in a dose-dependent way, with good tolerability.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2014-206033",
      "tags": [
       "RCT"
-     ],
-     "original": "Suitability Of Nitisinone In Alkaptonuria 1 (SONIA 1): an international, multicentre, randomised, open-label, no-treatment controlled, parallel-group, dose-response study to investigate the effect of once daily nitisinone on 24-h urinary homogentisic acid excretion in patients with alkaptonuria after 4 weeks of treatment."
+     ]
     },
     {
      "id": "pmid:25452309",
-     "title": "Sclerosi sistemica: la DLCO stima meglio della FVC l'estensione polmonare",
-     "why": "Senza ipertensione polmonare.",
-     "summary": "In due grandi coorti la DLCO era il miglior predittore della malattia alla TC.",
+     "title": "Systemic sclerosis: DLCO estimates lung extent better than FVC",
+     "why": "In the absence of pulmonary hypertension.",
+     "summary": "In two large cohorts DLCO was the best predictor of disease on CT.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2014-206076",
      "tags": [
       "RCT"
-     ],
-     "original": "Relationship between quantitative radiographic assessments of interstitial lung disease and physiological and clinical features of systemic sclerosis."
+     ]
     },
     {
      "id": "pmid:25477057",
-     "title": "AR: l'ecografia insegna ai pazienti a riconoscere le articolazioni gonfie (RAEUS)",
-     "why": "Una breve educazione basta.",
-     "summary": "A 6 mesi l'accordo tra paziente e medico era migliore nel gruppo educato.",
+     "title": "RA: ultrasound teaches patients to recognize swollen joints (RAEUS)",
+     "why": "Brief education is enough.",
+     "summary": "At 6 months agreement between patient and physician was better in the educated group.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/keu447",
      "tags": [
       "RCT"
-     ],
-     "original": "A randomized controlled trial for improving patient self-assessment of synovitis in rheumatoid arthritis with education by ultrasonography: the RAEUS Study."
+     ]
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2014-11-24",
     "to": "2014-11-30"
    },
-   "intro": "Baricitinib efficace dopo il metotrexato nel trial di fase 2; metotrexato e ciclosporina non aiutano le miositi con risposta parziale agli steroidi.",
+   "intro": "Baricitinib is effective after methotrexate in the phase 2 trial; methotrexate and ciclosporin do not help myositis with a partial response to steroids.",
    "items": [
     {
      "id": "pmid:25431052",
-     "title": "AR: baricitinib efficace dopo il metotrexato",
-     "why": "La base della fase 3.",
-     "summary": "L'ACR20 a 12 settimane era del 76% con 4 e 8 mg contro il 41%.",
+     "title": "RA: baricitinib is effective after methotrexate",
+     "why": "The basis of phase 3.",
+     "summary": "ACR20 at 12 weeks was 76% with 4 and 8 mg vs 41%.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2014-206478",
      "tags": [
       "RCT",
       "Fase 2"
-     ],
-     "original": "Safety and efficacy of baricitinib at 24 weeks in patients with rheumatoid arthritis who have had an inadequate response to methotrexate."
+     ]
     },
     {
      "id": "pmid:25433040",
-     "title": "Miositi con risposta parziale agli steroidi: metotrexato e ciclosporina non migliorano",
-     "why": "Un trial negativo.",
-     "summary": "Nessuno dei due farmaci, da solo o insieme, migliorava gli esiti clinici a un anno.",
+     "title": "Myositis with a partial response to steroids: methotrexate and ciclosporin do not help",
+     "why": "A negative trial.",
+     "summary": "Neither drug, alone or together, improved clinical outcomes at one year.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/keu442",
      "tags": [
       "RCT"
-     ],
-     "original": "Second-line agents in myositis: 1-year factorial trial of additional immunosuppression in patients who have partially responded to steroids."
+     ]
     },
     {
      "id": "pmid:25433020",
-     "title": "Sjögren primaria: l'attività sistemica alta predice la mortalità",
-     "why": "ESSDAI 14 o più.",
-     "summary": "In 1.045 pazienti la mortalità era 4,66 volte quella attesa e maggiore con alta attività o più marcatori immunologici.",
+     "title": "Primary Sjögren's: high systemic activity predicts mortality",
+     "why": "ESSDAI of 14 or more.",
+     "summary": "In 1,045 patients mortality was 4.66 times the expected rate, and higher with high activity or more immunological markers.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2014-206418",
-     "tags": [],
-     "original": "Systemic activity and mortality in primary Sjögren syndrome: predicting survival using the EULAR-SS Disease Activity Index (ESSDAI) in 1045 patients."
+     "tags": []
     },
     {
      "id": "pmid:25431484",
-     "title": "AR in contesti con poche risorse: il CDAI funziona come lo SDAI",
-     "why": "Senza bisogno di esami.",
-     "summary": "Nel trial sudafricano il controllo stretto dava risultati simili con i due indici.",
+     "title": "RA in low-resource settings: CDAI works as well as SDAI",
+     "why": "Without the need for tests.",
+     "summary": "In the South African trial tight control gave similar results with the two indices.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/keu443",
      "tags": [
       "RCT"
-     ],
-     "original": "Tight control of rheumatoid arthritis in a resource-constrained setting: a randomized controlled study comparing the clinical disease activity index and simplified disease activity index."
+     ]
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2014-11-17",
     "to": "2014-11-23"
    },
-   "intro": "Abatacept non migliora la nefrite lupica aggiunto a ciclofosfamide; gli standard europei di cura per l'artrosi.",
+   "intro": "Abatacept does not improve lupus nephritis when added to cyclophosphamide; the European standards of care for osteoarthritis.",
    "items": [
     {
      "id": "pmid:25403681",
-     "title": "Nefrite lupica: abatacept con ciclofosfamide non migliora gli esiti (ACCESS)",
-     "why": "Un altro trial negativo.",
-     "summary": "La risposta completa era del 33% in entrambi i gruppi, senza problemi di sicurezza.",
+     "title": "Lupus nephritis: abatacept with cyclophosphamide does not improve outcomes (ACCESS)",
+     "why": "Another negative trial.",
+     "summary": "Complete response was 33% in both groups, with no safety problems.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.38790",
      "tags": [
       "RCT"
-     ],
-     "original": "Treatment of lupus nephritis with abatacept: the Abatacept and Cyclophosphamide Combination Efficacy and Safety Study."
+     ]
     },
     {
      "id": "pmid:25416720",
-     "title": "Artrosi: gli standard di cura europei eumusc.net",
-     "why": "Disponibili in 23 lingue.",
-     "summary": "10 standard di consenso, con una versione per i pazienti.",
+     "title": "Osteoarthritis: the eumusc.net European standards of care",
+     "why": "Available in 23 languages.",
+     "summary": "10 consensus standards, with a version for patients.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2014-206176",
      "tags": [
       "Linea guida",
       "Revisione sistematica"
-     ],
-     "original": "Development of patient-centred standards of care for osteoarthritis in Europe: the eumusc.net-project."
+     ]
     },
     {
      "id": "pmid:25416711",
-     "title": "AR: gli indici con le articolazioni gonfie predicono il danno",
-     "why": "Meglio gli indici compositi.",
-     "summary": "Tra i singoli componenti contavano solo articolazioni gonfie e reattanti di fase acuta.",
+     "title": "RA: indices including swollen joints predict damage",
+     "why": "Composite indices are better.",
+     "summary": "Among the individual components only swollen joints and acute phase reactants mattered.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/keu413",
      "tags": [
       "Revisione sistematica"
-     ],
-     "original": "Relationship between disease activity indices and their individual components and radiographic progression in RA: a systematic literature review."
+     ]
     },
     {
      "id": "pmid:25414238",
-     "title": "Artrite: Rsk2 controlla la crescita dei fibroblasti",
-     "why": "Un possibile bersaglio.",
-     "summary": "Senza Rsk2 i topi avevano infiammazione e distruzione articolare maggiori.",
+     "title": "Arthritis: Rsk2 controls fibroblast growth",
+     "why": "A possible target.",
+     "summary": "Without Rsk2 mice had greater joint inflammation and destruction.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2014-205618",
-     "tags": [],
-     "original": "Rsk2 controls synovial fibroblast hyperplasia and the course of arthritis."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2014-11-10",
     "to": "2014-11-16"
    },
-   "intro": "Golimumab mantiene l'efficacia per 5 anni nella spondilite anchilosante; tofacitinib spegne il segnale JAK1-STAT nella sinovia.",
+   "intro": "Golimumab maintains efficacy for 5 years in ankylosing spondylitis; tofacitinib switches off JAK1-STAT signaling in the synovium.",
    "items": [
     {
      "id": "pmid:25387477",
-     "title": "Spondilite anchilosante: golimumab efficace per 5 anni (GO-RAISE)",
-     "why": "Sicurezza in linea con gli altri anti-TNF.",
-     "summary": "A 256 settimane l'ASAS20 era del 66%.",
+     "title": "Ankylosing spondylitis: golimumab is effective for 5 years (GO-RAISE)",
+     "why": "Safety in line with other TNF inhibitors.",
+     "summary": "At 256 weeks ASAS20 was 66%.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2014-205862",
      "tags": [
       "RCT",
       "Fase 3"
-     ],
-     "original": "Golimumab administered subcutaneously every 4 weeks in ankylosing spondylitis: 5-year results of the GO-RAISE study."
+     ]
     },
     {
      "id": "pmid:25398374",
-     "title": "AR: tofacitinib spegne il segnale JAK1-STAT nella sinovia",
-     "why": "Il meccanismo nel tessuto.",
-     "summary": "11 pazienti su 14 rispondevano, con calo delle metalloproteasi e dei geni dell'interferone.",
+     "title": "RA: tofacitinib switches off JAK1-STAT signaling in the synovium",
+     "why": "The mechanism in tissue.",
+     "summary": "11 of 14 patients responded, with a fall in metalloproteases and interferon genes.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2014-206028",
      "tags": [
       "RCT"
-     ],
-     "original": "The JAK inhibitor tofacitinib suppresses synovial JAK1-STAT signalling in rheumatoid arthritis."
+     ]
     },
     {
      "id": "pmid:25385260",
-     "title": "AR: decernotinib efficace da solo",
-     "why": "Con segnali su infezioni, fegato e lipidi.",
-     "summary": "L'ACR20 a 12 settimane arrivava al 61-66% con le dosi da 50 a 150 mg.",
+     "title": "RA: decernotinib is effective alone",
+     "why": "With signals on infections, liver and lipids.",
+     "summary": "ACR20 at 12 weeks reached 61–66% with doses from 50 to 150 mg.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.38949",
      "tags": [
       "RCT",
       "Fase 2"
-     ],
-     "original": "A randomized, double-blind, placebo-controlled, twelve-week, dose-ranging study of decernotinib, an oral selective JAK-3 inhibitor, as monotherapy in patients with active rheumatoid arthritis."
+     ]
     },
     {
      "id": "pmid:25398382",
-     "title": "Trial sulla gotta: gli esiti OMERACT poco adottati",
-     "why": "Le raccomandazioni non hanno inciso.",
-     "summary": "Gli studi misuravano in media meno della metà dei domini proposti.",
+     "title": "Gout trials: OMERACT outcomes are poorly adopted",
+     "why": "The recommendations have had little impact.",
+     "summary": "Studies measured on average fewer than half of the proposed domains.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/keu424",
      "tags": [
       "Revisione sistematica"
-     ],
-     "original": "Outcomes assessed in trials of gout and accordance with OMERACT-proposed domains: a systematic literature review."
+     ]
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2014-11-03",
     "to": "2014-11-09"
    },
-   "intro": "Abatacept con metotrexato porta alcune remissioni senza farmaci nell'artrite reumatoide precoce; le cellule soppressorie mieloidi nell'artrite.",
+   "intro": "Abatacept with methotrexate leads to some drug-free remissions in early rheumatoid arthritis; myeloid suppressor cells in arthritis.",
    "items": [
     {
      "id": "pmid:25367713",
-     "title": "AR precoce: abatacept con metotrexato, alcune remissioni durano anche senza farmaci (AVERT)",
-     "why": "Un effetto sull'autoimmunità.",
-     "summary": "La remissione era più frequente con la combinazione e una minoranza la manteneva dopo lo stop di tutto.",
+     "title": "Early RA: abatacept with methotrexate, some remissions last even without drugs (AVERT)",
+     "why": "An effect on autoimmunity.",
+     "summary": "Remission was more frequent with the combination, and a minority maintained it after stopping everything.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2014-206106",
      "tags": [
       "RCT",
       "Fase 3"
-     ],
-     "original": "Evaluating drug-free remission with abatacept in early rheumatoid arthritis: results from the phase 3b, multicentre, randomised, active-controlled AVERT study of 24 months, with a 12-month, double-blind treatment period."
+     ]
     },
     {
      "id": "pmid:25371442",
-     "title": "Artrite autoimmune: le cellule mieloidi soppressorie sono proinfiammatorie",
-     "why": "Favoriscono i Th17.",
-     "summary": "Erano espanse nei topi e nei pazienti e correlavano con la gravità.",
+     "title": "Autoimmune arthritis: myeloid suppressor cells are proinflammatory",
+     "why": "They promote Th17 cells.",
+     "summary": "They were expanded in mice and patients and correlated with severity.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2014-205508",
-     "tags": [],
-     "original": "Myeloid-derived suppressor cells have a proinflammatory role in the pathogenesis of autoimmune arthritis."
+     "tags": []
     },
     {
      "id": "pmid:25378349",
-     "title": "AR: una fosfatasi indotta dal TGFβ rende invasivi i fibroblasti",
-     "why": "Un nuovo bersaglio.",
-     "summary": "RPTPκ era più espressa nei fibroblasti reumatoidi e ne aumentava l'invasività.",
+     "title": "RA: a TGFβ-induced phosphatase makes fibroblasts invasive",
+     "why": "A new target.",
+     "summary": "RPTPκ was more highly expressed in rheumatoid fibroblasts and increased their invasiveness.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2014-205790",
-     "tags": [],
-     "original": "TGFβ responsive tyrosine phosphatase promotes rheumatoid synovial fibroblast invasiveness."
+     "tags": []
     },
     {
      "id": "pmid:25371395",
-     "title": "AR: moduli di geni nel sangue seguono la risposta agli anti-TNF",
-     "why": "Un monitoraggio oggettivo.",
-     "summary": "I responder mostravano cambiamenti riproducibili dopo 14 settimane.",
+     "title": "RA: blood gene modules track the response to TNF inhibitors",
+     "why": "Objective monitoring.",
+     "summary": "Responders showed reproducible changes after 14 weeks.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.38947",
-     "tags": [],
-     "original": "Modular analysis of peripheral blood gene expression in rheumatoid arthritis captures reproducible gene expression changes in tumor necrosis factor responders."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2014-10-27",
     "to": "2014-11-02"
    },
-   "intro": "Il rituximab riduce erosioni e perdita di cartilagine alla risonanza; lo schema COBRA Slim induce la remissione come le combinazioni.",
+   "intro": "Rituximab reduces erosions and cartilage loss on MRI; the COBRA Slim regimen induces remission as well as combinations.",
    "items": [
     {
      "id": "pmid:25355728",
-     "title": "AR: il rituximab riduce le erosioni alla risonanza (RA-SCORE)",
-     "why": "La risonanza misura bene il danno.",
-     "summary": "La progressione delle erosioni e della cartilagine era minore a 24 e 52 settimane.",
+     "title": "RA: rituximab reduces erosions on MRI (RA-SCORE)",
+     "why": "MRI measures damage well.",
+     "summary": "Progression of erosions and cartilage loss was lower at 24 and 52 weeks.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2014-206015",
      "tags": [
       "RCT",
       "Fase 3"
-     ],
-     "original": "MRI assessment of suppression of structural damage in patients with rheumatoid arthritis receiving rituximab: results from the randomised, placebo-controlled, double-blind RA-SCORE study."
+     ]
     },
     {
      "id": "pmid:25359382",
-     "title": "AR precoce: il metotrexato con steroide basta per la remissione (CareRA)",
-     "why": "Le combinazioni non fanno meglio.",
-     "summary": "A 16 settimane la remissione era del 68-74% in tutti i gruppi, con meno effetti collaterali.",
+     "title": "Early RA: methotrexate with steroids is enough for remission (CareRA)",
+     "why": "Combinations do no better.",
+     "summary": "At 16 weeks remission was 68–74% in all groups, with fewer side effects.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2014-205489",
      "tags": [
       "RCT"
-     ],
-     "original": "Methotrexate in combination with other DMARDs is not superior to methotrexate alone for remission induction with moderate-to-high-dose glucocorticoid bridging in early rheumatoid arthritis after 16 weeks of treatment: the CareRA trial."
+     ]
     },
     {
      "id": "pmid:25351521",
-     "title": "Gotta: i criteri senza liquido sinoviale sono poco specifici",
-     "why": "Servono criteri migliori.",
-     "summary": "La sensibilità superava l'80%, ma la specificità era insufficiente.",
+     "title": "Gout: criteria without synovial fluid are poorly specific",
+     "why": "Better criteria are needed.",
+     "summary": "Sensitivity exceeded 80%, but specificity was insufficient.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2014-206364",
-     "tags": [],
-     "original": "Performance of classification criteria for gout in early and established disease."
+     "tags": []
     },
     {
      "id": "pmid:25349441",
-     "title": "Artrite psoriasica: aggiungere il metotrexato all'anti-TNF aiuta poco",
-     "why": "Ma prolunga la durata degli anticorpi monoclonali.",
-     "summary": "Nei sei trial l'efficacia sulle articolazioni era simile.",
+     "title": "Psoriatic arthritis: adding methotrexate to a TNF inhibitor helps little",
+     "why": "But it prolongs the persistence of monoclonal antibodies.",
+     "summary": "In the six trials joint efficacy was similar.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/keu415",
      "tags": [
       "Revisione sistematica"
-     ],
-     "original": "Tumour necrosis factor inhibitor monotherapy vs combination with MTX in the treatment of PsA: a systematic review of the literature."
+     ]
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
