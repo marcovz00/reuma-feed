@@ -18,18 +18,18 @@
    - scegli prima tutti i livelli 3 della settimana, poi i 2, poi i 1 fino ad arrivare almeno a 6;
    - evita errata, lettere, commenti d'opinione, studi piccoli o solo preclinici (salvo scoperte notevoli); niente due elementi sullo stesso studio, né studi già presenti in un riepilogo precedente.
 
-4. Per ogni elemento scrivi in **italiano**, basandoti solo su titolo e abstract (del feed o dello studio originale trovato al punto 2): non inventare numeri o risultati che non ci sono.
-   - `title`: titolo in italiano, chiaro, max ~110 caratteri;
+4. Per ogni elemento scrivi in **inglese** (gli Highlights sono in inglese; il resto dell'app resta in italiano), basandoti solo su titolo e abstract (del feed o dello studio originale trovato al punto 2): non inventare numeri o risultati che non ci sono. Inglese medico chiaro, ortografia americana, decimali col punto.
+   - `title`: titolo in inglese, chiaro, max ~110 caratteri (es. "EGPA: rituximab is not superior to azathioprine for maintenance");
    - `why`: una frase su perché conta per la pratica clinica;
-   - `summary`: 2-4 frasi con disegno dello studio, popolazione, risultato principale (con i numeri solo se sono nell'abstract). Non scrivere frasi come "il feed riporta solo il titolo": se non hai trovato lo studio, riassumi quello che si sa;
+   - `summary`: 2-4 frasi con disegno dello studio, popolazione, risultato principale (con i numeri solo se sono nell'abstract). Non scrivere frasi come "the feed only reports the title": se non hai trovato lo studio, riassumi quello che si sa;
    - `level`: 3, 2 o 1 come al punto 3;
-   - `tags`: il tipo di studio ("Linea guida", "RCT", "Fase 3", "Confronto diretto", "Meta-analisi", "Coorte", "Abstract congresso"…) e la malattia o il tema;
-   - `source`, `url`, `original`: della fonte più autorevole. Se hai trovato lo studio originale, `source` è la sua rivista (es. "NEJM", "JAMA", "ARD"), `url` il suo DOI (`https://doi.org/…`) o la pagina PubMed, `original` il suo titolo inglese (lascialo vuoto se non lo conosci con certezza). Se è solo un abstract di congresso, `source` è il congresso (es. "Abstract ACR 2026"). Altrimenti `srcName`, `url` e titolo dell'elemento del feed;
+   - `tags` (in inglese, non vengono mostrati): il tipo di studio ("Guideline", "RCT", "Phase 3", "Head-to-head", "Meta-analysis", "Cohort", "Congress abstract"…) e la malattia o il tema;
+   - `source`, `url`: della fonte più autorevole. Se hai trovato lo studio originale, `source` è la sua rivista (es. "NEJM", "JAMA", "ARD") e `url` il suo DOI (`https://doi.org/…`) o la pagina PubMed. Se è solo un abstract di congresso, `source` è il congresso (es. "ACR 2026 abstract"). Altrimenti `srcName` e `url` dell'elemento del feed. Non serve più il campo `original` (il titolo è già in inglese);
    - `id`: il campo `id` dell'elemento del feed (anche quando `url` punta allo studio originale).
 
 5. **Ordine: non per importanza**, altrimenti in fondo restano solo le cose minori e l'interesse cala. Apri con un livello 3 (o il più alto che hai), poi distribuisci i livelli 3 e 2 lungo tutta la lista alternandoli con i livello 1, così che ce ne sia qualcuno anche verso la fine. Evita due elementi di fila sulla stessa malattia. L'app mostra gli elementi nell'ordine in cui li scrivi e colora la riga a margine dal `level` (3 rosso spesso, 2 rosso, 1 blu).
 
-6. Scrivi `intro`: 1-2 frasi in italiano sui temi principali della settimana.
+6. Scrivi `intro`: 1-2 frasi in inglese sui temi principali della settimana.
 
 7. Aggiorna `data/digest.json` con questa struttura:
 
@@ -37,12 +37,13 @@
 {
   "generatedAt": "2026-11-30T06:00:00Z",
   "period": { "from": "2026-11-23", "to": "2026-11-29" },
+  "lang": "en",
   "intro": "…",
-  "items": [ { "id": "", "level": 3, "title": "", "why": "", "summary": "", "source": "", "url": "", "tags": [], "original": "" } ]
+  "items": [ { "id": "", "level": 3, "title": "", "why": "", "summary": "", "source": "", "url": "", "tags": [] } ]
 }
 ```
 
-   `why` è solo la frase di spiegazione, senza etichette come "Perché conta".
+   `why` è solo la frase di spiegazione, senza etichette come "Why it matters". `"lang": "en"` serve all'app: le settimane vecchie senza `lang` sono in italiano.
    Prima di sovrascrivere, sposta il riepilogo precedente (period, intro, items) in cima all'array `weeks` di `data/archive.json` (`{ "weeks": [ … ], "years": [ … ] }`, dal più recente al più vecchio, nessun limite). Lascia intatta la chiave `years` e non toccare i file `data/archive-AAAA.json`: contengono gli anni passati. `digest.json` contiene solo la settimana corrente.
 
 8. Verifica che i JSON siano validi (`node -e "for (const f of ['data/digest.json','data/archive.json','mirrors/autoimmune-drug-dev.json']) JSON.parse(require('fs').readFileSync(f))"`) e che ogni elemento abbia `level` 1, 2 o 3, poi commit con messaggio `Riepilogo settimanale <from>–<to>` e push su `main`. Il push fa ripartire la pubblicazione dell'app.

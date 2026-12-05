@@ -381,7 +381,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
 <div class="ptr" id="ptr" aria-hidden="true"><svg class="ico"><use href="#i-refresh"/></svg></div>
 
 <main class="pages" id="pages">
-  <section class="page" data-page="week" aria-label="Highlights"><div class="wrap" id="v-week"></div></section>
+  <section class="page" data-page="week" aria-label="Highlights" lang="en"><div class="wrap" id="v-week"></div></section>
 
   <section class="page" data-page="feed" aria-label="Feed"><div class="wrap" id="v-feed">
     <div class="tools">
@@ -498,14 +498,14 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     const f = byId().get(x.id), l = f ? lvl(f) : 0;
     if (l) return l;
     const t = (x.tags || []).join(' ');
-    return /Linea guida|Raccomandaz|Criteri/i.test(t) ? 3 : /RCT|Fase|Meta|Sicurezza|Regolat/i.test(t) ? 2 : 1;
+    return /Linea guida|Raccomandaz|Criteri|Guideline|Recommendation|Criteria/i.test(t) ? 3 : /RCT|Fase|Phase|Meta|Sicurezza|Safety|Regolat|Regulat/i.test(t) ? 2 : 1;
   };
   // Una tacca a matita per notizia, colorata come la riga a margine
   function tally(items) {
     const L = (items || []).map(lvDigest), n = L.length || 1, step = Math.min(12, 300 / n), w = Math.ceil(step * (n - 1) + 9);
     const reds = L.filter((l) => l >= 2).length;
     const marks = L.map((l, i) => { const x = (4.5 + i * step).toFixed(1), b = i % 2 ? .6 : -.6; return `<path class="t${l}" d="M${x} 4c${b} 7 ${-b} 15 0 22"/>`; }).join('');
-    return `<svg class="tl" viewBox="0 0 ${w} 30" width="${w}" role="img" aria-label="${L.length} notizie: ${reds} in rosso, ${L.length - reds} in blu">${marks}</svg>`;
+    return `<svg class="tl" viewBox="0 0 ${w} 30" width="${w}" role="img" aria-label="${L.length} ${L.length === 1 ? 'story' : 'stories'}: ${reds} red, ${L.length - reds} blue">${marks}</svg>`;
   }
   // Numero della settimana (ISO, da lunedì)
   function isoWeek(iso) {
@@ -988,15 +988,17 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
 
   // Periodo come titolo: "9–29 novembre" e l'anno vanno a capo solo tra un blocco e l'altro, mai a metà
   function periodHTML(p) {
-    if (!p?.from || !p?.to) return 'Questa settimana';
+    if (!p?.from || !p?.to) return 'This week';
     const f = new Date(p.from), t = new Date(p.to);
     const nw = (x) => `<span class="nw">${esc(x)}</span>`;
-    const month = (d) => d.toLocaleDateString('it-IT', { month: 'long' });
+    const month = (d) => d.toLocaleDateString('en-GB', { month: 'long' });
     if (f.getFullYear() === t.getFullYear() && f.getMonth() === t.getMonth())
       return `${nw(`${f.getDate()}–${t.getDate()} ${month(t)}`)} ${nw(String(t.getFullYear()))}`;
     const sameYear = f.getFullYear() === t.getFullYear();
     return `${nw(`${f.getDate()} ${month(f)}${sameYear ? '' : ' ' + f.getFullYear()} –`)} ${nw(`${t.getDate()} ${month(t)} ${t.getFullYear()}`)}`;
   }
+  // gli Highlights sono in inglese dal 2026-12; le settimane precedenti restano in italiano
+  const langAttr = (x) => (x?.lang === 'en' ? '' : ' lang="it"');
   function weekItems(items) {
     return `<ul class="wk">${(items || []).map((x) => `<li${lvAttr(lvDigest(x))}${x.id ? ` data-id="${esc(x.id)}"` : ''}>
       <div class="meta"><b>${esc(x.source)}</b></div>
@@ -1010,18 +1012,18 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   function renderWeek() {
     const d = S.digest, el = $('#v-week');
     if (!d?.items?.length) {
-      el.innerHTML = `<div class="empty"><h2>Highlights</h2><p>Ogni lunedì mattina le notizie più importanti della settimana, riassunte in italiano. I prossimi compariranno qui.</p><button class="btn-p" data-go="feed">Vai al feed</button></div>`;
+      el.innerHTML = `<div class="empty"><h2>Highlights</h2><p>Every Monday morning, the week's most important news in rheumatology. The next Highlights will appear here.</p><button class="btn-p" data-go="feed">Open the feed</button></div>`;
       return;
     }
     const n = d.items.length;
     const wk = d.period?.from ? isoWeek(d.period.from) : '';
     el.innerHTML = `<header class="mast">
-        <div class="k"><b>Highlights</b>${wk ? `<span>Settimana ${wk}</span>` : ''}</div>
+        <div class="k"><b>Highlights</b>${wk ? `<span>Week ${wk}</span>` : ''}</div>
         <h2>${periodHTML(d.period)}</h2>
-        ${d.intro ? `<p>${esc(d.intro)}</p>` : ''}
-        <div class="tally">${tally(d.items)}<span>${n} ${n === 1 ? 'notizia' : 'notizie'}</span></div></header>
-      ${weekItems(d.items)}
-      <details class="arch" id="arch"${S.archOpen ? ' open' : ''}><summary>Highlights precedenti${ico('chev')}</summary><div id="arch-list">${S.archive ? archiveHTML() : '<p class="count">Caricamento…</p>'}</div></details>`;
+        ${d.intro ? `<p${langAttr(d)}>${esc(d.intro)}</p>` : ''}
+        <div class="tally">${tally(d.items)}<span>${n} ${n === 1 ? 'story' : 'stories'}</span></div></header>
+      <div${langAttr(d)}>${weekItems(d.items)}</div>
+      <details class="arch" id="arch"${S.archOpen ? ' open' : ''}><summary>Past Highlights${ico('chev')}</summary><div id="arch-list">${S.archive ? archiveHTML() : '<p class="count">Loading…</p>'}</div></details>`;
     $('#arch').addEventListener('toggle', (e) => { S.archOpen = e.target.open; if (S.archOpen) loadArchive(); });
     if (S.archOpen) loadArchive();
     if (S.archive) bindArchive();
@@ -1035,16 +1037,16 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       const y = a.period.from.slice(0, 4);
       const head = heads && y !== year ? `<h4 class="arch-y">${esc(y)}</h4>` : '';
       year = y;
-      return `${head}<details class="arch-w"><summary class="mini"><span class="cnt">${n} ${n === 1 ? 'notizia' : 'notizie'}</span><h3>${periodHTML(a.period)}</h3>${tally(a.items)}</summary>
-        ${a.intro ? `<p class="intro">${esc(a.intro)}</p>` : ''}${weekItems(a.items)}</details>`;
+      return `${head}<details class="arch-w"><summary class="mini"><span class="cnt">${n} ${n === 1 ? 'story' : 'stories'}</span><h3>${periodHTML(a.period)}</h3>${tally(a.items)}</summary>
+        <div${langAttr(a)}>${a.intro ? `<p class="intro">${esc(a.intro)}</p>` : ''}${weekItems(a.items)}</div></details>`;
     }).join('');
   }
   function archiveHTML() {
     const shown = new Set(S.archive.map((a) => a.period.from.slice(0, 4)));
     const older = (S.archYears || []).filter((x) => !shown.has(x.y));
-    if (!S.archive.length && !older.length) return '<p class="count">Nessun Highlights precedente.</p>';
-    return weeksHTML(S.archive, true) + older.map((x) => `<details class="arch-yd" data-y="${esc(x.y)}"${S.yearOpen.has(x.y) ? ' open' : ''}><summary><span>${esc(x.y)}</span><span class="cnt">${x.n} settimane</span>${ico('chev')}</summary>
-      <div class="arch-yl">${S.yearWeeks[x.y] ? weeksHTML(S.yearWeeks[x.y], false) : '<p class="count">Caricamento…</p>'}</div></details>`).join('');
+    if (!S.archive.length && !older.length) return '<p class="count">No past Highlights yet.</p>';
+    return weeksHTML(S.archive, true) + older.map((x) => `<details class="arch-yd" data-y="${esc(x.y)}"${S.yearOpen.has(x.y) ? ' open' : ''}><summary><span>${esc(x.y)}</span><span class="cnt">${x.n} weeks</span>${ico('chev')}</summary>
+      <div class="arch-yl">${S.yearWeeks[x.y] ? weeksHTML(S.yearWeeks[x.y], false) : '<p class="count">Loading…</p>'}</div></details>`).join('');
   }
   function bindArchive() {
     for (const d of document.querySelectorAll('details.arch-yd')) {
