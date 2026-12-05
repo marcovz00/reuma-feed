@@ -2498,44 +2498,42 @@
     "from": "2020-01-01",
     "to": "2020-01-05"
    },
-   "intro": "L'anno si apre con due prove negative: un anticorpo anti-TLR4 nell'artrite reumatoide e il succo di amarena nella gotta.",
+   "intro": "The year opens with two negative results: an anti-TLR4 antibody in rheumatoid arthritis and tart cherry juice in gout.",
    "items": [
     {
      "id": "pmid:31892533",
-     "title": "AR: bloccare TLR4 con NI-0101 non funziona",
-     "why": "L'immunità innata va colpita in modo più ampio o più precoce.",
-     "summary": "In 90 pazienti dopo il metotrexato non c'erano differenze rispetto al placebo su nessun esito di efficacia.",
+     "title": "RA: blocking TLR4 with NI-0101 does not work",
+     "why": "Innate immunity needs to be targeted more broadly or earlier.",
+     "summary": "In 90 patients after methotrexate there were no differences from placebo on any efficacy outcome.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2019-216487",
      "tags": [
       "RCT",
       "Fase 2"
-     ],
-     "original": "Efficacy and safety of NI-0101, an anti-toll-like receptor 4 monoclonal antibody, in patients with rheumatoid arthritis after inadequate response to methotrexate: a phase II study."
+     ]
     },
     {
      "id": "pmid:31891407",
-     "title": "Gotta: il concentrato di amarena non abbassa l'uricemia",
-     "why": "Smentisce un rimedio molto diffuso.",
-     "summary": "Nessuna dose di concentrato riduceva l'uricemia o aumentava l'escrezione urinaria di urato in 28 giorni.",
+     "title": "Gout: tart cherry concentrate does not lower serum urate",
+     "why": "Refutes a very popular remedy.",
+     "summary": "No dose of concentrate reduced serum urate or increased urinary urate excretion over 28 days.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/kez606",
      "tags": [
       "RCT"
-     ],
-     "original": "Lack of effect of tart cherry concentrate dose on serum urate in people with gout."
+     ]
     },
     {
      "id": "pmid:31900304",
-     "title": "Arterite a cellule giganti: un punteggio ecografico dell'alone",
-     "why": "Quantifica l'infiammazione e si associa al rischio per la vista.",
-     "summary": "Un Halo Score elevato confermava la diagnosi e si associava all'ischemia oculare.",
+     "title": "Giant cell arteritis: an ultrasound halo score",
+     "why": "Quantifies inflammation and is associated with the risk to vision.",
+     "summary": "A high Halo Score confirmed the diagnosis and was associated with ocular ischemia.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2019-216343",
-     "tags": [],
-     "original": "Novel ultrasonographic Halo Score for giant cell arteritis: assessment of diagnostic accuracy and association with ocular ischaemia."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   }
  ]
 }

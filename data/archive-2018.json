@@ -5,308 +5,291 @@
     "from": "2018-12-24",
     "to": "2018-12-30"
    },
-   "intro": "Sarilumab e tocilizumab hanno sicurezza simile; secukinumab mantiene efficacia e poca progressione a 4 anni nella spondilite anchilosante.",
+   "intro": "Sarilumab and tocilizumab have similar safety; secukinumab maintains efficacy and little progression at 4 years in ankylosing spondylitis.",
    "items": [
     {
      "id": "pmid:30590833",
-     "title": "AR: sarilumab e tocilizumab hanno sicurezza simile (ASCERTAIN)",
-     "why": "Due anti-IL-6 a confronto.",
-     "summary": "Eventi avversi e alterazioni di laboratorio erano nello stesso ambito.",
+     "title": "RA: sarilumab and tocilizumab have similar safety (ASCERTAIN)",
+     "why": "Two IL-6 inhibitors compared.",
+     "summary": "Adverse events and laboratory abnormalities were in the same range.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/key361",
      "tags": [
       "RCT",
       "Fase 3"
-     ],
-     "original": "Safety and tolerability of subcutaneous sarilumab and intravenous tocilizumab in patients with rheumatoid arthritis."
+     ]
     },
     {
      "id": "pmid:30590813",
-     "title": "Spondilite anchilosante: secukinumab efficace a 4 anni (MEASURE 1)",
-     "why": "Con bassa progressione radiografica.",
-     "summary": "Efficacia su sintomi e risonanza mantenuta fino alla settimana 208.",
+     "title": "Ankylosing spondylitis: secukinumab is effective at 4 years (MEASURE 1)",
+     "why": "With low radiographic progression.",
+     "summary": "Efficacy on symptoms and MRI was maintained up to week 208.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/key375",
      "tags": [
       "RCT"
-     ],
-     "original": "Secukinumab shows sustained efficacy and low structural progression in ankylosing spondylitis: 4-year results from the MEASURE 1 study."
+     ]
     },
     {
      "id": "pmid:30590695",
-     "title": "Ipogammaglobulinemia da terapie anti-linfociti B: le prime raccomandazioni",
-     "why": "Una complicanza da gestire.",
-     "summary": "3 principi e 8 raccomandazioni su controllo delle immunoglobuline e sostituzione.",
+     "title": "Hypogammaglobulinemia from B-cell therapies: the first recommendations",
+     "why": "A complication to be managed.",
+     "summary": "3 principles and 8 recommendations on immunoglobulin monitoring and replacement.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/key394",
      "tags": [
       "Linea guida"
-     ],
-     "original": "Recommendations for the management of secondary hypogammaglobulinaemia due to B cell targeted therapies in autoimmune rheumatic diseases."
+     ]
     },
     {
      "id": "pmid:30592385",
-     "title": "Artrosi rapida del ginocchio: rotture meniscali e danno prima delle radiografie",
-     "why": "Un fenotipo distinto.",
-     "summary": "Più del 75% aveva danni meniscali in almeno due regioni un anno prima.",
+     "title": "Accelerated knee osteoarthritis: meniscal tears and damage before radiographs",
+     "why": "A distinct phenotype.",
+     "summary": "More than 75% had meniscal damage in at least two regions a year earlier.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.40826",
-     "tags": [],
-     "original": "Accelerated Knee Osteoarthritis Is Characterized by Destabilizing Meniscal Tears and Preradiographic Structural Disease Burden."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2018-12-17",
     "to": "2018-12-23"
    },
-   "intro": "L'artrite reumatoide sieronegativa risponde bene al treat-to-target; nuovi loci condivisi tra le malattie reumatiche sieropositive.",
+   "intro": "Seronegative rheumatoid arthritis responds well to treat-to-target; new loci shared among seropositive rheumatic diseases.",
    "items": [
     {
      "id": "pmid:30564452",
-     "title": "AR sieronegativa: risponde bene al treat-to-target (ARCTIC)",
-     "why": "Un po' più lentamente.",
-     "summary": "A 2 anni attività, remissione e progressione radiografica erano simili tra pazienti sieronegativi e sieropositivi.",
+     "title": "Seronegative RA: responds well to treat-to-target (ARCTIC)",
+     "why": "A little more slowly.",
+     "summary": "At 2 years activity, remission and radiographic progression were similar between seronegative and seropositive patients.",
      "source": "RMD Open",
      "url": "https://doi.org/10.1136/rmdopen-2018-000752",
      "tags": [
       "Linea guida"
-     ],
-     "original": "Comparing the disease course of patients with seronegative and seropositive rheumatoid arthritis fulfilling the 2010 ACR/EULAR classification criteria in a treat-to-target setting: 2-year data from the ARCTIC trial."
+     ]
     },
     {
      "id": "pmid:30573655",
-     "title": "Malattie reumatiche sieropositive: cinque nuovi loci condivisi",
-     "why": "Possibili farmaci da riposizionare.",
-     "summary": "La meta-analisi genome-wide ha trovato NAB1, KPNA4-ARL14, DGKQ, LIMK1 e PRR12.",
+     "title": "Seropositive rheumatic diseases: five new shared loci",
+     "why": "Possible drugs to repurpose.",
+     "summary": "The genome-wide meta-analysis found NAB1, KPNA4-ARL14, DGKQ, LIMK1 and PRR12.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2018-214127",
-     "tags": [],
-     "original": "Genome-wide meta-analysis reveals shared new loci in systemic seropositive rheumatic diseases."
+     "tags": []
     },
     {
      "id": "pmid:30563869",
-     "title": "Lupus: le NET con fattore tissutale e IL-17A legano trombosi e fibrosi",
-     "why": "L'idrossiclorochina le inibisce.",
-     "summary": "I neutrofili dei pazienti attivi rilasciavano più NET per un aumento dell'autofagia.",
+     "title": "Lupus: NETs carrying tissue factor and IL-17A link thrombosis and fibrosis",
+     "why": "Hydroxychloroquine inhibits them.",
+     "summary": "Neutrophils from active patients released more NETs because of increased autophagy.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2018-213181",
-     "tags": [],
-     "original": "REDD1/autophagy pathway promotes thromboinflammation and fibrosis in human systemic lupus erythematosus (SLE) through NETs decorated with tissue factor (TF) and interleukin-17A (IL-17A)."
+     "tags": []
     },
     {
      "id": "pmid:30559252",
-     "title": "Reumatologia e coinvolgimento dei pazienti nella ricerca",
-     "why": "Una specialità pioniera.",
-     "summary": "Il punto su passato, presente e futuro della partecipazione dei pazienti.",
+     "title": "Rheumatology and patient involvement in research",
+     "why": "A pioneering specialty.",
+     "summary": "An overview of the past, present and future of patient participation.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2018-214387",
-     "tags": [],
-     "original": "Unique role of rheumatology in establishing collaborative relationships in research. Past, present and future of patient engagement."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2018-12-10",
     "to": "2018-12-16"
    },
-   "intro": "Lutikizumab non aiuta l'artrosi erosiva della mano; le raccomandazioni europee SHARE su Kawasaki e vasculiti pediatriche rare.",
+   "intro": "Lutikizumab does not help erosive hand osteoarthritis; the European SHARE recommendations on Kawasaki disease and rare pediatric vasculitides.",
    "items": [
     {
      "id": "pmid:30552176",
-     "title": "Artrosi erosiva della mano: lutikizumab non funziona",
-     "why": "Anche qui il blocco di IL-1 fallisce.",
-     "summary": "Nonostante il blocco di IL-1, dolore e imaging non miglioravano rispetto al placebo.",
+     "title": "Erosive hand osteoarthritis: lutikizumab does not work",
+     "why": "IL-1 blockade fails here too.",
+     "summary": "Despite IL-1 blockade, pain and imaging did not improve compared with placebo.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2018-213336",
      "tags": [
       "RCT",
       "Fase 2"
-     ],
-     "original": "Phase IIa, placebo-controlled, randomised study of lutikizumab, an anti-interleukin-1α and anti-interleukin-1β dual variable domain immunoglobulin, in patients with erosive hand osteoarthritis."
+     ]
     },
     {
      "id": "pmid:30535127",
-     "title": "Malattia di Kawasaki: le raccomandazioni europee SHARE",
-     "why": "Uniformano diagnosi e terapia.",
-     "summary": "17 raccomandazioni sulla diagnosi, anche nelle forme incomplete, e 14 sulla terapia.",
+     "title": "Kawasaki disease: the European SHARE recommendations",
+     "why": "They standardize diagnosis and treatment.",
+     "summary": "17 recommendations on diagnosis, including incomplete forms, and 14 on treatment.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/key344",
      "tags": [
       "Linea guida"
-     ],
-     "original": "European consensus-based recommendations for the diagnosis and treatment of Kawasaki disease - the SHARE initiative."
+     ]
     },
     {
      "id": "pmid:30535249",
-     "title": "Vasculiti pediatriche rare: le raccomandazioni SHARE",
-     "why": "Per uno standard di cura comune.",
-     "summary": "78 raccomandazioni generali e specifiche per malattia.",
+     "title": "Rare pediatric vasculitides: the SHARE recommendations",
+     "why": "For a common standard of care.",
+     "summary": "78 general and disease-specific recommendations.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/key322",
      "tags": [
       "Linea guida"
-     ],
-     "original": "European consensus-based recommendations for the diagnosis and treatment of rare paediatric vasculitides - the SHARE initiative."
+     ]
     },
     {
      "id": "pmid:30551161",
-     "title": "Vasculiti ANCA: le recidive renali predicono l'insufficienza renale",
-     "why": "Sono imprevedibili e silenziose.",
-     "summary": "In 535 pazienti le recidive renali erano un fattore importante di dialisi, senza predittori clinici.",
+     "title": "ANCA vasculitis: renal relapses predict kidney failure",
+     "why": "They are unpredictable and silent.",
+     "summary": "In 535 patients renal relapses were an important factor for dialysis, with no clinical predictors.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/key260",
      "tags": [
       "RCT"
-     ],
-     "original": "Renal relapse in antineutrophil cytoplasmic autoantibody-associated vasculitis: unpredictable, but predictive of renal outcome."
+     ]
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2018-12-03",
     "to": "2018-12-09"
    },
-   "intro": "Una sola infusione di rituximab ritarda l'artrite reumatoide nelle persone a rischio; gli anticorpi anti-PAD4 predicono una buona risposta all'intensificazione.",
+   "intro": "A single rituximab infusion delays rheumatoid arthritis in people at risk; anti-PAD4 antibodies predict a good response to treatment escalation.",
    "items": [
     {
      "id": "pmid:30504445",
-     "title": "Persone a rischio di AR: una dose di rituximab ritarda l'artrite (PRAIRI)",
-     "why": "I linfociti B agiscono prima dell'artrite.",
-     "summary": "In 81 persone con autoanticorpi il rituximab ritardava in modo significativo la comparsa dell'artrite.",
+     "title": "People at risk of RA: a single dose of rituximab delays arthritis (PRAIRI)",
+     "why": "B cells act before arthritis.",
+     "summary": "In 81 people with autoantibodies, rituximab significantly delayed the onset of arthritis.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2017-212763",
      "tags": [
       "RCT"
-     ],
-     "original": "Effects of B-cell directed therapy on the preclinical stage of rheumatoid arthritis: the PRAIRI study."
+     ]
     },
     {
      "id": "pmid:30507066",
-     "title": "AR: gli anticorpi anti-PAD4 predicono una migliore risposta all'intensificazione",
-     "why": "Nonostante più danno all'inizio.",
-     "summary": "Chi era positivo rispondeva meglio, con meno progressione del danno.",
+     "title": "RA: anti-PAD4 antibodies predict a better response to treatment escalation",
+     "why": "Despite more damage at baseline.",
+     "summary": "Those who were positive responded better, with less progression of damage.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.40791",
-     "tags": [],
-     "original": "Association of Baseline Peptidylarginine Deiminase 4 Autoantibodies With Favorable Response to Treatment Escalation in Rheumatoid Arthritis."
+     "tags": []
     },
     {
      "id": "pmid:30504444",
-     "title": "Artrosi: una rete di microRNA nella cartilagine",
-     "why": "La complessità della regolazione genica.",
-     "summary": "142 microRNA e oltre 2.000 geni erano espressi in modo diverso tra cartilagine danneggiata e preservata.",
+     "title": "Osteoarthritis: a microRNA network in cartilage",
+     "why": "The complexity of gene regulation.",
+     "summary": "142 microRNAs and over 2,000 genes were differentially expressed between damaged and preserved cartilage.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2018-213882",
-     "tags": [],
-     "original": "RNA sequencing data integration reveals an miRNA interactome of osteoarthritis cartilage."
+     "tags": []
     },
     {
      "id": "pmid:30507064",
-     "title": "PTPN22 nelle malattie reumatiche",
-     "why": "Un gene chiave di suscettibilità.",
-     "summary": "La review discute il ruolo di PTPN22 nei diversi tipi di cellule immunitarie.",
+     "title": "PTPN22 in rheumatic diseases",
+     "why": "A key susceptibility gene.",
+     "summary": "The review discusses the role of PTPN22 in different immune cell types.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.40790",
      "tags": [
       "Review"
-     ],
-     "original": "The Contribution of PTPN22 to Rheumatic Disease."
+     ]
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2018-11-26",
     "to": "2018-12-02"
    },
-   "intro": "Escono le linee guida ACR/NPF 2018 sull'artrite psoriasica; la vasculite IgA aumenta ipertensione e malattia renale cronica.",
+   "intro": "The 2018 ACR/NPF guidelines on psoriatic arthritis are out; IgA vasculitis increases hypertension and chronic kidney disease.",
    "items": [
     {
      "id": "pmid:30499246",
-     "title": "Artrite psoriasica: le linee guida ACR/NPF 2018",
-     "why": "Il riferimento americano di allora.",
-     "summary": "Nei pazienti mai trattati suggeriscono un anti-TNF come prima scelta, con indicazioni per piccole molecole e altri biologici.",
+     "title": "Psoriatic arthritis: the 2018 ACR/NPF guidelines",
+     "why": "The American reference at the time.",
+     "summary": "In treatment-naive patients they suggest a TNF inhibitor as first choice, with guidance on small molecules and other biologics.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.40726",
      "tags": [
       "Linea guida"
-     ],
-     "original": "Special Article: 2018 American College of Rheumatology/National Psoriasis Foundation Guideline for the Treatment of Psoriatic Arthritis."
+     ]
     },
     {
      "id": "pmid:30487151",
-     "title": "Vasculite IgA: più ipertensione e malattia renale cronica",
-     "why": "Serve una sorveglianza a lungo termine.",
-     "summary": "In oltre 13.000 pazienti il rischio era aumentato; negli adulti anche la mortalità.",
+     "title": "IgA vasculitis: more hypertension and chronic kidney disease",
+     "why": "Long-term surveillance is needed.",
+     "summary": "In over 13,000 patients the risk was increased; in adults, mortality was too.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2018-214142",
-     "tags": [],
-     "original": "Cardiovascular, thromboembolic and renal outcomes in IgA vasculitis (Henoch-Schönlein purpura): a retrospective cohort study using routinely collected primary care data."
+     "tags": []
     },
     {
      "id": "pmid:30496561",
-     "title": "Miositi: i criteri EULAR/ACR sensibili, ma con disaccordi sui sottotipi",
-     "why": "Una validazione esterna.",
-     "summary": "La sensibilità era del 99,6%, ma molti sottotipi assegnati non coincidevano con il giudizio degli esperti.",
+     "title": "Myositis: the EULAR/ACR criteria are sensitive, but disagree on subtypes",
+     "why": "An external validation.",
+     "summary": "Sensitivity was 99.6%, but many assigned subtypes did not match expert judgment.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/key343",
-     "tags": [],
-     "original": "The performance of the European League Against Rheumatism/American College of Rheumatology idiopathic inflammatory myopathies classification criteria in an expert-defined 10 year incident cohort."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2018-11-19",
     "to": "2018-11-25"
    },
-   "intro": "Ustekinumab per la psoriasi riduce anche l'entesopatia subclinica; un anticorpo anti-FcγRIIA per le malattie da immunocomplessi.",
+   "intro": "Ustekinumab for psoriasis also reduces subclinical enthesopathy; an anti-FcγRIIA antibody for immune complex diseases.",
    "items": [
     {
      "id": "pmid:30468001",
-     "title": "Psoriasi: ustekinumab riduce l'entesopatia subclinica",
-     "why": "Forse previene l'artrite psoriasica.",
-     "summary": "Metà dei pazienti aveva alterazioni infiammatorie delle entesi, ridotte entro 12 settimane e fino a 52.",
+     "title": "Psoriasis: ustekinumab reduces subclinical enthesopathy",
+     "why": "Perhaps it prevents psoriatic arthritis.",
+     "summary": "Half of patients had inflammatory enthesis changes, reduced within 12 weeks and up to 52.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.40778",
-     "tags": [],
-     "original": "Regression of Peripheral Subclinical Enthesopathy in Therapy-Naive Patients Treated With Ustekinumab for Moderate-to-Severe Chronic Plaque Psoriasis: A Fifty-Two-Week, Prospective, Open-Label Feasibility Study."
+     "tags": []
     },
     {
      "id": "pmid:30459279",
-     "title": "Malattie da immunocomplessi: un anticorpo che blocca FcγRIIA",
-     "why": "Pronto per lo sviluppo clinico.",
-     "summary": "VIB9600 bloccava le risposte infiammatorie da autoanticorpi e immunocomplessi.",
+     "title": "Immune complex diseases: an antibody that blocks FcγRIIA",
+     "why": "Ready for clinical development.",
+     "summary": "VIB9600 blocked inflammatory responses driven by autoantibodies and immune complexes.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2018-213523",
-     "tags": [],
-     "original": "Humanised effector-null FcγRIIA antibody inhibits immune complex-mediated proinflammatory responses."
+     "tags": []
     },
     {
      "id": "pmid:30448769",
-     "title": "Interstiziopatia polmonare: visualizzarla con imaging molecolare",
-     "why": "Un passo verso una diagnosi più mirata.",
-     "summary": "Integrina αvβ3 e recettore della somatostatina erano aumentati e visibili con l'imaging nucleare nel modello.",
+     "title": "Interstitial lung disease: visualizing it with molecular imaging",
+     "why": "A step toward more targeted diagnosis.",
+     "summary": "Integrin αvβ3 and the somatostatin receptor were increased and visible with nuclear imaging in the model.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2018-214322",
-     "tags": [],
-     "original": "Visualisation of interstitial lung disease by molecular imaging of integrin αvβ3 and somatostatin receptor 2."
+     "tags": []
     },
     {
      "id": "pmid:30462889",
-     "title": "Lupus: CaMK4 e glicolisi spingono la produzione di IL-17",
-     "why": "Un legame tra metabolismo e infiammazione.",
-     "summary": "L'inibizione di CaMK4 riduceva la glicolisi nei linfociti T.",
+     "title": "Lupus: CaMK4 and glycolysis drive IL-17 production",
+     "why": "A link between metabolism and inflammation.",
+     "summary": "Inhibiting CaMK4 reduced glycolysis in T cells.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.40785",
-     "tags": [],
-     "original": "Promotion of Calcium/Calmodulin-Dependent Protein Kinase 4 by GLUT1-Dependent Glycolysis in Systemic Lupus Erythematosus."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
