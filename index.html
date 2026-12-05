@@ -1954,7 +1954,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
         <form class="form" data-f="${v}" novalidate>${emailField()}${pwField('password', reg ? 'Password (almeno 8 caratteri)' : 'Password', reg ? 'new-password' : 'current-password')}
           ${msg}<button class="btn-p" type="submit">${reg ? 'Crea account' : 'Accedi'}</button>
           ${reg ? `<p class="foot">Con l'account NewsRheum registra come usi l'app (sezioni aperte, articoli letti e salvati, ricerche, autori seguiti) per capire cosa serve e migliorarla. Puoi eliminare l'account con tutti i suoi dati quando vuoi. Creando l'account confermi di aver letto l'<a href="${PRIVACY}" target="_blank" rel="noopener">informativa privacy</a>.</p>` : '<button type="button" class="linkbtn" data-av="forgot">Password dimenticata?</button>'}
-        </form>${reg ? '' : `<a class="legal" href="${PRIVACY}" target="_blank" rel="noopener">Informativa privacy</a>`}`;
+        </form>`;
     } else if (v === 'forgot') {
       el.innerHTML = `<p class="acct-lead">Scrivi l'email del tuo account: riceverai un link per scegliere una password nuova.</p>
         <form class="form" data-f="forgot" novalidate>${emailField()}${msg}${AC.ok ? '' : '<button class="btn-p" type="submit">Chiedi il link</button>'}
