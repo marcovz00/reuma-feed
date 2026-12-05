@@ -937,7 +937,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       el.innerHTML = `<ul class="cands">${cand('data-add="feed"', haveFeed(f), f.title || new URL(f.url).hostname,
         `${pod ? 'Podcast' : 'Sito'} · ${n} ${pod ? (n === 1 ? 'episodio' : 'episodi') : n === 1 ? 'articolo' : 'articoli'}${last ? `, l'ultimo ${rel(last)}` : ''}`)}</ul>`;
     } else if (A.state === 'done') el.innerHTML = `<p class="ok">${esc(A.msg)}</p>`;
-    else el.innerHTML = '<p class="hint">Scrivi il nome di una rivista (la cerco su PubMed) oppure incolla l\'indirizzo di un sito o di un podcast.</p>';
+    else el.innerHTML = '';
   }
   $('#add-src').addEventListener('submit', async (e) => {
     e.preventDefault();
