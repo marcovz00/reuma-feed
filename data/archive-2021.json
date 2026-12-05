@@ -5,412 +5,390 @@
     "from": "2021-12-27",
     "to": "2021-12-31"
    },
-   "intro": "L'anno si chiude con abatacept nella sclerosi sistemica diffusa precoce e con la risposta ai vaccini COVID nei pazienti in rituximab.",
+   "intro": "The year closes with abatacept in early diffuse systemic sclerosis and the response to COVID vaccines in patients on rituximab.",
    "items": [
     {
      "id": "pmid:34966900",
-     "title": "Sclerosi sistemica diffusa precoce: abatacept sicuro nell'estensione in aperto (ASSET)",
-     "why": "Miglioramenti clinici in entrambi i gruppi.",
-     "summary": "Nei 6 mesi in aperto non emergevano nuovi segnali di sicurezza e il punteggio cutaneo migliorava in modo clinicamente significativo.",
+     "title": "Early diffuse systemic sclerosis: abatacept is safe in the open-label extension (ASSET)",
+     "why": "Clinical improvements in both groups.",
+     "summary": "Over the 6 open-label months no new safety signals emerged and the skin score improved in a clinically meaningful way.",
      "source": "Lancet Rheumatol",
      "url": "https://doi.org/10.1016/S2665-9913(20)30237-X",
      "tags": [
       "RCT"
-     ],
-     "original": "Safety and efficacy of abatacept in early diffuse cutaneous systemic sclerosis (ASSET): open-label extension of a phase 2, double-blind randomised trial."
+     ]
     },
     {
      "id": "pmid:34962360",
-     "title": "Rituximab e vaccino COVID: servono almeno 10 linfociti B per microlitro",
-     "why": "Un marcatore per programmare la vaccinazione.",
-     "summary": "Con almeno 10 linfociti B per microlitro nel sangue era probabile una risposta anticorpale e cellulare adeguata.",
+     "title": "Rituximab and the COVID vaccine: at least 10 B cells per microliter are needed",
+     "why": "A marker for scheduling vaccination.",
+     "summary": "With at least 10 B cells per microliter in the blood, an adequate antibody and cellular response was likely.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.42060",
-     "tags": [],
-     "original": "B Cell Numbers Predict Humoral and Cellular Response Upon SARS-CoV-2 Vaccination Among Patients Treated With Rituximab."
+     "tags": []
     },
     {
      "id": "pmid:34962357",
-     "title": "Rituximab: risposta anticorpale ridotta al vaccino COVID, ma quella T è conservata",
-     "why": "Una protezione parziale c'è comunque.",
-     "summary": "Solo il 29% dei pazienti in rituximab sviluppava anticorpi neutralizzanti, contro l'80% con altri immunosoppressori, mentre la risposta T era normale.",
+     "title": "Rituximab: reduced antibody response to the COVID vaccine, but the T-cell response is preserved",
+     "why": "There is still partial protection.",
+     "summary": "Only 29% of patients on rituximab developed neutralizing antibodies, vs 80% with other immunosuppressants, while the T-cell response was normal.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.42058",
-     "tags": [],
-     "original": "Rituximab Impairs B Cell Response But Not T Cell Response to COVID-19 Vaccine in Autoimmune Diseases."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2021-12-20",
     "to": "2021-12-26"
    },
-   "intro": "Abbassare molto l'uricemia non migliora le erosioni nella gotta; lo steroide sopra 20 mg al giorno aumenta la riattivazione dell'epatite B.",
+   "intro": "Lowering serum urate much further does not improve erosions in gout; steroids above 20 mg per day increase hepatitis B reactivation.",
    "items": [
     {
      "id": "pmid:34927391",
-     "title": "Gotta erosiva: abbassare l'uricemia oltre l'obiettivo standard non migliora le erosioni",
-     "why": "Più farmaci senza benefici sulle ossa.",
-     "summary": "Un obiettivo più intensivo era difficile da raggiungere con i farmaci orali e non migliorava i punteggi di erosione.",
+     "title": "Erosive gout: lowering serum urate beyond the standard target does not improve erosions",
+     "why": "More drugs without bone benefits.",
+     "summary": "A more intensive target was difficult to reach with oral drugs and did not improve erosion scores.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.42055",
      "tags": [
       "RCT"
-     ],
-     "original": "Intensive Serum Urate Lowering With Oral Urate-Lowering Therapy for Erosive Gout: A Randomized Double-Blind Controlled Trial."
+     ]
     },
     {
      "id": "pmid:34933869",
-     "title": "Epatite B risolta: con prednisone sopra 20 mg al giorno più rischio di riattivazione",
-     "why": "Indica chi ha bisogno di profilassi.",
-     "summary": "In 1.303 pazienti una dose media superiore a 20 mg al giorno identificava il gruppo ad alto rischio.",
+     "title": "Resolved hepatitis B: higher risk of reactivation with prednisone above 20 mg per day",
+     "why": "Shows who needs prophylaxis.",
+     "summary": "In 1,303 patients an average dose above 20 mg per day identified the high-risk group.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2021-221650",
-     "tags": [],
-     "original": "Average corticosteroid dose and risk for HBV reactivation and hepatitis flare in patients with resolved hepatitis B infection."
+     "tags": []
     },
     {
      "id": "pmid:34937693",
-     "title": "Sclerosi sistemica: l'espressione genica della pelle si correla con lo spessore e tende a normalizzarsi",
-     "why": "Utile per capire la malattia e guidare la terapia.",
-     "summary": "Le firme di cellule immunitarie e fibroblasti seguivano lo spessore cutaneo e tendevano a normalizzarsi nella forma diffusa precoce.",
+     "title": "Systemic sclerosis: skin gene expression correlates with thickness and tends to normalize",
+     "why": "Useful for understanding the disease and guiding therapy.",
+     "summary": "Immune cell and fibroblast signatures tracked skin thickness and tended to normalize in early diffuse disease.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2021-221352",
-     "tags": [],
-     "original": "Large-scale analysis of longitudinal skin gene expression in systemic sclerosis reveals relationships of immune cell and fibroblast activity with skin thickness and a trend towards normalisation over time."
+     "tags": []
     },
     {
      "id": "pmid:34939743",
-     "title": "Lupus in Malesia: i criteri EULAR/ACR funzionano bene in tutte le etnie",
-     "why": "Conferma in una coorte multietnica.",
-     "summary": "Sensibilità del 90,8% e specificità del 94%, simili nei vari gruppi etnici.",
+     "title": "Lupus in Malaysia: the EULAR/ACR criteria work well across ethnic groups",
+     "why": "Confirmed in a multiethnic cohort.",
+     "summary": "Sensitivity of 90.8% and specificity of 94%, similar across ethnic groups.",
      "source": "Int J Rheum Dis",
      "url": "https://doi.org/10.1111/1756-185X.14269",
-     "tags": [],
-     "original": "Performance of the 2019 European League Against Rheumatism/American College of Rheumatology classification criteria for systemic lupus erythematosus in a multiethnic Malaysian cohort."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2021-12-13",
     "to": "2021-12-19"
    },
-   "intro": "Risankizumab funziona nell'artrite psoriasica; ridurre o sospendere l'idrossiclorochina aumenta le riacutizzazioni del lupus.",
+   "intro": "Risankizumab works in psoriatic arthritis; reducing or stopping hydroxychloroquine increases lupus flares.",
    "items": [
     {
      "id": "pmid:34911706",
-     "title": "Artrite psoriasica: risankizumab efficace dopo i DMARD convenzionali (KEEPsAKE 1)",
-     "why": "Un nuovo anti-IL-23.",
-     "summary": "L'ACR20 a 24 settimane era del 57,3% contro il 33,5% con placebo.",
+     "title": "Psoriatic arthritis: risankizumab is effective after conventional DMARDs (KEEPsAKE 1)",
+     "why": "A new IL-23 inhibitor.",
+     "summary": "ACR20 at 24 weeks was 57.3% vs 33.5% with placebo.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2021-221019",
      "tags": [
       "RCT",
       "Fase 3"
-     ],
-     "original": "Efficacy and safety of risankizumab for active psoriatic arthritis: 24-week results from the randomised, double-blind, phase 3 KEEPsAKE 1 trial."
+     ]
     },
     {
      "id": "pmid:34911705",
-     "title": "Lupus: ridurre o sospendere l'idrossiclorochina aumenta le riacutizzazioni (SLICC)",
-     "why": "Conferma il valore di proseguirla.",
-     "summary": "In 1.460 pazienti il rischio di riacutizzazione aumentava del 20% con la riduzione e del 56% con la sospensione.",
+     "title": "Lupus: reducing or stopping hydroxychloroquine increases flares (SLICC)",
+     "why": "Confirms the value of continuing it.",
+     "summary": "In 1,460 patients the risk of flare increased by 20% with reduction and by 56% with discontinuation.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2021-221295",
-     "tags": [],
-     "original": "Flares after hydroxychloroquine reduction or discontinuation: results from the Systemic Lupus International Collaborating Clinics (SLICC) inception cohort."
+     "tags": []
     },
     {
      "id": "pmid:34897366",
-     "title": "AR: upadacitinib frena il danno articolare a un anno (SELECT)",
-     "why": "Anche in monoterapia.",
-     "summary": "Nei pazienti mai trattati con metotrexato la progressione radiografica a 48 settimane era minima con upadacitinib e maggiore con metotrexato.",
+     "title": "RA: upadacitinib slows joint damage at one year (SELECT)",
+     "why": "Even as monotherapy.",
+     "summary": "In methotrexate-naïve patients radiographic progression at 48 weeks was minimal with upadacitinib and greater with methotrexate.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/keab861",
      "tags": [
       "RCT",
       "Fase 3"
-     ],
-     "original": "Inhibition of structural joint damage progression with upadacitinib in rheumatoid arthritis: 1-year outcomes from the SELECT phase 3 program."
+     ]
     },
     {
      "id": "pmid:34919663",
-     "title": "Biosimilari in Svezia: persistenza in terapia uguale agli originali",
-     "why": "Conferma l'equivalenza nella pratica.",
-     "summary": "Su 21.443 primi cicli di terapia non c'erano differenze di permanenza a un anno tra originali e biosimilari.",
+     "title": "Biosimilars in Sweden: drug persistence equal to originators",
+     "why": "Confirms equivalence in practice.",
+     "summary": "Across 21,443 first treatment courses there were no differences in one-year retention between originators and biosimilars.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/keab933",
-     "tags": [],
-     "original": "Comparison of treatment retention of originator vs biosimilar products in clinical rheumatology practice in Sweden."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2021-12-06",
     "to": "2021-12-12"
    },
-   "intro": "I punti EULAR sull'uso dell'imaging per guidare le procedure; il desametasone a boli non aggiunge benefici nell'artrite idiopatica giovanile.",
+   "intro": "The EULAR points on the use of imaging to guide procedures; dexamethasone pulses add no benefit in juvenile idiopathic arthritis.",
    "items": [
     {
      "id": "pmid:34893469",
-     "title": "Procedure guidate dall'imaging: i punti da considerare EULAR",
-     "why": "Meglio l'imaging della palpazione per le infiltrazioni mirate.",
-     "summary": "3 principi e 6 punti sull'uso dell'imaging per guidare le procedure su articolazioni, tessuti periarticolari e altre sedi.",
+     "title": "Imaging-guided procedures: the EULAR points to consider",
+     "why": "Imaging is better than palpation for targeted injections.",
+     "summary": "3 principles and 6 points on the use of imaging to guide procedures on joints, periarticular tissues and other sites.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2021-221261",
      "tags": [
       "Linea guida",
       "Revisione sistematica"
-     ],
-     "original": "EULAR points to consider for the use of imaging to guide interventional procedures in patients with rheumatic and musculoskeletal diseases (RMDs)."
+     ]
     },
     {
      "id": "pmid:34888654",
-     "title": "Artrite idiopatica giovanile non sistemica: i boli di desametasone non aggiungono benefici",
-     "why": "Evita uno steroide inutile.",
-     "summary": "In 58 bambini l'ACR-Pedi 70 era raggiunto dal 36,7% con desametasone e dal 39,3% con placebo.",
+     "title": "Non-systemic juvenile idiopathic arthritis: dexamethasone pulses add no benefit",
+     "why": "Avoids unnecessary steroids.",
+     "summary": "In 58 children ACR-Pedi 70 was achieved by 36.7% with dexamethasone and 39.3% with placebo.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/keab914",
      "tags": [
       "RCT"
-     ],
-     "original": "Efficacy of pulse dexamethasone in non-systemic juvenile idiopathic arthritis: a double-blind randomized controlled trial."
+     ]
     },
     {
      "id": "pmid:34876462",
-     "title": "Malattie reumatiche e COVID: le prove su rischio, prognosi e vaccini",
-     "why": "La base dell'aggiornamento EULAR.",
-     "summary": "In 90 studi di qualità sufficiente i pazienti avevano in genere un rischio di infezione simile o un po' più alto, con prognosi peggiore per alcuni fattori.",
+     "title": "Rheumatic diseases and COVID: the evidence on risk, prognosis and vaccines",
+     "why": "The basis of the EULAR update.",
+     "summary": "In 90 studies of sufficient quality, patients generally had a similar or slightly higher risk of infection, with worse prognosis for some factors.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2021-221575",
      "tags": [
       "Revisione sistematica"
-     ],
-     "original": "Risk and prognosis of SARS-CoV-2 infection and vaccination against SARS-CoV-2 in rheumatic and musculoskeletal diseases: a systematic literature review to inform EULAR recommendations."
+     ]
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2021-11-29",
     "to": "2021-12-05"
    },
-   "intro": "Nell'artrosi del ginocchio esercizio ed educazione equivalgono alle infiltrazioni di soluzione salina; ridurre i farmaci avanzati è meglio che sospenderli.",
+   "intro": "In knee osteoarthritis exercise and education are equivalent to saline injections; tapering advanced drugs is better than stopping them.",
    "items": [
     {
      "id": "pmid:34844929",
-     "title": "Artrosi del ginocchio: esercizio ed educazione equivalgono alle infiltrazioni di soluzione salina",
-     "why": "Mostra quanto conti l'effetto contesto delle infiltrazioni.",
-     "summary": "In 206 adulti 8 settimane di esercizio ed educazione davano miglioramenti del dolore simili a quattro infiltrazioni di soluzione salina in aperto.",
+     "title": "Knee osteoarthritis: exercise and education are equivalent to saline injections",
+     "why": "Shows how much the contextual effect of injections matters.",
+     "summary": "In 206 adults, 8 weeks of exercise and education gave pain improvements similar to four open-label saline injections.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2021-221129",
      "tags": [
       "RCT"
-     ],
-     "original": "Exercise and education versus saline injections for knee osteoarthritis: a randomised controlled equivalence trial."
+     ]
     },
     {
      "id": "pmid:34864896",
-     "title": "AR e spondiloartrite assiale: meglio ridurre che sospendere i farmaci avanzati",
-     "why": "Riduce il rischio di riacutizzazioni persistenti.",
-     "summary": "In 22 trial la sospensione degli anti-TNF dava molte riacutizzazioni persistenti, la riduzione aumentava le riacutizzazioni ma non quelle persistenti.",
+     "title": "RA and axial spondyloarthritis: better to taper than to stop advanced drugs",
+     "why": "Reduces the risk of persistent flares.",
+     "summary": "In 22 trials stopping TNF inhibitors led to many persistent flares, while tapering increased flares but not persistent ones.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/keab902",
      "tags": [
       "Meta-analisi"
-     ],
-     "original": "Risk of flare after tapering or withdrawal of biologic/targeted synthetic disease-modifying anti-rheumatic drugs in patients with rheumatoid arthritis or axial spondyloarthritis: a systematic review and meta-analysis."
+     ]
     },
     {
      "id": "pmid:34850952",
-     "title": "Artrite indifferenziata: terapie più intensive non migliorano gli esiti",
-     "why": "Possibile sovratrattamento.",
-     "summary": "Nella coorte di 25 anni, le strategie di DMARD più intense miglioravano poco l'attività senza migliorare funzione ed esiti a lungo termine.",
+     "title": "Undifferentiated arthritis: more intensive therapies do not improve outcomes",
+     "why": "Possible overtreatment.",
+     "summary": "In the 25-year cohort, more intensive DMARD strategies improved activity slightly without improving function and long-term outcomes.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/keab880",
      "tags": [
       "RCT"
-     ],
-     "original": "Undifferentiated arthritis: a changing population who did not benefit from enhanced disease-modifying anti-rheumatic drug strategies-results from a 25 year longitudinal inception cohort."
+     ]
     },
     {
      "id": "pmid:34849627",
-     "title": "Sclerosi sistemica: un carico economico importante",
-     "why": "Le complicanze aumentano i costi.",
-     "summary": "In 34 studi i costi erano elevati e crescevano con le complicanze, con differenze tra paesi.",
+     "title": "Systemic sclerosis: a major economic burden",
+     "why": "Complications increase costs.",
+     "summary": "In 34 studies costs were high and rose with complications, with differences between countries.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/keab847",
      "tags": [
       "Revisione sistematica"
-     ],
-     "original": "Healthcare utilization and economic burden in systemic sclerosis: a systematic review."
+     ]
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2021-11-22",
     "to": "2021-11-28"
    },
-   "intro": "Guselkumab e risankizumab funzionano nell'artrite psoriasica dopo anti-TNF o altri biologici; più COVID e mortalità nei pazienti reumatologici.",
+   "intro": "Guselkumab and risankizumab work in psoriatic arthritis after TNF inhibitors or other biologics; more COVID and mortality in rheumatology patients.",
    "items": [
     {
      "id": "pmid:34819273",
-     "title": "Artrite psoriasica dopo anti-TNF: guselkumab efficace a un anno (COSMOS)",
-     "why": "Un'opzione efficace nei pazienti già trattati.",
-     "summary": "In 285 pazienti guselkumab migliorava articolazioni, pelle e funzione rispetto al placebo, con un buon profilo di sicurezza.",
+     "title": "Psoriatic arthritis after TNF inhibitors: guselkumab is effective at one year (COSMOS)",
+     "why": "An effective option in previously treated patients.",
+     "summary": "In 285 patients guselkumab improved joints, skin and function compared with placebo, with a good safety profile.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2021-220991",
      "tags": [
       "RCT",
       "Fase 3"
-     ],
-     "original": "Efficacy and safety of guselkumab in patients with active psoriatic arthritis who are inadequate responders to tumour necrosis factor inhibitors: results through one year of a phase IIIb, randomised, controlled study (COSMOS)."
+     ]
     },
     {
      "id": "pmid:34815219",
-     "title": "Artrite psoriasica dopo biologici o DMARD: risankizumab efficace (KEEPsAKE 2)",
-     "why": "Un nuovo anti-IL-23 nei pazienti difficili.",
-     "summary": "In 444 pazienti, quasi metà già trattati con biologici, risankizumab migliorava gli esiti principali a 24 settimane.",
+     "title": "Psoriatic arthritis after biologics or DMARDs: risankizumab is effective (KEEPsAKE 2)",
+     "why": "A new IL-23 inhibitor in difficult patients.",
+     "summary": "In 444 patients, almost half previously treated with biologics, risankizumab improved the main outcomes at 24 weeks.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2021-221048",
      "tags": [
       "RCT",
       "Fase 3"
-     ],
-     "original": "Efficacy and safety of risankizumab for active psoriatic arthritis: 24-week results from the randomised, double-blind, phase 3 KEEPsAKE 2 trial."
+     ]
     },
     {
      "id": "pmid:34807517",
-     "title": "Malattie reumatiche: più COVID e più mortalità",
-     "why": "Conferma la vulnerabilità di questi pazienti.",
-     "summary": "In 100 studi i pazienti avevano tassi di infezione e di mortalità più alti della popolazione generale.",
+     "title": "Rheumatic diseases: more COVID and higher mortality",
+     "why": "Confirms the vulnerability of these patients.",
+     "summary": "In 100 studies patients had higher infection and mortality rates than the general population.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.42030",
      "tags": [
       "Meta-analisi"
-     ],
-     "original": "SARS-CoV-2 Infection and COVID-19 Outcomes in Rheumatic Diseases: A Systematic Literature Review and Meta-Analysis."
+     ]
     },
     {
      "id": "pmid:34825157",
-     "title": "Lupus in Colombia: i criteri EULAR/ACR e SLICC sensibili allo stesso modo",
-     "why": "Conferma in un'altra popolazione.",
-     "summary": "In 146 pazienti la sensibilità era dell'84,9% e dell'85,6%.",
+     "title": "Lupus in Colombia: the EULAR/ACR and SLICC criteria are equally sensitive",
+     "why": "Confirmed in another population.",
+     "summary": "In 146 patients sensitivity was 84.9% and 85.6%.",
      "source": "J Transl Autoimmun",
      "url": "https://doi.org/10.1016/j.jtauto.2021.100133",
-     "tags": [],
-     "original": "Comparison of the sensitivity of the EULAR / ACR 2019 and SLICC 2012 classification criteria in a Colombian population with systemic lupus erythematosus."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2021-11-15",
     "to": "2021-11-21"
    },
-   "intro": "Certolizumab riduce le lesioni grasse vertebrali nella spondiloartrite assiale; nuovi geni del lupus legati all'interferone di tipo III.",
+   "intro": "Certolizumab reduces spinal fat lesions in axial spondyloarthritis; new lupus genes linked to type III interferon.",
    "items": [
     {
      "id": "pmid:34791107",
-     "title": "Spondiloartrite assiale: certolizumab precoce riduce le lesioni grasse della colonna in 4 anni",
-     "why": "Spegnere presto l'infiammazione limita il danno successivo.",
-     "summary": "Chi iniziava subito certolizumab sviluppava meno lesioni grasse alla risonanza di chi partiva dal placebo.",
+     "title": "Axial spondyloarthritis: early certolizumab reduces spinal fat lesions over 4 years",
+     "why": "Switching off inflammation early limits later damage.",
+     "summary": "Those starting certolizumab straight away developed fewer fat lesions on MRI than those starting on placebo.",
      "source": "Rheumatology",
      "url": "https://doi.org/10.1093/rheumatology/keab841",
      "tags": [
       "RCT",
       "Fase 3"
-     ],
-     "original": "Certolizumab pegol treatment in axial spondyloarthritis mitigates fat lesion development: 4-year post-hoc MRI results from a phase 3 study."
+     ]
     },
     {
      "id": "pmid:34783190",
-     "title": "Lupus: nuovi geni di rischio, alcuni specifici delle popolazioni asiatiche",
-     "why": "Indica un ruolo dell'interferone lambda e dei lisosomi.",
-     "summary": "Una variante vicino a IFNLR1 aumentava l'espressione del recettore dell'interferone lambda.",
+     "title": "Lupus: new risk genes, some specific to Asian populations",
+     "why": "Points to a role for interferon lambda and lysosomes.",
+     "summary": "A variant near IFNLR1 increased expression of the interferon lambda receptor.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.42021",
-     "tags": [],
-     "original": "Identification of Shared and Asian-Specific Loci for Systemic Lupus Erythematosus and Evidence for Roles of Type III Interferon Signaling and Lysosomal Function in the Disease: A Multi-Ancestral Genome-Wide Association Study."
+     "tags": []
     },
     {
      "id": "pmid:34782939",
-     "title": "Lupus: i domini dei criteri EULAR/ACR all'esordio predicono il danno a lungo termine",
-     "why": "Utile per identificare i pazienti a rischio.",
-     "summary": "Un punteggio sopra 24 predeceva il danno renale, e gli anticorpi antifosfolipidi quello neuropsichiatrico.",
+     "title": "Lupus: EULAR/ACR criteria domains at onset predict long-term damage",
+     "why": "Useful for identifying patients at risk.",
+     "summary": "A score above 24 predicted renal damage, and antiphospholipid antibodies predicted neuropsychiatric damage.",
      "source": "Clin Rheumatol",
      "url": "https://doi.org/10.1007/s10067-021-05989-w",
-     "tags": [],
-     "original": "2019-EULAR/ACR classification criteria domains at diagnosis: predictive factors of long-term damage in systemic lupus erythematosus."
+     "tags": []
     },
     {
      "id": "pmid:34789534",
-     "title": "Studi osservazionali in reumatologia: molti non gestiscono bene i dati mancanti",
-     "why": "La base dei punti da considerare EULAR.",
-     "summary": "Su 211 articoli, un decimo non correggeva per i confondenti e molti usavano metodi che aumentano i bias.",
+     "title": "Observational studies in rheumatology: many handle missing data poorly",
+     "why": "The basis of the EULAR points to consider.",
+     "summary": "Of 211 articles, a tenth did not adjust for confounders and many used methods that increase bias.",
      "source": "RMD Open",
      "url": "https://doi.org/10.1136/rmdopen-2021-001818",
      "tags": [
       "Revisione sistematica"
-     ],
-     "original": "Analysing and reporting of observational data: a systematic review informing the EULAR points to consider when analysing and reporting comparative effectiveness research with observational data in rheumatology."
+     ]
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
     "from": "2021-11-08",
     "to": "2021-11-14"
    },
-   "intro": "Nelle malattie reumatiche sistemiche il COVID va meglio nei vaccinati; cosa pensano le persone a rischio di artrite reumatoide.",
+   "intro": "In systemic rheumatic diseases COVID goes better in vaccinated patients; what people at risk of rheumatoid arthritis think.",
    "items": [
     {
      "id": "pmid:34758975",
-     "title": "Malattie reumatiche sistemiche: COVID meno grave nei vaccinati",
-     "why": "Conferma il valore della vaccinazione.",
-     "summary": "Su 195 pazienti infettati, i vaccinati avevano esiti migliori di chi non lo era, a parità di malattia e terapia.",
+     "title": "Systemic rheumatic diseases: less severe COVID in vaccinated patients",
+     "why": "Confirms the value of vaccination.",
+     "summary": "Among 195 infected patients, vaccinated ones had better outcomes than unvaccinated ones, for the same disease and treatment.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2021-221539",
-     "tags": [],
-     "original": "Better outcomes of COVID-19 in vaccinated compared to unvaccinated patients with systemic rheumatic diseases."
+     "tags": []
     },
     {
      "id": "pmid:34750103",
-     "title": "Persone a rischio di AR: come vivono il rischio e la proposta di prevenzione",
-     "why": "Aiuta a comunicare meglio.",
-     "summary": "Nei 7 studi qualitativi i benefici dell'informazione erano chiari, ma l'incertezza poteva ostacolare l'adesione.",
+     "title": "People at risk of RA: how they experience risk and the offer of prevention",
+     "why": "Helps communicate better.",
+     "summary": "In the 7 qualitative studies the benefits of information were clear, but uncertainty could hinder uptake.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2021-221160",
      "tags": [
       "Revisione sistematica"
-     ],
-     "original": "Perceptions and experiences of individuals at-risk of rheumatoid arthritis (RA) knowing about their risk of developing RA and being offered preventive treatment: systematic review and thematic synthesis of qualitative studies."
+     ]
     },
     {
      "id": "pmid:34748286",
-     "title": "Sjögren: l'autofagia alterata nelle cellule delle ghiandole salivari",
-     "why": "Un nuovo possibile bersaglio terapeutico.",
-     "summary": "Nelle ghiandole dei pazienti l'autofagia era aumentata e rifletteva la gravità istologica.",
+     "title": "Sjögren's: altered autophagy in salivary gland cells",
+     "why": "A possible new therapeutic target.",
+     "summary": "In patients' glands autophagy was increased and reflected histological severity.",
      "source": "A&R",
      "url": "https://doi.org/10.1002/art.42018",
-     "tags": [],
-     "original": "Maladaptive Autophagy in the Pathogenesis of Autoimmune Epithelitis in Sjögren's Syndrome."
+     "tags": []
     },
     {
      "id": "pmid:34750102",
-     "title": "Sclerosi sistemica nei gemelli discordanti: KLF4 represso nei fibroblasti",
-     "why": "Il ruolo dell'epigenetica nella malattia.",
-     "summary": "Il fattore antifibrotico KLF4 era represso da una rete di microRNA e fattori di trascrizione.",
+     "title": "Systemic sclerosis in discordant twins: KLF4 is repressed in fibroblasts",
+     "why": "The role of epigenetics in the disease.",
+     "summary": "The antifibrotic factor KLF4 was repressed by a network of microRNAs and transcription factors.",
      "source": "ARD",
      "url": "https://doi.org/10.1136/annrheumdis-2021-221050",
-     "tags": [],
-     "original": "Antifibrotic factor KLF4 is repressed by the miR-10/TFAP2A/TBX5 axis in dermal fibroblasts: insights from twins discordant for systemic sclerosis."
+     "tags": []
     }
-   ]
+   ],
+   "lang": "en"
   },
   {
    "period": {
