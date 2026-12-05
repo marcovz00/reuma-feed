@@ -1,6 +1,6 @@
 {
   "appId": "io.github.marcovz00.rheumweek",
-  "appName": "RheumWeek",
+  "appName": "NewsRheum",
   "webDir": "www",
   "android": {
     "backgroundColor": "#ffffff"

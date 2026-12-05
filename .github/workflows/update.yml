@@ -73,7 +73,7 @@ jobs:
           if gh api "repos/$GITHUB_REPOSITORY/releases/latest" > /tmp/rel.json 2>/dev/null; then
             node -e '
               const r = JSON.parse(require("fs").readFileSync("/tmp/rel.json", "utf8"));
-              const a = (r.assets || []).find((x) => x.name === "RheumWeek.apk");
+              const a = (r.assets || []).find((x) => /\.apk$/i.test(x.name));
               const n = +String(r.tag_name).replace(/\D/g, "");
               if (a && n) require("fs").writeFileSync("_site/app/android.json", JSON.stringify({
                 versionCode: n, versionName: "1.0." + n, url: a.browser_download_url, size: a.size, date: r.published_at,

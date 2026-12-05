@@ -1,5 +1,5 @@
 /* =============================================================================
-   RheumWeek — servizio account (Cloudflare Worker + D1)
+   NewsRheum — servizio account (Cloudflare Worker + D1)
 
    Che cosa fa
    - Account con email e password: chi accede ritrova salvati, autori seguiti,
@@ -153,7 +153,7 @@ const evento = (env, userId, type, device, title = null) =>
 
 /* ---- email (Resend) ----
    Si attivano da sole quando su Cloudflare, nelle impostazioni del Worker, ci sono:
-   RESEND_API_KEY (segreto) e MAIL_FROM, per esempio «RheumWeek <noreply@tuodominio.it>».
+   RESEND_API_KEY (segreto) e MAIL_FROM, per esempio «NewsRheum <noreply@tuodominio.it>».
    MAIL_REPLY_TO (facoltativo): dove arrivano le risposte. Senza, non parte nessuna email. */
 const emailAttive = (env) => !!(env.RESEND_API_KEY && env.MAIL_FROM);
 async function mandaEmail(env, { to, subject, text, html }) {
@@ -174,7 +174,7 @@ const escHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<':
 function emailHtml(titolo, paragrafi, bottone, link, piede) {
   return `<!DOCTYPE html><html lang="it"><body style="margin:0;padding:24px 12px;background:#f3f5f9;font-family:Helvetica,Arial,sans-serif;color:#1e2a4a">
 <div style="max-width:520px;margin:0 auto;background:#fff;border-radius:16px;padding:28px 26px">
-<div style="font:600 22px Georgia,serif;margin-bottom:18px"><span style="display:inline-block;width:4px;height:20px;background:#d7312a;border-radius:2px;vertical-align:-3px;margin-right:10px"></span>RheumWeek</div>
+<div style="font:600 22px Georgia,serif;margin-bottom:18px"><span style="display:inline-block;width:4px;height:20px;background:#d7312a;border-radius:2px;vertical-align:-3px;margin-right:10px"></span>NewsRheum</div>
 <h1 style="font:500 24px/1.25 Georgia,serif;margin:0 0 14px">${escHtml(titolo)}</h1>
 ${paragrafi.map((p) => `<p style="font-size:16px;line-height:1.55;margin:0 0 14px;color:#38415a">${p}</p>`).join('')}
 ${bottone ? `<p style="margin:22px 0"><a href="${escHtml(link)}" style="display:inline-block;background:#1e2a4a;color:#fff;text-decoration:none;font-weight:bold;padding:13px 22px;border-radius:24px">${escHtml(bottone)}</a></p>` : ''}
@@ -185,33 +185,33 @@ async function emailReset(env, email, token, scade) {
   const link = sito(env) + '#reset=' + token;
   const quando = new Date(scade).toLocaleString('it-IT', { timeZone: 'Europe/Rome', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
   return mandaEmail(env, {
-    to: email, subject: 'RheumWeek: scegli una password nuova',
+    to: email, subject: 'NewsRheum: scegli una password nuova',
     text: `Ciao,
 
-hai chiesto di scegliere una password nuova per RheumWeek. Apri questo link (vale fino al ${quando} e si usa una volta sola):
+hai chiesto di scegliere una password nuova per NewsRheum. Apri questo link (vale fino al ${quando} e si usa una volta sola):
 
 ${link}
 
 Se non l'hai chiesto tu, ignora questa email: la password resta quella di prima.
 `,
-    html: emailHtml('Scegli una password nuova', ['Hai chiesto di scegliere una password nuova per il tuo account RheumWeek.', `Il link vale fino al ${escHtml(quando)} e si usa una volta sola.`],
+    html: emailHtml('Scegli una password nuova', ['Hai chiesto di scegliere una password nuova per il tuo account NewsRheum.', `Il link vale fino al ${escHtml(quando)} e si usa una volta sola.`],
       'Scegli la password', link, 'Se non l\'hai chiesto tu, ignora questa email: la password resta quella di prima.'),
   });
 }
 async function emailBenvenuto(env, email) {
   const link = sito(env);
   return mandaEmail(env, {
-    to: email, subject: 'Benvenuto in RheumWeek',
+    to: email, subject: 'Benvenuto in NewsRheum',
     text: `Ciao,
 
-il tuo account RheumWeek è pronto. Da ora salvati, autori seguiti e fonti scelte ti seguono su ogni telefono e computer: basta accedere con questa email.
+il tuo account NewsRheum è pronto. Da ora salvati, autori seguiti e fonti scelte ti seguono su ogni telefono e computer: basta accedere con questa email.
 
 ${link}
 
 Informativa privacy: ${link}privacy.html
 `,
     html: emailHtml('Il tuo account è pronto', ['Da ora salvati, autori seguiti e fonti scelte ti seguono su ogni telefono e computer: basta accedere con questa email.', 'Ogni lunedì trovi negli Highlights le notizie più importanti della settimana in reumatologia.'],
-      'Apri RheumWeek', link, `Hai ricevuto questa email perché hai creato un account RheumWeek. <a href="${escHtml(link)}privacy.html" style="color:#2d5bd7">Informativa privacy</a>`),
+      'Apri NewsRheum', link, `Hai ricevuto questa email perché hai creato un account NewsRheum. <a href="${escHtml(link)}privacy.html" style="color:#2d5bd7">Informativa privacy</a>`),
   });
 }
 
@@ -614,7 +614,7 @@ async function scaricaFeed(href) {
   try {
     r = await fetch(href, {
       redirect: 'follow', signal: AbortSignal.timeout(15000),
-      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; RheumWeek/1.0; +https://marcovz00.github.io/reuma-feed/)', Accept: 'application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.9, text/html;q=0.8, */*;q=0.5' },
+      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; NewsRheum/1.0; +https://marcovz00.github.io/reuma-feed/)', Accept: 'application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.9, text/html;q=0.8, */*;q=0.5' },
     });
   } catch { throw new Errore(502, 'sito', 'Il sito non risponde: controlla l\'indirizzo o riprova più tardi.'); }
   if (!r.ok) throw new Errore(502, 'sito', `Il sito ha risposto con un errore (${r.status}).`);
@@ -660,12 +660,12 @@ async function leggiFeed(url, ctx) {
 async function instrada(request, env, ctx) {
   const url = new URL(request.url), p = url.pathname, m = request.method;
   if (m === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
-  if (p === '/' || p === '/api' || p === '/api/') return json({ ok: true, servizio: 'RheumWeek' });
+  if (p === '/' || p === '/api' || p === '/api/') return json({ ok: true, servizio: 'NewsRheum' });
   if (m === 'GET' && p === '/api/feed') return leggiFeed(url, ctx); // non usa il database
   await prepara(env);
 
   if (m === 'GET') {
-    if (p === '/api/stato') return json({ ok: true, servizio: 'RheumWeek' });
+    if (p === '/api/stato') return json({ ok: true, servizio: 'NewsRheum' });
     if (p === '/api/me') { const io = await chiSei(request, env, ctx); return json({ user: pubblico(io), data: await datiUtente(env, io.id) }); }
     if (p === '/api/admin/overview') return panoramica(request, env, url);
     if (p === '/api/admin/users') return utenti(request, env);
@@ -696,7 +696,7 @@ export default {
       return await instrada(request, env, ctx);
     } catch (e) {
       if (e instanceof Errore) return json({ error: e.message, code: e.codice }, e.status);
-      console.error('RheumWeek', e?.stack || e);
+      console.error('NewsRheum', e?.stack || e);
       return json({ error: 'Il servizio ha avuto un problema: riprova tra poco.', code: 'interno' }, 500);
     }
   },

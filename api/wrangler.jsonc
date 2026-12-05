@@ -1,4 +1,4 @@
-// Servizio account di RheumWeek. Si pubblica da solo su Cloudflare (Workers Builds)
+// Servizio account di NewsRheum. Si pubblica da solo su Cloudflare (Workers Builds)
 // quando cambia questa cartella nel repository.
 {
   "$schema": "./node_modules/wrangler/config-schema.json",

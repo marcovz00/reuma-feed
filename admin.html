@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>RheumWeek · Pannello sviluppatore</title>
+<title>NewsRheum · Pannello sviluppatore</title>
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121726" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
@@ -188,7 +188,7 @@ dialog.panel::backdrop{background:rgb(18 23 38 / .45)}
 </svg>
 
 <header class="hd"><div class="wrap top">
-  <a class="brand" href="./"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path class="lb" d="M7 14H41"/><path class="lb" d="M7 25H41"/><path class="lr" d="M7 36H25"/></svg><b>RheumWeek</b><span>Pannello sviluppatore</span></a>
+  <a class="brand" href="./"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path class="lb" d="M7 14H41"/><path class="lb" d="M7 25H41"/><path class="lr" d="M7 36H25"/></svg><b>NewsRheum</b><span>Pannello sviluppatore</span></a>
   <div class="me" id="me"></div>
   <button class="btn" id="out" type="button" hidden>Esci</button>
 </div></header>
@@ -231,6 +231,7 @@ dialog.panel::backdrop{background:rgb(18 23 38 / .45)}
   }
   async function authKey(email, password) {
     const te = new TextEncoder();
+    // il sale resta 'RheumWeek|' (nome precedente dell'app): cambiarlo renderebbe inutilizzabili le password esistenti
     const salt = await crypto.subtle.digest('SHA-256', te.encode('RheumWeek|' + email.trim().toLowerCase()));
     const key = await crypto.subtle.importKey('raw', te.encode(password), 'PBKDF2', false, ['deriveBits']);
     const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 300000 }, key, 256);
@@ -337,7 +338,7 @@ dialog.panel::backdrop{background:rgb(18 23 38 / .45)}
   // ---------- pagina ----------
   function renderLogin(msg = '') {
     $('#me').textContent = ''; $('#out').hidden = true;
-    $('#main').innerHTML = `<div class="login"><h1>Pannello sviluppatore</h1><p>Accedi con un account amministratore di RheumWeek.</p>
+    $('#main').innerHTML = `<div class="login"><h1>Pannello sviluppatore</h1><p>Accedi con un account amministratore di NewsRheum.</p>
       <form class="form" id="lf"><label><span>Email</span><input class="inp" name="email" type="email" autocomplete="email" required></label>
       <label><span>Password</span><input class="inp" name="password" type="password" autocomplete="current-password" required></label>
       ${msg ? `<p class="msg">${esc(msg)}</p>` : ''}<button class="btn p" type="submit">Accedi</button></form>
@@ -491,9 +492,9 @@ dialog.panel::backdrop{background:rgb(18 23 38 / .45)}
       const r = await api('admin/reset', { id, send: !!S.data?.mail });
       const link = SITE + '#reset=' + r.token;
       const scade = new Date(r.expires).toLocaleString('it-IT', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
-      const body = `Ciao,\n\nper scegliere una password nuova per RheumWeek apri questo link (vale fino al ${scade}):\n\n${link}\n\nSe non l'hai chiesto tu, ignora questa email.`;
+      const body = `Ciao,\n\nper scegliere una password nuova per NewsRheum apri questo link (vale fino al ${scade}):\n\n${link}\n\nSe non l'hai chiesto tu, ignora questa email.`;
       const html = `<div class="link"><input readonly value="${esc(link)}" aria-label="Link per la password nuova"><button class="btn" type="button" data-copy>${ico('copy')}Copia</button>
-        <a class="btn p" href="mailto:${encodeURIComponent(r.email)}?subject=${encodeURIComponent('RheumWeek: password nuova')}&body=${encodeURIComponent(body)}">${ico('mail')}Manda per email</a>
+        <a class="btn p" href="mailto:${encodeURIComponent(r.email)}?subject=${encodeURIComponent('NewsRheum: password nuova')}&body=${encodeURIComponent(body)}">${ico('mail')}Manda per email</a>
         <small class="mute" style="width:100%">${r.sent ? `<b>Già mandato per email a ${esc(r.email)}.</b> ` : r.mail ? '<span class="err">L\'email automatica non è partita: mandalo tu.</span> ' : ''}Vale fino al ${esc(scade)} e si usa una volta. Crearne uno nuovo annulla questo.</small></div>`;
       const req = btn.closest('.req');
       if (req) { btn.remove(); req.insertAdjacentHTML('beforeend', html); }

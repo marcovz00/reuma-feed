@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>RheumWeek</title>
+<title>NewsRheum</title>
 <meta name="description" content="Gli aggiornamenti più importanti in reumatologia: riviste, linee guida, notizie e podcast.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121726" media="(prefers-color-scheme: dark)">
@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="RheumWeek">
+<meta name="apple-mobile-web-app-title" content="NewsRheum">
 <link rel="preload" href="fonts/atkinson-next-latin-v2.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/spectral-latin-500.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -358,7 +358,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   <div class="wrap top">
     <div class="brand">
       <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path class="lb" d="M7 14H41"/><path class="lb" d="M7 25H41"/><path class="lr" d="M7 36H25"/></svg>
-      <h1>RheumWeek</h1>
+      <h1>NewsRheum</h1>
     </div>
     <button class="login-btn" id="acct-btn" type="button" aria-haspopup="dialog" aria-label="Accedi o crea un account">Accedi</button>
   </div>
@@ -801,12 +801,12 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     if (S.off.has(S.src)) S.src = '';
     const li = (s) => `<li${s.mine ? ' class="mine"' : ''}><label><input type="checkbox" data-src="${esc(s.id)}"${S.off.has(s.id) ? '' : ' checked'}><span class="nm">${esc(s.name)}${!s.ok ? '<small class="ko">Al momento non raggiungibile</small>' : s.mine ? `<small>${esc(s.what)}</small>` : ''}</span></label>`
       + (s.mine ? `<button type="button" class="del" data-src-del="${esc(s.id)}" aria-label="Togli ${esc(s.name)} dalle fonti" title="Togli dalle fonti">${ico('x')}</button>` : '') + '</li>';
-    $('#sources').innerHTML = (mine.length ? `<li class="g">Aggiunte da te</li>${mine.map(li).join('')}<li class="g">Fonti di RheumWeek</li>` : '') + base.map(li).join('');
+    $('#sources').innerHTML = (mine.length ? `<li class="g">Aggiunte da te</li>${mine.map(li).join('')}<li class="g">Fonti di NewsRheum</li>` : '') + base.map(li).join('');
   }
 
   // ---------- Fonti aggiunte da te (menu Fonti → «Aggiungi una fonte») ----------
   // Riviste: si cercano nel catalogo della National Library of Medicine e i loro articoli degli ultimi 90 giorni
-  // arrivano da PubMed. Siti e podcast: il feed RSS lo legge il servizio RheumWeek (il browser non può leggere
+  // arrivano da PubMed. Siti e podcast: il feed RSS lo legge il servizio NewsRheum (il browser non può leggere
   // direttamente i feed di altri siti) e qui si tengono gli ultimi 90 giorni. Tutto scaricato dal dispositivo,
   // aggiornato ogni 3 ore; con l'account le fonti aggiunte sono uguali su ogni dispositivo.
   const MY = { err: {}, busy: false };
@@ -1728,6 +1728,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   }
   async function authKey(email, password) {
     const te = new TextEncoder();
+    // il sale resta 'RheumWeek|' (nome precedente dell'app): cambiarlo renderebbe inutilizzabili le password esistenti
     const salt = await crypto.subtle.digest('SHA-256', te.encode('RheumWeek|' + email.trim().toLowerCase()));
     const key = await crypto.subtle.importKey('raw', te.encode(password), 'PBKDF2', false, ['deriveBits']);
     const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 300000 }, key, 256);
@@ -1938,7 +1939,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       el.innerHTML = `<div class="scope" role="group" aria-label="Accedi o crea un account"><button type="button" data-av="login" aria-pressed="${!reg}">Accedi</button><button type="button" data-av="register" aria-pressed="${reg}">Crea account</button></div>
         <form class="form" data-f="${v}" novalidate>${emailField()}${pwField('password', reg ? 'Password (almeno 8 caratteri)' : 'Password', reg ? 'new-password' : 'current-password')}
           ${msg}<button class="btn-p" type="submit">${reg ? 'Crea account' : 'Accedi'}</button>
-          ${reg ? `<p class="foot">Con l'account RheumWeek registra come usi l'app (sezioni aperte, articoli letti e salvati, ricerche, autori seguiti) per capire cosa serve e migliorarla. Puoi eliminare l'account con tutti i suoi dati quando vuoi. Creando l'account confermi di aver letto l'<a href="${PRIVACY}" target="_blank" rel="noopener">informativa privacy</a>.</p>` : '<button type="button" class="linkbtn" data-av="forgot">Password dimenticata?</button>'}
+          ${reg ? `<p class="foot">Con l'account NewsRheum registra come usi l'app (sezioni aperte, articoli letti e salvati, ricerche, autori seguiti) per capire cosa serve e migliorarla. Puoi eliminare l'account con tutti i suoi dati quando vuoi. Creando l'account confermi di aver letto l'<a href="${PRIVACY}" target="_blank" rel="noopener">informativa privacy</a>.</p>` : '<button type="button" class="linkbtn" data-av="forgot">Password dimenticata?</button>'}
         </form>${reg ? '' : `<a class="legal" href="${PRIVACY}" target="_blank" rel="noopener">Informativa privacy</a>`}`;
     } else if (v === 'forgot') {
       el.innerHTML = `<p class="acct-lead">Scrivi l'email del tuo account: riceverai un link per scegliere una password nuova.</p>
@@ -1993,7 +1994,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       } else if (kind === 'forgot') {
         const r = await api('auth/reset/request', { email, device: deviceName() });
         AC.ok = true;
-        AC.msg = r.email ? 'Se questa email ha un account RheumWeek, ti è appena arrivato un link per scegliere una password nuova. Controlla anche lo spam.'
+        AC.msg = r.email ? 'Se questa email ha un account NewsRheum, ti è appena arrivato un link per scegliere una password nuova. Controlla anche lo spam.'
           : 'Richiesta inviata. Riceverai il link all\'indirizzo email dell\'account, di solito entro un giorno.';
       } else if (kind === 'reset') {
         const r = await api('auth/reset', { token: AC.reset.token, authKey: await authKey(AC.reset.email, pass), device: deviceName() });
@@ -2064,12 +2065,12 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       // su Android c'è l'app vera (appena è pubblicata): la pagina di download spiega come installarla
       // e come portarci i salvati
       fetch('app/android.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((a) => {
-        if (a?.url) banner("RheumWeek ora è un'app per Android.", { go: 'Scarica', key: 'hideApk', onGo: () => { location.href = 'scarica.html'; } });
+        if (a?.url) banner("NewsRheum ora è un'app per Android.", { go: 'Scarica', key: 'hideApk', onGo: () => { location.href = 'scarica.html'; } });
       }).catch(() => {});
     } else if (!standalone) {
       addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault(); deferred = e;
-        banner("Installa RheumWeek sulla schermata Home per aprirlo come un'app.", { go: 'Installa', key: 'hideInstall', onGo: async () => {
+        banner("Installa NewsRheum sulla schermata Home per aprirlo come un'app.", { go: 'Installa', key: 'hideInstall', onGo: async () => {
           if (!deferred) return; deferred.prompt(); await deferred.userChoice.catch(() => {}); deferred = null; $('#install').hidden = true;
         } });
       });

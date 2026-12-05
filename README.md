@@ -1,4 +1,7 @@
-# RheumWeek
+# NewsRheum
+
+Prima si chiamava NewsRheum (e prima ancora Reuma Feed): i nomi tecnici (servizio `rheumweek` su Cloudflare, database,
+`io.github.marcovz00.rheumweek` per Android, schema `rheumweek://`) restano quelli, così account e app installate continuano a funzionare.
 
 App per il telefono con gli aggiornamenti più importanti in reumatologia.
 
@@ -11,7 +14,7 @@ App per il telefono con gli aggiornamenti più importanti in reumatologia.
 
 ## App per Android
 
-RheumWeek è anche un'app vera per Android, nella cartella `app/` (Capacitor 8). Si scarica da
+NewsRheum è anche un'app vera per Android, nella cartella `app/` (Capacitor 8). Si scarica da
 [scarica.html](https://marcovz00.github.io/reuma-feed/scarica.html), che spiega anche come portare
 nell'app i salvati e gli autori seguiti nel browser.
 
@@ -68,14 +71,14 @@ Senza account l'app funziona come prima, con i dati solo sul dispositivo.
 
 Il codice è già pronto: password nuova mandata da sola ed email di benvenuto. Si accende così:
 
-1. Scegli il dominio da cui partono le email (per esempio `rheumweek.com`).
+1. Scegli il dominio da cui partono le email (per esempio `newsrheum.com`).
 2. Crea un account gratuito su [resend.com](https://resend.com) (3.000 email al mese, 100 al giorno),
    aggiungi il dominio in **Domains** e inserisci i record DNS che Resend indica (se il dominio è su
    Cloudflare, Resend può aggiungerli da solo).
 3. In Resend crea una chiave in **API Keys** con permesso «Sending access».
 4. Su Cloudflare: Workers → `rheumweek` → Settings → Variables and secrets → **Add**:
    - `RESEND_API_KEY`, tipo *Secret*, con la chiave di Resend;
-   - `MAIL_FROM`, tipo *Text*, per esempio `RheumWeek <noreply@rheumweek.com>`;
+   - `MAIL_FROM`, tipo *Text*, per esempio `NewsRheum <noreply@newsrheum.com>`;
    - facoltativo `MAIL_REPLY_TO`, l'indirizzo dove arrivano le risposte.
 5. Fatto: dal pannello sviluppatore i link per la password partono da soli e lo dice accanto a ogni
   richiesta. Senza queste impostazioni tutto funziona come prima, a mano.

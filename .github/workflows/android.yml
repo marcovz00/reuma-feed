@@ -77,11 +77,11 @@ jobs:
           mkdir -p ../../out
           if [ -n "$RW_KEYSTORE_FILE" ]; then
             ./gradlew --no-daemon assembleRelease bundleRelease $V
-            cp app/build/outputs/apk/release/app-release.apk ../../out/RheumWeek.apk
-            cp app/build/outputs/bundle/release/app-release.aab ../../out/RheumWeek-playstore.aab
+            cp app/build/outputs/apk/release/app-release.apk ../../out/NewsRheum.apk
+            cp app/build/outputs/bundle/release/app-release.aab ../../out/NewsRheum-playstore.aab
           else
             ./gradlew --no-daemon assembleDebug $V
-            cp app/build/outputs/apk/debug/app-debug.apk ../../out/RheumWeek.apk
+            cp app/build/outputs/apk/debug/app-debug.apk ../../out/NewsRheum.apk
           fi
           ls -la ../../out
 
@@ -117,7 +117,7 @@ jobs:
           arch: x86_64
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: bash app/scripts/smoke-test.sh out/RheumWeek.apk shots
+          script: bash app/scripts/smoke-test.sh out/NewsRheum.apk shots
 
       - uses: actions/upload-artifact@v5
         if: always()
@@ -150,8 +150,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "android-v${{ github.run_number }}" out/RheumWeek.apk \
-            --title "RheumWeek per Android 1.0.${{ github.run_number }}" \
+          gh release create "android-v${{ github.run_number }}" out/NewsRheum.apk \
+            --title "NewsRheum per Android 1.0.${{ github.run_number }}" \
             --notes "Si scarica da https://marcovz00.github.io/reuma-feed/scarica.html" \
             --latest
           # ripubblica il sito, così l'app vede la versione nuova (app/android.json)

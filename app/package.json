@@ -2,7 +2,7 @@
   "name": "rheumweek-app",
   "private": true,
   "version": "1.0.0",
-  "description": "RheumWeek come app per Android (e in futuro iPhone), costruita con Capacitor",
+  "description": "NewsRheum come app per Android (e in futuro iPhone), costruita con Capacitor",
   "scripts": {
     "www": "node scripts/prepare-www.mjs",
     "sync": "node scripts/prepare-www.mjs && cap sync android"

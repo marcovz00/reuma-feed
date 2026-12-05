@@ -2,7 +2,7 @@
   "name": "rheumweek-api",
   "private": true,
   "type": "module",
-  "description": "Servizio account di RheumWeek (Cloudflare Worker + D1)",
+  "description": "Servizio account di NewsRheum (Cloudflare Worker + D1)",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy"
