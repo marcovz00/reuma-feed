@@ -71,7 +71,10 @@ public class NotifichePlugin extends Plugin {
             return;
         }
         Context c = getContext().getApplicationContext();
-        Controllo.attiva(c, url);
+        if (!Controllo.attiva(c, url)) {
+            call.reject("Controlli in background non disponibili");
+            return;
+        }
         // la conferma «Notifiche attive» arriva subito, senza aspettare il primo controllo periodico
         new Thread(() -> Controllo.controlla(c)).start();
         rispondi(call);

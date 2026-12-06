@@ -56,4 +56,6 @@
     <!-- notifiche: permesso da Android 13; il controllo periodico riparte dopo il riavvio del telefono -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- da Android 14 serve per i lavori in background che aspettano la rete -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 </manifest>

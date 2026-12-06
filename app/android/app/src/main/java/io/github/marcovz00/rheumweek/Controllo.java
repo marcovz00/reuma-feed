@@ -46,18 +46,25 @@ public class Controllo extends JobService {
         return prefs(c).getString("url", null) != null;
     }
 
-    static void attiva(Context c, String url) {
+    /** Pianifica i controlli; false se il sistema li rifiuta. */
+    static boolean attiva(Context c, String url) {
         canali(c);
         JobScheduler js = (JobScheduler) c.getSystemService(Context.JOB_SCHEDULER_SERVICE);
         // già pianificato con lo stesso indirizzo: non si riparte da capo con l'attesa
-        if (url.equals(prefs(c).getString("url", null)) && js.getPendingJob(JOB) != null) return;
-        prefs(c).edit().putString("url", url).apply();
+        if (url.equals(prefs(c).getString("url", null)) && js.getPendingJob(JOB) != null) return true;
         JobInfo job = new JobInfo.Builder(JOB, new ComponentName(c, Controllo.class))
             .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
             .setPeriodic(TimeUnit.HOURS.toMillis(1), TimeUnit.MINUTES.toMillis(20))
             .setPersisted(true)
             .build();
-        js.schedule(job);
+        try {
+            if (js.schedule(job) != JobScheduler.RESULT_SUCCESS) return false;
+        } catch (RuntimeException e) {
+            Log.w(TAG, "pianificazione non riuscita: " + e);
+            return false;
+        }
+        prefs(c).edit().putString("url", url).apply();
+        return true;
     }
 
     static void disattiva(Context c) {
