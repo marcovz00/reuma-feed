@@ -5,6 +5,25 @@ set -u
 APK="$1"; OUT="$2"; PKG=io.github.marcovz00.rheumweek
 mkdir -p "$OUT"
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
+# tocca un elemento dello schermo trovato con uiautomator: tap ntext "testo" | tap id risorsa
+tap() {
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 && adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1 || return 1
+  local xy
+  xy=$(python3 - "$OUT/ui.xml" "$1" "$2" <<'PY'
+import re, sys, xml.etree.ElementTree as ET
+f, how, what = sys.argv[1:4]
+for n in ET.parse(f).iter('node'):
+    v = n.get('resource-id', '') if how == 'id' else n.get('text', '') + ' ' + n.get('content-desc', '')
+    if (v == what) if how == 'id' else (what in v):
+        x1, y1, x2, y2 = map(int, re.findall(r'\d+', n.get('bounds')))
+        print((x1 + x2) // 2, (y1 + y2) // 2)
+        break
+PY
+)
+  [ -n "$xy" ] || { echo "non trovato: $2" >> "$OUT/tocchi.txt"; return 1; }
+  echo "tocco $2 a $xy" >> "$OUT/tocchi.txt"
+  adb shell input tap $xy
+}
 
 # aspetta che l'emulatore sia in rete (a volte il Wi-Fi simulato parte senza internet)
 for i in $(seq 1 30); do adb shell ping -c 1 -W 2 marcovz00.github.io >/dev/null 2>&1 && break; sleep 3; done
@@ -34,12 +53,32 @@ D=$(python3 -c 'import gzip,json,base64;d={"saved":{"prova1":{"id":"prova1","tit
 adb shell am start -W -a android.intent.action.VIEW -d "'rheumweek://importa?d=$D'"
 sleep 8
 shot 5-importa
+# notifiche: tocco su una notifica (rheumweek://apri), interruttore degli autori, permesso di Android 13+,
+# conferma «Notifiche attive» dal servizio, controllo periodico, poi tutto spento (l'iscrizione di prova si cancella)
+adb shell am start -W -a android.intent.action.VIEW -d "'rheumweek://apri?tab=authors&n=1'"
+sleep 6
+shot 6a-apri-autori
+tap ntext "Avvisami degli articoli nuovi" && sleep 3
+shot 6b-permesso
+tap id com.android.permissioncontroller:id/permission_allow_button && sleep 12
+shot 6c-acceso
+adb shell dumpsys notification --noredact | grep -A12 "pkg=$PKG" > "$OUT/notifiche.txt" || true
+adb shell cmd statusbar expand-notifications; sleep 3
+shot 6d-notifica
+tap ntext "Notifiche attive" && sleep 6   # tocco sulla notifica: l'app si apre sugli autori
+shot 6e-dalla-notifica
+adb shell dumpsys jobscheduler | grep -B2 -A8 "$PKG/.Controllo" > "$OUT/controllo.txt" || true
+adb shell cmd jobscheduler run -f "$PKG" 7207; sleep 8   # un giro del controllo periodico
+tap ntext "Avvisami degli articoli nuovi" && sleep 8   # spento: il servizio cancella il dispositivo
+shot 6f-spento
+echo "--- dopo lo spegnimento" >> "$OUT/controllo.txt"
+adb shell dumpsys jobscheduler | grep -c "$PKG/.Controllo" >> "$OUT/controllo.txt" || true
 # riapertura (applica un eventuale aggiornamento dell'interfaccia già scaricato)
 adb shell am force-stop "$PKG"
 adb shell am start -W -n "$PKG/.MainActivity"
 sleep 25
-shot 6-riapertura
+shot 7-riapertura
 adb logcat -d > "$OUT/logcat-completo.txt"
-grep -E "Capacitor|LiveUpdate|chromium|AndroidRuntime|RW\]" "$OUT/logcat-completo.txt" > "$OUT/logcat.txt" || true
+grep -E "Capacitor|LiveUpdate|chromium|AndroidRuntime|RW\]|Notifiche" "$OUT/logcat-completo.txt" > "$OUT/logcat.txt" || true
 adb shell dumpsys package "$PKG" | grep -E "versionCode|versionName" > "$OUT/versione.txt" || true
 exit 0
