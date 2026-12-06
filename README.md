@@ -37,6 +37,25 @@ nell'app i salvati e gli autori seguiti nel browser.
   account Apple Developer e la parte iOS (`npx cap add ios`, da costruire su un Mac o con GitHub
   Actions su macOS). Su iPhone, per ora, si usa dal sito con «Aggiungi alla schermata Home».
 
+## Notifiche
+
+Due avvisi che ognuno accende dall'app, senza account: **i nuovi Highlights del lunedì** (interruttore
+in fondo agli Highlights) e **gli articoli nuovi degli autori seguiti** (interruttore sotto gli autori
+seguiti, nella pagina Autori). Toccando la notifica l'app si apre sulla sezione giusta.
+
+- **Servizio** (`api/src/notifiche.js`, nello stesso Worker): il cron gira ogni 15 minuti. Il lunedì
+  (7–22, ora di Roma) vede se `data/digest.json` è nuovo e mette in coda l'avviso; ogni mattina (8–21)
+  cerca su PubMed gli articoli nuovi di ogni autore seguito (una ricerca al giorno per autore, condivisa
+  da tutti) e manda una notifica per dispositivo. Il primo controllo fa solo da punto di partenza.
+- **Browser e app web**: Web Push standard (chiavi VAPID create dal Worker e tenute in D1, contenuto
+  cifrato), ricevuto da `sw.js`. Su iPhone e iPad funziona solo con NewsRheum aggiunta alla schermata Home.
+- **App Android**: niente Firebase. Il plugin nativo `Notifiche` (`NotifichePlugin.java`) chiede il
+  permesso; `Controllo.java` (JobScheduler, circa ogni ora, solo con la rete) chiede al Worker le
+  notifiche in coda (`GET /api/notify/pending`) e le mostra. Serve l'APK con il plugin: con un APK più
+  vecchio l'interruttore dice di aggiornare l'app.
+- **Dispositivi**: ognuno ha un codice casuale; spegnendo tutto si cancella dal servizio. Il pannello
+  sviluppatore mostra quanti dispositivi hanno le notifiche accese.
+
 ## Account e pannello sviluppatore
 
 Chi vuole può creare un account (email e password) dal pulsante in alto a destra: salvati, autori
