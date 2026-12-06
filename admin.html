@@ -259,7 +259,7 @@ dialog.panel::backdrop{background:rgb(18 23 38 / .45)}
     save: 'Salvati', unsave: 'Tolti dai salvati', search: 'Ricerche nel feed', author_search: 'Ricerche di autori', follow: 'Autori seguiti',
     unfollow: 'Autori non più seguiti', filter: 'Filtri del feed', sources: 'Fonti cambiate', source_add: 'Fonti aggiunte', source_remove: 'Fonti tolte', register: 'Iscrizioni', login: 'Accessi',
     logout: 'Uscite', password: 'Password cambiate', reset: 'Password nuove con il link', reset_request: 'Richieste di password nuova',
-    share_off: 'Attività disattivata', share_on: 'Attività riattivata',
+    share_off: 'Attività disattivata', share_on: 'Attività riattivata', notify_on: 'Notifiche accese', notify_off: 'Notifiche spente',
   };
   const APP = { android: 'app Android', 'web-app': 'app dalla schermata Home', browser: 'browser' };
   function evText(e) {
@@ -272,6 +272,7 @@ dialog.panel::backdrop{background:rgb(18 23 38 / .45)}
       tab: () => `Sezione ${q}`, open: () => `Ha aperto ${art}`, abstract: () => `Ha letto l'abstract di ${art}`, listen: () => `Ha aperto il podcast ${art}`,
       save: () => `Ha salvato ${art}`, unsave: () => `Ha tolto dai salvati ${art}`, search: () => `Ha cercato ${q}`, author_search: () => `Ha cercato l'autore ${q}`,
       follow: () => `Segue ${q}`, unfollow: () => `Non segue più ${q}`, filter: () => `Filtro del feed: ${T}`, sources: () => `Fonti: ${T}`, source_add: () => `Ha aggiunto la fonte ${q}`, source_remove: () => `Ha tolto la fonte ${q}`,
+      notify_on: () => `Ha acceso le notifiche: ${T}`, notify_off: () => `Ha spento le notifiche: ${T}`,
       register: () => 'Ha creato l\'account', login: () => 'Ha fatto l\'accesso', logout: () => 'È uscito dall\'account', password: () => 'Ha cambiato la password',
       reset: () => 'Ha scelto una password nuova con il link', reset_request: () => 'Ha chiesto una password nuova' + (e.title === 'email' ? ' <span class="mute">(link mandato per email)</span>' : e.title ? ` <span class="err">(${esc(e.title)})</span>` : ''),
       share_off: () => 'Ha disattivato la condivisione dell\'attività', share_on: () => 'Ha riattivato la condivisione dell\'attività',
@@ -425,6 +426,7 @@ dialog.panel::backdrop{background:rgb(18 23 38 / .45)}
       ['Autori più seguiti', rank(o.authors, (x) => ({ t: esc(x.label), n: N(x.n) }))],
       ['Sezioni visitate', rank((o.tabs || []).sort((a, b) => tabs.indexOf(a.tab) - tabs.indexOf(b.tab)), (x) => ({ t: esc(x.tab), n: N(x.n), s: esc(ppl(x.u)) }))],
       ['Dispositivi usati', rank((o.devices || []).map((x) => ({ ...x, n: x.u })), (x) => ({ t: esc(x.device), n: esc(ppl(x.u)) }))],
+      ['Notifiche accese', rank(o.notify, (x) => ({ t: x.kind === 'android' ? 'App Android' : 'Browser e app web', n: N(x.n), s: `Highlights ${N(x.highlights)} · autori ${N(x.authors)}` }))],
       ['Tutte le azioni', rank(o.types, (x) => ({ t: esc(TYPES[x.type] || x.type), n: N(x.n), s: esc(ppl(x.u)) }))],
     ].map(([h, b]) => `<div class="card"><h3>${h}</h3>${b}</div>`).join('');
   }

@@ -18,8 +18,12 @@
    - La password: il dispositivo manda solo una «chiave di accesso» ricavata dalla
      password (PBKDF2, 300.000 passaggi); qui se ne conserva l'impronta con un sale.
 
+   - Notifiche (Highlights del lunedì, articoli nuovi degli autori seguiti): vedi notifiche.js.
+
    Il database si prepara da solo alla prima richiesta (tabelle in SCHEMA).
    ========================================================================== */
+
+import { SCHEMA_NOTIFICHE, notifiche, cronNotifiche, puliziaNotifiche } from './notifiche.js';
 
 const GIORNO = 864e5;
 const SESSIONE = 365 * GIORNO;               // sul telefono si resta dentro un anno (si rinnova usando l'app)
@@ -54,6 +58,7 @@ const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS events_type_at ON events (type, at)`,
   `CREATE TABLE IF NOT EXISTS resets (token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL, created_at INTEGER NOT NULL, expires_at INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS attempts (k TEXT PRIMARY KEY, n INTEGER NOT NULL, reset_at INTEGER NOT NULL)`,
+  ...SCHEMA_NOTIFICHE,
 ];
 let pronto = null;
 function prepara(env) {
@@ -485,7 +490,7 @@ async function panoramica(request, env, url) {
   const oggi = Math.floor((ora + tz) / GIORNO) * GIORNO - tz;
   const fuori = (col) => (tutti ? '' : ` AND ${col} NOT IN (SELECT id FROM users WHERE admin = 1)`);
   const q = (sql, ...b) => env.DB.prepare(sql).bind(...b);
-  const [tot, attivi, iscritti, tipi, aperti, salvati, ricerche, autori, dispositivi, sezioni, richieste] = await env.DB.batch([
+  const [tot, attivi, iscritti, tipi, aperti, salvati, ricerche, autori, dispositivi, sezioni, richieste, notif] = await env.DB.batch([
     q(`SELECT COUNT(*) totale, COALESCE(SUM(created_at >= ?1), 0) nuovi, COALESCE(SUM(last_seen_at >= ?2), 0) oggi,
        COALESCE(SUM(last_seen_at >= ?3), 0) settimana, COALESCE(SUM(last_seen_at >= ?4), 0) mese, COALESCE(SUM(blocked), 0) sospesi
        FROM users WHERE 1 ${tutti ? '' : 'AND admin = 0'}`, da, oggi, ora - 7 * GIORNO, ora - 30 * GIORNO),
@@ -507,12 +512,14 @@ async function panoramica(request, env, url) {
        WHERE e.type = 'reset_request' AND e.at >= ?1
        AND NOT EXISTS (SELECT 1 FROM events r WHERE r.user_id = e.user_id AND r.type IN ('login', 'reset') AND r.at > e.at)
        GROUP BY e.user_id ORDER BY at DESC`, ora - 14 * GIORNO),
+    // dispositivi con le notifiche accese (non legati agli account)
+    q(`SELECT kind, COUNT(*) n, COALESCE(SUM(highlights), 0) highlights, COALESCE(SUM(authors), 0) authors FROM notify_subs GROUP BY kind`),
   ]);
   return json({
     days: giorni, from: da, tz: tz / 60e3,
     totals: tot.results[0], active: attivi.results, signups: iscritti.results, types: tipi.results,
     opened: aperti.results, saved: salvati.results, searches: ricerche.results, authors: autori.results,
-    devices: dispositivi.results, tabs: sezioni.results, requests: richieste.results, mail: emailAttive(env),
+    devices: dispositivi.results, tabs: sezioni.results, requests: richieste.results, mail: emailAttive(env), notify: notif.results,
   });
 }
 
@@ -657,12 +664,15 @@ async function leggiFeed(url, ctx) {
 
 /* =============================== ingresso =============================== */
 
+const NOTIFICHE = notifiche({ json, Errore, corpoJson, frena, ip });
+
 async function instrada(request, env, ctx) {
   const url = new URL(request.url), p = url.pathname, m = request.method;
   if (m === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
   if (p === '/' || p === '/api' || p === '/api/') return json({ ok: true, servizio: 'NewsRheum' });
   if (m === 'GET' && p === '/api/feed') return leggiFeed(url, ctx); // non usa il database
   await prepara(env);
+  if (p.startsWith('/api/notify')) { const r = await NOTIFICHE.instrada(request, env, ctx, url); if (r) return r; }
 
   if (m === 'GET') {
     if (p === '/api/stato') return json({ ok: true, servizio: 'NewsRheum' });
@@ -700,15 +710,22 @@ export default {
       return json({ error: 'Il servizio ha avuto un problema: riprova tra poco.', code: 'interno' }, 500);
     }
   },
-  // ogni notte: via sessioni e link scaduti, attività più vecchia di due anni
+  // ogni 15 minuti: notifiche (notifiche.js); alle 3 di notte (ora UTC) anche la pulizia:
+  // via sessioni e link scaduti, attività più vecchia di due anni, code e dispositivi spariti
   async scheduled(event, env) {
     await prepara(env);
-    const ora = Date.now();
-    await env.DB.batch([
-      env.DB.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(ora),
-      env.DB.prepare('DELETE FROM resets WHERE expires_at < ?').bind(ora),
-      env.DB.prepare('DELETE FROM attempts WHERE reset_at < ?').bind(ora),
-      env.DB.prepare('DELETE FROM events WHERE at < ?').bind(ora - GIORNI_EVENTI * GIORNO),
-    ]);
+    const t = new Date(event?.scheduledTime || Date.now());
+    if (t.getUTCHours() === 3 && t.getUTCMinutes() < 15) {
+      const ora = Date.now();
+      await env.DB.batch([
+        env.DB.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(ora),
+        env.DB.prepare('DELETE FROM resets WHERE expires_at < ?').bind(ora),
+        env.DB.prepare('DELETE FROM attempts WHERE reset_at < ?').bind(ora),
+        env.DB.prepare('DELETE FROM events WHERE at < ?').bind(ora - GIORNI_EVENTI * GIORNO),
+      ]);
+      await puliziaNotifiche(env).catch((e) => console.warn('Pulizia notifiche', e?.message));
+    }
+    const esito = await cronNotifiche(env);
+    if (esito.highlights || esito.autori || esito.inviate) console.log('Notifiche', JSON.stringify(esito));
   },
 };

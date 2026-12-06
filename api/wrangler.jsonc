@@ -13,8 +13,9 @@
       "database_id": "6dc5231f-a3a4-4aa3-8c42-b9b8171334f1"
     }
   ],
-  // ogni notte alle 3:17 (ora UTC): pulizia di sessioni e link scaduti, attività più vecchia di due anni
-  "triggers": { "crons": ["17 3 * * *"] },
+  // ogni 15 minuti: notifiche (Highlights del lunedì, autori seguiti); alle 3 (ora UTC) anche la pulizia
+  // di sessioni e link scaduti e dell'attività più vecchia di due anni
+  "triggers": { "crons": ["*/15 * * * *"] },
   "observability": { "enabled": true },
   "vars": { "SITE": "https://marcovz00.github.io/reuma-feed/" },
   // le variabili aggiunte dal pannello di Cloudflare (MAIL_FROM, MAIL_REPLY_TO) restano dopo ogni pubblicazione
