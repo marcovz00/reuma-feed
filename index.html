@@ -250,13 +250,22 @@ dialog.sheet[open]{animation:up .3s cubic-bezier(.2,.8,.2,1)}
 .sheet-hd h2{margin:0;font:500 28px/1.1 var(--serif);letter-spacing:-.015em}
 select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--surf);font-size:16px}
 .sheet-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:22px}
-.mini-btns{display:flex;gap:6px;margin-top:6px}
-.mini-btns button{min-height:36px;padding:0 12px;border:0;border-radius:18px;background:var(--surf);font-size:14px;font-weight:500;cursor:pointer}
+.src-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:2px}
+.txt-btns{display:flex;gap:2px;margin-right:-8px}
+.txt-btns button{min-height:40px;padding:0 8px;border:0;background:none;color:var(--acc);font-size:14.5px;font-weight:600;cursor:pointer}
 .src{list-style:none;margin:4px 0 0;padding:0;font-size:15px}
-.src .g{padding:16px 0 2px;font-size:13px;font-weight:600;color:var(--mute)}
-.src label{display:flex;align-items:center;gap:14px;min-height:52px;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer}
-.src input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--ink)}
-.src .nm{flex:1;line-height:1.3}
+.src .g{padding:22px 0 4px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.src label{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer}
+/* spunta blu a matita a destra; fonte esclusa: cerchio vuoto e nome in grigio */
+.src input{order:2;flex:none;width:26px;height:26px;margin:0;appearance:none;-webkit-appearance:none;background:var(--mute);cursor:pointer;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='10.2' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") center/100% no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='10.2' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") center/100% no-repeat}
+.src input:checked{background:var(--blue);
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M4.6 13.6c1.9 1.4 3.7 3.4 5.2 6.1C13 12.6 17 7.6 22.2 4.4' fill='none' stroke='black' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+          mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M4.6 13.6c1.9 1.4 3.7 3.4 5.2 6.1C13 12.6 17 7.6 22.2 4.4' fill='none' stroke='black' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.src input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.src .nm{flex:1;line-height:1.3;font-size:16px}
+.src .off .nm{color:var(--mute)}
 .src small{display:block;font-size:12px;color:var(--mute)}
 .src .ko{color:var(--acc)}
 .src .r{flex:none;font-size:13px;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
@@ -427,7 +436,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       <div class="field"><svg class="ico"><use href="#i-search"/></svg><input id="add-q" type="search" enterkeyhint="search" placeholder="Rivista, sito o podcast"><button class="go" type="submit">Cerca</button></div>
       <div id="add-res"></div>
     </form>
-    <div class="mini-btns"><button type="button" data-all="1">Tutte</button><button type="button" data-all="0">Nessuna</button></div>
+    <div class="src-bar"><p class="count" id="src-n"></p><div class="txt-btns"><button type="button" data-all="1">Tutte</button><button type="button" data-all="0">Nessuna</button></div></div>
     <ul class="src" id="sources"></ul>
   </div>
 </dialog>
@@ -808,9 +817,14 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     const base = [...S.feed.sources].sort((a, b) => groups.indexOf(a.group) - groups.indexOf(b.group));
     const mine = mySources(), list = [...mine, ...base];
     if (S.off.has(S.src)) S.src = '';
-    const li = (s) => `<li${s.mine ? ' class="mine"' : ''}><label><input type="checkbox" data-src="${esc(s.id)}"${S.off.has(s.id) ? '' : ' checked'}><span class="nm">${esc(s.name)}${!s.ok ? '<small class="ko">Al momento non raggiungibile</small>' : s.mine ? `<small>${esc(s.what)}</small>` : ''}</span></label>`
+    const li = (s) => `<li class="${s.mine ? 'mine' : ''}${S.off.has(s.id) ? ' off' : ''}"><label><input type="checkbox" data-src="${esc(s.id)}"${S.off.has(s.id) ? '' : ' checked'}><span class="nm">${esc(s.name)}${!s.ok ? '<small class="ko">Al momento non raggiungibile</small>' : s.mine ? `<small>${esc(s.what)}</small>` : ''}</span></label>`
       + (s.mine ? `<button type="button" class="del" data-src-del="${esc(s.id)}" aria-label="Togli ${esc(s.name)} dalle fonti" title="Togli dalle fonti">${ico('x')}</button>` : '') + '</li>';
-    $('#sources').innerHTML = (mine.length ? `<li class="g">Aggiunte da te</li>${mine.map(li).join('')}<li class="g">Fonti di NewsRheum</li>` : '') + base.map(li).join('');
+    // a gruppi: prima quelle aggiunte da te, poi Riviste, Linee guida, Notizie, Podcast
+    let html = mine.length ? `<li class="g">Aggiunte da te</li>${mine.map(li).join('')}` : '', g0 = '';
+    for (const s of base) { if (s.group !== g0) { g0 = s.group; html += `<li class="g">${esc(g0)}</li>`; } html += li(s); }
+    $('#sources').innerHTML = html;
+    const on = list.filter((s) => !S.off.has(s.id)).length;
+    $('#src-n').textContent = `${on} di ${list.length} nel feed`;
   }
 
   // ---------- Fonti aggiunte da te (menu Fonti → «Aggiungi una fonte») ----------
