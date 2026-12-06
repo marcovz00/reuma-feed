@@ -1,0 +1,61 @@
+12-06 13:36:03.586  4542  4542 D nativeloader: Load /system/lib64/libwebviewchromium_plat_support.so using ns clns-9 from class loader (caller=/data/app/~~opja_HurQoHPRaWoWF39OQ==/com.google.android.webview-4an0o7q52XpSK2X7DwhO0A==/WebViewGoogle.apk): ok
+12-06 13:36:03.594  4542  4593 I chromium: [1206/133603.591053:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-06 13:36:03.595  4542  4593 I chromium: [INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-06 13:36:03.609   561   593 I ActivityManager: Start proc 4594:com.google.android.webview:webview_service/u0a151 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-06 13:36:03.668   561   593 I ActivityManager: Start proc 4602:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {io.github.marcovz00.rheumweek/org.chromium.content.app.SandboxedProcessService0:0}
+12-06 13:36:03.744  4542  4624 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/io.github.marcovz00.rheumweek/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-06 13:36:03.746  4602  4602 I cr_WebViewApkApp: Launched version=124.0.6367.219 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-06 13:36:03.747  4542  4624 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-06 13:36:03.808   561   593 I ActivityManager: Start proc 4642:com.google.android.webview:webview_apk/u0a151 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-06 13:36:03.818  4542  4542 D Capacitor: Starting BridgeActivity
+12-06 13:36:03.928  4602  4636 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+12-06 13:36:03.929  4602  4636 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+12-06 13:36:04.120  4642  4667 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-636771938:56)
+12-06 13:36:04.156  4602  4636 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+12-06 13:36:04.308  4602  4636 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-06 13:36:04.395  4602  4636 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-06 13:36:18.528  4740  4740 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-06 13:36:18.531  4740  4740 I AndroidRuntime: Using default boot image
+12-06 13:36:18.531  4740  4740 I AndroidRuntime: Leaving lock profiling enabled
+12-06 13:36:18.583  4740  4740 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-06 13:36:18.628  4740  4740 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-06 13:36:19.655  4740  4740 D AndroidRuntime: Shutting down VM
+12-06 13:36:23.498  4542  4769 I RW] Notifiche: 1 notifiche
+12-06 13:36:41.173  4602  4636 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-06 13:36:47.301  4602  4636 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-06 13:36:50.999  1556  1792 D nativeloader: Load /system/lib64/libwebviewchromium_plat_support.so using ns clns-9 from class loader (caller=/data/app/~~opja_HurQoHPRaWoWF39OQ==/com.google.android.webview-4an0o7q52XpSK2X7DwhO0A==/WebViewGoogle.apk): ok
+12-06 13:36:51.002  1556  4858 I chromium: [1206/133651.001468:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-06 13:36:51.002  1556  4858 I chromium: [1206/133651.002927:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-06 13:36:51.041   561   593 I ActivityManager: Start proc 4863:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.google.android.googlequicksearchbox/org.chromium.content.app.SandboxedProcessService0:0}
+12-06 13:36:51.093  4863  4863 I cr_WebViewApkApp: Launched version=124.0.6367.219 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-06 13:36:53.628  4602  4636 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+12-06 13:36:53.683  4602  4636 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-06 13:36:53.722  4602  4636 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-06 13:36:53.790  4602  4636 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-06 13:37:03.688   561   661 D ActivityManager: freezing 4863 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-06 13:37:04.838  4939  4939 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-06 13:37:04.841  4939  4939 I AndroidRuntime: Using default boot image
+12-06 13:37:04.841  4939  4939 I AndroidRuntime: Leaving lock profiling enabled
+12-06 13:37:04.890  4939  4939 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-06 13:37:04.912  4939  4939 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-06 13:37:05.957  4939  4939 D AndroidRuntime: Shutting down VM
+12-06 13:37:18.076  4602  4636 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-06 13:37:43.682   561  1013 I ActivityManager: Killing 4602:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a209i0 (adj 0): isolated not needed
+12-06 13:37:43.774   561   888 D ActivityManager: sync unfroze 4863 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 for 6
+12-06 13:37:43.787   561   583 W ProcessStats: Tracking association SourceState{edff5e6 com.google.android.googlequicksearchbox:search/10144 BTop #6596} whose proc state 2 is better than process ProcessState{36ef1c2 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/10144 pkg=com.google.android.googlequicksearchbox} proc state 14 (19 skipped)
+12-06 13:37:44.139  5042  5042 D nativeloader: Load /system/lib64/libwebviewchromium_plat_support.so using ns clns-9 from class loader (caller=/data/app/~~opja_HurQoHPRaWoWF39OQ==/com.google.android.webview-4an0o7q52XpSK2X7DwhO0A==/WebViewGoogle.apk): ok
+12-06 13:37:44.140  5042  5062 E chromium: [1206/133744.140412:ERROR:variations_seed_loader.cc(37)] Seed missing signature.
+12-06 13:37:44.140  5042  5062 I chromium: [1206/133744.140611:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-06 13:37:44.172   561   962 I ActivityManager: Start proc 5072:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {io.github.marcovz00.rheumweek/org.chromium.content.app.SandboxedProcessService0:0}
+12-06 13:37:44.185  5042  5068 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-06 13:37:44.186  5042  5066 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-06 13:37:44.188  5072  5072 I cr_WebViewApkApp: Launched version=124.0.6367.219 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-06 13:37:44.220  5042  5042 D Capacitor: Starting BridgeActivity
+12-06 13:37:44.258  5072  5093 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+12-06 13:37:44.258  5072  5093 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+12-06 13:37:44.359  5072  5093 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+12-06 13:37:44.475  5072  5093 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+12-06 13:37:44.505  5072  5093 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-06 13:37:44.536  5072  5093 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-06 13:37:45.284  5072  5093 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-06 13:37:54.462   561   661 D ActivityManager: freezing 4863 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0

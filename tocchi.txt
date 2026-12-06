@@ -1,0 +1,4 @@
+tocco com.android.permissioncontroller:id/permission_allow_button a 160 351
+tocco Notifiche attive a 178 277
+tocco interruttore acceso a 276 309
+tocco interruttore acceso a 276 393

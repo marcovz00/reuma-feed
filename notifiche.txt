@@ -1,0 +1,16 @@
+    NotificationRecord(0x0b25f8df: pkg=io.github.marcovz00.rheumweek user=UserHandle{0} id=1 tag=newsrheum-attive importance=3 key=0|io.github.marcovz00.rheumweek|1|newsrheum-attive|10209: Notification(channel=highlights shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL color=0xffd7312a vis=PRIVATE))
+      uid=10209 userId=0
+      opPkg=io.github.marcovz00.rheumweek
+      icon=Icon(typ=RESOURCE pkg=io.github.marcovz00.rheumweek id=0x7f070061)
+      flags=AUTO_CANCEL
+      originalFlags=AUTO_CANCEL
+      pri=0
+      key=0|io.github.marcovz00.rheumweek|1|newsrheum-attive|10209
+      seen=false
+      groupKey=0|io.github.marcovz00.rheumweek|1|newsrheum-attive|10209
+      notification=
+            fullscreenIntent=null
+            contentIntent=PendingIntent{c79192c: PendingIntentRecord{9c7b3d2 io.github.marcovz00.rheumweek startActivity (allowlist: 7d52ba0:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
+            deleteIntent=null
+            number=0
+            groupAlertBehavior=0

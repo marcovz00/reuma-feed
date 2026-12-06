@@ -1,0 +1,6 @@
+PING marcovz00.github.io (185.199.108.153) 56(84) bytes of data.
+
+--- marcovz00.github.io ping statistics ---
+1 packets transmitted, 0 received, 100% packet loss, time 0ms
+
+rete assente
