@@ -22,7 +22,8 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <!-- rheumweek://importa : porta nell'app i salvati e gli autori seguiti dal sito -->
+            <!-- rheumweek://importa : porta nell'app i salvati e gli autori seguiti dal sito;
+                 rheumweek://apri?tab=… : tocco su una notifica -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -31,6 +32,12 @@
             </intent-filter>
 
         </activity>
+
+        <!-- notifiche: controllo periodico in background (vedi Controllo.java) -->
+        <service
+            android:name=".Controllo"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="false" />
 
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -46,4 +53,9 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- notifiche: permesso da Android 13; il controllo periodico riparte dopo il riavvio del telefono -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- da Android 14 serve per i lavori in background che aspettano la rete -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 </manifest>

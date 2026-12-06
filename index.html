@@ -1890,7 +1890,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       + `<input type="checkbox" role="switch" data-ntf="${k}"${NT.on[k] && !note ? ' checked' : ''}${note || NT.busy ? ' disabled' : ''}${NT.busy === k ? ' aria-busy="true"' : ''}></label>${err}</div>`;
   }
   function ntfRender() { for (const k of ['hl', 'au']) { const el = $('#ntf-' + k); if (el) el.innerHTML = ntfRow(k); } }
-  const ntfTerms = () => S.authors.map((a) => ({ term: a.term, label: a.label }));
+  const ntfTerms = () => S.authors.map((a) => ({ term: a.term || (a.label ? parseAuthor(a.label).term : ''), label: a.label })).filter((a) => a.term);
   const ntfSig = (on, ep) => JSON.stringify([on.hl, on.au, on.au ? S.authors.map((a) => a.term) : [], ep || '']);
   async function webSub(create) {
     const reg = await Promise.race([navigator.serviceWorker.ready, sleep(10000).then(() => { throw new Error('service worker'); })]);
@@ -1910,7 +1910,10 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     let ep = '';
     if (!NATIVE && any) { const sub = await webSub(true); body.sub = sub.toJSON(); ep = sub.endpoint; }
     await api('notify', body);
-    if (NATIVE) { if (any) await NP.attiva({ url: API + 'notify/pending?id=' + id }); else await NP.disattiva(); }
+    if (NATIVE && any) {
+      // se il telefono non accetta i controlli in background, il servizio non tiene un dispositivo che non chiederà mai nulla
+      await NP.attiva({ url: API + 'notify/pending?id=' + id }).catch(async (e) => { await api('notify', { ...body, highlights: false, authors: false, terms: [] }).catch(() => {}); throw e; });
+    } else if (NATIVE) await NP.disattiva();
     else if (!any) { const sub = await webSub(false).catch(() => null); await sub?.unsubscribe().catch(() => {}); }
     LS.set('ntfSig', ntfSig(on, ep)); LS.set('ntfAt', Date.now());
   }

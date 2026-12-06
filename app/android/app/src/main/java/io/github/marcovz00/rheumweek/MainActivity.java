@@ -12,6 +12,7 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        registerPlugin(NotifichePlugin.class); // notifiche (Highlights del lunedì, autori seguiti)
         super.onCreate(savedInstanceState);
         paintBackground();
         paintBars();

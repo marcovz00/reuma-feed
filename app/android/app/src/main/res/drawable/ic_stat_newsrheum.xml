@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icona piccola delle notifiche (barra di stato): il logo «R.» in un solo colore, preso da ic_launcher_monochrome -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="44"
+    android:viewportHeight="44">
+    <group android:translateX="-32" android:translateY="-32">
+        <path android:pathData="M35.11,37.2L35.11,70.8" android:strokeColor="#FFFFFFFF" android:strokeWidth="3.84" android:strokeLineCap="round"/>
+        <path android:pathData="M42.05 67.82V67.17L45.44 65.5V43.22L42.05 41.55V40.9H54.58Q58.86 40.9 61.33 42.67Q63.8 44.45 63.8 47.55Q63.8 49.83 62.27 51.52Q60.74 53.22 58.25 54.16L65.88 65.58L68.73 67.17V67.82H61.1L53.39 55.38H50.54V65.46L53.6 67.17V67.82ZM52.62 43.14H50.54V53.3H52.86Q55.39 53.3 56.96 51.85Q58.53 50.4 58.53 48.16Q58.53 45.79 56.98 44.47Q55.43 43.14 52.62 43.14Z" android:fillColor="#FFFFFFFF"/>
+        <path android:pathData="M65.9,64.81A4.46,4.46 0 1,1 74.81,64.81A4.46,4.46 0 1,1 65.9,64.81Z" android:fillColor="#FFFFFFFF"/>
+    </group>
+</vector>

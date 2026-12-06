@@ -6,4 +6,6 @@
     <!-- stesso fondo dell'app: bianco, blu notte col tema scuro -->
     <color name="splash_background">#FFFFFF</color>
     <color name="app_background">#FFFFFF</color>
+    <!-- colore delle notifiche: il rosso del logo -->
+    <color name="notifica">#D7312A</color>
 </resources>
