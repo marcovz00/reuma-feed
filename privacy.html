@@ -52,7 +52,7 @@ th{color:var(--mute);font-size:13px;font-weight:600;border-top:0}
 <header class="top"><div><a href="./"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path class="lr" d="M8.26 9.7V37.7"/><path class="lR" d="M14.04 35.22V34.68L16.86 33.28V14.72L14.04 13.32V12.78H24.48Q28.05 12.78 30.11 14.26Q32.16 15.74 32.16 18.32Q32.16 20.23 30.89 21.64Q29.61 23.05 27.54 23.83L33.9 33.35L36.28 34.68V35.22H29.92L23.49 24.85H21.11V33.25L23.66 34.68V35.22ZM22.85 14.65H21.11V23.12H23.05Q25.16 23.12 26.47 21.91Q27.78 20.7 27.78 18.83Q27.78 16.86 26.49 15.75Q25.19 14.65 22.85 14.65Z"/><circle class="ld" cx="37.63" cy="32.71" r="3.71"/></svg><b>NewsRheum</b></a></div></header>
 <main>
 <h1>Informativa privacy</h1>
-<p class="upd">Aggiornata il 3 dicembre 2026</p>
+<p class="upd">Aggiornata il 6 dicembre 2026</p>
 
 <p class="lead">NewsRheum è un'app gratuita che raccoglie le novità in reumatologia. Si può usare senza account. Chi crea un account ritrova salvati e preferenze su ogni dispositivo: per farlo, e per migliorare l'app, alcuni dati vengono conservati online. Qui trovi quali, perché e per quanto tempo.</p>
 
@@ -60,13 +60,24 @@ th{color:var(--mute);font-size:13px;font-weight:600;border-top:0}
 <p>Il titolare del trattamento è <b>Marco Vanzanelli</b>, che sviluppa e gestisce NewsRheum. Per qualsiasi domanda o richiesta sui tuoi dati scrivi a <a href="mailto:marco.vanzanelli00@gmail.com">marco.vanzanelli00@gmail.com</a>.</p>
 
 <h2>Se usi l'app senza account</h2>
-<p>Salvati, autori seguiti, fonti scelte e aggiunte, articoli letti e l'ordine degli autori (calcolato da quali leggi di più) restano <b>solo sul tuo dispositivo</b>, nella memoria del browser o dell'app. NewsRheum non li riceve e non usa cookie.</p>
+<p>Salvati, autori seguiti, fonti scelte e aggiunte, articoli letti e l'ordine degli autori (calcolato da quali leggi di più) restano <b>solo sul tuo dispositivo</b>, nella memoria del browser o dell'app. NewsRheum non li riceve (salvo gli autori seguiti, se accendi i loro avvisi: vedi «Se accendi le notifiche») e non usa cookie.</p>
 <p>Per mostrarti il sito e l'app, e per le ricerche su PubMed, il tuo dispositivo si collega però ad alcuni servizi esterni, che vedono il tuo indirizzo IP:</p>
 <ul>
   <li><b>GitHub</b> (GitHub Inc., Stati Uniti) ospita il sito, l'app e il feed. Come ogni servizio web può registrare l'indirizzo IP per motivi di sicurezza.</li>
   <li><b>PubMed</b> (National Library of Medicine, Stati Uniti) riceve direttamente dal tuo dispositivo il testo delle ricerche, i nomi degli autori che cerchi o segui e delle riviste che cerchi o aggiungi come fonti.</li>
   <li><b>Siti e podcast che aggiungi come fonti</b>: l'app li legge passando dal servizio NewsRheum (su Cloudflare), che riceve l'indirizzo del sito, ne legge il feed e lo rimanda all'app. Per leggerlo il servizio non riceve chi sei; il feed letto resta in memoria per 30 minuti, così chi aggiunge lo stesso sito lo riceve più in fretta. Il sito vede solo il servizio NewsRheum, non il tuo dispositivo.</li>
 </ul>
+
+<h2>Se accendi le notifiche</h2>
+<p>Le notifiche si accendono dall'app, una per una: i nuovi Highlights del lunedì e gli articoli nuovi degli autori che segui. Non serve un account. Finché restano accese, il servizio NewsRheum (su Cloudflare) conserva:</p>
+<ul>
+  <li><b>un codice casuale del dispositivo</b>, creato dall'app, che non dice chi sei;</li>
+  <li><b>quali notifiche hai acceso</b> e se usi l'app Android o un browser;</li>
+  <li>nel browser, <b>l'indirizzo per le notifiche</b> che il browser fornisce (di Google, Apple, Mozilla o Microsoft, a seconda del browser), con le chiavi per cifrarle: il contenuto viaggia cifrato e il servizio del browser non lo può leggere;</li>
+  <li>se accendi gli avvisi degli autori, <b>i nomi degli autori che segui</b>, che il servizio cerca su PubMed ogni mattina, e gli articoli già notificati, per non ripeterli.</li>
+</ul>
+<p>Nell'app Android le notifiche non passano da Google: è l'app che, ogni tanto, chiede al servizio se ce ne sono di nuove. Il servizio vede l'indirizzo IP solo per al massimo un'ora, per bloccare chi crea molte iscrizioni in poco tempo. Questi dati servono solo a mandarti le notifiche che hai chiesto (art. 6.1.b del GDPR) e restano conservati nell'UE.</p>
+<p>Quando spegni tutte le notifiche, i dati si cancellano subito. Se il dispositivo smette di farsi sentire, si cancellano da soli: dopo 60 giorni per l'app Android, dopo un anno per il browser, o appena il browser comunica che l'iscrizione non è più valida. Le notifiche non ancora consegnate si cancellano dopo tre giorni.</p>
 
 <h2>Se crei un account</h2>
 <p>Il servizio account conserva:</p>
@@ -102,6 +113,7 @@ th{color:var(--mute);font-size:13px;font-weight:600;border-top:0}
   <li><b>Collegamento di un dispositivo</b>: scade dopo un anno senza usare l'app.</li>
   <li><b>Link per una password nuova</b>: 72 ore, e si usa una volta sola.</li>
   <li><b>Indirizzo IP</b>: al massimo un'ora.</li>
+  <li><b>Notifiche</b>: finché restano accese (vedi «Se accendi le notifiche»).</li>
 </ul>
 <p>Se elimini l'account, i suoi dati si cancellano subito. Le copie automatiche del database, che servono a ripristinarlo in caso di guasto, li conservano ancora per al massimo 30 giorni.</p>
 

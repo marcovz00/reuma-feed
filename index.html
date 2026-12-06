@@ -333,6 +333,14 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
 .sw input:checked{background:var(--ink)}
 .sw input:checked::after{transform:translateX(18px)}
 .sw input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sw input:disabled{opacity:.45;cursor:default}
+/* notifiche: interruttore in fondo agli Highlights e sotto gli autori seguiti */
+.ntf{margin:22px 0 4px}
+.ntf .sw{border-top:1px solid var(--line)}
+.follow+#ntf-au .ntf{margin-top:0}
+.follow+#ntf-au .sw{border-top:0}
+.ntf-msg{margin:8px 2px 0;font-size:13.5px;line-height:1.45;color:var(--red)}
+.ntf-msg .linkbtn{min-height:0;margin-left:4px;font-size:13.5px}
 /* link all'informativa: testo inchiostro in neretto, senza sottolineatura né icona */
 .foot a,.legal{color:var(--ink);font-weight:600;text-decoration:none}
 .legal{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-size:14.5px}
@@ -1027,7 +1035,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   function renderWeek() {
     const d = S.digest, el = $('#v-week');
     if (!d?.items?.length) {
-      el.innerHTML = `<div class="empty"><h2>Highlights</h2><p>Every Monday morning, the week's most important news in rheumatology. The next Highlights will appear here.</p><button class="btn-p" data-go="feed">Open the feed</button></div>`;
+      el.innerHTML = `<div class="empty"><h2>Highlights</h2><p>Every Monday morning, the week's most important news in rheumatology. The next Highlights will appear here.</p><button class="btn-p" data-go="feed">Open the feed</button></div><div id="ntf-hl">${ntfRow('hl')}</div>`;
       return;
     }
     const n = d.items.length;
@@ -1038,6 +1046,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
         ${d.intro ? `<p${langAttr(d)}>${esc(d.intro)}</p>` : ''}
         <div class="tally">${tally(d.items)}<span>${n} ${n === 1 ? 'story' : 'stories'}</span></div></header>
       <div${langAttr(d)}>${weekItems(d.items)}</div>
+      <div id="ntf-hl">${ntfRow('hl')}</div>
       <details class="arch" id="arch"${S.archOpen ? ' open' : ''}><summary>Past Highlights${ico('chev')}</summary><div id="arch-list">${S.archive ? archiveHTML() : '<p class="count">Loading…</p>'}</div></details>`;
     $('#arch').addEventListener('toggle', (e) => { S.archOpen = e.target.open; if (S.archOpen) loadArchive(); });
     if (S.archOpen) loadArchive();
@@ -1384,7 +1393,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       ? `<div class="follow"><p class="lab">Autori seguiti</p><div class="chips" role="group" aria-label="Mostra gli articoli di">`
         + `<button class="chip" type="button" data-af-sel="">Tutti</button>`
         + list.map((a) => `<button class="chip" type="button" data-af-sel="${esc(a.term)}">${esc(a.label)}</button>`).join('')
-        + '</div></div>'
+        + `</div></div><div id="ntf-au">${ntfRow('au')}</div>`
       : '';
     markChips();
   }
@@ -1840,6 +1849,138 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     } else if (!AC.quiet && ['authors', 'srcOff', 'kind', 'share', 'mySrc'].includes(k)) op({ op: 'prefs', prefs: prefsLS() });
   };
 
+  // ---------- Notifiche ----------
+  // Due avvisi che ogni dispositivo accende da sé, senza account: i nuovi Highlights del lunedì (interruttore
+  // in fondo agli Highlights) e gli articoli nuovi degli autori seguiti, controllati ogni mattina
+  // (interruttore sotto gli autori seguiti). Nel browser arrivano con Web Push (sw.js); nell'app Android
+  // le chiede l'app stessa, in background (plugin nativo «Notifiche»). Il servizio (api/src/notifiche.js)
+  // conosce solo un codice casuale del dispositivo, l'indirizzo push e, se serve, gli autori seguiti.
+  // var: renderWeek e renderFollow lo leggono, e sono definite prima
+  var NT = { on: LS.get('ntf', null) || { hl: false, au: false }, err: { hl: '', au: '' }, set: '', busy: '' };
+  const NP = NATIVE && window.Capacitor?.isPluginAvailable?.('Notifiche') ? window.Capacitor.registerPlugin('Notifiche') : null;
+  const IOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (/macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  const NTX = {
+    hl: { lab: 'Notify me on Mondays', sub: 'A notification when the new Highlights are out.',
+      ios: 'On iPhone and iPad, notifications work once NewsRheum is on the Home Screen: tap Share, then “Add to Home Screen”.',
+      old: 'Notifications need the new version of the app.', upd: 'Download', blocked: 'Notifications are blocked for this site: allow them in your browser settings.',
+      off: 'Notifications are turned off for NewsRheum.', set: 'Open settings', net: 'No connection: try again when you\'re online.', ko: 'Couldn\'t turn on notifications: try again in a moment.' },
+    au: { lab: 'Avvisami degli articoli nuovi', sub: 'Una notifica al mattino quando un autore che segui pubblica su PubMed.',
+      ios: 'Su iPhone e iPad le notifiche funzionano con NewsRheum sulla schermata Home: tocca Condividi, poi «Aggiungi alla schermata Home».',
+      old: 'Per le notifiche serve la versione nuova dell\'app.', upd: 'Scarica', blocked: 'Le notifiche sono bloccate per questo sito: consentile nelle impostazioni del browser.',
+      off: 'Le notifiche di NewsRheum sono disattivate sul telefono.', set: 'Apri impostazioni', net: 'Nessuna connessione: riprova quando sei online.', ko: 'Non sono riuscito ad attivare le notifiche: riprova tra poco.' },
+  };
+  function ntfMode() {
+    if (NATIVE) return NP ? 'native' : 'old-app';
+    if ('serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window) return 'web';
+    return IOS ? 'ios' : 'none';
+  }
+  function ntfId() {
+    let id = LS.get('ntfId', null);
+    if (!/^[0-9a-f]{32}$/.test(id || '')) { id = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join(''); LS.set('ntfId', id); }
+    return id;
+  }
+  function ntfRow(k) {
+    if (!NT) return '';
+    const mode = ntfMode(), T = NTX[k];
+    if (mode === 'none') return '';
+    const note = mode === 'ios' ? T.ios : mode === 'old-app' ? T.old : '';
+    const u = mode === 'old-app' && apkUpd();
+    const err = NT.err[k] ? `<p class="ntf-msg" role="alert">${esc(NT.err[k])}${NT.set === k ? `<button type="button" class="linkbtn" data-ntf-set>${T.set}</button>` : ''}</p>` : '';
+    return `<div class="ntf"><label class="sw"><span>${T.lab}<small>${esc(note || T.sub)}${u ? ` <button type="button" class="linkbtn" data-ntf-apk>${T.upd}</button>` : ''}</small></span>`
+      + `<input type="checkbox" role="switch" data-ntf="${k}"${NT.on[k] && !note ? ' checked' : ''}${note || NT.busy ? ' disabled' : ''}${NT.busy === k ? ' aria-busy="true"' : ''}></label>${err}</div>`;
+  }
+  function ntfRender() { for (const k of ['hl', 'au']) { const el = $('#ntf-' + k); if (el) el.innerHTML = ntfRow(k); } }
+  const ntfTerms = () => S.authors.map((a) => ({ term: a.term, label: a.label }));
+  const ntfSig = (on, ep) => JSON.stringify([on.hl, on.au, on.au ? S.authors.map((a) => a.term) : [], ep || '']);
+  async function webSub(create) {
+    const reg = await Promise.race([navigator.serviceWorker.ready, sleep(10000).then(() => { throw new Error('service worker'); })]);
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub && create) {
+      let key = LS.get('ntfKey', null);
+      if (!key) { key = (await api('notify/key')).key; LS.set('ntfKey', key); }
+      const raw = Uint8Array.from(atob(key.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((key.length + 3) % 4)), (c) => c.charCodeAt(0));
+      sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: raw });
+    }
+    return sub;
+  }
+  // manda al servizio lo stato degli avvisi (e gli autori seguiti, se serve); con tutto spento si cancella
+  async function ntfSend(on) {
+    const any = on.hl || on.au, id = ntfId();
+    const body = { id, kind: NATIVE ? 'android' : 'web', highlights: on.hl, authors: on.au, terms: on.au ? ntfTerms() : [] };
+    let ep = '';
+    if (!NATIVE && any) { const sub = await webSub(true); body.sub = sub.toJSON(); ep = sub.endpoint; }
+    await api('notify', body);
+    if (NATIVE) { if (any) await NP.attiva({ url: API + 'notify/pending?id=' + id }); else await NP.disattiva(); }
+    else if (!any) { const sub = await webSub(false).catch(() => null); await sub?.unsubscribe().catch(() => {}); }
+    LS.set('ntfSig', ntfSig(on, ep)); LS.set('ntfAt', Date.now());
+  }
+  async function ntfToggle(k, val) {
+    if (NT.busy) return;
+    const next = { ...NT.on, [k]: val }, T = NTX[k];
+    NT.busy = k; NT.err[k] = ''; NT.set = '';
+    ntfRender();
+    try {
+      if (val && NATIVE) {
+        const p = await NP.chiediPermesso();
+        if (!p?.permesso) { NT.set = k; throw new Error(T.off); }
+      } else if (val) {
+        const p = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
+        if (p !== 'granted') throw new Error(T.blocked);
+      }
+      await ntfSend(next);
+      NT.on = next; LS.set('ntf', next);
+      track(val ? 'notify_on' : 'notify_off', { title: k === 'hl' ? 'Highlights' : 'Autori seguiti' });
+    } catch (e) {
+      NT.err[k] = [T.off, T.blocked].includes(e.message) ? e.message : e.net ? T.net : k === 'au' && e.status ? e.message : T.ko;
+      console.warn('Notifiche', e);
+    }
+    NT.busy = '';
+    ntfRender();
+  }
+  // all'apertura e quando cambiano gli autori seguiti: il servizio deve avere gli autori giusti e
+  // l'indirizzo push attuale (il browser a volte lo cambia); ogni 3 giorni comunque, così sa che il dispositivo c'è
+  async function ntfSync() {
+    const mode = ntfMode();
+    if (mode === 'native' && !NT.on.hl && !NT.on.au) { NP.disattiva().catch(() => {}); return; }
+    if ((!NT.on.hl && !NT.on.au) || (mode !== 'web' && mode !== 'native')) return;
+    try {
+      const allowed = mode === 'web' ? Notification.permission === 'granted' : !!(await NP.stato())?.permesso;
+      if (!allowed) { // permesso tolto dalle impostazioni: gli interruttori tornano spenti
+        const off = { hl: false, au: false };
+        await ntfSend(off).catch(() => {});
+        NT.on = off; LS.set('ntf', off); ntfRender();
+        return;
+      }
+      const ep = mode === 'web' ? (await webSub(true)).endpoint : '';
+      if (ntfSig(NT.on, ep) === LS.get('ntfSig', '') && Date.now() - LS.get('ntfAt', 0) < 3 * DAY) return;
+      await ntfSend(NT.on);
+    } catch (e) { console.warn('Notifiche', e); }
+  }
+  let ntfT = 0;
+  const acctHook = LS.hook;
+  LS.hook = (k, v) => {
+    acctHook(k, v);
+    if (k === 'authors' && NT?.on.au) { clearTimeout(ntfT); ntfT = setTimeout(ntfSync, 1500); }
+  };
+  document.addEventListener('change', (e) => {
+    const t = e.target.closest?.('[data-ntf]');
+    if (t) ntfToggle(t.dataset.ntf, t.checked);
+  });
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-ntf-set]')) { e.preventDefault(); NP?.apriImpostazioni().catch(() => {}); }
+    else if (e.target.closest('[data-ntf-apk]')) { e.preventDefault(); const u = apkUpd(); if (u) location.href = u.url; }
+  });
+  // tornando nell'app dopo aver cambiato il permesso nelle impostazioni del telefono
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) return;
+    if (NT.set) { NT.err = { hl: '', au: '' }; NT.set = ''; ntfRender(); }
+    ntfSync();
+  });
+  // tocco su una notifica: si apre la sezione giusta (#tab=… dal browser, messaggio da sw.js se l'app è già aperta)
+  const mTab = /[#&]tab=(week|feed|authors|saved)\b/.exec(location.hash);
+  if (mTab) { S.tab = mTab[1]; LS.set('tab', S.tab); history.replaceState(null, '', location.pathname + location.search); }
+  navigator.serviceWorker?.addEventListener('message', (e) => { if (PAGES.includes(e.data?.tab)) setTab(e.data.tab); });
+
   // dati dell'account sul dispositivo; le modifiche ancora in coda restano valide
   function applyData(D, pending = []) {
     const saved = {};
@@ -2146,7 +2287,13 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     });
 
     // salvati e autori portati dal sito (pagina scarica.html → rheumweek://importa?d=…)
-    const onUrl = (url) => { if (url && /^rheumweek:\/\/importa/i.test(url)) importData(url); };
+    const onUrl = (url) => {
+      if (url && /^rheumweek:\/\/importa/i.test(url)) importData(url);
+      else if (url && /^rheumweek:\/\/apri/i.test(url)) { // tocco su una notifica: rheumweek://apri?tab=week&n=<numero>
+        const q = new URL(url).searchParams, t = q.get('tab');
+        if (PAGES.includes(t) && LS.get('ntfOpen', '') !== (q.get('n') || '-')) { LS.set('ntfOpen', q.get('n') || '-'); setTab(t, false); }
+      }
+    };
     App.addListener('appUrlOpen', (e) => onUrl(e.url));
     App.getLaunchUrl().then((r) => onUrl(r?.url)).catch(() => {});
     const done = LS.get('importDone', null);
@@ -2220,6 +2367,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
 
   renderFeed();
   load();
+  ntfSync();
 }
 </script>
 </body>

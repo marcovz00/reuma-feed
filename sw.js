@@ -1,4 +1,4 @@
-// Service worker: app utilizzabile anche offline con l'ultimo feed scaricato.
+// Service worker: app utilizzabile anche offline con l'ultimo feed scaricato, e notifiche (Web Push).
 const CACHE = 'newsrheum-v3';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon.svg',
@@ -31,4 +31,30 @@ self.addEventListener('fetch', (e) => {
       })
       .catch(() => caches.match(key).then((r) => r || caches.match('./index.html')))
   );
+});
+
+// Notifiche (Highlights del lunedì, articoli nuovi degli autori seguiti): il contenuto arriva cifrato
+// dal servizio NewsRheum (api/src/notifiche.js) e il browser lo decifra prima di passarlo qui.
+self.addEventListener('push', (e) => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch {}
+  e.waitUntil(self.registration.showNotification(d.title || 'NewsRheum', {
+    body: d.body || '', tag: d.tag || 'newsrheum', lang: d.lang || 'it',
+    icon: 'icons/icon-192.png', badge: 'icons/badge-96.png', data: { tab: d.link || 'feed' },
+  }));
+});
+
+// Tocco sulla notifica: apre NewsRheum sulla sezione giusta (se è già aperto, ci passa)
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const tab = e.notification.data?.tab || 'feed';
+  e.waitUntil((async () => {
+    const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    const w = wins.find((c) => c.url.startsWith(self.registration.scope));
+    if (w) {
+      w.postMessage({ tab });
+      return w.focus().catch(() => {});
+    }
+    return self.clients.openWindow(new URL('./#tab=' + tab, self.registration.scope).href);
+  })());
 });
