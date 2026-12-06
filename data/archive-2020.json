@@ -2503,6 +2503,7 @@
     {
      "id": "pmid:31892533",
      "title": "RA: blocking TLR4 with NI-0101 does not work",
+     "original": "Efficacy and safety of NI-0101, an anti-toll-like receptor 4 monoclonal antibody, in patients with rheumatoid arthritis after inadequate response to methotrexate: a phase II study.",
      "why": "Innate immunity needs to be targeted more broadly or earlier.",
      "summary": "In 90 patients after methotrexate there were no differences from placebo on any efficacy outcome.",
      "source": "ARD",
@@ -2515,6 +2516,7 @@
     {
      "id": "pmid:31891407",
      "title": "Gout: tart cherry concentrate does not lower serum urate",
+     "original": "Lack of effect of tart cherry concentrate dose on serum urate in people with gout.",
      "why": "Refutes a very popular remedy.",
      "summary": "No dose of concentrate reduced serum urate or increased urinary urate excretion over 28 days.",
      "source": "Rheumatology",
@@ -2526,6 +2528,7 @@
     {
      "id": "pmid:31900304",
      "title": "Giant cell arteritis: an ultrasound halo score",
+     "original": "Novel ultrasonographic Halo Score for giant cell arteritis: assessment of diagnostic accuracy and association with ocular ischaemia.",
      "why": "Quantifies inflammation and is associated with the risk to vision.",
      "summary": "A high Halo Score confirmed the diagnosis and was associated with ocular ischemia.",
      "source": "ARD",

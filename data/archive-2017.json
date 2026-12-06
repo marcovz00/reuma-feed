@@ -501,6 +501,7 @@
     {
      "id": "pmid:29042358",
      "title": "RA: switching from infliximab to the biosimilar SB2 is safe",
+     "original": "Safety, immunogenicity and efficacy after switching from reference infliximab to biosimilar SB2 compared with continuing reference infliximab and SB2 in patients with rheumatoid arthritis: results of a randomised, double-blind, phase III transition study.",
      "why": "No problems after the switch.",
      "summary": "Efficacy, safety and immunogenicity remained similar up to week 78.",
      "source": "ARD",
@@ -514,6 +515,7 @@
     {
      "id": "pmid:29045077",
      "title": "Biosimilar infliximab: one patient in four stops it",
+     "original": "Subjective Complaints as the Main Reason for Biosimilar Discontinuation After Open-Label Transition From Reference Infliximab to Biosimilar Infliximab.",
      "why": "Mainly because of subjective complaints.",
      "summary": "DAS28 remained stable; discontinuations were linked to reported pain and subjective events, perhaps a nocebo effect.",
      "source": "A&R",
@@ -525,6 +527,7 @@
     {
      "id": "pmid:29038299",
      "title": "Axial spondyloarthritis: the ASDAS threshold for clinical worsening",
+     "original": "An Assessment in SpondyloArthritis International Society (ASAS)-endorsed definition of clinically important worsening in axial spondyloarthritis based on ASDAS.",
      "why": "For trials.",
      "summary": "ASAS defined the increase in ASDAS that indicates relevant worsening.",
      "source": "ARD",
@@ -534,6 +537,7 @@
     {
      "id": "pmid:29045069",
      "title": "Anti-Ro congenital heart block: a new genetic factor",
+     "original": "Association of Natural Killer Cell Ligand Polymorphism HLA-C Asn80Lys With the Development of Anti-SSA/Ro-Associated Congenital Heart Block.",
      "why": "NK-cell surveillance.",
      "summary": "The HLA-C C2 allele was more frequent in affected fetuses.",
      "source": "A&R",
@@ -553,6 +557,7 @@
     {
      "id": "pmid:29029210",
      "title": "Gout: lesinurad alone lowers serum urate but harms the kidney",
+     "original": "Lesinurad monotherapy in gout patients intolerant to a xanthine oxidase inhibitor: a 6 month phase 3 clinical trial and extension study.",
      "why": "Do not use it as monotherapy.",
      "summary": "29.9% reached the target vs 1.9%, but with many creatinine increases and renal events.",
      "source": "Rheumatology",
@@ -565,6 +570,7 @@
     {
      "id": "pmid:28992174",
      "title": "Systemic sclerosis: how to design trials on interstitial lung disease",
+     "original": "Interstitial lung disease points to consider for clinical trials in systemic sclerosis.",
      "why": "FVC as the primary outcome.",
      "summary": "Practical recommendations on functional, radiological and patient-reported outcomes.",
      "source": "Rheumatology",
@@ -576,6 +582,7 @@
     {
      "id": "pmid:28992167",
      "title": "Systemic sclerosis: trials on muscle involvement",
+     "original": "Muscle involvement in systemic sclerosis: points to consider in clinical trials.",
      "why": "Reversible measures are preferred.",
      "summary": "Weakness, inflammation on biopsy and muscle enzymes as proposed outcomes.",
      "source": "Rheumatology",
@@ -588,6 +595,7 @@
     {
      "id": "pmid:29021237",
      "title": "Pediatric research in Europe: SHARE recommendations on biobanks and collaborations",
+     "original": "Recommendations for collaborative paediatric research including biobanking in Europe: a Single Hub and Access point for paediatric Rheumatology in Europe (SHARE) initiative.",
      "why": "A common European framework is needed.",
      "summary": "Recommendations for overcoming regulatory differences between countries.",
      "source": "ARD",
@@ -610,6 +618,7 @@
     {
      "id": "pmid:28970212",
      "title": "Non-radiographic spondyloarthritis: etanercept starts repairing erosions (EMBARK)",
+     "original": "Modification of structural lesions on MRI of the sacroiliac joints by etanercept in the EMBARK trial: a 12-week randomised placebo-controlled trial in patients with non-radiographic axial spondyloarthritis.",
      "why": "A very early reparative response.",
      "summary": "Within 12 weeks erosions decreased and reparative backfill increased more than with placebo.",
      "source": "ARD",
@@ -622,6 +631,7 @@
     {
      "id": "pmid:28968885",
      "title": "Fibromyalgia: axial spondyloarthritis criteria are rarely met",
+     "original": "Patients with fibromyalgia rarely fulfil classification criteria for axial spondyloarthritis.",
      "why": "But some with spondyloarthritis also have fibromyalgia.",
      "summary": "Only 2% of patients with fibromyalgia met the ASAS criteria.",
      "source": "Rheumatology",
@@ -633,6 +643,7 @@
     {
      "id": "pmid:28968793",
      "title": "RA: the biosimilar SB4 is equivalent to etanercept at 52 weeks",
+     "original": "52-week results of the phase 3 randomized study comparing SB4 with reference etanercept in patients with active rheumatoid arthritis.",
      "why": "Including on radiographic progression.",
      "summary": "In 596 patients efficacy and safety were comparable.",
      "source": "Rheumatology",
@@ -655,6 +666,7 @@
     {
      "id": "pmid:28950421",
      "title": "RA: the biosimilar SB5 is equivalent to adalimumab",
+     "original": "Phase III Randomized Study of SB5, an Adalimumab Biosimilar, Versus Reference Adalimumab in Patients With Moderate-to-Severe Rheumatoid Arthritis.",
      "why": "Same efficacy and safety.",
      "summary": "In 544 patients ACR20 at 24 weeks was equivalent.",
      "source": "A&R",
@@ -668,6 +680,7 @@
     {
      "id": "pmid:28957563",
      "title": "RA: the biosimilar SB2 is equivalent to infliximab at one year",
+     "original": "Comparing biosimilar SB2 with reference infliximab after 54 weeks of a double-blind trial: clinical, structural and safety results.",
      "why": "Including on radiographic damage.",
      "summary": "In 584 patients progression, efficacy and safety were similar.",
      "source": "Rheumatology",
@@ -681,6 +694,7 @@
     {
      "id": "pmid:28957550",
      "title": "Primary Sjögren's: the BSR guidelines",
+     "original": "The British Society for Rheumatology guideline for the management of adults with primary Sjögren's Syndrome.",
      "why": "The British reference.",
      "summary": "The abstract is not available in the feed: open the article to read the recommendations.",
      "source": "Rheumatology",
@@ -702,6 +716,7 @@
     {
      "id": "pmid:28939629",
      "title": "RA with high adalimumab levels: it can be given every 3 weeks",
+     "original": "Successful reduction of overexposure in patients with rheumatoid arthritis with high serum adalimumab concentrations: an open-label, non-inferiority, randomised clinical trial.",
      "why": "Without losing control.",
      "summary": "In the 55 patients with concentrations above 8 µg/mL, the longer interval was non-inferior.",
      "source": "ARD",
@@ -713,6 +728,7 @@
     {
      "id": "pmid:28933234",
      "title": "Lupus: ACR criteria or SLICC only do not change damage and mortality",
+     "original": "Risk of damage and mortality in SLE patients fulfilling the ACR or only the SLICC classification criteria. A 10-year, inception cohort study.",
      "why": "Different phenotypes, same prognosis at 10 years.",
      "summary": "In the inception cohort damage and mortality were similar between the groups.",
      "source": "Lupus",
@@ -722,6 +738,7 @@
     {
      "id": "pmid:28941216",
      "title": "RA: ABT-122 is safe in phase 1 studies",
+     "original": "Safety, Tolerability, and Pharmacodynamics of ABT-122, a Tumor Necrosis Factor- and Interleukin-17-Targeted Dual Variable Domain Immunoglobulin, in Patients With Rheumatoid Arthritis.",
      "why": "Dual TNF/IL-17 blockade.",
      "summary": "Adverse events were similar to placebo.",
      "source": "A&R",
@@ -743,6 +760,7 @@
     {
      "id": "pmid:28905856",
      "title": "ANCA: high-quality immunoassays are enough for screening",
+     "original": "Position paper: Revised 2017 international consensus on testing of ANCAs in granulomatosis with polyangiitis and microscopic polyangiitis.",
      "why": "Immunofluorescence is no longer always needed.",
      "summary": "The 2017 consensus for granulomatosis with polyangiitis and microscopic polyangiitis revises the diagnostic pathway.",
      "source": "Nat Rev Rheumatol",
@@ -754,6 +772,7 @@
     {
      "id": "pmid:28891365",
      "title": "Gout: following guidelines leads to success in 85%",
+     "original": "Gout in a rheumatology clinic: results of EULAR/ACR guidelines-compliant treatment.",
      "why": "Education, a serum urate target and prophylaxis.",
      "summary": "In 100 patients followed in a rheumatology clinic, guideline-adherent therapy worked in most.",
      "source": "Scand J Rheumatol",
@@ -765,6 +784,7 @@
     {
      "id": "pmid:28903545",
      "title": "Biosimilars: the evidence required for approval",
+     "original": "The road from development to approval: evaluating the body of evidence to confirm biosimilarity.",
      "why": "To give prescribers confidence.",
      "summary": "The review explains the stages of development and evaluation.",
      "source": "Rheumatology",
@@ -786,6 +806,7 @@
     {
      "id": "pmid:28877866",
      "title": "Pediatric lupus nephritis: the European SHARE recommendations",
+     "original": "European evidence-based recommendations for the diagnosis and treatment of childhood-onset lupus nephritis: the SHARE initiative.",
      "why": "They standardize diagnosis and treatment in children.",
      "summary": "Mycophenolate or cyclophosphamide for induction in proliferative classes and maintenance for at least 3 years.",
      "source": "ARD",
@@ -797,6 +818,7 @@
     {
      "id": "pmid:28877868",
      "title": "RA: 30% of cardiovascular events depend on the disease",
+     "original": "Impact of risk factors associated with cardiovascular outcomes in patients with rheumatoid arthritis.",
      "why": "Controlling it helps the heart too.",
      "summary": "In 5,638 patients RA characteristics explained about a third of the risk.",
      "source": "ARD",
@@ -806,6 +828,7 @@
     {
      "id": "pmid:28866648",
      "title": "Biosimilars in rheumatology: consensus recommendations",
+     "original": "Consensus-based recommendations for the use of biosimilars to treat rheumatological diseases.",
      "why": "How to evaluate and use them.",
      "summary": "5 principles and 8 recommendations from a multidisciplinary group.",
      "source": "ARD",
@@ -817,6 +840,7 @@
     {
      "id": "pmid:28866649",
      "title": "Gout and overweight: losing weight helps",
+     "original": "Weight loss for overweight and obese individuals with gout: a systematic review of longitudinal studies.",
      "why": "Low- to moderate-quality evidence.",
      "summary": "Weight loss improved serum urate and flares, with possible unfavorable short-term effects.",
      "source": "ARD",
@@ -838,6 +862,7 @@
     {
      "id": "pmid:28855173",
      "title": "RA: sirukumab is effective (SIRROUND-D)",
+     "original": "Sirukumab for rheumatoid arthritis: the phase III SIRROUND-D study.",
      "why": "The drug was later not approved in the US.",
      "summary": "In 1,670 patients ACR20 was higher and radiographic damage progressed less.",
      "source": "ARD",
@@ -850,6 +875,7 @@
     {
      "id": "pmid:28845577",
      "title": "RA: the live zoster vaccine before tofacitinib",
+     "original": "The Safety and Immunogenicity of Live Zoster Vaccination in Patients With Rheumatoid Arthritis Before Starting Tofacitinib: A Randomized Phase II Trial.",
      "why": "Safe if there is already immunity to the virus.",
      "summary": "Immune responses were similar to placebo; one patient without prior immunity developed a vaccine-virus infection.",
      "source": "A&R",
@@ -862,6 +888,7 @@
     {
      "id": "pmid:28859326",
      "title": "Early RA: COBRA-light is as effective as COBRA at 4 years",
+     "original": "Similar efficacy and safety of initial COBRA-light and COBRA therapy in rheumatoid arthritis: 4-year results from the COBRA-light trial.",
      "why": "A lighter version of the regimen.",
      "summary": "Activity, function and safety were similar in the long term.",
      "source": "Rheumatology",
@@ -873,6 +900,7 @@
     {
      "id": "pmid:28855175",
      "title": "Myositis: previous infections and respiratory diseases increase the risk",
+     "original": "Infections and respiratory tract disease as risk factors for idiopathic inflammatory myopathies: a population-based case-control study.",
      "why": "The trigger may lie outside the muscle.",
      "summary": "Previous infections increased the risk by 50%.",
      "source": "ARD",
@@ -892,6 +920,7 @@
     {
      "id": "pmid:28835465",
      "title": "Psoriatic arthritis: structural damage reduces function",
+     "original": "The effects of structural damage on functional disability in psoriatic arthritis.",
      "why": "Part of the disability is irreversible.",
      "summary": "Joint space narrowing was associated with disability even at equal activity.",
      "source": "ARD",
@@ -903,6 +932,7 @@
     {
      "id": "pmid:28830881",
      "title": "Gout: gradual allopurinol escalation maintains the target",
+     "original": "Allopurinol dose escalation to achieve serum urate below 6 mg/dL: an open-label extension study.",
      "why": "Even with reduced kidney function.",
      "summary": "In the extension phase most reached and maintained serum urate below 6 mg/dL.",
      "source": "ARD",
@@ -914,6 +944,7 @@
     {
      "id": "pmid:28835464",
      "title": "Systemic sclerosis: heart and lung cause most deaths",
+     "original": "Mapping and predicting mortality from systemic sclerosis.",
      "why": "A score estimates 3-year survival.",
      "summary": "Among 3,700 deaths analyzed, cardiac and respiratory causes predominated.",
      "source": "ARD",
@@ -923,6 +954,7 @@
     {
      "id": "pmid:28835462",
      "title": "PAAND: a new pyrin mutation",
+     "original": "A novel Pyrin-Associated Autoinflammation with Neutrophilic Dermatosis mutation further defines 14-3-3 binding of pyrin and distinction to Familial Mediterranean Fever.",
      "why": "Distinct from familial Mediterranean fever.",
      "summary": "The mutation constitutively activated pyrin, with production of IL-1β and IL-18.",
      "source": "ARD",
@@ -942,6 +974,7 @@
     {
      "id": "pmid:28814430",
      "title": "Ultrasound in rheumatology: the 2017 EULAR standardized procedures",
+     "original": "The 2017 EULAR standardised procedures for ultrasound imaging in rheumatology.",
      "why": "A practical reference.",
      "summary": "Standard scans for joints, nerves, salivary glands and vessels.",
      "source": "ARD",
@@ -953,6 +986,7 @@
     {
      "id": "pmid:28805045",
      "title": "Psoriatic arthritis: intravenous golimumab is effective (GO-VIBRANT)",
+     "original": "Safety and Efficacy of Intravenous Golimumab in Patients With Active Psoriatic Arthritis: Results Through Week Twenty-Four of the GO-VIBRANT Study.",
      "why": "Including on radiographic progression.",
      "summary": "ACR20 at 14 weeks was 75.1% vs 21.8%.",
      "source": "A&R",
@@ -965,6 +999,7 @@
     {
      "id": "pmid:28814431",
      "title": "Early RA: calprotectin measures inflammation",
+     "original": "Calprotectin as a marker of inflammation in patients with early rheumatoid arthritis.",
      "why": "It is also linked to radiographic progression.",
      "summary": "It correlated with ultrasound inflammation before and during treatment.",
      "source": "ARD",
@@ -976,6 +1011,7 @@
     {
      "id": "pmid:28819792",
      "title": "Early systemic sclerosis: the 2013 ACR/EULAR criteria are accurate",
+     "original": "Validation of the ACR/EULAR classification criteria for systemic sclerosis in patients with early scleroderma.",
      "why": "More sensitive than the old criteria.",
      "summary": "They also classified patients with early disease well.",
      "source": "Rheumatol Int",
@@ -995,6 +1031,7 @@
     {
      "id": "pmid:28794077",
      "title": "Lupus: survival stopped improving in the 1990s",
+     "original": "Survival in adults and children with systemic lupus erythematosus: a systematic review and Bayesian meta-analysis of studies from 1950 to 2016.",
      "why": "In low-income countries children do worse.",
      "summary": "In high-income countries 5-year survival exceeds 95%.",
      "source": "ARD",
@@ -1006,6 +1043,7 @@
     {
      "id": "pmid:28798049",
      "title": "RA: baricitinib improves pain, function and fatigue more than adalimumab (RA-BEAM)",
+     "original": "Patient-reported outcomes from a phase 3 study of baricitinib versus placebo or adalimumab in rheumatoid arthritis: secondary analyses from the RA-BEAM study.",
      "why": "Patient-reported outcomes.",
      "summary": "Improvements were significantly greater and lasted up to week 52.",
      "source": "ARD",
@@ -1018,6 +1056,7 @@
     {
      "id": "pmid:28794514",
      "title": "Gout: G-CAN criticizes the ACP guidelines",
+     "original": "Discordant American College of Physicians and international rheumatology guidelines for gout management: consensus statement of the Gout, Hyperuricemia and Crystal-Associated Disease Network (G-CAN).",
      "why": "They diverge from the ACR and EULAR.",
      "summary": "The ACP guidelines recommended neither a serum urate target nor monitoring.",
      "source": "Nat Rev Rheumatol",
@@ -1029,6 +1068,7 @@
     {
      "id": "pmid:28798051",
      "title": "RA: the erosion criterion classifies few additional patients",
+     "original": "Role of erosions typical of rheumatoid arthritis in the 2010 ACR/EULAR rheumatoid arthritis classification criteria: results from a very early arthritis cohort.",
      "why": "A marginal role in the 2010 criteria.",
      "summary": "Only 5.2% of patients were classified on the basis of erosions alone.",
      "source": "ARD",
@@ -1048,6 +1088,7 @@
     {
      "id": "pmid:28760805",
      "title": "Sjögren's: the H1N1 vaccine broadly activates B cells",
+     "original": "H1N1 vaccination in Sjögren's syndrome triggers polyclonal B cell activation and promotes autoantibody production.",
      "why": "Explains the B-cell hyperactivity of the disease.",
      "summary": "Untreated patients produced more antibodies against the virus as well as autoantibodies.",
      "source": "ARD",
@@ -1057,6 +1098,7 @@
     {
      "id": "pmid:28768630",
      "title": "RA: ultrasound does not replace clinical assessment",
+     "original": "Back to the future: forget ultrasound and focus on clinical assessment in rheumatoid arthritis management.",
      "why": "A critical viewpoint.",
      "summary": "The authors propose using ultrasound mainly for differential diagnosis.",
      "source": "ARD",
@@ -1068,6 +1110,7 @@
     {
      "id": "pmid:28765121",
      "title": "New therapies for immune-mediated inflammatory diseases",
+     "original": "Novel therapies for immune-mediated inflammatory diseases: What can we learn from their use in rheumatoid arthritis, spondyloarthritis, systemic lupus erythematosus, psoriasis, Crohn's disease and ulcerative colitis?",
      "why": "What one field can learn from another.",
      "summary": "The review compares results across RA, spondyloarthritis, lupus, psoriasis and inflammatory bowel disease.",
      "source": "ARD",
@@ -1079,6 +1122,7 @@
     {
      "id": "pmid:28777892",
      "title": "Experimental arthritis: activating plasmacytoid dendritic cells reduces inflammation",
+     "original": "Therapeutic Modulation of Plasmacytoid Dendritic Cells in Experimental Arthritis.",
      "why": "An unexpected approach.",
      "summary": "Topical imiquimod reduced inflammation and bone destruction via TLR-7 and interferon.",
      "source": "A&R",
@@ -1098,6 +1142,7 @@
     {
      "id": "pmid:28754801",
      "title": "Hip and knee osteoarthritis: no evidence in favor of glucosamine",
+     "original": "Subgroup analyses of the effectiveness of oral glucosamine for knee and hip osteoarthritis: a systematic review and individual patient data meta-analysis from the OA trial bank.",
      "why": "Not even in subgroups.",
      "summary": "In the individual patient data meta-analysis of independent trials, glucosamine was no better than placebo.",
      "source": "ARD",
@@ -1109,6 +1154,7 @@
     {
      "id": "pmid:28754802",
      "title": "Sjögren's: salivary gland ultrasound agrees with biopsy",
+     "original": "Ultrasonography of major salivary glands compared with parotid and labial gland biopsy and classification criteria in patients with clinically suspected primary Sjögren's syndrome.",
      "why": "With anti-SSA it predicts the diagnosis well.",
      "summary": "Agreement was 83% with parotid biopsy and 79% with labial biopsy.",
      "source": "ARD",
@@ -1120,6 +1166,7 @@
     {
      "id": "pmid:28754803",
      "title": "High uric acid in older people: a higher risk of dementia",
+     "original": "Uric acid and incident dementia over 12 years of follow-up: a population-based cohort study.",
      "why": "Especially vascular or mixed.",
      "summary": "In 1,598 people followed for 12 years, high serum urate was associated with more dementia.",
      "source": "ARD",
@@ -1139,6 +1186,7 @@
     {
      "id": "pmid:28733474",
      "title": "Chronic widespread pain: higher mortality (UK Biobank)",
+     "original": "Persons with chronic widespread pain experience excess mortality: longitudinal results from UK Biobank and meta-analysis.",
      "why": "Explained by lifestyle.",
      "summary": "The risk of death was more than double, mainly from cancer and cardiovascular and respiratory diseases.",
      "source": "ARD",
@@ -1148,6 +1196,7 @@
     {
      "id": "pmid:28733473",
      "title": "RA and psoriatic arthritis: depression and anxiety reduce remission (NOR-DMARD)",
+     "original": "Do depression and anxiety reduce the likelihood of remission in rheumatoid arthritis and psoriatic arthritis? Data from the prospective multicentre NOR-DMARD study.",
      "why": "To be considered when setting the target.",
      "summary": "Baseline symptoms predicted fewer remissions on composite indices.",
      "source": "ARD",
@@ -1157,6 +1206,7 @@
     {
      "id": "pmid:28719732",
      "title": "Juvenile idiopathic arthritis: new susceptibility loci",
+     "original": "Genome-Wide Association Meta-Analysis Reveals Novel Juvenile Idiopathic Arthritis Susceptibility Loci.",
      "why": "Some shared with other autoimmune diseases.",
      "summary": "The genome-wide meta-analysis found nine associated regions.",
      "source": "A&R",
@@ -1166,6 +1216,7 @@
     {
      "id": "pmid:28732131",
      "title": "Complement inhibitors in rheumatic diseases",
+     "original": "The Evolving Landscape for Complement Therapeutics in Rheumatic and Autoimmune Diseases.",
      "why": "A rapidly expanding field.",
      "summary": "The review discusses complement targets, drugs and biomarkers.",
      "source": "A&R",
@@ -1187,6 +1238,7 @@
     {
      "id": "pmid:28710097",
      "title": "Sjögren's: germinal centers on biopsy do not predict MALT lymphoma",
+     "original": "Germinal centres in diagnostic labial gland biopsies of patients with primary Sjögren's syndrome are not predictive for parotid MALT lymphoma development.",
      "why": "Contradicts a widely held hypothesis.",
      "summary": "Their frequency was similar in those who did and did not develop parotid lymphoma.",
      "source": "ARD",
@@ -1196,6 +1248,7 @@
     {
      "id": "pmid:28698231",
      "title": "Ankylosing spondylitis: those who start a statin have lower mortality",
+     "original": "Survival benefit of statin use in ankylosing spondylitis: a general population-based cohort study.",
      "why": "An observational finding.",
      "summary": "After matching, the risk of death was much lower in users.",
      "source": "ARD",
@@ -1205,6 +1258,7 @@
     {
      "id": "pmid:28710095",
      "title": "New-onset RA: the risk of acute coronary syndrome remains high",
+     "original": "Acute coronary syndrome in new-onset rheumatoid arthritis: a population-based nationwide cohort study of time trends in risks and excess risks.",
      "why": "Despite better disease control.",
      "summary": "In the Swedish study the risk was 41% higher than in the population.",
      "source": "ARD",
@@ -1214,6 +1268,7 @@
     {
      "id": "pmid:28705915",
      "title": "Osteoarthritis: bone marrow lesions express pain and inflammation genes",
+     "original": "Microarray analysis of bone marrow lesions in osteoarthritis demonstrates upregulation of genes implicated in osteochondral turnover, neurogenesis and inflammation.",
      "why": "Explains why they hurt.",
      "summary": "The areas showed high metabolic activity, neurogenesis and proinflammatory signals.",
      "source": "ARD",
@@ -1233,6 +1288,7 @@
     {
      "id": "pmid:28678392",
      "title": "Non-severe necrotizing vasculitis: adding azathioprine to steroids does not help (CHUSPAN 2)",
+     "original": "Adding Azathioprine to Remission-Induction Glucocorticoids for Eosinophilic Granulomatosis With Polyangiitis (Churg-Strauss), Microscopic Polyangiitis, or Polyarteritis Nodosa Without Poor Prognosis Factors: A Randomized, Controlled Trial.",
      "why": "A negative trial.",
      "summary": "In 95 patients with EGPA, microscopic polyangiitis or polyarteritis nodosa, remission, relapses and steroid sparing did not improve.",
      "source": "A&R",
@@ -1244,6 +1300,7 @@
     {
      "id": "pmid:28684559",
      "title": "Spondyloarthritis and psoriatic arthritis: the 2017 treat-to-target update",
+     "original": "Treating axial spondyloarthritis and peripheral spondyloarthritis, especially psoriatic arthritis, to target: 2017 update of recommendations by an international task force.",
      "why": "Remission or low activity as the target.",
      "summary": "The task force recommends measuring activity with validated indices and deciding with the patient.",
      "source": "ARD",
@@ -1255,6 +1312,7 @@
     {
      "id": "pmid:28684557",
      "title": "Lupus: B-cell depletion guides rituximab therapy",
+     "original": "Predicting and managing primary and secondary non-response to rituximab using B-cell biomarkers in systemic lupus erythematosus.",
      "why": "Loss of response depends on anti-drug antibodies.",
      "summary": "82% responded to the first cycle; in secondary non-responders, switching to humanized anti-CD20 restored the response.",
      "source": "ARD",
@@ -1264,6 +1322,7 @@
     {
      "id": "pmid:28684558",
      "title": "Statins: no increase in lupus risk after age 40",
+     "original": "Pattern of risks of systemic lupus erythematosus among statin users: a population-based cohort study.",
      "why": "Reassuring data.",
      "summary": "In the cohort of over a million people, users did not have more lupus.",
      "source": "ARD",
@@ -1283,6 +1342,7 @@
     {
      "id": "pmid:28666080",
      "title": "Early RA: reduced-dose certolizumab controls disease better than withdrawal",
+     "original": "A Phase III Study Evaluating Continuation, Tapering, and Withdrawal of Certolizumab Pegol After One Year of Therapy in Patients With Early Rheumatoid Arthritis.",
      "why": "The trial misses its primary endpoint.",
      "summary": "No relevant difference between full and reduced dose; both better than stopping.",
      "source": "A&R",
@@ -1295,6 +1355,7 @@
     {
      "id": "pmid:28663309",
      "title": "Juvenile idiopathic arthritis: more complications in pregnancy",
+     "original": "Juvenile onset arthritis and pregnancy outcome: a population-based cohort study.",
      "why": "Even if the disease was only in childhood.",
      "summary": "The risk of preterm birth was higher, especially if the disease persisted into adulthood.",
      "source": "ARD",
@@ -1304,6 +1365,7 @@
     {
      "id": "pmid:28663306",
      "title": "Axial spondyloarthritis: spinal MRI adds little to the ASAS criteria",
+     "original": "The yield of a positive MRI of the spine as imaging criterion in the ASAS classification criteria for axial spondyloarthritis: results from the SPACE and DESIR cohorts.",
      "why": "Rarely positive without sacroiliitis.",
      "summary": "In the SPACE and DESIR cohorts spinal MRI classified very few additional patients.",
      "source": "ARD",
@@ -1313,6 +1375,7 @@
     {
      "id": "pmid:28666081",
      "title": "Antiphospholipid antibodies: HLA class II alleles influence antibody pathogenicity",
+     "original": "Major Histocompatibility Complex Class II Alleles Influence Induction of Pathogenic Antiphospholipid Antibodies in a Mouse Model of Thrombosis.",
      "why": "Not just the amount.",
      "summary": "In the mouse model the alleles changed antibody production and thrombotic capacity.",
      "source": "A&R",
@@ -1332,6 +1395,7 @@
     {
      "id": "pmid:28630236",
      "title": "Pediatric lupus: the European SHARE recommendations",
+     "original": "European evidence-based recommendations for diagnosis and treatment of childhood-onset systemic lupus erythematosus: the SHARE initiative.",
      "why": "A common standard of care.",
      "summary": "They cover diagnosis, monitoring and treatment, including neuropsychiatric forms.",
      "source": "ARD",
@@ -1343,6 +1407,7 @@
     {
      "id": "pmid:28637670",
      "title": "RA: the biosimilar GP2013 is equivalent to rituximab",
+     "original": "A randomised, double-blind trial to demonstrate bioequivalence of GP2013 and reference rituximab combined with methotrexate in patients with active rheumatoid arthritis.",
      "why": "Against both the European and US versions.",
      "summary": "Pharmacokinetics, efficacy and safety were equivalent.",
      "source": "ARD",
@@ -1354,6 +1419,7 @@
     {
      "id": "pmid:28635179",
      "title": "RA in the United States: opioid use peaked in 2010",
+     "original": "Changing Trends in Opioid Use Among Patients With Rheumatoid Arthritis in the United States.",
      "why": "Now declining slightly.",
      "summary": "The withdrawal of propoxyphene was offset by other opioids.",
      "source": "A&R",
@@ -1373,6 +1439,7 @@
     {
      "id": "pmid:28620948",
      "title": "Hip and knee replacement: how to manage antirheumatic drugs (ACR/AAHKS 2017)",
+     "original": "2017 American College of Rheumatology/American Association of Hip and Knee Surgeons Guideline for the Perioperative Management of Antirheumatic Medication in Patients With Rheumatic Diseases Undergoing Elective Total Hip or Total Knee Arthroplasty.",
      "why": "A practical guide.",
      "summary": "Continue conventional DMARDs, withhold biologics and schedule surgery at the end of the dosing cycle, do not increase steroids.",
      "source": "A&R",
@@ -1384,6 +1451,7 @@
     {
      "id": "pmid:28606970",
      "title": "Psoriatic arthritis: composite indices distinguish tight control (TICOPA)",
+     "original": "The dynamics of response as measured by multiple composite outcome tools in the TIght COntrol of inflammation in early Psoriatic Arthritis (TICOPA) trial.",
      "why": "Which to use in trials remains open.",
      "summary": "All measures distinguished the groups, less so in patients with oligoarthritis.",
      "source": "ARD",
@@ -1395,6 +1463,7 @@
     {
      "id": "pmid:28611080",
      "title": "Early RA: wrist inflammation on MRI is linked to pain and disability",
+     "original": "Magnetic resonance imaging assessed inflammation in the wrist is associated with patient-reported physical impairment, global assessment of disease activity and pain in early rheumatoid arthritis: longitudinal results from two randomised controlled trials.",
      "why": "Damage is not.",
      "summary": "MRI inflammation was associated with HAQ, global assessment and pain.",
      "source": "ARD",
@@ -1416,6 +1485,7 @@
     {
      "id": "pmid:28585373",
      "title": "Glucocorticoid-induced osteoporosis: the 2017 ACR guidelines",
+     "original": "2017 American College of Rheumatology Guideline for the Prevention and Treatment of Glucocorticoid-Induced Osteoporosis.",
      "why": "The American reference.",
      "summary": "Calcium and vitamin D for all, fracture risk assessment and oral bisphosphonates as first choice in at-risk patients.",
      "source": "A&R",
@@ -1428,6 +1498,7 @@
     {
      "id": "pmid:28597604",
      "title": "Tophaceous gout: lesinurad with febuxostat lowers serum urate further (CRYSTAL)",
+     "original": "Lesinurad, a Selective Uric Acid Reabsorption Inhibitor, in Combination With Febuxostat in Patients With Tophaceous Gout: Findings of a Phase III Clinical Trial.",
      "why": "An additional effect on tophi.",
      "summary": "With 400 mg, 76.1% reached the target at 6 months; with 200 mg the difference was not significant.",
      "source": "A&R",
@@ -1440,6 +1511,7 @@
     {
      "id": "pmid:28584187",
      "title": "RA: the biosimilar ABP 501 is equivalent to adalimumab",
+     "original": "Efficacy and safety of the biosimilar ABP 501 compared with adalimumab in patients with moderate to severe rheumatoid arthritis: a randomised, double-blind, phase III equivalence study.",
      "why": "Similar efficacy, safety and immunogenicity.",
      "summary": "ACR20 at 24 weeks was 74.6% vs 72.4%.",
      "source": "ARD",
@@ -1463,6 +1535,7 @@
     {
      "id": "pmid:28575534",
      "title": "Early systemic sclerosis: CCL2 predicts lung progression",
+     "original": "CCL2 in the Circulation Predicts Long-Term Progression of Interstitial Lung Disease in Patients With Early Systemic Sclerosis: Data From Two Independent Cohorts.",
      "why": "A marker and possible target.",
      "summary": "In two cohorts higher levels were associated with faster FVC decline and lower survival.",
      "source": "A&R",
@@ -1472,6 +1545,7 @@
     {
      "id": "pmid:28564491",
      "title": "Primary Sjögren's: abatacept reduces follicular helper T cells",
+     "original": "Attenuation of Follicular Helper T Cell-Dependent B Cell Hyperactivity by Abatacept Treatment in Primary Sjögren's Syndrome.",
      "why": "Explains the effect on B cells.",
      "summary": "The drug reduced these cells and ICOS activation.",
      "source": "A&R",
@@ -1481,6 +1555,7 @@
     {
      "id": "pmid:28575531",
      "title": "Microscopic polyangiitis: ANCA recognize MPO bound to HLA class II",
+     "original": "Myeloperoxidase/HLA Class II Complexes Recognized by Autoantibodies in Microscopic Polyangiitis.",
      "why": "A new autoantibody target.",
      "summary": "The MPO/HLA-DR complex was recognized by MPO-ANCA.",
      "source": "A&R",
@@ -1490,6 +1565,7 @@
     {
      "id": "pmid:28564495",
      "title": "Lupus: interferon boosts the inflammasome via IRF-1",
+     "original": "Enhanced Inflammasome Activity in Systemic Lupus Erythematosus Is Mediated via Type I Interferon-Induced Up-Regulation of Interferon Regulatory Factor 1.",
      "why": "A possible target.",
      "summary": "Monocytes exposed to interferon for a long time activated the inflammasome more.",
      "source": "A&R",
@@ -1509,6 +1585,7 @@
     {
      "id": "pmid:28546260",
      "title": "ANCA vasculitis: extending maintenance beyond 2 years reduces relapses (REMAIN)",
+     "original": "Randomised controlled trial of prolonged treatment in the remission phase of ANCA-associated vasculitis.",
      "why": "And improves renal survival.",
      "summary": "Continuing azathioprine and prednisolone up to 48 months decreased the risk of relapse.",
      "source": "ARD",
@@ -1520,6 +1597,7 @@
     {
      "id": "pmid:28533290",
      "title": "Knee osteoarthritis: pharmaceutical-grade chondroitin sulfate is as good as celecoxib (CONCEPT)",
+     "original": "Pharmaceutical-grade Chondroitin sulfate is as effective as celecoxib and superior to placebo in symptomatic knee osteoarthritis: the ChONdroitin versus CElecoxib versus Placebo Trial (CONCEPT).",
      "why": "Only for the pharmaceutical formulation.",
      "summary": "In 604 patients it reduced pain and improved function more than placebo and as much as celecoxib at 6 months.",
      "source": "ARD",
@@ -1531,6 +1609,7 @@
     {
      "id": "pmid:28549195",
      "title": "Gout: the BSR guidelines",
+     "original": "The British Society for Rheumatology Guideline for the Management of Gout.",
      "why": "The British reference.",
      "summary": "The abstract is not available in the feed: open the article to read the recommendations.",
      "source": "Rheumatology",
@@ -1552,6 +1631,7 @@
     {
      "id": "pmid:28522452",
      "title": "Degenerative meniscal tear: meniscectomy is no better than sham surgery (FIDELITY)",
+     "original": "Arthroscopic partial meniscectomy versus placebo surgery for a degenerative meniscus tear: a 2-year follow-up of the randomised controlled trial.",
      "why": "Not even in subgroups considered suitable.",
      "summary": "At 24 months improvements were similar in the two groups.",
      "source": "ARD",
@@ -1563,6 +1643,7 @@
     {
      "id": "pmid:28507219",
      "title": "Juvenile polyarthritis: golimumab misses its primary endpoint (GO-KIDS)",
+     "original": "Subcutaneous golimumab for children with active polyarticular-course juvenile idiopathic arthritis: results of a multicentre, double-blind, randomised-withdrawal trial.",
      "why": "But with rapid and relevant improvements.",
      "summary": "89% responded in the open-label phase, but in the withdrawal phase flares did not differ from placebo.",
      "source": "ARD",
@@ -1574,6 +1655,7 @@
     {
      "id": "pmid:28512998",
      "title": "RA: a learning collaborative improves adherence to treat-to-target",
+     "original": "Implementation of Treat-to-Target in Rheumatoid Arthritis Through a Learning Collaborative: Results of a Randomized Controlled Trial.",
      "why": "A quality improvement tool.",
      "summary": "Participating centers applied treat-to-target much more often.",
      "source": "A&R",
@@ -1585,6 +1667,7 @@
     {
      "id": "pmid:28521047",
      "title": "Psoriatic arthritis and psoriasis: ultrasound needs more research",
+     "original": "Musculoskeletal ultrasonography for psoriatic arthritis and psoriasis patients: a systematic literature review.",
      "why": "Wide variability between studies.",
      "summary": "In 86 publications the frequency of ultrasound abnormalities varied widely.",
      "source": "Rheumatology",
@@ -1606,6 +1689,7 @@
     {
      "id": "pmid:28478399",
      "title": "Lupus nephritis: mesenchymal stem cells add no benefit",
+     "original": "A randomised double-blind, placebo-controlled trial of allogeneic umbilical cord-derived mesenchymal stem cell for lupus nephritis.",
      "why": "A negative trial.",
      "summary": "Remission was 75% with cells and 83% with placebo, on top of standard therapy.",
      "source": "ARD",
@@ -1617,6 +1701,7 @@
     {
      "id": "pmid:28483768",
      "title": "RA: after a serious adverse event, the risk of stroke rises (RABBIT)",
+     "original": "Serious adverse events and the risk of stroke in patients with rheumatoid arthritis: results from the German RABBIT cohort.",
      "why": "Especially after a serious infection.",
      "summary": "Stroke incidence tripled after a serious event, particularly in the first 30 days.",
      "source": "ARD",
@@ -1626,6 +1711,7 @@
     {
      "id": "pmid:28498975",
      "title": "Axial spondyloarthritis: certolizumab is effective at 4 years (RAPID-axSpA)",
+     "original": "Sustained efficacy, safety and patient-reported outcomes of certolizumab pegol in axial spondyloarthritis: 4-year outcomes from RAPID-axSpA.",
      "why": "In both forms.",
      "summary": "Improvements were maintained up to week 204, with no new safety signals.",
      "source": "Rheumatology",
@@ -1638,6 +1724,7 @@
     {
      "id": "pmid:28487313",
      "title": "Knee osteoarthritis: stronger muscles in youth do not protect",
+     "original": "Knee extensor strength and body weight in adolescent men and the risk of knee osteoarthritis by middle age.",
      "why": "Weight remains the main risk factor.",
      "summary": "In Swedish men, greater strength at age 18 was associated with more osteoarthritis in adulthood.",
      "source": "ARD",
@@ -1657,6 +1744,7 @@
     {
      "id": "pmid:28473423",
      "title": "Psoriatic arthritis: abatacept is effective on joints, less so on skin (ASTRAEA)",
+     "original": "Efficacy and safety of abatacept, a T-cell modulator, in a randomised, double-blind, placebo-controlled, phase III study in psoriatic arthritis.",
      "why": "A modest effect compared with other drugs.",
      "summary": "ACR20 at 24 weeks was 39.4% vs 22.3%, with limited impact on psoriasis.",
      "source": "ARD",
@@ -1669,6 +1757,7 @@
     {
      "id": "pmid:28473426",
      "title": "Pediatric antiphospholipid syndrome: the SHARE recommendations",
+     "original": "European evidence-based recommendations for diagnosis and treatment of paediatric antiphospholipid syndrome: the SHARE initiative.",
      "why": "Scarce evidence; common guidance is needed.",
      "summary": "European recommendations on diagnosis and treatment, with a low level of evidence.",
      "source": "ARD",
@@ -1681,6 +1770,7 @@
     {
      "id": "pmid:28469936",
      "title": "Undifferentiated arthritis: ultrasound synovitis predicts progression to RA",
+     "original": "Ultrasound-detectable grey scale synovitis predicts future fulfilment of the 2010 ACR/EULAR RA classification criteria in patients with new-onset undifferentiated arthritis.",
      "why": "The first data in this population.",
      "summary": "22% of the 60 patients progressed to RA, and gray-scale synovitis predicted it.",
      "source": "RMD Open",
@@ -1690,6 +1780,7 @@
     {
      "id": "pmid:28460083",
      "title": "RA: tofacitinib reduces medical expenditure and the risk of job loss",
+     "original": "Estimated medical expenditure and risk of job loss among rheumatoid arthritis patients undergoing tofacitinib treatment: post hoc analyses of two randomized clinical trials.",
      "why": "An analysis of two trials.",
      "summary": "Estimated expenditure fell more with tofacitinib than with placebo.",
      "source": "Rheumatology",
@@ -1712,6 +1803,7 @@
     {
      "id": "pmid:28450313",
      "title": "Active lupus: mycophenolate better than azathioprine",
+     "original": "Enteric-coated mycophenolate sodium versus azathioprine in patients with active systemic lupus erythematosus: a randomised clinical trial.",
      "why": "More remissions and fewer relapses.",
      "summary": "At 24 months clinical remission was 71.2% with mycophenolate vs 48.3% with azathioprine.",
      "source": "ARD",
@@ -1723,6 +1815,7 @@
     {
      "id": "pmid:28450312",
      "title": "Early RA: adding 10 mg of prednisone to methotrexate improves long-term outcomes (CAMERA-II)",
+     "original": "Long-term outcome is better when a methotrexate-based treatment strategy is combined with 10 mg prednisone daily: follow-up after the second Computer-Assisted Management in Early Rheumatoid Arthritis trial.",
      "why": "Without more steroid-related comorbidities.",
      "summary": "During follow-up of up to 11.8 years fewer patients started a biologic and radiographic outcomes were better.",
      "source": "ARD",
@@ -1732,6 +1825,7 @@
     {
      "id": "pmid:28455438",
      "title": "Infliximab: infusion reactions do not depend on IgE antibodies",
+     "original": "Infusion reactions during infliximab treatment are not associated with IgE anti-infliximab antibodies.",
      "why": "A mechanism different from classic allergy.",
      "summary": "IgE anti-drug antibodies were rare and absent in most patients with reactions.",
      "source": "ARD",
@@ -1741,6 +1835,7 @@
     {
      "id": "pmid:28442530",
      "title": "Modified foreign proteins can break tolerance to self",
+     "original": "Breach of autoreactive B cell tolerance by post-translationally modified proteins.",
      "why": "A mechanism of autoimmunity in RA.",
      "summary": "Anti-carbamylated protein antibodies recognized both self and foreign proteins.",
      "source": "ARD",
@@ -1760,6 +1855,7 @@
     {
      "id": "pmid:28426903",
      "title": "Scleroderma Raynaud's: botulinum toxin is not convincing",
+     "original": "The Therapeutic Efficacy of Botulinum Toxin in Treating Scleroderma-Associated Raynaud's Phenomenon: A Randomized, Double-Blind, Placebo-Controlled Clinical Trial.",
      "why": "A trial that does not favor it.",
      "summary": "Laser Doppler flow fell more in treated hands; some clinical outcomes favored it but were of doubtful relevance.",
      "source": "A&R",
@@ -1771,6 +1867,7 @@
     {
      "id": "pmid:28412707",
      "title": "Adult-onset Still's disease: macrophage activation syndrome is common and severe",
+     "original": "Application of the 2016 EULAR/ACR/PRINTO Classification Criteria for Macrophage Activation Syndrome in Patients with Adult-onset Still Disease.",
      "why": "The 2016 criteria help recognize it.",
      "summary": "56% of the 64 patients developed it, with survival of 67% vs 100%.",
      "source": "J Rheumatol",
@@ -1780,6 +1877,7 @@
     {
      "id": "pmid:28431109",
      "title": "Gout in primary care: the 2015 ACR-EULAR criteria work",
+     "original": "Performance of the 2015 ACR-EULAR classification criteria for gout in a primary care population presenting with monoarthritis.",
      "why": "The first validation in this setting.",
      "summary": "In the 381 patients with monoarthritis the criteria distinguished gout well.",
      "source": "Rheumatology",
@@ -1789,6 +1887,7 @@
     {
      "id": "pmid:28430170",
      "title": "Gout: the practical messages of the 2016 EULAR recommendations",
+     "original": "Current management of gout: practical messages from 2016 EULAR guidelines.",
      "why": "Education and a serum urate target.",
      "summary": "Allopurinol at a low and then increasing dose, flare prophylaxis in the first 6 months, and pegloticase in refractory forms.",
      "source": "Pol Arch Intern Med",
@@ -1810,6 +1909,7 @@
     {
      "id": "pmid:28400384",
      "title": "Lupus: the risk of ischemic stroke doubles",
+     "original": "Stroke in systemic lupus erythematosus: a Swedish population-based cohort study.",
      "why": "The first year carries the most risk.",
      "summary": "In the Swedish cohort the risk was more than double, peaking soon after diagnosis.",
      "source": "ARD",
@@ -1819,6 +1919,7 @@
     {
      "id": "pmid:28391248",
      "title": "Mothers of children with HLA-DRB1 risk alleles: more rheumatoid arthritis",
+     "original": "Increased risk of rheumatoid arthritis among mothers with children who carry DRB1 risk-associated alleles.",
      "why": "Fetal microchimerism may contribute.",
      "summary": "Having a child with the shared epitope tripled the risk.",
      "source": "ARD",
@@ -1828,6 +1929,7 @@
     {
      "id": "pmid:28411137",
      "title": "Gout in France: practice is far from the EULAR recommendations (GOSPEL 3)",
+     "original": "GOSPEL 3: Management of gout by primary-care physicians and office-based rheumatologists in France in the early 21st century - comparison with 2006 EULAR Recommendations.",
      "why": "Simplification and training are needed.",
      "summary": "The doses and strategies used often differed from those recommended.",
      "source": "Joint Bone Spine",
@@ -1839,6 +1941,7 @@
     {
      "id": "pmid:28398508",
      "title": "RA: the RAMRIS MRI score is valid",
+     "original": "Examining the validity of the rheumatoid arthritis magnetic resonance imaging score according to the OMERACT filter-a systematic literature review.",
      "why": "According to the OMERACT filter.",
      "summary": "Synovitis, osteitis and erosions measured with RAMRIS are valid for the hand and wrist.",
      "source": "Rheumatology",
@@ -1860,6 +1963,7 @@
     {
      "id": "pmid:28389554",
      "title": "Peripheral osteoarthritis: when imaging is needed according to EULAR",
+     "original": "EULAR recommendations for the use of imaging in the clinical management of peripheral joint osteoarthritis.",
      "why": "Diagnosis remains clinical.",
      "summary": "In typical presentations imaging is not needed; it should be used in atypical cases or with unexpected worsening.",
      "source": "ARD",
@@ -1871,6 +1975,7 @@
     {
      "id": "pmid:28385805",
      "title": "Adult dermatomyositis and polymyositis: the ACR/EULAR clinical response criteria",
+     "original": "2016 American College of Rheumatology/European League Against Rheumatism criteria for minimal, moderate, and major clinical response in adult dermatomyositis and polymyositis: An International Myositis Assessment and Clinical Studies Group/Paediatric Rheumatology International Trials Organisation Collaborative Initiative.",
      "why": "A standard for trials.",
      "summary": "A continuous score on six measures with thresholds for minimal, moderate and major response.",
      "source": "ARD",
@@ -1882,6 +1987,7 @@
     {
      "id": "pmid:28385804",
      "title": "Juvenile dermatomyositis: the ACR/EULAR clinical response criteria",
+     "original": "2016 American College of Rheumatology/European League Against Rheumatism Criteria for Minimal, Moderate, and Major Clinical Response in Juvenile Dermatomyositis: An International Myositis Assessment and Clinical Studies Group/Paediatric Rheumatology International Trials Organisation Collaborative Initiative.",
      "why": "The pediatric counterpart.",
      "summary": "Based on changes in core set measures, with three levels of improvement.",
      "source": "ARD",
@@ -1893,6 +1999,7 @@
     {
      "id": "pmid:28371859",
      "title": "DISH: no consensus on classification criteria",
+     "original": "Classification criteria for diffuse idiopathic skeletal hyperostosis: a lack of consensus.",
      "why": "Especially for early forms.",
      "summary": "In 24 articles spinal hyperostosis was always required, but the rest varied.",
      "source": "Rheumatology",
@@ -1915,6 +2022,7 @@
     {
      "id": "pmid:28361566",
      "title": "Juvenile lupus: the SLICC criteria classify earlier and better",
+     "original": "Evaluation of the ACR and SLICC classification criteria in juvenile-onset systemic lupus erythematosus: a longitudinal analysis.",
      "why": "To be preferred in studies.",
      "summary": "SLICC-2012 classified more patients and earlier than the ACR-1997 criteria.",
      "source": "Lupus",
@@ -1924,6 +2032,7 @@
     {
      "id": "pmid:28356243",
      "title": "RA: the evidence on steroids and synthetic DMARDs for the EULAR update",
+     "original": "Efficacy of glucocorticoids, conventional and targeted synthetic disease-modifying antirheumatic drugs: a systematic literature review informing the 2016 update of the EULAR recommendations for the management of rheumatoid arthritis.",
      "why": "Methotrexate alone holds up in comparison.",
      "summary": "Adding steroids to methotrexate helped; tofacitinib and baricitinib were effective.",
      "source": "ARD",
@@ -1935,6 +2044,7 @@
     {
      "id": "pmid:28347991",
      "title": "Gout: shorter telomeres",
+     "original": "Patients with gout have short telomeres compared with healthy participants: association of telomere length with flare frequency and cardiovascular disease in gout.",
      "why": "Linked to flares and cardiovascular disease.",
      "summary": "The shorter the telomeres, the more flares and cardiovascular events.",
      "source": "ARD",
@@ -1944,6 +2054,7 @@
     {
      "id": "pmid:28349197",
      "title": "Gout: the 2015 ACR/EULAR criteria also work in Thai patients",
+     "original": "Performance of the 2015 American College of Rheumatology/European League Against Rheumatism gout classification criteria in Thai patients.",
      "why": "Even with clinical criteria alone.",
      "summary": "High sensitivity and specificity in acute arthritis.",
      "source": "Rheumatol Int",
@@ -1963,6 +2074,7 @@
     {
      "id": "pmid:28339817",
      "title": "Conventional DMARDs: the BSR/BHPR guidelines on prescribing and monitoring",
+     "original": "BSR and BHPR guideline for the prescription and monitoring of non-biologic disease-modifying anti-rheumatic drugs.",
      "why": "The British reference.",
      "summary": "The abstract is not available in the feed: open the article to read the recommendations.",
      "source": "Rheumatology",
@@ -1974,6 +2086,7 @@
     {
      "id": "pmid:28340066",
      "title": "RA: ultrasound identifies synovitis well",
+     "original": "Diagnostic test accuracy of ultrasound for synovitis in rheumatoid arthritis: systematic review and meta-analysis.",
      "why": "Usable in routine diagnosis.",
      "summary": "In 14 studies ultrasound was valid and reproducible for the wrist and fingers.",
      "source": "Rheumatology",
@@ -1985,6 +2098,7 @@
     {
      "id": "pmid:28330998",
      "title": "Sjögren's: the 2016 criteria are more sensitive in Japanese patients",
+     "original": "Comparison of performance of the 2016 ACR-EULAR classification criteria for primary Sjögren's syndrome with other sets of criteria in Japanese patients.",
      "why": "With lower specificity.",
      "summary": "Sensitivity was 95.4%, higher than with the other sets of criteria.",
      "source": "ARD",
@@ -1994,6 +2108,7 @@
     {
      "id": "pmid:28339999",
      "title": "Knee osteoarthritis: bone curvature predicts cartilage loss",
+     "original": "Bone curvature changes can predict the impact of treatment on cartilage volume loss in knee osteoarthritis: data from a 2-year clinical trial.",
      "why": "A possible marker for trials.",
      "summary": "Baseline curvature predicted the effect of therapy on cartilage volume.",
      "source": "Rheumatology",
@@ -2015,6 +2130,7 @@
     {
      "id": "pmid:28314755",
      "title": "Gout: increasing allopurinol beyond \"renal\" doses is effective and safe",
+     "original": "A randomised controlled trial of the efficacy and safety of allopurinol dose escalation to achieve target serum urate in people with gout.",
      "why": "Even with reduced kidney function.",
      "summary": "In 183 patients most reached the target serum urate, with good tolerability.",
      "source": "ARD",
@@ -2026,6 +2142,7 @@
     {
      "id": "pmid:28296257",
      "title": "Primary Sjögren's: rituximab does not improve fatigue and dryness (TRACTISS)",
+     "original": "Randomized Controlled Trial of Rituximab and Cost-Effectiveness Analysis in Treating Fatigue and Oral Dryness in Primary Sjögren's Syndrome.",
      "why": "Neither effective nor cost-effective.",
      "summary": "In 133 patients the response was similar with rituximab and placebo.",
      "source": "A&R",
@@ -2037,6 +2154,7 @@
     {
      "id": "pmid:28314753",
      "title": "Systemic sclerosis: GSDMA and PRDM1 are susceptibility genes",
+     "original": "Transethnic meta-analysis identifies GSDMA and PRDM1 as susceptibility genes to systemic sclerosis.",
      "why": "Linked to immune functions.",
      "summary": "The trans-ethnic meta-analysis identified the two new loci.",
      "source": "ARD",
@@ -2046,6 +2164,7 @@
     {
      "id": "pmid:28298374",
      "title": "RA: DMARD safety for the EULAR update",
+     "original": "Safety of synthetic and biological DMARDs: a systematic literature review informing the 2016 update of the EULAR recommendations for management of rheumatoid arthritis.",
      "why": "Confirms the known profile.",
      "summary": "Serious infections and cancers with TNF inhibitors and other biologics were in line with what was already known.",
      "source": "ARD",
@@ -2067,6 +2186,7 @@
     {
      "id": "pmid:28264816",
      "title": "Rheumatoid arthritis: the 2016 EULAR update",
+     "original": "EULAR recommendations for the management of rheumatoid arthritis with synthetic and biological disease-modifying antirheumatic drugs: 2016 update.",
      "why": "The European reference at the time.",
      "summary": "Methotrexate as first choice with short-term steroids; then a biologic or JAK inhibitor in patients with poor prognosis.",
      "source": "ARD",
@@ -2078,6 +2198,7 @@
     {
      "id": "pmid:28283512",
      "title": "RA: the evidence on biologics for the EULAR update",
+     "original": "Efficacy of biological disease-modifying antirheumatic drugs: a systematic literature review informing the 2016 update of the EULAR recommendations for the management of rheumatoid arthritis.",
      "why": "Confirms efficacy and clarifies switching and tapering.",
      "summary": "Biologics with conventional DMARDs were more effective than DMARDs alone.",
      "source": "ARD",
@@ -2089,6 +2210,7 @@
     {
      "id": "pmid:28268026",
      "title": "Lupus with fever: macrophage activation syndrome increases mortality",
+     "original": "In-hospital mortality in febrile lupus patients based on 2016 EULAR/ACR/PRINTO classification criteria for macrophage activation syndrome.",
      "why": "The 2016 criteria help recognize it.",
      "summary": "34% of the 157 patients had the syndrome, with a higher risk of in-hospital death.",
      "source": "Semin Arthritis Rheum",
@@ -2098,6 +2220,7 @@
     {
      "id": "pmid:28264228",
      "title": "Polymyalgia rheumatica: morning stiffness over 45 minutes matters most",
+     "original": "Assessment of 2012 EULAR/ACR new classification criteria for polymyalgia rheumatica in Japanese patients diagnosed using Bird's criteria.",
      "why": "A comparison between old and new criteria.",
      "summary": "In Japanese patients it was the only independent factor distinguishing those who met the 2012 criteria.",
      "source": "Int J Rheum Dis",
@@ -2117,6 +2240,7 @@
     {
      "id": "pmid:28254789",
      "title": "Ankylosing spondylitis: adalimumab and infliximab protect against uveitis more than etanercept",
+     "original": "Tumour necrosis factor inhibitor treatment and occurrence of anterior uveitis in ankylosing spondylitis: results from the Swedish biologics register.",
      "why": "Useful when choosing the drug.",
      "summary": "In the Swedish registry uveitis fell with adalimumab and infliximab and rose with etanercept.",
      "source": "ARD",
@@ -2126,6 +2250,7 @@
     {
      "id": "pmid:28245350",
      "title": "RA: tocilizumab is as safe for the heart as TNF inhibitors",
+     "original": "Cardiovascular Safety of Tocilizumab Versus Tumor Necrosis Factor Inhibitors in Patients With Rheumatoid Arthritis: A Multi-Database Cohort Study.",
      "why": "Real-world data.",
      "summary": "In over 28,000 patients from three databases cardiovascular risk was not higher with tocilizumab.",
      "source": "A&R",
@@ -2135,6 +2260,7 @@
     {
      "id": "pmid:28257604",
      "title": "Knee osteoarthritis: metabolic syndrome does not matter, weight does",
+     "original": "Metabolic Syndrome, Its Components, and Knee Osteoarthritis: The Framingham Osteoarthritis Study.",
      "why": "After adjusting for weight, the effect disappears.",
      "summary": "In the Framingham Study neither the syndrome nor its components predicted osteoarthritis, except perhaps hypertension.",
      "source": "A&R",
@@ -2144,6 +2270,7 @@
     {
      "id": "pmid:28257602",
      "title": "Lupus: stopping background therapies in trials is possible",
+     "original": "The Biomarkers of Lupus Disease Study: A Bold Approach May Mitigate Interference of Background Immunosuppressants in Clinical Trials.",
      "why": "To reduce background noise.",
      "summary": "Almost all patients had a flare within 6 months, but all resolved with standard therapy.",
      "source": "A&R",
@@ -2163,6 +2290,7 @@
     {
      "id": "pmid:28217871",
      "title": "RA after TNF inhibitors: secukinumab is effective but less so than abatacept",
+     "original": "Secukinumab in Active Rheumatoid Arthritis: A Phase III Randomized, Double-Blind, Active Comparator- and Placebo-Controlled Study.",
      "why": "IL-17 inhibition has not taken hold in RA.",
      "summary": "ACR20 at 24 weeks was higher with 150 mg than with placebo, but numerically lower than with abatacept.",
      "source": "A&R",
@@ -2175,6 +2303,7 @@
     {
      "id": "pmid:28235250",
      "title": "Lupus: low-dose Euro-Lupus cyclophosphamide does not reduce ovarian reserve",
+     "original": "Brief Report: The Euro-Lupus Low-Dose Intravenous Cyclophosphamide Regimen Does Not Impact the Ovarian Reserve, as Measured by Serum Levels of Anti-Müllerian Hormone.",
      "why": "Can be offered to those who want a pregnancy.",
      "summary": "Anti-Müllerian hormone was similar to that of never-treated patients.",
      "source": "A&R",
@@ -2184,6 +2313,7 @@
     {
      "id": "pmid:28219882",
      "title": "Arthritis: more heart attacks in many forms",
+     "original": "Incident myocardial infarction associated with major types of arthritis in the general population: a systematic review and meta-analysis.",
      "why": "Integrated cardiovascular prevention is needed.",
      "summary": "In the meta-analysis the risk of myocardial infarction was increased in RA, gout, psoriatic arthritis and others.",
      "source": "ARD",
@@ -2193,6 +2323,7 @@
     {
      "id": "pmid:28235248",
      "title": "Osteoarthritis: blocking LRP-1 shedding curbs cartilage degradation",
+     "original": "Inhibition of Shedding of Low-Density Lipoprotein Receptor-Related Protein 1 Reverses Cartilage Matrix Degradation in Osteoarthritis.",
      "why": "A new therapeutic approach.",
      "summary": "Soluble LRP-1 prevented the clearance of matrix-degrading enzymes.",
      "source": "A&R",
@@ -2212,6 +2343,7 @@
     {
      "id": "pmid:28213565",
      "title": "Very early peripheral spondyloarthritis: golimumab brings remission (CRESPA)",
+     "original": "Anti-TNF-induced remission in very early peripheral spondyloarthritis: the CRESPA study.",
      "why": "With placebo, spontaneous remission was rare.",
      "summary": "At 24 weeks 75% were in remission with golimumab.",
      "source": "ARD",
@@ -2223,6 +2355,7 @@
     {
      "id": "pmid:28213566",
      "title": "RA: mavrilimumab, an anti-GM-CSF, reduces activity",
+     "original": "A randomised phase IIb study of mavrilimumab, a novel GM-CSF receptor alpha monoclonal antibody, in the treatment of rheumatoid arthritis.",
      "why": "A new mechanism of action.",
      "summary": "In 326 patients DAS28 fell significantly, with responses after just one week.",
      "source": "ARD",
@@ -2235,6 +2368,7 @@
     {
      "id": "pmid:28213564",
      "title": "Early RA: very low-dose prednisone is well tolerated at 7 years (ESPOIR)",
+     "original": "Seven-year tolerability profile of glucocorticoids use in early rheumatoid arthritis: data from the ESPOIR cohort.",
      "why": "Reassuring data.",
      "summary": "With an average of about 3 mg daily, no relevant safety problems emerged.",
      "source": "ARD",
@@ -2244,6 +2378,7 @@
     {
      "id": "pmid:28213563",
      "title": "Systemic sclerosis: a skin questionnaire from the patient's perspective",
+     "original": "Development and validation of a patient-reported outcome instrument for skin involvement in patients with systemic sclerosis.",
      "why": "Complements the skin score.",
      "summary": "The SSPRO instrument was reliable and valid.",
      "source": "ARD",
@@ -2263,6 +2398,7 @@
     {
      "id": "pmid:28179264",
      "title": "Spondyloarthritis: the ASAS criteria work well",
+     "original": "Performance of the ASAS classification criteria for axial and peripheral spondyloarthritis: a systematic literature review and meta-analysis.",
      "why": "With over 5,500 patients.",
      "summary": "Sensitivity of 73% and specificity of 88% against the rheumatologist's diagnosis.",
      "source": "ARD",
@@ -2275,6 +2411,7 @@
     {
      "id": "pmid:28188239",
      "title": "Early diffuse systemic sclerosis: immunosuppressants help little (ESOS)",
+     "original": "Treatment outcome in early diffuse cutaneous systemic sclerosis: the European Scleroderma Observational Study (ESOS).",
      "why": "Better therapies are needed.",
      "summary": "In 326 patients methotrexate, mycophenolate and cyclophosphamide gave a modest benefit at 12 months.",
      "source": "ARD",
@@ -2284,6 +2421,7 @@
     {
      "id": "pmid:28176964",
      "title": "Axial spondyloarthritis: the evidence on biologics and small molecules",
+     "original": "Efficacy and safety of biological and targeted-synthetic DMARDs: a systematic literature review informing the 2016 update of the ASAS/EULAR recommendations for the management of axial spondyloarthritis.",
      "why": "The basis of the ASAS-EULAR recommendations.",
      "summary": "Large effects of TNF inhibitors in both forms and first data on secukinumab.",
      "source": "RMD Open",
@@ -2295,6 +2433,7 @@
     {
      "id": "pmid:28183721",
      "title": "RA: smoking induces carbamylated vimentin, a new autoantigen",
+     "original": "Carbamylation of vimentin is inducible by smoking and represents an independent autoantigen in rheumatoid arthritis.",
      "why": "Not just citrullination.",
      "summary": "Cigarette smoke promoted carbamylation, which was recognized by patients' antibodies.",
      "source": "ARD",
@@ -2314,6 +2453,7 @@
     {
      "id": "pmid:28153828",
      "title": "Early RA: a year of certolizumab gives lasting benefits (C-OPERA)",
+     "original": "Clinical benefit of 1-year certolizumab pegol (CZP) add-on therapy to methotrexate treatment in patients with early rheumatoid arthritis was observed following CZP discontinuation: 2-year results of the C-OPERA study, a phase III randomised trial.",
      "why": "Even after stopping it.",
      "summary": "In patients with poor prognosis, radiographic damage progressed less up to 2 years.",
      "source": "ARD",
@@ -2326,6 +2466,7 @@
     {
      "id": "pmid:28153830",
      "title": "Back pain: NSAIDs help little",
+     "original": "Non-steroidal anti-inflammatory drugs for spinal pain: a systematic review and meta-analysis.",
      "why": "An effect that is not clinically relevant.",
      "summary": "In 35 trials they reduced pain and disability, but with differences from placebo that were too small.",
      "source": "ARD",
@@ -2337,6 +2478,7 @@
     {
      "id": "pmid:28160468",
      "title": "Systemic sclerosis: the British pathway for heart disease",
+     "original": "Consensus best practice pathway of the UK Systemic Sclerosis Study group: management of cardiac disease in systemic sclerosis.",
      "why": "Managed with the cardiologist.",
      "summary": "It sets out how to look for and treat cardiac involvement early.",
      "source": "Rheumatology",
@@ -2348,6 +2490,7 @@
     {
      "id": "pmid:28150104",
      "title": "RA: cardiovascular risk calculators give different results",
+     "original": "Assessment of six cardiovascular risk calculators in Mexican mestizo patients with rheumatoid arthritis according to the EULAR 2015/2016 recommendations for cardiovascular risk management.",
      "why": "They are not interchangeable.",
      "summary": "In Mexican patients six calculators estimated widely varying risks.",
      "source": "Clin Rheumatol",
@@ -2367,6 +2510,7 @@
     {
      "id": "pmid:28130918",
      "title": "Lupus: anifrolumab reduces activity (MUSE)",
+     "original": "Anifrolumab, an Anti-Interferon-α Receptor Monoclonal Antibody, in Moderate-to-Severe Systemic Lupus Erythematosus.",
      "why": "The trial that paved the way for interferon blockade.",
      "summary": "The primary endpoint was met by 34.3% with 300 mg vs 17.6% with placebo.",
      "source": "A&R",
@@ -2379,6 +2523,7 @@
     {
      "id": "pmid:28130206",
      "title": "Ankylosing spondylitis: tofacitinib is effective",
+     "original": "Tofacitinib in patients with ankylosing spondylitis: a phase II, 16-week, randomised, placebo-controlled, dose-ranging study.",
      "why": "A JAK inhibitor for axial disease.",
      "summary": "The 5 and 10 mg doses improved signs, symptoms and MRI compared with placebo.",
      "source": "ARD",
@@ -2391,6 +2536,7 @@
     {
      "id": "pmid:28118538",
      "title": "RA: peficitinib is effective in a dose-dependent way",
+     "original": "Peficitinib, a JAK Inhibitor, in Combination With Limited Conventional Synthetic Disease-Modifying Antirheumatic Drugs in the Treatment of Moderate-to-Severe Rheumatoid Arthritis.",
      "why": "The first step toward phase 3.",
      "summary": "ACR20 at 12 weeks reached 56% with 150 mg vs 29% with placebo.",
      "source": "A&R",
@@ -2403,6 +2549,7 @@
     {
      "id": "pmid:28120818",
      "title": "Lupus and antiphospholipid syndrome: pregnancy and menopause according to EULAR",
+     "original": "Pregnancy and menopause in patients with systemic lupus erythematosus and/or antiphospholipid syndrome. Practical messages from the EULAR guidelines.",
      "why": "Practical messages.",
      "summary": "Plan pregnancy during stable disease, monitor closely and prevent HPV infection.",
      "source": "Pol Arch Intern Med",
@@ -2424,6 +2571,7 @@
     {
      "id": "pmid:28089973",
      "title": "Systemic sclerosis with anti-RNA polymerase III: a high risk of cancer",
+     "original": "Malignancies in Patients with Anti-RNA Polymerase III Antibodies and Systemic Sclerosis: Analysis of the EULAR Scleroderma Trials and Research Cohort and Possible Recommendations for Screening.",
      "why": "Regular screening is advised.",
      "summary": "In the EUSTAR data the antibodies were associated with renal crisis, diffuse disease and concomitant cancers.",
      "source": "J Rheumatol",
@@ -2435,6 +2583,7 @@
     {
      "id": "pmid:28093419",
      "title": "Psoriatic arthritis and psoriasis: more fractures",
+     "original": "The risk of fracture among patients with psoriatic arthritis and psoriasis: a population-based study.",
      "why": "Even in mild psoriasis.",
      "summary": "The risk of fracture was 26% higher in psoriatic arthritis.",
      "source": "ARD",
@@ -2444,6 +2593,7 @@
     {
      "id": "pmid:28093417",
      "title": "Gout: many patients have very high cardiovascular risk",
+     "original": "Cardiovascular risk of patients with gout seen at rheumatology clinics following a structured assessment.",
      "why": "Scores underestimate it.",
      "summary": "40% were at very high risk, and carotid ultrasound found plaques not predicted by the scores.",
      "source": "ARD",
@@ -2453,6 +2603,7 @@
     {
      "id": "pmid:28093418",
      "title": "Sjögren's: DNA methylation of salivary gland cells",
+     "original": "Cell-specific epigenome-wide DNA methylation profile in long-term cultured minor salivary gland epithelial cells from patients with Sjögren's syndrome.",
      "why": "A role in the disease.",
      "summary": "Thousands of sites were methylated differently compared with controls.",
      "source": "ARD",
@@ -2472,6 +2623,7 @@
     {
      "id": "pmid:28087505",
      "title": "Axial spondyloarthritis: the 2016 ASAS-EULAR recommendations",
+     "original": "2016 update of the ASAS-EULAR management recommendations for axial spondyloarthritis.",
      "why": "A single set for the whole spectrum.",
      "summary": "NSAIDs as first choice, then biologics (TNF inhibitors, in practice the first) in active patients, with possible tapering in stable remission.",
      "source": "ARD",
@@ -2483,6 +2635,7 @@
     {
      "id": "pmid:28087506",
      "title": "RA: ustekinumab and guselkumab are not effective",
+     "original": "A randomised phase II study evaluating the efficacy and safety of subcutaneously administered ustekinumab and guselkumab in patients with active rheumatoid arthritis despite treatment with methotrexate.",
      "why": "Blocking IL-12/23 or IL-23 is not enough in RA.",
      "summary": "At 28 weeks ACR20 did not differ significantly from placebo.",
      "source": "ARD",
@@ -2495,6 +2648,7 @@
     {
      "id": "pmid:28076240",
      "title": "Bariatric surgery: less gout in obese people",
+     "original": "Effects of bariatric surgery on gout incidence in the Swedish Obese Subjects study: a non-randomised, prospective, controlled intervention trial.",
      "why": "It also prevents hyperuricemia.",
      "summary": "In the Swedish study the risk of gout was 40% lower after surgery.",
      "source": "ARD",
@@ -2504,6 +2658,7 @@
     {
      "id": "pmid:28064209",
      "title": "RA: few real-world patients would have been eligible for TNF inhibitor trials",
+     "original": "Efficacy and effectiveness of tumour necrosis factor inhibitors in the treatment of rheumatoid arthritis in randomized controlled trials and routine clinical practice.",
      "why": "Trial results do not transfer directly.",
      "summary": "In Finnish practice responses were lower than in the trials.",
      "source": "Rheumatology",
@@ -2525,6 +2680,7 @@
     {
      "id": "pmid:28062405",
      "title": "Axial spondyloarthritis: many features are not enough for diagnosis (SPACE)",
+     "original": "Presence of multiple spondyloarthritis (SpA) features is important but not sufficient for a diagnosis of axial spondyloarthritis: data from the SPondyloArthritis Caught Early (SPACE) cohort.",
      "why": "Imaging remains central.",
      "summary": "Half of patients with chronic back pain received the diagnosis, and not even the ASAS criteria guaranteed it.",
      "source": "ARD",
@@ -2534,6 +2690,7 @@
     {
      "id": "pmid:28053275",
      "title": "ANCA vasculitis: almost 1 patient in 10 has venous thrombosis",
+     "original": "Clinical associations with venous thromboembolism in anti-neutrophil cytoplasm antibody-associated vasculitides.",
      "why": "Clues for stratifying risk.",
      "summary": "In 417 patients CRP, creatinine and skin and gut involvement were associated with the events.",
      "source": "Rheumatology",
@@ -2545,6 +2702,7 @@
     {
      "id": "pmid:28053333",
      "title": "Systemic sclerosis: a commentary on the EULAR recommendations",
+     "original": "Connective tissue disease: Reflections on the EULAR recommendations for the treatment of systemic sclerosis.",
      "why": "A reflection on what is new.",
      "summary": "The abstract is not available in the feed: open the article for the details.",
      "source": "Nat Rev Rheumatol",
@@ -2556,6 +2714,7 @@
     {
      "id": "pmid:28053335",
      "title": "Biosimilars in rheumatology: how the FDA evaluates them",
+     "original": "An FDA perspective on the assessment of proposed biosimilar therapeutic proteins in rheumatology.",
      "why": "A rigorous approach to biosimilarity.",
      "summary": "The article describes the criteria for approving biosimilars.",
      "source": "Nat Rev Rheumatol",
@@ -2577,6 +2736,7 @@
     {
      "id": "pmid:28039187",
      "title": "Connective tissue disease-associated pulmonary hypertension: better to start with ambrisentan plus tadalafil (AMBITION)",
+     "original": "Initial combination therapy with ambrisentan and tadalafil in connective tissue disease-associated pulmonary arterial hypertension (CTD-PAH): subgroup analysis from the AMBITION trial.",
      "why": "Including in systemic sclerosis.",
      "summary": "In the subgroup analysis, initial combination reduced the risk of clinical failure compared with monotherapy.",
      "source": "ARD",
@@ -2588,6 +2748,7 @@
     {
      "id": "pmid:28039419",
      "title": "Lupus: cyclophosphamide increases cancer risk, hydroxychloroquine reduces it",
+     "original": "Cumulative immunosuppressant exposure is associated with diversified cancer risk among 14 832 patients with systemic lupus erythematosus: a nested case-control study.",
      "why": "In a dose-dependent way.",
      "summary": "Among 14,832 patients, cumulative drug exposure modified the risk of different cancers.",
      "source": "Rheumatology",
@@ -2597,6 +2758,7 @@
     {
      "id": "pmid:28039186",
      "title": "Ankylosing spondylitis: miR-10b regulates Th17 cells",
+     "original": "miR-10b-5p is a novel Th17 regulator present in Th17 cells from ankylosing spondylitis.",
      "why": "A possible brake on IL-17A.",
      "summary": "In patients' Th17 cells miR-10b was increased and suppressed IL-17A.",
      "source": "ARD",
@@ -2606,6 +2768,7 @@
     {
      "id": "pmid:28039413",
      "title": "Gout: ALPK1 curbs URAT1",
+     "original": "URAT1 inhibition by ALPK1 is associated with uric acid homeostasis.",
      "why": "A new regulator of uric acid.",
      "summary": "An ALPK1 variant reduced the risk of gout by decreasing URAT1 expression.",
      "source": "Rheumatology",
