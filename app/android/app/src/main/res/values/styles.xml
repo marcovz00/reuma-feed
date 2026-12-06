@@ -14,6 +14,11 @@
         <item name="android:background">@null</item>
         <!-- fondo come l'app, così all'apertura non lampeggia il bianco col tema scuro -->
         <item name="android:windowBackground">@color/app_background</item>
+        <!-- barra di stato (ora, batteria) dello stesso colore dell'app, non blu-grigia:
+             bianca con icone scure, blu notte con icone chiare col tema scuro.
+             Serve fino ad Android 14; da Android 15 l'app passa già sotto la barra -->
+        <item name="android:statusBarColor">@color/app_background</item>
+        <item name="android:windowLightStatusBar">@bool/light_bars</item>
     </style>
 
     <!-- Avvio: fondo dell'app con il logo; splash_icon ha i colori del tema scuro in drawable-night -->

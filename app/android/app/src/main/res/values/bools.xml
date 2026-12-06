@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- icone scure nelle barre di sistema col tema chiaro -->
+    <bool name="light_bars">true</bool>
+</resources>
