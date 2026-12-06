@@ -60,7 +60,7 @@ th{color:var(--mute);font-size:13px;font-weight:600;border-top:0}
 <p>Il titolare del trattamento è <b>Marco Vanzanelli</b>, che sviluppa e gestisce NewsRheum. Per qualsiasi domanda o richiesta sui tuoi dati scrivi a <a href="mailto:marco.vanzanelli00@gmail.com">marco.vanzanelli00@gmail.com</a>.</p>
 
 <h2>Se usi l'app senza account</h2>
-<p>Salvati, autori seguiti, fonti scelte e aggiunte, articoli letti e l'ordine degli autori (calcolato da quali leggi di più) restano <b>solo sul tuo dispositivo</b>, nella memoria del browser o dell'app. NewsRheum non li riceve (salvo gli autori seguiti, se accendi i loro avvisi: vedi «Se accendi le notifiche») e non usa cookie.</p>
+<p>Salvati, autori seguiti, fonti scelte e aggiunte, articoli letti e l'ordine degli autori (calcolato da quali leggi di più) restano <b>solo sul tuo dispositivo</b>, nella memoria del browser o dell'app. NewsRheum non li riceve (salvo gli autori seguiti di cui ricevi le notifiche: vedi «Notifiche») e non usa cookie.</p>
 <p>Per mostrarti il sito e l'app, e per le ricerche su PubMed, il tuo dispositivo si collega però ad alcuni servizi esterni, che vedono il tuo indirizzo IP:</p>
 <ul>
   <li><b>GitHub</b> (GitHub Inc., Stati Uniti) ospita il sito, l'app e il feed. Come ogni servizio web può registrare l'indirizzo IP per motivi di sicurezza.</li>
@@ -68,16 +68,16 @@ th{color:var(--mute);font-size:13px;font-weight:600;border-top:0}
   <li><b>Siti e podcast che aggiungi come fonti</b>: l'app li legge passando dal servizio NewsRheum (su Cloudflare), che riceve l'indirizzo del sito, ne legge il feed e lo rimanda all'app. Per leggerlo il servizio non riceve chi sei; il feed letto resta in memoria per 30 minuti, così chi aggiunge lo stesso sito lo riceve più in fretta. Il sito vede solo il servizio NewsRheum, non il tuo dispositivo.</li>
 </ul>
 
-<h2>Se accendi le notifiche</h2>
-<p>Le notifiche si accendono dall'app, una per una: i nuovi Highlights del lunedì e gli articoli nuovi degli autori che segui. Non serve un account. Finché restano accese, il servizio NewsRheum (su Cloudflare) conserva:</p>
+<h2>Notifiche</h2>
+<p>NewsRheum manda due notifiche: i nuovi Highlights del lunedì e gli articoli nuovi degli autori che segui. Sono accese di default, ma arrivano solo se le permetti quando il telefono o il browser te lo chiede; non serve un account. Dal menu Account → Notifiche puoi spegnerle una per una e scegliere di quali autori ricevere gli avvisi. Finché ricevi notifiche, il servizio NewsRheum (su Cloudflare) conserva:</p>
 <ul>
   <li><b>un codice casuale del dispositivo</b>, creato dall'app, che non dice chi sei;</li>
-  <li><b>quali notifiche hai acceso</b> e se usi l'app Android o un browser;</li>
+  <li><b>quali notifiche ricevi</b> e se usi l'app Android o un browser;</li>
   <li>nel browser, <b>l'indirizzo per le notifiche</b> che il browser fornisce (di Google, Apple, Mozilla o Microsoft, a seconda del browser), con le chiavi per cifrarle: il contenuto viaggia cifrato e il servizio del browser non lo può leggere;</li>
-  <li>se accendi gli avvisi degli autori, <b>i nomi degli autori che segui</b>, che il servizio cerca su PubMed ogni mattina, e gli articoli già notificati, per non ripeterli.</li>
+  <li>per gli avvisi degli autori, <b>i nomi degli autori che segui</b> (tolti quelli che hai escluso), che il servizio cerca su PubMed ogni mattina, e gli articoli già notificati, per non ripeterli.</li>
 </ul>
 <p>Nell'app Android le notifiche non passano da Google: è l'app che, ogni tanto, chiede al servizio se ce ne sono di nuove. Il servizio vede l'indirizzo IP solo per al massimo un'ora, per bloccare chi crea molte iscrizioni in poco tempo. Questi dati servono solo a mandarti le notifiche che hai chiesto (art. 6.1.b del GDPR) e restano conservati nell'UE.</p>
-<p>Quando spegni tutte le notifiche, i dati si cancellano subito. Se il dispositivo smette di farsi sentire, si cancellano da soli: dopo 60 giorni per l'app Android, dopo un anno per il browser, o appena il browser comunica che l'iscrizione non è più valida. Le notifiche non ancora consegnate si cancellano dopo tre giorni.</p>
+<p>Quando spegni tutte le notifiche, o togli il permesso, i dati si cancellano alla prima apertura dell'app. Se il dispositivo smette di farsi sentire, si cancellano da soli: dopo 60 giorni per l'app Android, dopo un anno per il browser, o appena il browser comunica che l'iscrizione non è più valida. Le notifiche non ancora consegnate si cancellano dopo tre giorni.</p>
 
 <h2>Se crei un account</h2>
 <p>Il servizio account conserva:</p>
@@ -113,7 +113,7 @@ th{color:var(--mute);font-size:13px;font-weight:600;border-top:0}
   <li><b>Collegamento di un dispositivo</b>: scade dopo un anno senza usare l'app.</li>
   <li><b>Link per una password nuova</b>: 72 ore, e si usa una volta sola.</li>
   <li><b>Indirizzo IP</b>: al massimo un'ora.</li>
-  <li><b>Notifiche</b>: finché restano accese (vedi «Se accendi le notifiche»).</li>
+  <li><b>Notifiche</b>: finché le ricevi (vedi «Notifiche»).</li>
 </ul>
 <p>Se elimini l'account, i suoi dati si cancellano subito. Le copie automatiche del database, che servono a ripristinarlo in caso di guasto, li conservano ancora per al massimo 30 giorni.</p>
 

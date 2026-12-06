@@ -39,9 +39,11 @@ nell'app i salvati e gli autori seguiti nel browser.
 
 ## Notifiche
 
-Due avvisi che ognuno accende dall'app, senza account: **i nuovi Highlights del lunedì** (interruttore
-in fondo agli Highlights) e **gli articoli nuovi degli autori seguiti** (interruttore sotto gli autori
-seguiti, nella pagina Autori). Toccando la notifica l'app si apre sulla sezione giusta.
+Due avvisi, **accesi di default** su ogni dispositivo e senza account: **i nuovi Highlights del lunedì** e
+**gli articoli nuovi degli autori seguiti**. Il permesso del sistema si chiede da sé una volta (nell'app
+Android poco dopo l'apertura, nel browser al primo tocco). Si spengono, e si sceglie di quali autori
+ricevere gli avvisi, dal menu **Account → Notifiche** (c'è anche senza account, sotto il modulo di
+accesso). Toccando la notifica l'app si apre sulla sezione giusta.
 
 - **Servizio** (`api/src/notifiche.js`, nello stesso Worker): il cron gira ogni 15 minuti. Il lunedì
   (7–22, ora di Roma) vede se `data/digest.json` è nuovo e mette in coda l'avviso; ogni mattina (8–21)
@@ -52,7 +54,7 @@ seguiti, nella pagina Autori). Toccando la notifica l'app si apre sulla sezione 
 - **App Android**: niente Firebase. Il plugin nativo `Notifiche` (`NotifichePlugin.java`) chiede il
   permesso; `Controllo.java` (JobScheduler, circa ogni ora, solo con la rete) chiede al Worker le
   notifiche in coda (`GET /api/notify/pending`) e le mostra. Serve l'APK con il plugin: con un APK più
-  vecchio l'interruttore dice di aggiornare l'app.
+  vecchio il menu Notifiche dice di aggiornare l'app.
 - **Dispositivi**: ognuno ha un codice casuale; spegnendo tutto si cancella dal servizio. Il pannello
   sviluppatore mostra quanti dispositivi hanno le notifiche accese.
 

@@ -135,8 +135,9 @@ async function inviaWeb(env, s, dati, firme) {
 /* ---- testi ---- */
 const conferma = (hl, au) => ({
   title: 'Notifiche attive',
-  body: hl && au ? 'Ti avviso il lunedì quando escono gli Highlights e al mattino quando un autore che segui pubblica.'
-    : hl ? 'Ti avviso il lunedì quando escono i nuovi Highlights.' : 'Ti avviso al mattino quando un autore che segui pubblica un articolo.',
+  body: (hl && au ? 'Ti avviso il lunedì quando escono gli Highlights e al mattino quando un autore che segui pubblica.'
+    : hl ? 'Ti avviso il lunedì quando escono i nuovi Highlights.' : 'Ti avviso al mattino quando un autore che segui pubblica un articolo.')
+    + ' Le scegli dal menu Account → Notifiche.',
   tag: 'newsrheum-attive', link: hl ? 'week' : 'authors', topic: 'attive', ttl: 3600,
 });
 
