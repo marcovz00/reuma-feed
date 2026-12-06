@@ -330,6 +330,17 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
 .rows button .r .ico:last-child{transform:rotate(-90deg)}
 .rows button.out .r .ico:last-child{transform:none}
 @media (hover:hover){.rows button:hover,.rows a:hover{background:var(--surf)}}
+/* pagina Account con accesso: voci con icona grigia, gruppi separati solo dallo spazio (niente titoli) */
+.irows{margin-top:12px}
+.irows + .irows{margin-top:22px}
+.irows button,.irows a{display:flex;align-items:center;gap:16px;width:100%;min-height:54px;padding:0 2px;border:0;background:none;color:var(--ink);font-size:16px;text-align:left;text-decoration:none;cursor:pointer}
+.irows .ico{flex:none;width:24px;height:24px;color:var(--mute)}
+.irows .t{flex:1;align-self:stretch;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}
+.irows .r{display:flex;align-items:center;gap:10px;color:var(--mute)}
+.irows .r .ico{width:18px;height:18px}
+.irows .r .ico.chev{transform:rotate(-90deg)}
+.irows .r b{font:600 21px/1 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
+@media (hover:hover){.irows button:hover,.irows a:hover{background:var(--surf)}}
 .sw{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:54px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:16px;cursor:pointer}
 .sw small{display:block;margin-top:2px;font-size:13px;line-height:1.4;color:var(--mute)}
 .sw input{flex:none;appearance:none;-webkit-appearance:none;width:46px;height:28px;margin:0;border-radius:14px;background:var(--line);position:relative;cursor:pointer;transition:background .15s}
@@ -383,6 +394,8 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
   <symbol id="i-ext" viewBox="0 0 24 24"><path d="M9 6.5h8.5V15M17 7l-10 10"/></symbol>
   <symbol id="i-out" viewBox="0 0 24 24"><path d="M9.5 6.5h-3v11h3"/><path d="M13.5 8.5l4 3.5-4 3.5M17.5 12h-8"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6.5 16.5v-5a5.5 5.5 0 0 1 11 0v5l1.5 2h-14z"/><path d="M10 21h4"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8.5" cy="15.5" r="4"/><path d="M11.5 12.5l8-8M17 7l2.5 2.5M14.5 9.5l2 2"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4.5 19.5h15"/><path d="M7.5 16v-5M12 16V7M16.5 16v-3"/></symbol>
 </svg>
 
@@ -2156,6 +2169,9 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     $('#acct-t').textContent = { forgot: 'Password dimenticata', password: 'Cambia password', delete: 'Elimina account', logout: 'Esci', reset: 'Password nuova', ntf: 'Notifiche' }[v] || 'Account';
     const row = (attrs, label, right) => `<button type="button" ${attrs}><span>${label}</span><span class="r">${right}${ico('chev')}</span></button>`;
     const ntfRow = `<div class="rows">${row('data-av="ntf"', 'Notifiche', esc(ntfState()))}</div>`;
+    // voce con icona grigia a sinistra (pagina Account con accesso)
+    const irow = (attrs, icon, label, right = '', end = 'chev', tag = 'button') =>
+      `<${tag}${tag === 'button' ? ' type="button"' : ''} ${attrs}>${ico(icon)}<span class="t"><span>${label}</span><span class="r">${right}${end === 'chev' ? ico('chev').replace('class="ico"', 'class="ico chev"') : ico(end)}</span></span></${tag}>`;
     if (v === 'login' || v === 'register') {
       const reg = v === 'register';
       el.innerHTML = `<div class="scope" role="group" aria-label="Accedi o crea un account"><button type="button" data-av="login" aria-pressed="${!reg}">Accedi</button><button type="button" data-av="register" aria-pressed="${reg}">Crea account</button></div>
@@ -2183,11 +2199,9 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       const ADMIN = NATIVE ? SITE + 'admin.html' : 'admin.html';
       el.innerHTML = `<div class="who"><span class="av" aria-hidden="true">${esc((AC.user.email || '?')[0].toUpperCase())}</span><div><b>${esc(AC.user.email)}</b>${status ? `<small${pend && AC.err ? ' class="ko"' : ''}>${esc(status)}</small>` : ''}</div></div>
         ${msg ? `<div class="form">${msg}</div>` : ''}
-        <p class="grp">La tua lettura</p>
-        <div class="rows">${row('data-goto="saved"', 'Salvati', `<b>${n}</b>`)}${row('data-goto="authors"', 'Autori seguiti', `<b>${na}</b>`)}</div>
-        <p class="grp">Notifiche</p>${ntfRow}
-        <p class="grp">Account</p>
-        <div class="rows">${row('data-av="password"', 'Cambia password', '')}${AC.user.admin ? `<a href="${ADMIN}" target="_blank" rel="noopener"><span>Pannello sviluppatore</span><span class="r">${ico('ext')}</span></a>` : ''}<button type="button" class="out" data-logout><span>Esci</span><span class="r">${ico('out')}</span></button></div>
+        <div class="irows">${irow('data-goto="saved"', 'mark', 'Salvati', `<b>${n}</b>`)}${irow('data-goto="authors"', 'person', 'Autori seguiti', `<b>${na}</b>`)}</div>
+        <div class="irows">${irow('data-av="ntf"', 'bell', 'Notifiche', esc(ntfState()))}</div>
+        <div class="irows">${irow('data-av="password"', 'key', 'Cambia password')}${AC.user.admin ? irow(`href="${ADMIN}" target="_blank" rel="noopener"`, 'chart', 'Pannello sviluppatore', '', 'ext', 'a') : ''}${irow('data-logout', 'out', 'Esci')}</div>
         <div class="acct-foot"><a href="${PRIVACY}" target="_blank" rel="noopener">Informativa privacy</a><span aria-hidden="true">·</span><button type="button" data-av="delete">Elimina account</button></div>`;
     } else if (v === 'password') {
       el.innerHTML = `<form class="form" data-f="password" novalidate>${pwField('old', 'Password attuale', 'current-password')}${pwField('password', 'Password nuova (almeno 8 caratteri)', 'new-password')}${msg}
