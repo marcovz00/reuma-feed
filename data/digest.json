@@ -1,157 +1,135 @@
 {
- "generatedAt": "2026-11-30T05:54:29Z",
+ "generatedAt": "2026-12-07T05:55:00Z",
  "period": {
-  "from": "2026-11-23",
-  "to": "2026-11-29"
+  "from": "2026-11-30",
+  "to": "2026-12-06"
  },
- "intro": "A week of major trials: phase 3 results for ianalumab in Sjögren's disease and retatrutide in knee osteoarthritis, the first RCT of maintenance therapy in EGPA and the bimekizumab–risankizumab head-to-head in PsA. Plus large cohorts on zoster with JAK inhibitors, cardiovascular risk, and steroid withdrawal in lupus.",
+ "lang": "en",
+ "intro": "A quieter week for trials: the 2026 ACR osteoarthritis guideline takes center stage, alongside reassuring French national data on continuing TNF inhibitors in pregnancy and vagus nerve stimulation in RA after TNF inhibitors. Also: biomarkers in Still's disease, predictors of GI worsening in systemic sclerosis and glucocorticoid dosing in Takayasu arteritis.",
  "items": [
   {
-   "id": "pmid:43009604",
+   "id": "acr-air:6f22044bf6d8",
    "level": 3,
-   "title": "EGPA: rituximab is not superior to azathioprine for maintenance (MAINRITSEG trial)",
-   "original": "Rituximab vs Azathioprine for Eosinophilic Granulomatosis With Polyangiitis Maintenance Therapy",
-   "why": "The first RCT of maintenance therapy in EGPA: azathioprine remains a valid alternative to rituximab.",
-   "summary": "French phase 3, randomized, double-blind, double-dummy trial (36 centers, 98 patients with EGPA in remission for less than a year, at diagnosis or after a relapse). Rituximab 500 mg IV every 6 months for 18 months versus azathioprine, with a standardized prednisone taper. Rituximab was not superior for the primary endpoint, duration of remission on prednisone ≤7.5 mg/day.",
-   "source": "JAMA",
-   "url": "https://doi.org/10.1001/jama.2026.15278",
+   "title": "Osteoarthritis: the 2026 ACR guideline for hand, hip and knee OA, explained by its principal investigator",
+   "why": "The ACR guideline is the main reference for everyday osteoarthritis management, and this is its first update since 2019.",
+   "summary": "In this ACR on Air episode, Sharon Kolasinski, principal investigator of the 2026 American College of Rheumatology guideline for the management of osteoarthritis, discusses how the update was developed, what has changed, the evidence behind the key recommendations and the evolving approaches to diagnosis and management. The guideline, released by the ACR in September 2026, emphasizes shared decision-making and individualized treatment.",
+   "source": "ACR on Air",
+   "url": "https://acronair.libsyn.com/2026-updated-osteoarthritis-acr-guidelines",
    "tags": [
-    "RCT",
-    "Phase 3",
-    "Vasculitis"
-   ]
-  },
-  {
-   "id": "pmid:43021635",
-   "level": 1,
-   "title": "Rheumatoid arthritis: JAK inhibitors roughly double the risk of herpes zoster compared with TNF inhibitors",
-   "original": "Herpes zoster in rheumatoid arthritis and in relation to biologic/targeted synthetic disease modifying anti-rheumatic drugs: a Swedish national study.",
-   "why": "Large national data that reinforce considering zoster vaccination before starting a JAK inhibitor.",
-   "summary": "Swedish national study (2014–2024) of 77,694 patients with RA and general-population controls. Zoster incidence was 0.6/1000 person-years in the general population, 1.5 in b/tsDMARD-naïve RA, 2.0 on TNF inhibitors, 2.4 on other biologics and 5.1 on JAK inhibitors. Compared with TNF inhibitors, the adjusted HR was 1.9 (95% CI 1.2–3.0) for JAK inhibitors and 0.9 (0.6–1.3) for non-TNF biologics.",
-   "source": "Rheumatology",
-   "url": "https://doi.org/10.1093/rheumatology/keag642",
-   "tags": [
-    "Cohort",
-    "Safety",
-    "Rheumatoid arthritis"
-   ]
-  },
-  {
-   "id": "pmid:43009603",
-   "level": 3,
-   "title": "Sjögren's disease: ianalumab reduces disease activity in two phase 3 trials (NEPTUNUS-1 and -2)",
-   "original": "Ianalumab for the Treatment of Patients with Sjögren's Disease.",
-   "why": "It could become the first targeted therapy for Sjögren's disease, which currently has no approved systemic drugs.",
-   "summary": "Two 52-week, randomized, double-blind, placebo-controlled phase 3 trials in 779 adults with active Sjögren's disease (275 in NEPTUNUS-1, 504 in NEPTUNUS-2). Ianalumab, an antibody that depletes B cells and blocks the BAFF receptor, given at 300 mg subcutaneously every month, reduced ESSDAI at week 48 more than placebo in both trials, with modest differences (−6.5 vs −5.5 points in NEPTUNUS-2). No benefit on symptoms or glandular function was demonstrated.",
-   "source": "NEJM",
-   "url": "https://doi.org/10.1056/NEJMoa2601088",
-   "tags": [
-    "RCT",
-    "Phase 3",
-    "Sjögren's disease"
-   ]
-  },
-  {
-   "id": "pmid:43081945",
-   "level": 1,
-   "title": "SLE in remission: stopping glucocorticoids does not increase flares",
-   "original": "Glucocorticoid discontinuation and flare risk in remitted systemic lupus erythematosus: a propensity score-matched cohort study.",
-   "why": "Supports complete glucocorticoid withdrawal over low-dose maintenance in patients in remission.",
-   "summary": "Observational study of 541 patients: 358 of the 480 who reached remission stopped glucocorticoids. Their flare risk was similar to that of patients continuing a low dose (HR 0.73; 95% CI 0.45–1.17), also in the propensity score analysis. After withdrawal, rash, arthritis or myositis, leukopenia and vasculitis were associated with a higher risk of flare.",
-   "source": "Rheumatology",
-   "url": "https://doi.org/10.1093/rheumatology/keag665",
-   "tags": [
-    "Cohort",
-    "Lupus"
-   ]
-  },
-  {
-   "id": "pmid:43020702",
-   "level": 1,
-   "title": "Rheumatoid arthritis: a new treatment target, low inflammatory activity (RALI), is validated",
-   "original": "Validation of rheumatoid arthritis low inflammatory activity: a novel clinical target quantifying inflammatory disease activity.",
-   "why": "Proposes a treat-to-target goal less influenced by pain and comorbidities than conventional remission.",
-   "summary": "Using 3 trials (960 patients) and the VARA registry (3,423 patients), RALI thresholds were defined on modified scores (M-DAS28 <1.4, M-SDAI ≤3, M-CDAI ≤2). RALI was more frequent than conventional remission (44.0% vs 32.1% with DAS28 in VARA), predicted radiographic progression similarly and was a stronger predictor of cardiovascular events and mortality.",
-   "source": "ARD",
-   "url": "https://doi.org/10.1016/j.ard.2026.10.3165",
-   "tags": [
-    "Validation",
-    "Rheumatoid arthritis"
-   ]
-  },
-  {
-   "id": "mxp:94fe2846a333",
-   "level": 2,
-   "title": "Psoriatic arthritis: bimekizumab beats risankizumab in the BE BOLD head-to-head trial",
-   "why": "The first head-to-head RCT of an IL-17A/F inhibitor versus an IL-23 inhibitor in PsA: useful for choosing a biologic, but the data are still congress-only.",
-   "summary": "Randomized, double-blind phase 3b trial in 553 adults with active PsA, biologic-naïve or after a TNF inhibitor. Primary endpoint at week 16: ACR50 in 49.1% with bimekizumab vs 38.0% with risankizumab (p=0.0058); at week 24, presented at ACR 2026, the advantage persisted (54.9% vs 43.8%, exploratory analysis). Overall adverse events were similar; Candida infections were more frequent with bimekizumab. Not yet published in a journal.",
-   "source": "EULAR and ACR 2026 abstracts",
-   "url": "https://doi.org/10.1136/annrheumdis-2026-eular.LBA_B.10",
-   "tags": [
-    "Head-to-head",
-    "Phase 3b",
-    "Congress abstract"
-   ]
-  },
-  {
-   "id": "pmid:43094050",
-   "level": 1,
-   "title": "Rheumatoid arthritis: similar cardiovascular risk with IL-6 receptor inhibitors and TNF inhibitors",
-   "original": "Major adverse cardiovascular events in interleukin-6 receptor inhibitors versus tumour necrosis factor inhibitors for rheumatoid arthritis: a national cohort study.",
-   "why": "Reassuring data from a large population, although uncertainty remains for patients with existing cardiovascular disease.",
-   "summary": "National cohort of 12,175 patients (4,053 treatment courses with IL-6R inhibitors, 11,478 with TNF inhibitors): HR for major adverse cardiovascular events 1.10 (95% CI 0.81–1.48). In patients with prior cardiovascular disease the estimate was imprecise (HR 1.67; 0.82–3.39) and compatible with a clinically relevant increase; analyses with longer follow-up are needed.",
-   "source": "Rheumatology",
-   "url": "https://doi.org/10.1093/rheumatology/keag663",
-   "tags": [
-    "Cohort",
-    "Cardiovascular risk",
-    "Rheumatoid arthritis"
-   ]
-  },
-  {
-   "id": "pmid:43058980",
-   "level": 1,
-   "title": "Lupus: the excess of myocardial infarction is driven by obstructive coronary disease, not MINOCA",
-   "original": "Risk of myocardial infarction subtypes in systemic lupus erythematosus: a matched nationwide cohort study.",
-   "why": "Supports active prevention of coronary atherosclerosis in patients with SLE.",
-   "summary": "Swedish national cohort of 3,894 patients with incident SLE and 38,168 matched controls, median follow-up 7 years. SLE was associated with an increased risk of myocardial infarction (HR 2.4; 95% CI 2.0–2.9) and of infarction with obstructive coronary disease (HR 2.4), but not of infarction with non-obstructive coronary arteries (MINOCA; HR 0.9; 95% CI 0.4–2.2).",
-   "source": "Rheumatology",
-   "url": "https://doi.org/10.1093/rheumatology/keag657",
-   "tags": [
-    "Cohort",
-    "Cardiovascular risk",
-    "Lupus"
-   ]
-  },
-  {
-   "id": "pmid:43073351",
-   "level": 3,
-   "title": "Knee osteoarthritis with obesity: retatrutide reduces pain and weight in two phase 3 trials",
-   "original": "Retatrutide Once Weekly in Adults with Knee Osteoarthritis Pain and Obesity",
-   "why": "Strengthens the case for pharmacological weight loss as a treatment for knee osteoarthritis in patients with obesity.",
-   "summary": "Two randomized, placebo-controlled phase 3 trials (TRIUMPH-4, 445 patients; TRIUMPH-1-OA, 574) in adults without diabetes with painful knee osteoarthritis and BMI ≥27. Retatrutide, a once-weekly GIP, GLP-1 and glucagon receptor agonist, reduced pain more than placebo alongside substantial weight loss: at week 68 in TRIUMPH-4, WOMAC pain (0–10 scale) fell by 3.96 points with 9 mg and 3.74 with 12 mg, vs 2.12 with placebo.",
-   "source": "NEJM",
-   "url": "https://doi.org/10.1056/NEJMoa2610676",
-   "tags": [
-    "RCT",
-    "Phase 3",
+    "Guideline",
+    "Podcast",
     "Osteoarthritis"
    ]
   },
   {
-   "id": "pmid:43094442",
+   "id": "pmid:43139058",
    "level": 1,
-   "title": "Pregnancy in undifferentiated connective tissue disease: outcomes and predictors in the Italian P-RHEUM.it study",
-   "original": "Pregnancy in undifferentiated connective tissue disease: maternal disease course and outcomes in the prospective multicentre P-RHEUM.it study.",
-   "why": "Shows that low complement and mucocutaneous involvement, often underestimated, predict adverse obstetric outcomes.",
-   "summary": "Prospective cohort in 19 Italian centers (2018–2023): 175 pregnancies in 173 women with UCTD. Mild flares occurred in 13.1% of pregnancies and adverse outcomes in 25.7%; live births were 95.7% (preterm births 14.8%). Flares were predicted by smoking, anti-SSB/La and non-Caucasian ethnicity; adverse outcomes by previous preterm delivery, mucocutaneous involvement and low complement (HR 2.2 for both).",
-   "source": "Rheumatology",
-   "url": "https://doi.org/10.1093/rheumatology/keag647",
+   "title": "Inflammatory arthritis: continuing TNF inhibitors in pregnancy does not worsen pregnancy or infant outcomes",
+   "original": "Pregnancy, maternal, and infant outcomes in women with inflammatory arthritis continuing versus stopping TNF inhibitors after pregnancy ascertainment: a French, nationwide, emulated target trial.",
+   "why": "Supports the EULAR recommendation to continue TNF inhibitors during pregnancy when they are needed to keep the disease under control.",
+   "summary": "Emulated target trial in the French nationwide health data system (Juno register) including 2,804 singleton pregnancies in women with RA (28%) or spondyloarthritis (72%) on a TNF inhibitor; 70% stopped it at pregnancy confirmation and 30% continued. Continuing was not associated with more adverse pregnancy, maternal or infant outcomes up to one year after birth. In spondyloarthritis it was associated with fewer maternal admissions for infection (RR 0.27, 95% CI 0.09–0.83, few events) and less glucocorticoid use during pregnancy (25% vs 30%; OR 0.82).",
+   "source": "Lancet Rheumatol",
+   "url": "https://doi.org/10.1016/S2665-9913(26)00219-5",
    "tags": [
     "Cohort",
-    "Pregnancy"
+    "Target trial emulation",
+    "Pregnancy",
+    "Spondyloarthritis",
+    "Rheumatoid arthritis"
+   ]
+  },
+  {
+   "id": "pmid:43119729",
+   "level": 1,
+   "title": "Still's disease: IL-18 is a good diagnostic biomarker at all ages, S100 proteins mainly in children",
+   "original": "Age-dependent diagnostic value of IL-18 and phagocyte-specific S100 proteins in Still's disease.",
+   "why": "Helps interpret the biomarkers endorsed by the EULAR/PReS recommendations when Still's disease is suspected, especially in adults.",
+   "summary": "Serum S100A8/A9, S100A12, IL-18 and free IL-18 were measured with identical assays in 307 patients with active systemic autoinflammatory diseases, including 78 pediatric and 44 adult patients with Still's disease (ImmunAID and a German multicenter cohort), and in 49 healthy controls. All markers were higher in Still's disease; S100 proteins were higher in children and free IL-18 in adults. On ROC analysis, S100 proteins discriminated well from other autoinflammatory diseases only in pediatric Still's disease, whereas IL-18 performed strongly in both age groups.",
+   "source": "Arthritis Rheumatol",
+   "url": "https://doi.org/10.1002/art.70405",
+   "tags": [
+    "Validation",
+    "Biomarkers",
+    "Still's disease"
+   ]
+  },
+  {
+   "id": "pmid:43122931",
+   "level": 1,
+   "title": "Systemic sclerosis: low DLCO is the most consistent predictor of short-term gastrointestinal worsening",
+   "original": "Predictors of short-term gastrointestinal progression in systemic sclerosis: data from the German network for systemic sclerosis cohort.",
+   "why": "Points to readily available markers that identify patients with systemic sclerosis who need closer gastrointestinal follow-up.",
+   "summary": "Retrospective analysis of the German Network for Systemic Sclerosis cohort (3,956 patients, 12,797 visits). At the first visit 60.1% had GI involvement; between paired visits about 12 months apart, GI severity worsened in 20.2% and severely in 10.2%. Lower DLCO, anti-centromere antibodies and higher mRSS were independently associated with progression, and lower DLCO and sicca symptoms with severe progression; in patients without GI involvement, lower DLCO, anti-centromere, anti-Scl-70 and higher mRSS predicted new GI disease.",
+   "source": "Rheumatology",
+   "url": "https://doi.org/10.1093/rheumatology/keag680",
+   "tags": [
+    "Cohort",
+    "Systemic sclerosis"
+   ]
+  },
+  {
+   "id": "pmid:43110442",
+   "level": 2,
+   "title": "RA after TNF inhibitors: vagus nerve stimulation beats sham in the RESET-RA subgroup",
+   "original": "Vagus Nerve-Mediated Neuroimmune Modulation for Rheumatoid Arthritis following Tumor Necrosis Factor Inhibitor Treatment: a Post-hoc Analysis of RESET-RA.",
+   "why": "Adds randomized data on an implantable, non-drug option for patients with RA who did not respond to TNF inhibitors.",
+   "summary": "Post hoc analysis of the randomized, double-blind, sham-controlled RESET-RA trial in the 124 of 242 patients whose only prior biologic exposure was to TNF inhibitors. At 3 months, ACR20 was reached by 41.8% with active stimulation versus 17.5% with sham (nominal P=0.0058), and CDAI remission or low disease activity by 26.9% versus 10.7%. Through 12 months of open-label treatment, 81.5% continued neuromodulation without adding a b/tsDMARD.",
+   "source": "Arthritis Rheumatol",
+   "url": "https://doi.org/10.1002/art.70413",
+   "tags": [
+    "RCT",
+    "Post hoc analysis",
+    "Neuromodulation",
+    "Rheumatoid arthritis"
+   ]
+  },
+  {
+   "id": "pmid:43119732",
+   "level": 1,
+   "title": "Knee chondrocalcinosis on DXA is linked to pain, osteoarthritis and knee replacement, rising with severity",
+   "original": "DXA-diagnosed chondrocalcinosis: Associations with serum calcium biochemistry and adverse musculoskeletal outcomes.",
+   "why": "Suggests that chondrocalcinosis found on imaging is not a harmless incidental finding, and links it to serum calcium.",
+   "summary": "UK Biobank study of 62,597 participants with bilateral knee DXA scans; chondrocalcinosis was present in 3.9% and graded by severity. Increasing severity was progressively associated with prolonged knee pain (OR 1.62 to 1.92), hospital-coded knee osteoarthritis (OR 1.82 to 1.94) and total knee replacement (OR up to 2.32 in severe disease). Higher serum calcium was associated with more severe chondrocalcinosis, whereas phosphate was not.",
+   "source": "Arthritis Rheumatol",
+   "url": "https://doi.org/10.1002/art.70412",
+   "tags": [
+    "Cohort",
+    "CPPD",
+    "Osteoarthritis"
+   ]
+  },
+  {
+   "id": "pmid:43108476",
+   "level": 1,
+   "title": "Takayasu arteritis: starting glucocorticoids at high dose does not reduce relapses",
+   "original": "Initial high-dose glucocorticoid therapy in Takayasu arteritis is associated with delayed tapering but not with reduced relapse.",
+   "why": "Questions routine high starting doses in Takayasu arteritis and points to early methotrexate as a way to taper glucocorticoids faster.",
+   "summary": "Multicenter retrospective study of 149 patients with Takayasu arteritis (median follow-up 74 months): 107 started prednisolone ≥30 mg/day and 42 a lower dose. The high-dose group less often reached ≤7.5 mg/day at 6 months (71% vs 88%) and had a higher cumulative dose (6.5 g vs 5.0 g), without fewer relapses (59% vs 49%) or less damage. Concomitant methotrexate strongly predicted successful early tapering (aOR 7.60).",
+   "source": "Rheumatology",
+   "url": "https://doi.org/10.1093/rheumatology/keag645",
+   "tags": [
+    "Cohort",
+    "Glucocorticoids",
+    "Vasculitis",
+    "Takayasu arteritis"
+   ]
+  },
+  {
+   "id": "pmid:43122955",
+   "level": 1,
+   "title": "Young people with IBD: prescription NSAIDs are linked to more IBD hospitalizations, mainly in Crohn's disease",
+   "original": "Prescription nonsteroidal anti-inflammatory drug safety in children and adolescents with inflammatory bowel disease.",
+   "why": "Relevant when treating arthritis and other musculoskeletal symptoms in young patients with IBD, with most caution in Crohn's disease.",
+   "summary": "Retrospective US claims cohort (Optum, 2000–2022) of 9,327 patients aged 6–21 with IBD: 2,492 with a new NSAID prescription and 6,835 matched unexposed. NSAID exposure was associated with a higher risk of IBD-related hospitalization (HR 1.39, 95% CI 1.21–1.60), significant in Crohn's disease (HR 1.43) but not in ulcerative colitis (HR 1.09, 95% CI 0.84–1.40); non-inferiority was not met in either subgroup.",
+   "source": "Rheumatology",
+   "url": "https://doi.org/10.1093/rheumatology/keag677",
+   "tags": [
+    "Cohort",
+    "Safety",
+    "NSAIDs",
+    "Inflammatory bowel disease",
+    "Pediatrics"
    ]
   }
- ],
- "lang": "en"
+ ]
 }

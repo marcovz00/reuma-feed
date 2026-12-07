@@ -2,6 +2,162 @@
  "weeks": [
   {
    "period": {
+    "from": "2026-11-23",
+    "to": "2026-11-29"
+   },
+   "intro": "A week of major trials: phase 3 results for ianalumab in Sjögren's disease and retatrutide in knee osteoarthritis, the first RCT of maintenance therapy in EGPA and the bimekizumab–risankizumab head-to-head in PsA. Plus large cohorts on zoster with JAK inhibitors, cardiovascular risk, and steroid withdrawal in lupus.",
+   "items": [
+    {
+     "id": "pmid:43009604",
+     "level": 3,
+     "title": "EGPA: rituximab is not superior to azathioprine for maintenance (MAINRITSEG trial)",
+     "original": "Rituximab vs Azathioprine for Eosinophilic Granulomatosis With Polyangiitis Maintenance Therapy",
+     "why": "The first RCT of maintenance therapy in EGPA: azathioprine remains a valid alternative to rituximab.",
+     "summary": "French phase 3, randomized, double-blind, double-dummy trial (36 centers, 98 patients with EGPA in remission for less than a year, at diagnosis or after a relapse). Rituximab 500 mg IV every 6 months for 18 months versus azathioprine, with a standardized prednisone taper. Rituximab was not superior for the primary endpoint, duration of remission on prednisone ≤7.5 mg/day.",
+     "source": "JAMA",
+     "url": "https://doi.org/10.1001/jama.2026.15278",
+     "tags": [
+      "RCT",
+      "Phase 3",
+      "Vasculitis"
+     ]
+    },
+    {
+     "id": "pmid:43021635",
+     "level": 1,
+     "title": "Rheumatoid arthritis: JAK inhibitors roughly double the risk of herpes zoster compared with TNF inhibitors",
+     "original": "Herpes zoster in rheumatoid arthritis and in relation to biologic/targeted synthetic disease modifying anti-rheumatic drugs: a Swedish national study.",
+     "why": "Large national data that reinforce considering zoster vaccination before starting a JAK inhibitor.",
+     "summary": "Swedish national study (2014–2024) of 77,694 patients with RA and general-population controls. Zoster incidence was 0.6/1000 person-years in the general population, 1.5 in b/tsDMARD-naïve RA, 2.0 on TNF inhibitors, 2.4 on other biologics and 5.1 on JAK inhibitors. Compared with TNF inhibitors, the adjusted HR was 1.9 (95% CI 1.2–3.0) for JAK inhibitors and 0.9 (0.6–1.3) for non-TNF biologics.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keag642",
+     "tags": [
+      "Cohort",
+      "Safety",
+      "Rheumatoid arthritis"
+     ]
+    },
+    {
+     "id": "pmid:43009603",
+     "level": 3,
+     "title": "Sjögren's disease: ianalumab reduces disease activity in two phase 3 trials (NEPTUNUS-1 and -2)",
+     "original": "Ianalumab for the Treatment of Patients with Sjögren's Disease.",
+     "why": "It could become the first targeted therapy for Sjögren's disease, which currently has no approved systemic drugs.",
+     "summary": "Two 52-week, randomized, double-blind, placebo-controlled phase 3 trials in 779 adults with active Sjögren's disease (275 in NEPTUNUS-1, 504 in NEPTUNUS-2). Ianalumab, an antibody that depletes B cells and blocks the BAFF receptor, given at 300 mg subcutaneously every month, reduced ESSDAI at week 48 more than placebo in both trials, with modest differences (−6.5 vs −5.5 points in NEPTUNUS-2). No benefit on symptoms or glandular function was demonstrated.",
+     "source": "NEJM",
+     "url": "https://doi.org/10.1056/NEJMoa2601088",
+     "tags": [
+      "RCT",
+      "Phase 3",
+      "Sjögren's disease"
+     ]
+    },
+    {
+     "id": "pmid:43081945",
+     "level": 1,
+     "title": "SLE in remission: stopping glucocorticoids does not increase flares",
+     "original": "Glucocorticoid discontinuation and flare risk in remitted systemic lupus erythematosus: a propensity score-matched cohort study.",
+     "why": "Supports complete glucocorticoid withdrawal over low-dose maintenance in patients in remission.",
+     "summary": "Observational study of 541 patients: 358 of the 480 who reached remission stopped glucocorticoids. Their flare risk was similar to that of patients continuing a low dose (HR 0.73; 95% CI 0.45–1.17), also in the propensity score analysis. After withdrawal, rash, arthritis or myositis, leukopenia and vasculitis were associated with a higher risk of flare.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keag665",
+     "tags": [
+      "Cohort",
+      "Lupus"
+     ]
+    },
+    {
+     "id": "pmid:43020702",
+     "level": 1,
+     "title": "Rheumatoid arthritis: a new treatment target, low inflammatory activity (RALI), is validated",
+     "original": "Validation of rheumatoid arthritis low inflammatory activity: a novel clinical target quantifying inflammatory disease activity.",
+     "why": "Proposes a treat-to-target goal less influenced by pain and comorbidities than conventional remission.",
+     "summary": "Using 3 trials (960 patients) and the VARA registry (3,423 patients), RALI thresholds were defined on modified scores (M-DAS28 <1.4, M-SDAI ≤3, M-CDAI ≤2). RALI was more frequent than conventional remission (44.0% vs 32.1% with DAS28 in VARA), predicted radiographic progression similarly and was a stronger predictor of cardiovascular events and mortality.",
+     "source": "ARD",
+     "url": "https://doi.org/10.1016/j.ard.2026.10.3165",
+     "tags": [
+      "Validation",
+      "Rheumatoid arthritis"
+     ]
+    },
+    {
+     "id": "mxp:94fe2846a333",
+     "level": 2,
+     "title": "Psoriatic arthritis: bimekizumab beats risankizumab in the BE BOLD head-to-head trial",
+     "why": "The first head-to-head RCT of an IL-17A/F inhibitor versus an IL-23 inhibitor in PsA: useful for choosing a biologic, but the data are still congress-only.",
+     "summary": "Randomized, double-blind phase 3b trial in 553 adults with active PsA, biologic-naïve or after a TNF inhibitor. Primary endpoint at week 16: ACR50 in 49.1% with bimekizumab vs 38.0% with risankizumab (p=0.0058); at week 24, presented at ACR 2026, the advantage persisted (54.9% vs 43.8%, exploratory analysis). Overall adverse events were similar; Candida infections were more frequent with bimekizumab. Not yet published in a journal.",
+     "source": "EULAR and ACR 2026 abstracts",
+     "url": "https://doi.org/10.1136/annrheumdis-2026-eular.LBA_B.10",
+     "tags": [
+      "Head-to-head",
+      "Phase 3b",
+      "Congress abstract"
+     ]
+    },
+    {
+     "id": "pmid:43094050",
+     "level": 1,
+     "title": "Rheumatoid arthritis: similar cardiovascular risk with IL-6 receptor inhibitors and TNF inhibitors",
+     "original": "Major adverse cardiovascular events in interleukin-6 receptor inhibitors versus tumour necrosis factor inhibitors for rheumatoid arthritis: a national cohort study.",
+     "why": "Reassuring data from a large population, although uncertainty remains for patients with existing cardiovascular disease.",
+     "summary": "National cohort of 12,175 patients (4,053 treatment courses with IL-6R inhibitors, 11,478 with TNF inhibitors): HR for major adverse cardiovascular events 1.10 (95% CI 0.81–1.48). In patients with prior cardiovascular disease the estimate was imprecise (HR 1.67; 0.82–3.39) and compatible with a clinically relevant increase; analyses with longer follow-up are needed.",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keag663",
+     "tags": [
+      "Cohort",
+      "Cardiovascular risk",
+      "Rheumatoid arthritis"
+     ]
+    },
+    {
+     "id": "pmid:43058980",
+     "level": 1,
+     "title": "Lupus: the excess of myocardial infarction is driven by obstructive coronary disease, not MINOCA",
+     "original": "Risk of myocardial infarction subtypes in systemic lupus erythematosus: a matched nationwide cohort study.",
+     "why": "Supports active prevention of coronary atherosclerosis in patients with SLE.",
+     "summary": "Swedish national cohort of 3,894 patients with incident SLE and 38,168 matched controls, median follow-up 7 years. SLE was associated with an increased risk of myocardial infarction (HR 2.4; 95% CI 2.0–2.9) and of infarction with obstructive coronary disease (HR 2.4), but not of infarction with non-obstructive coronary arteries (MINOCA; HR 0.9; 95% CI 0.4–2.2).",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keag657",
+     "tags": [
+      "Cohort",
+      "Cardiovascular risk",
+      "Lupus"
+     ]
+    },
+    {
+     "id": "pmid:43073351",
+     "level": 3,
+     "title": "Knee osteoarthritis with obesity: retatrutide reduces pain and weight in two phase 3 trials",
+     "original": "Retatrutide Once Weekly in Adults with Knee Osteoarthritis Pain and Obesity",
+     "why": "Strengthens the case for pharmacological weight loss as a treatment for knee osteoarthritis in patients with obesity.",
+     "summary": "Two randomized, placebo-controlled phase 3 trials (TRIUMPH-4, 445 patients; TRIUMPH-1-OA, 574) in adults without diabetes with painful knee osteoarthritis and BMI ≥27. Retatrutide, a once-weekly GIP, GLP-1 and glucagon receptor agonist, reduced pain more than placebo alongside substantial weight loss: at week 68 in TRIUMPH-4, WOMAC pain (0–10 scale) fell by 3.96 points with 9 mg and 3.74 with 12 mg, vs 2.12 with placebo.",
+     "source": "NEJM",
+     "url": "https://doi.org/10.1056/NEJMoa2610676",
+     "tags": [
+      "RCT",
+      "Phase 3",
+      "Osteoarthritis"
+     ]
+    },
+    {
+     "id": "pmid:43094442",
+     "level": 1,
+     "title": "Pregnancy in undifferentiated connective tissue disease: outcomes and predictors in the Italian P-RHEUM.it study",
+     "original": "Pregnancy in undifferentiated connective tissue disease: maternal disease course and outcomes in the prospective multicentre P-RHEUM.it study.",
+     "why": "Shows that low complement and mucocutaneous involvement, often underestimated, predict adverse obstetric outcomes.",
+     "summary": "Prospective cohort in 19 Italian centers (2018–2023): 175 pregnancies in 173 women with UCTD. Mild flares occurred in 13.1% of pregnancies and adverse outcomes in 25.7%; live births were 95.7% (preterm births 14.8%). Flares were predicted by smoking, anti-SSB/La and non-Caucasian ethnicity; adverse outcomes by previous preterm delivery, mucocutaneous involvement and low complement (HR 2.2 for both).",
+     "source": "Rheumatology",
+     "url": "https://doi.org/10.1093/rheumatology/keag647",
+     "tags": [
+      "Cohort",
+      "Pregnancy"
+     ]
+    }
+   ],
+   "lang": "en"
+  },
+  {
+   "period": {
     "from": "2026-11-16",
     "to": "2026-11-22"
    },

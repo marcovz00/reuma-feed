@@ -2,6 +2,30 @@
  "_info": "Elenco dei post (titolo, link, data, sottotitolo) usato quando Substack rifiuta le richieste dai server di GitHub (HTTP 403). Per aggiungere un post: nuova voce in cima.",
  "items": [
   {
+   "date": "2026-12-04T19:27:33Z",
+   "title": "Three Things the FDA Should Fix Right Now",
+   "url": "https://autoimmunedevreport.substack.com/p/three-things-the-fda-should-fix-right",
+   "summary": "AKA “Pie in the Sky Friday” because this probably won’t happen"
+  },
+  {
+   "date": "2026-12-04T19:25:35Z",
+   "title": "EBR Journal Club: Ixekizumab + Tirzepatide in Psoriatic Arthritis (TOGETHER-PsA)",
+   "url": "https://autoimmunedevreport.substack.com/p/ebr-journal-club-ixekizumab-tirzepatide-5b2",
+   "summary": "A companion to the Evidence Based Rheumatology podcast episode 135"
+  },
+  {
+   "date": "2026-11-20T17:10:15Z",
+   "title": "EBR Journal Club: Leflunomide plus Hydroxychloroquine in Sjögren’s Disease (RepurpSS-II)",
+   "url": "https://autoimmunedevreport.substack.com/p/ebr-journal-club-leflunomide-plus",
+   "summary": "A companion to the Evidence Based Rheumatology podcast (Episode 139)"
+  },
+  {
+   "date": "2026-11-03T15:51:28Z",
+   "title": "A Month of Tofacitinib for the Cost of a Burrito",
+   "url": "https://autoimmunedevreport.substack.com/p/a-month-of-tofacitinib-for-the-cost",
+   "summary": "CostPlus Drugs has generic tofacitinib for under $300 a year. Has the era of actual-value arrived?"
+  },
+  {
    "date": "2026-10-15T15:00:00Z",
    "title": "Introducing: The Drug Price Tracker!",
    "url": "https://autoimmunedevreport.substack.com/p/introducing-the-drug-price-tracker",
