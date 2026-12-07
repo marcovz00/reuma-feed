@@ -16,9 +16,9 @@ on:
         type: boolean
         default: false
 
+# di base solo lettura: ogni job riceve solo i permessi che gli servono
 permissions:
-  contents: write
-  actions: write
+  contents: read
 
 concurrency:
   group: android-${{ github.ref }}
@@ -92,6 +92,7 @@ jobs:
           retention-days: 90
 
   # Prova su emulatore: si apre l'app, si fanno screenshot (chiaro, scuro, Feed) e si salva il log.
+  # Gira con permessi di sola lettura: usa un'azione di terzi (l'emulatore), fissata a una versione precisa.
   test:
     needs: build
     if: github.ref != 'refs/heads/main' || inputs.prova
@@ -110,7 +111,7 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      - uses: reactivecircus/android-emulator-runner@v2
+      - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: 35
           target: google_apis
@@ -125,9 +126,20 @@ jobs:
           name: prova-emulatore
           path: shots/
 
-      # copia delle prove nel ramo "prova-emulatore", per guardarle anche senza scaricare gli artifact
+  # copia delle prove nel ramo "prova-emulatore", per guardarle anche senza scaricare gli artifact
+  test-ramo:
+    needs: test
+    if: always() && needs.test.result != 'skipped'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: prova-emulatore
+          path: shots
+
       - name: Prove nel ramo prova-emulatore
-        if: always()
         run: |
           cd shots
           git init -q && git checkout -q -b prova-emulatore
@@ -138,6 +150,9 @@ jobs:
     needs: build
     if: github.ref == 'refs/heads/main' && needs.build.outputs.signed == 'true'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # release con l'APK
+      actions: write    # ripubblica il sito
     steps:
       - uses: actions/checkout@v5
 
