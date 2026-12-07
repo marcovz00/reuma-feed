@@ -74,6 +74,7 @@ h3{font:600 17px/1.25 var(--serif);margin:0 0 10px}
 .req b{font-weight:600}
 .req small{color:var(--mute)}
 .link{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;margin-top:4px}
+.confirm p{margin:0 0 8px;font-size:14.5px;line-height:1.45}
 .link input{flex:1 1 320px;min-height:38px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:13px}
 
 /* numeri */
@@ -199,25 +200,23 @@ dialog.panel::backdrop{background:rgb(18 23 38 / .45)}
 
 <dialog class="panel" id="panel" aria-labelledby="p-t"><div class="panel-in" id="panel-in"></div></dialog>
 
+<script src="common.js"></script>
 <script>
 {
   const API = 'https://rheumweek.marco-vanzanelli00.workers.dev/api/';
   const SITE = 'https://marcovz00.github.io/reuma-feed/';
   const $ = (s) => document.querySelector(s);
-  const dec = (s) => String(s ?? '').replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d))
-    .replace(/&(amp|lt|gt|quot|apos);/g, (_, n) => ({ amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" }[n]));
-  const esc = (s) => dec(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const https = (u) => (/^https:\/\//i.test(u || '') ? u : '');
+  const { dec, esc, https, authKey } = RW; // common.js
   const ico = (id) => `<svg class="ico" aria-hidden="true"><use href="#i-${id}"/></svg>`;
   const N = (n) => Number(n || 0).toLocaleString('it-IT');
   const DAY = 864e5;
-  const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
-
-  // Sessione: quella dell'app su questo browser (se è di un amministratore) oppure una solo per il pannello
-  const S = { token: null, own: false, email: '', days: 30, admins: false, data: null, users: [], q: '', sort: 'seen', dir: -1, evType: '', events: [], evMore: false, user: null };
-  const app = store.get('rf_acct'), own = store.get('rw_admin');
-  if (own?.token) { S.token = own.token; S.own = true; S.email = own.email; }
-  else if (app?.token && app.user?.admin) { S.token = app.token; S.email = app.user.email; }
+  // Il pannello ha un accesso suo, che dura 8 ore e resta solo in questa scheda (sessionStorage): la sessione
+  // lunga dell'app non lo apre, e chiudendo la scheda si esce.
+  const store = { get(k) { try { return JSON.parse(sessionStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch {} }, del(k) { try { sessionStorage.removeItem(k); } catch {} } };
+  try { localStorage.removeItem('rw_admin'); } catch {} // accesso salvato dalle versioni precedenti del pannello
+  const S = { token: null, email: '', expires: 0, days: 30, admins: false, data: null, users: [], q: '', sort: 'seen', dir: -1, evType: '', events: [], evMore: false, user: null };
+  const own = store.get('rw_admin');
+  if (own?.token && own.expires > Date.now()) Object.assign(S, { token: own.token, email: own.email, expires: own.expires });
 
   async function api(path, body) {
     let r;
@@ -226,18 +225,12 @@ dialog.panel::backdrop{background:rgb(18 23 38 / .45)}
     } catch { throw new Error('Nessuna connessione con il servizio: riprova.'); }
     const j = await r.json().catch(() => ({}));
     if (!r.ok) {
-      if (r.status === 401 || (r.status === 403 && j.code !== 'permesso')) { if (S.own) localStorage.removeItem('rw_admin'); S.token = null; }
+      // accesso scaduto, account sospeso o non più amministratore: si torna al modulo di accesso
+      // (una password sbagliata nella conferma non fa uscire)
+      if (j.code === 'accesso' || j.code === 'sospeso' || (j.code === 'permesso' && path !== 'admin/login')) { store.del('rw_admin'); S.token = null; }
       throw Object.assign(new Error(j.error || 'Il servizio non risponde: riprova tra poco.'), { status: r.status, code: j.code });
     }
     return j;
-  }
-  async function authKey(email, password) {
-    const te = new TextEncoder();
-    // il sale resta 'RheumWeek|' (nome precedente dell'app): cambiarlo renderebbe inutilizzabili le password esistenti
-    const salt = await crypto.subtle.digest('SHA-256', te.encode('RheumWeek|' + email.trim().toLowerCase()));
-    const key = await crypto.subtle.importKey('raw', te.encode(password), 'PBKDF2', false, ['deriveBits']);
-    const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 300000 }, key, 256);
-    return btoa(String.fromCharCode(...new Uint8Array(bits)));
   }
 
   // ---------- tempo ----------
@@ -258,7 +251,7 @@ dialog.panel::backdrop{background:rgb(18 23 38 / .45)}
     app: 'Aperture dell\'app', tab: 'Sezioni visitate', open: 'Articoli aperti', abstract: 'Abstract letti', listen: 'Podcast aperti',
     save: 'Salvati', unsave: 'Tolti dai salvati', search: 'Ricerche nel feed', author_search: 'Ricerche di autori', follow: 'Autori seguiti',
     unfollow: 'Autori non più seguiti', filter: 'Filtri del feed', sources: 'Fonti cambiate', source_add: 'Fonti aggiunte', source_remove: 'Fonti tolte', register: 'Iscrizioni', login: 'Accessi',
-    logout: 'Uscite', password: 'Password cambiate', reset: 'Password nuove con il link', reset_request: 'Richieste di password nuova',
+    logout: 'Uscite', password: 'Password cambiate', reset: 'Password nuove con il link', reset_request: 'Richieste di password nuova', admin_login: 'Accessi al pannello',
     share_off: 'Attività disattivata', share_on: 'Attività riattivata', notify_on: 'Notifiche accese', notify_off: 'Notifiche spente',
   };
   const APP = { android: 'app Android', 'web-app': 'app dalla schermata Home', browser: 'browser' };
@@ -273,7 +266,7 @@ dialog.panel::backdrop{background:rgb(18 23 38 / .45)}
       save: () => `Ha salvato ${art}`, unsave: () => `Ha tolto dai salvati ${art}`, search: () => `Ha cercato ${q}`, author_search: () => `Ha cercato l'autore ${q}`,
       follow: () => `Segue ${q}`, unfollow: () => `Non segue più ${q}`, filter: () => `Filtro del feed: ${T}`, sources: () => `Fonti: ${T}`, source_add: () => `Ha aggiunto la fonte ${q}`, source_remove: () => `Ha tolto la fonte ${q}`,
       notify_on: () => `Ha acceso le notifiche: ${T}`, notify_off: () => `Ha spento le notifiche: ${T}`,
-      register: () => 'Ha creato l\'account', login: () => 'Ha fatto l\'accesso', logout: () => 'È uscito dall\'account', password: () => 'Ha cambiato la password',
+      admin_login: () => 'Ha aperto il pannello sviluppatore', register: () => 'Ha creato l\'account', login: () => 'Ha fatto l\'accesso', logout: () => 'È uscito dall\'account', password: () => 'Ha cambiato la password',
       reset: () => 'Ha scelto una password nuova con il link', reset_request: () => 'Ha chiesto una password nuova' + (e.title === 'email' ? ' <span class="mute">(link mandato per email)</span>' : e.title ? ` <span class="err">(${esc(e.title)})</span>` : ''),
       share_off: () => 'Ha disattivato la condivisione dell\'attività', share_on: () => 'Ha riattivato la condivisione dell\'attività',
     }[e.type];
@@ -345,23 +338,23 @@ dialog.panel::backdrop{background:rgb(18 23 38 / .45)}
       <form class="form" id="lf"><label><span>Email</span><input class="inp" name="email" type="email" autocomplete="email" required></label>
       <label><span>Password</span><input class="inp" name="password" type="password" autocomplete="current-password" required></label>
       ${msg ? `<p class="msg">${esc(msg)}</p>` : ''}<button class="btn p" type="submit">Accedi</button></form>
-      <p class="mute" style="margin-top:18px;font-size:13.5px">Se sul browser sei già dentro l'app con un account amministratore, il pannello si apre da solo.</p></div>`;
+      <p class="mute" style="margin-top:18px;font-size:13.5px">L'accesso al pannello dura 8 ore e vale solo in questa scheda: chiudendola si esce.</p></div>`;
     $('#lf').addEventListener('submit', async (e) => {
       e.preventDefault();
       const f = new FormData(e.target), email = String(f.get('email')).trim().toLowerCase(), b = e.target.querySelector('button');
       b.disabled = true; b.textContent = 'Attendi…';
       try {
-        const r = await api('auth/login', { email, authKey: await authKey(email, String(f.get('password'))), device: 'Pannello sviluppatore' });
-        if (!r.user.admin) { S.token = r.token; await api('auth/logout', {}).catch(() => {}); S.token = null; return renderLogin('Questo account non è amministratore.'); }
-        S.token = r.token; S.own = true; S.email = r.user.email; store.set('rw_admin', { token: r.token, email: r.user.email });
+        const r = await api('admin/login', { email, authKey: await authKey(email, String(f.get('password'))) });
+        Object.assign(S, { token: r.token, email: r.user.email, expires: r.expires });
+        store.set('rw_admin', { token: r.token, email: r.user.email, expires: r.expires });
         start();
       } catch (err) { renderLogin(err.message); }
     });
   }
 
   function shell() {
-    $('#me').innerHTML = `${esc(S.email)}<br>${S.own ? 'accesso dal pannello' : 'accesso dall\'app su questo browser'}`;
-    $('#out').hidden = !S.own;
+    $('#me').innerHTML = `${esc(S.email)}<br>accesso fino alle ${esc(new Date(S.expires).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }))}`;
+    $('#out').hidden = false;
     $('#main').innerHTML = `
       <div class="bar">
         <div class="seg" role="group" aria-label="Periodo">${[[7, '7 giorni'], [30, '30 giorni'], [90, '90 giorni'], [365, '1 anno']].map(([d, l]) => `<button type="button" data-days="${d}" aria-pressed="${S.days === d}">${l}</button>`).join('')}</div>
@@ -395,7 +388,7 @@ dialog.panel::backdrop{background:rgb(18 23 38 / .45)}
       await loadEvents(false);
       $('#upd').textContent = 'Aggiornato alle ' + new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
     } catch (e) {
-      if (!S.token) return renderLogin(e.status === 403 ? 'Questo account non è amministratore.' : 'Sessione scaduta: accedi di nuovo.');
+      if (!S.token) return renderLogin(e.code === 'permesso' ? 'Questo account non è più amministratore.' : 'Accesso al pannello scaduto: accedi di nuovo.');
       $('#upd').innerHTML = `<span class="err">${esc(e.message)}</span>`;
     }
   }
@@ -526,18 +519,42 @@ dialog.panel::backdrop{background:rgb(18 23 38 / .45)}
     const U = S.user;
     const act = async (path, body, done) => { try { await api(path, body); await done(); } catch (err) { alertMsg(e.target.closest('button'), err.message); } };
     if ((x = b('[data-block]'))) return act('admin/block', { id: U.id, on: x.dataset.block === '1' }, async () => { await openUser(U.id); loadAll(); });
-    if ((x = b('[data-admin]'))) return act('admin/admin', { id: U.id, on: x.dataset.admin === '1' }, async () => { await openUser(U.id); loadAll(); });
-    if ((x = b('[data-del]'))) {
-      if (!x.classList.contains('sure')) { x.classList.add('sure'); x.textContent = 'Conferma: elimina per sempre'; return; }
-      return act('admin/delete', { id: U.id }, async () => { panel.close(); loadAll(); });
-    }
+    // dare o togliere i permessi ed eliminare un account non si annullano: si conferma con la propria password
+    if ((x = b('[data-admin]'))) return askPassword({ what: 'admin', on: x.dataset.admin === '1' });
+    if ((x = b('[data-del]'))) return askPassword({ what: 'del' });
   });
+  function askPassword(c) {
+    const U = S.user, txt = c.what === 'del' ? `Eliminare per sempre l'account ${U.user.email}, con salvati e attività?`
+      : c.on ? `Rendere ${U.user.email} amministratore? Vedrà i dati di tutti gli account.` : `Togliere a ${U.user.email} i permessi di amministratore?`;
+    $('#u-extra').innerHTML = `<form class="confirm" id="pwf"><p>${esc(txt)} Per confermare scrivi la tua password.</p>
+      <div class="link"><input class="inp" name="password" type="password" autocomplete="current-password" required aria-label="La tua password">
+      <button class="btn${c.what === 'del' ? ' danger' : ' p'}" type="submit">${c.what === 'del' ? 'Elimina per sempre' : 'Conferma'}</button>
+      <button class="btn" type="button" data-pwno>Annulla</button></div></form>`;
+    $('#pwf input').focus();
+    $('#pwf').addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const btn = ev.target.querySelector('button[type=submit]'), pass = String(new FormData(ev.target).get('password'));
+      btn.disabled = true;
+      try {
+        const authKeyMe = await authKey(S.email, pass);
+        if (c.what === 'del') { await api('admin/delete', { id: U.id, authKey: authKeyMe }); panel.close(); }
+        else { await api('admin/admin', { id: U.id, on: c.on, authKey: authKeyMe }); await openUser(U.id); }
+        loadAll();
+      } catch (err) {
+        btn.disabled = false;
+        if (!S.token) { panel.close(); return renderLogin(err.message); }
+        ev.target.querySelector('.err')?.remove();
+        alertMsg(btn, err.code === 'credenziali' ? 'Password non corretta.' : err.message);
+      }
+    });
+  }
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-pwno]')) $('#u-extra').innerHTML = ''; });
   document.addEventListener('change', (e) => {
     if (e.target.id === 'adm') { S.admins = e.target.checked; loadAll(); }
     if (e.target.id === 'evt') { S.evType = e.target.value; loadEvents(false).catch(() => {}); }
   });
   document.addEventListener('input', (e) => { if (e.target.id === 'uq') { S.q = e.target.value.trim(); renderUsers(); } });
-  $('#out').addEventListener('click', async () => { await api('auth/logout', {}).catch(() => {}); localStorage.removeItem('rw_admin'); S.token = null; S.own = false; renderLogin(); });
+  $('#out').addEventListener('click', async () => { await api('admin/logout', {}).catch(() => {}); store.del('rw_admin'); S.token = null; renderLogin(); });
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(drawCharts, 150); });
   // si aggiorna da solo ogni 2 minuti mentre è aperto (non mentre c'è un link per password appena creato)
   setInterval(() => { if (S.token && S.data && !document.hidden && !panel.open && !$('#reqs .link')) loadAll(); }, 120e3);

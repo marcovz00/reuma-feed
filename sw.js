@@ -1,7 +1,7 @@
 // Service worker: app utilizzabile anche offline con l'ultimo feed scaricato, e notifiche (Web Push).
-const CACHE = 'newsrheum-v3';
+const CACHE = 'newsrheum-v4';
 const SHELL = [
-  './', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon.svg',
+  './', './index.html', './common.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon.svg',
   './fonts/atkinson-next-latin-v2.woff2', './fonts/spectral-latin-500.woff2', './fonts/spectral-latin-600.woff2',
 ];
 

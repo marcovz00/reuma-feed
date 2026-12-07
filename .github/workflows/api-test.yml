@@ -1,0 +1,29 @@
+name: Prove del servizio account
+
+# Prova il Worker (cartella api/) in locale, con un database vuoto: iscrizione, accesso, pannello,
+# sincronizzazione e limiti. Gira a ogni modifica di api/. Cloudflare pubblica il Worker da solo
+# (Workers Builds): se questa prova fallisce, controlla prima di tutto l'ultima modifica.
+
+on:
+  push:
+    paths: ["api/**", ".github/workflows/api-test.yml"]
+  pull_request:
+    paths: ["api/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - run: npm test

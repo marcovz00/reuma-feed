@@ -475,16 +475,11 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   </div>
 </dialog>
 
+<script src="common.js"></script>
 <script>
 {
   const $ = (s) => document.querySelector(s);
-  // alcuni titoli e autori arrivano con entità HTML (M&#xfc;ller): le decodifica prima di mostrarli
-  const dec = (s) => String(s ?? '')
-    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
-    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d))
-    .replace(/&(amp|lt|gt|quot|apos);/g, (_, n) => ({ amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" }[n]));
-  const esc = (s) => dec(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const https = (u) => (/^https:\/\//i.test(u || '') ? u : '');
+  const { dec, esc, https, authKey } = RW; // common.js: le stesse funzioni del pannello sviluppatore
   const norm = (s) => dec(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const ico = (id) => `<svg class="ico" aria-hidden="true"><use href="#i-${id}"/></svg>`;
   // App per Android (Capacitor): l'interfaccia è dentro l'app, i dati arrivano sempre dal sito
@@ -1564,9 +1559,14 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     if (e.target.closest('[data-au-follow]')) toggleFollow(S.au.spec);
   });
 
+  // Feed, mesi e archivio si chiedono con «no-cache»: il browser li riscarica solo se sul sito sono cambiati
+  // (altrimenti GitHub risponde 304, pochi byte invece dei 900 KB del feed). Gli Highlights invece sempre
+  // freschi (?t=): la notifica del lunedì arriva appena escono, e la copia di GitHub può restare 10 minuti.
+  const fresh = (path) => /(^|\/)digest\.json$/.test(path);
+  const dataReq = (url, path) => (fresh(path) ? fetch(url + '?t=' + Date.now(), { cache: 'no-store' }) : fetch(url, { cache: 'no-cache' }));
   async function getJson(path) {
     if (NATIVE) return getJsonNative(path);
-    const r = await fetch(path + '?t=' + Date.now(), { cache: 'no-store' });
+    const r = await dataReq(path, path);
     if (!r.ok) throw new Error('HTTP ' + r.status);
     return r.json();
   }
@@ -1576,7 +1576,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     let cache = null;
     try { cache = await caches.open('rw-data'); } catch {}
     try {
-      const r = await fetch(url + '?t=' + Date.now(), { cache: 'no-store' });
+      const r = await dataReq(url, path);
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const text = await r.text();
       const data = JSON.parse(text);
@@ -1776,14 +1776,6 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       : /android/i.test(u) ? 'Android' : /windows/i.test(u) ? 'Windows' : /mac os/i.test(u) ? 'Mac' : /cros/i.test(u) ? 'Chromebook' : /linux/i.test(u) ? 'Linux' : 'altro';
     return (standalone ? 'App web · ' : 'Browser · ') + os;
   }
-  async function authKey(email, password) {
-    const te = new TextEncoder();
-    // il sale resta 'RheumWeek|' (nome precedente dell'app): cambiarlo renderebbe inutilizzabili le password esistenti
-    const salt = await crypto.subtle.digest('SHA-256', te.encode('RheumWeek|' + email.trim().toLowerCase()));
-    const key = await crypto.subtle.importKey('raw', te.encode(password), 'PBKDF2', false, ['deriveBits']);
-    const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 300000 }, key, 256);
-    return btoa(String.fromCharCode(...new Uint8Array(bits)));
-  }
   async function api(path, body, { keepalive = false } = {}) {
     let r;
     try {
@@ -1839,7 +1831,8 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
           await api('sync', { ops: part.filter((x) => !x.ev), events: part.filter((x) => x.ev).map(({ ev, ...e }) => e) }, { keepalive });
         } catch (e) {
           if (e.status === 400 || e.status === 413) bad = true; // dati non accettati: si scartano, per non bloccare la coda
-          else { AC.sending = null; AC.err = e.message; if (logged()) schedule(60e3); break; }
+          // limite del giorno raggiunto (429): la coda resta sul dispositivo e si riprova tra 15 minuti
+          else { AC.sending = null; AC.err = e.message; if (logged()) schedule(e.status === 429 ? 15 * 60e3 : 60e3); break; }
         }
         AC.q = AC.q.filter((x) => !AC.sending.has(x)); AC.sending = null; LS.set('acctQ', AC.q);
         if (!bad) { AC.err = ''; AC.at = new Date().toISOString(); LS.set('acctAt', AC.at); }
@@ -2412,28 +2405,43 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     });
   }
 
+  // Qualsiasi pagina web può aprire rheumweek://importa: prima di aggiungere qualcosa si chiede conferma,
+  // e si tiene solo ciò che ha la forma giusta (articoli con id e titolo, autori con il termine di ricerca).
   async function importData(url) {
+    let x, tag;
     try {
       const d = new URL(url).searchParams.get('d');
-      const tag = d ? d.length + ':' + d.slice(-48) : '';
-      if (!d || LS.get('importedTag', '') === tag) return;
+      tag = d ? d.length + ':' + d.slice(-48) : '';
+      if (!d || d.length > 400000 || LS.get('importedTag', '') === tag) return;
       const bin = Uint8Array.from(atob(d.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
-      const x = JSON.parse(await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
-      const key = (a) => (a.kind === 'orcid' ? 'o:' + a.orcid : 'n:' + norm(a.label || ''));
-      const authors = LS.get('authors', []), have = new Set(authors.map(key));
-      for (const a of x.authors || []) if (!have.has(key(a))) { authors.push(a); have.add(key(a)); }
-      LS.set('saved', { ...(x.saved || {}), ...LS.get('saved', {}) });
-      LS.set('authors', authors);
-      LS.set('read', [...new Set([...(x.read || []), ...LS.get('read', [])])].slice(-3000));
-      if (x.srcOff && localStorage.getItem('rf_srcOff') == null) LS.set('srcOff', x.srcOff);
-      LS.set('importedTag', tag);
-      const ns = Object.keys(x.saved || {}).length, na = (x.authors || []).length;
-      LS.set('importDone', `Fatto: ${ns} ${ns === 1 ? 'articolo salvato' : 'articoli salvati'} e ${na} ${na === 1 ? 'autore seguito' : 'autori seguiti'} portati dal sito.`);
-      location.reload();
+      x = JSON.parse(await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
     } catch (e) {
       console.warn(e);
-      banner('Non sono riuscito a portare i dati dal sito: riprova dalla pagina di download.');
+      return banner('Non sono riuscito a portare i dati dal sito: riprova dalla pagina di download.');
     }
+    const obj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+    const str = (v, n) => typeof v === 'string' && v.length > 0 && v.length <= n;
+    const saved = Object.fromEntries(Object.entries(obj(x?.saved) ? x.saved : {})
+      .filter(([id, it]) => obj(it) && str(id, 300) && it.id === id && str(it.title, 2000)).slice(0, 3000).map(([id, it]) => [id, slim(it)]));
+    const authors = (Array.isArray(x?.authors) ? x.authors : [])
+      .filter((a) => obj(a) && str(a.term, 600) && (a.label == null || str(a.label, 200))).slice(0, 300);
+    const read = (Array.isArray(x?.read) ? x.read : []).filter((id) => str(id, 300)).slice(-3000);
+    const srcOff = Array.isArray(x?.srcOff) ? x.srcOff.filter((v) => str(v, 80)).slice(0, 300) : null;
+    const ns = Object.keys(saved).length, na = authors.length;
+    if (!ns && !na) return;
+    const what = [ns && `${ns} ${ns === 1 ? 'articolo salvato' : 'articoli salvati'}`, na && `${na} ${na === 1 ? 'autore seguito' : 'autori seguiti'}`].filter(Boolean).join(' e ');
+    banner(`Vuoi portare nell'app ${what} dal sito?`, { go: 'Porta nell\'app', onGo: () => {
+      const key = (a) => (a.kind === 'orcid' ? 'o:' + a.orcid : 'n:' + norm(a.label || ''));
+      const mine = LS.get('authors', []), have = new Set(mine.map(key));
+      for (const a of authors) if (!have.has(key(a))) { mine.push(a); have.add(key(a)); }
+      LS.set('saved', { ...saved, ...LS.get('saved', {}) });
+      LS.set('authors', mine);
+      LS.set('read', [...new Set([...read, ...LS.get('read', [])])].slice(-3000));
+      if (srcOff && localStorage.getItem('rf_srcOff') == null) LS.set('srcOff', srcOff);
+      LS.set('importedTag', tag);
+      LS.set('importDone', `Fatto: ${what} portati dal sito.`);
+      location.reload();
+    } });
   }
 
   renderFeed();

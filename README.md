@@ -32,6 +32,13 @@ nell'app i salvati e gli autori seguiti nel browser.
 - **Firma.** La chiave sta nei secrets del repository: `RW_KEYSTORE_BASE64` (il file della chiave in
   base64) e `RW_KEYSTORE_PASSWORD`. Non va mai cambiata: gli aggiornamenti si installano solo se firmati
   con la stessa chiave. Senza secrets il workflow costruisce solo una versione di prova.
+  **Tienine una copia fuori da GitHub** (file della chiave e password, per esempio in un gestore di
+  password): i secrets di GitHub non si possono rileggere, e senza la chiave le app installate non si
+  aggiornano più. Quando arriverà il Play Store, conviene attivare la firma gestita da Google (Play App Signing).
+- **Chi può cambiare l'app.** Ogni modifica a `main` arriva in pochi minuti al sito e a tutte le app
+  installate: l'account GitHub è la chiave di tutto. Va protetto con l'autenticazione a due fattori
+  (meglio una passkey). Prima di pubblicare, `scripts/sito.mjs` controlla che gli script siano validi:
+  se non lo sono il workflow si ferma e restano online sito e app di prima.
 - **Play Store e App Store (più avanti).** Per il Play Store si carica l'AAB (artifact
   `rheumweek-android` del workflow) con un account sviluppatore Google. Per l'App Store servono un
   account Apple Developer e la parte iOS (`npx cap add ios`, da costruire su un Mac o con GitHub
@@ -69,24 +76,43 @@ Senza account l'app funziona come prima, con i dati solo sul dispositivo.
   Si pubblica da solo su Cloudflare (Workers Builds) quando cambia la cartella `api/` su `main`.
   Le tabelle si creano da sole alla prima richiesta; ogni notte si puliscono sessioni scadute e
   attività più vecchia di due anni.
+- **Prove.** `cd api && npm test` avvia il Worker in locale con un database vuoto e prova iscrizione,
+  accesso, pannello, sincronizzazione e limiti. Su GitHub girano da sole a ogni modifica di `api/`
+  (workflow *Prove del servizio account*): Cloudflare pubblica comunque, quindi se la prova fallisce
+  va sistemato subito.
 - **Password.** Non arriva mai al servizio: il dispositivo ne ricava una chiave (PBKDF2, 300.000
   passaggi) e il servizio ne tiene solo l'impronta con un sale. Dopo 10 tentativi sbagliati in
-  15 minuti l'accesso a quell'email si blocca per 15 minuti.
+  15 minuti dalla stessa rete, l'accesso a quell'email da quella rete si blocca per 15 minuti; dopo 50
+  da reti diverse, da ovunque. Così chi prova password a caso non può chiudere fuori il titolare.
+  La funzione che ricava la chiave sta in `common.js`, condiviso da app e pannello: non va duplicata.
 - **Sincronizzazione.** Ogni modifica va in una coda sul dispositivo e parte appena c'è rete, quindi
   funziona anche offline. Al primo accesso, i salvati già presenti sul dispositivo si aggiungono
   all'account. Uscendo, i dati spariscono dal dispositivo ma restano nell'account.
+- **Limiti** (`api/src/index.js`). Il piano gratuito di D1 consente 100.000 righe scritte al giorno per
+  tutto il servizio: la sincronizzazione ne può usare al massimo 10.000 al giorno per account e 50.000
+  in tutto (variabili `QUOTA_ACCOUNT` e `QUOTA_TOTALE` del Worker), così accessi e notifiche restano in
+  piedi anche se qualcuno esagera. Oltre, le modifiche restano sul dispositivo e partono più tardi.
+  Al massimo 3.000 salvati per account. La lettura dei feed delle fonti aggiunte (`/api/feed`) risponde
+  solo al sito e all'app, solo per indirizzi web pubblici, e al massimo 300 volte all'ora per rete.
 - **Attività.** Solo per chi ha un account: aperture dell'app, sezioni, articoli aperti, abstract,
   salvati, ricerche, autori seguiti, filtri e fonti. Si spegne da Account → «Condividi l'attività»
-  (accessi e cambi di password restano registrati per sicurezza).
+  (accessi e cambi di password restano registrati per sicurezza). L'app può registrare solo i tipi di
+  attività previsti (`EVENTI_APP`): accessi, iscrizioni e password li scrive soltanto il servizio.
 - **Informativa privacy:** `privacy.html`, collegata dal modulo di iscrizione e dall'Account. Se cambia
   qualcosa nei dati raccolti, va aggiornata insieme alla data in cima.
 - **Pannello sviluppatore** (`admin.html`, link anche dall'Account se sei amministratore): persone
   attive al giorno, iscrizioni, articoli più aperti e salvati, ricerche, autori seguiti, dispositivi,
-  elenco degli account con la cronologia di ciascuno. Il **primo account creato è l'amministratore**;
-  dal pannello se ne possono aggiungere altri, sospendere o eliminare account.
-- **Password dimenticata.** Dall'app si chiede un link (vale 72 ore, una volta). Con le email
-  automatiche attive arriva da solo; altrimenti la richiesta compare in cima al pannello, dove
-  «Crea il link» lo prepara e «Manda per email» apre la mail già scritta.
+  elenco degli account con la cronologia di ciascuno. Ha un **accesso suo**, con email e password, che
+  dura 8 ore e vale solo nella scheda aperta (la sessione dell'app non basta). Dal pannello si possono
+  aggiungere altri amministratori, sospendere o eliminare account; per dare o togliere i permessi e per
+  eliminare un account si riscrive la propria password.
+- **Primo amministratore.** Nessun account diventa amministratore da solo (il servizio non verifica le
+  email: con un database nuovo chiunque potrebbe iscriversi per primo, anche con la tua). Se il database
+  ricomincia da zero, dopo esserti iscritto dall'app scrivi in Cloudflare → D1 → `rheumweek` → Console:
+  `UPDATE users SET admin = 1 WHERE email = 'la-tua-email';`
+- **Password dimenticata.** Dall'app si chiede un link (si usa una volta). Con le email automatiche
+  attive arriva da solo e vale 2 ore; altrimenti la richiesta compare in cima al pannello, dove
+  «Crea il link» lo prepara (vale 72 ore) e «Manda per email» apre la mail già scritta.
 
 ### Attivare le email automatiche (Resend)
 
@@ -103,6 +129,21 @@ Il codice è già pronto: password nuova mandata da sola ed email di benvenuto. 
    - facoltativo `MAIL_REPLY_TO`, l'indirizzo dove arrivano le risposte.
 5. Fatto: dal pannello sviluppatore i link per la password partono da soli e lo dice accanto a ogni
   richiesta. Senza queste impostazioni tutto funziona come prima, a mano.
+
+## Sicurezza del sito
+
+- **Content-Security-Policy.** `scripts/sito.mjs` (lo usa il workflow per preparare `_site/`) aggiunge a
+  ogni pagina una policy: il browser esegue solo gli script del sito e si collega solo ai servizi
+  elencati in `CONNETTE` (il Worker e PubMed). Se l'app deve collegarsi a un servizio nuovo, va aggiunto
+  lì; un link da aprire va in `SOLO_LINK`. Lo script si ferma se trova un indirizzo che non è in nessuna
+  delle due liste. Nell'app Android la policy non c'è (Capacitor aggiunge i suoi script nella pagina).
+- **Pagine sullo stesso indirizzo.** Tutti i repository pubblicati come `marcovz00.github.io/<nome>`
+  condividono lo stesso spazio del browser (localStorage), quindi anche il codice d'accesso
+  dell'account. Altri siti meglio pubblicarli altrove, o NewsRheum su un dominio suo.
+- **PubMed.** Facoltativi ma consigliati: un recapito (`NCBI_EMAIL`) e una chiave API gratuita
+  dell'account NCBI (`NCBI_API_KEY`, 10 richieste al secondo invece di 3). Su GitHub: Settings →
+  Secrets and variables → Actions (`NCBI_EMAIL` come variabile, `NCBI_API_KEY` come secret); su
+  Cloudflare: Worker `rheumweek` → Settings → Variables and secrets (la chiave come *Secret*).
 
 ## Modificare le fonti
 
