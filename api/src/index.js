@@ -8,11 +8,14 @@
      salvati, ricerche, autori seguiti…) per il pannello sviluppatore (admin.html).
    - Fonti aggiunte dagli utenti: legge per l'app i feed RSS di siti e podcast (GET /api/feed),
      che il browser da solo non può leggere. Non salva niente.
-   - Pannello sviluppatore: solo per gli account amministratori. Il primo account
-     creato è amministratore.
-   - Password dimenticata: chi la chiede dall'app riceve per email un link (valido 72 ore)
+   - Pannello sviluppatore: solo per gli account amministratori, con un accesso suo
+     (POST /api/admin/login) che dura 8 ore; la sessione dell'app non apre il pannello.
+     Nessun account diventa amministratore da solo: il primo si nomina a mano (vedi README).
+   - Password dimenticata: chi la chiede dall'app riceve per email un link (valido 2 ore)
      che apre l'app e fa scegliere una password nuova. Finché le email non sono attive
-     (vedi mandaEmail), la richiesta compare nel pannello, dove il link si crea a mano.
+     (vedi mandaEmail), la richiesta compare nel pannello, dove il link si crea a mano (72 ore).
+   - Limiti: tentativi di accesso per rete ed email, scritture al giorno per account e in tutto
+     (il piano gratuito di D1 ne consente 100.000 righe al giorno), letture dei feed per rete.
 
    Che cosa NON sa
    - La password: il dispositivo manda solo una «chiave di accesso» ricavata dalla
@@ -27,13 +30,24 @@ import { SCHEMA_NOTIFICHE, notifiche, cronNotifiche, puliziaNotifiche } from './
 
 const GIORNO = 864e5;
 const SESSIONE = 365 * GIORNO;               // sul telefono si resta dentro un anno (si rinnova usando l'app)
-const RESET = 72 * 3600e3;                   // link per scegliere una password nuova
+const SESSIONE_ADMIN = 8 * 3600e3;           // pannello sviluppatore: dopo 8 ore si rientra con la password
+const RESET = 72 * 3600e3;                   // link per la password creato a mano dal pannello (lo mandi tu)
+const RESET_EMAIL = 2 * 3600e3;              // link mandato da solo per email
 const MAX_CORPO = 2.5e6;                     // una richiesta
 const MAX_ITEM = 24000;                      // un articolo salvato
 const MAX_PREFS = 64000;                     // preferenze
 const MAX_OPS = 400, MAX_EVENTI = 400;       // per richiesta
-const MAX_LETTI = 5000;                      // articoli letti tenuti per account
+const MAX_LETTI = 5000;                      // articoli letti tenuti per account (e al massimo in una richiesta)
+const MAX_SALVATI = 3000;                    // articoli salvati per account
 const GIORNI_EVENTI = 730;                   // l'attività si tiene due anni
+// Scritture della sincronizzazione al giorno, in «righe»: un evento ne vale 5 (la riga e i suoi 4 indici),
+// un articolo letto 2, un salvato 2 più una ogni 2.000 caratteri, le preferenze 1. Il tetto per tutti lascia
+// metà delle 100.000 righe gratuite ad accessi, sessioni e notifiche, così restano in piedi anche se qualcuno
+// esagera. Si cambiano con le variabili QUOTA_ACCOUNT e QUOTA_TOTALE del Worker.
+const QUOTA_ACCOUNT = 10000, QUOTA_TOTALE = 50000;
+// Attività che l'app può registrare. Accessi, iscrizioni, uscite e cambi di password li scrive solo il servizio.
+const EVENTI_APP = new Set(['app', 'tab', 'open', 'abstract', 'listen', 'save', 'unsave', 'search', 'author_search', 'follow', 'unfollow',
+  'filter', 'sources', 'source_add', 'source_remove', 'share_off', 'share_on', 'notify_on', 'notify_off']);
 
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS users (
@@ -58,6 +72,8 @@ const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS events_type_at ON events (type, at)`,
   `CREATE TABLE IF NOT EXISTS resets (token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL, created_at INTEGER NOT NULL, expires_at INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS attempts (k TEXT PRIMARY KEY, n INTEGER NOT NULL, reset_at INTEGER NOT NULL)`,
+  // accessi al pannello sviluppatore: separati da quelli dell'app e brevi
+  `CREATE TABLE IF NOT EXISTS admin_sessions (token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL, created_at INTEGER NOT NULL, expires_at INTEGER NOT NULL)`,
   ...SCHEMA_NOTIFICHE,
 ];
 let pronto = null;
@@ -123,6 +139,34 @@ async function frena(env, k, max, minuti) {
   else await env.DB.prepare('UPDATE attempts SET n = n + 1 WHERE k = ?').bind(k).run();
 }
 const sblocca = (env, k) => env.DB.prepare('DELETE FROM attempts WHERE k = ?').bind(k).run();
+// tentativi di accesso: per rete ed email (chi sbaglia blocca solo sé stesso) e per email in tutto
+// (tante reti insieme); dopo l'accesso riuscito si azzera solo il conto della propria rete
+async function frenaAccesso(env, request, email) {
+  await frena(env, 'ip|' + ip(request), 40, 15);
+  await frena(env, 'em|' + email + '|' + ip(request), 10, 15);
+  await frena(env, 'em|' + email, 50, 15);
+}
+const sbloccaAccesso = (env, request, email) => sblocca(env, 'em|' + email + '|' + ip(request));
+
+/* ---- scritture al giorno (vedi QUOTA_ACCOUNT): si controllano insieme e poi si contano ---- */
+async function quota(env, userId, righe) {
+  if (righe <= 0) return;
+  const ora = Date.now(), giorno = ora + GIORNO;
+  const maxA = Number(env.QUOTA_ACCOUNT) || QUOTA_ACCOUNT, maxT = Number(env.QUOTA_TOTALE) || QUOTA_TOTALE;
+  const kA = 'qa|' + userId, kT = 'qt';
+  const [a, t] = await env.DB.batch([kA, kT].map((k) => env.DB.prepare('SELECT n, reset_at FROM attempts WHERE k = ?').bind(k)));
+  const usate = (r) => (r.results[0] && r.results[0].reset_at > ora ? r.results[0].n : null);
+  const ua = usate(a), ut = usate(t);
+  if ((ut ?? 0) + righe > maxT) {
+    console.warn('Quota del giorno raggiunta per tutti', ut, righe);
+    throw new Errore(429, 'quota', 'Il servizio ha raggiunto il limite di oggi: le modifiche restano sul dispositivo e partono più tardi, da sole.');
+  }
+  if ((ua ?? 0) + righe > maxA) throw new Errore(429, 'quota', 'Oggi hai fatto moltissime modifiche: le altre restano sul dispositivo e partono più tardi, da sole.');
+  const conta = (k, usato) => (usato == null
+    ? env.DB.prepare('INSERT OR REPLACE INTO attempts (k, n, reset_at) VALUES (?, ?, ?)').bind(k, righe, giorno)
+    : env.DB.prepare('UPDATE attempts SET n = n + ? WHERE k = ?').bind(righe, k));
+  await env.DB.batch([conta(kA, ua), conta(kT, ut)]);
+}
 
 /* ---- sessioni ---- */
 async function nuovaSessione(env, userId, device) {
@@ -245,11 +289,12 @@ async function registra(request, env, ctx) {
   if (await env.DB.prepare('SELECT 1 FROM users WHERE email = ?').bind(email).first()) {
     throw new Errore(409, 'esiste', 'Esiste già un account con questa email: accedi.');
   }
-  const primo = !(await env.DB.prepare('SELECT 1 FROM users LIMIT 1').first()); // il primo account è l'amministratore
+  // nessuno diventa amministratore da solo: con un database nuovo chiunque potrebbe iscriversi per primo
+  // (anche con la tua email, che il servizio non verifica). Il primo amministratore si nomina a mano (README).
   const id = hex(casuale(12)), ora = Date.now(), sale = b64(casuale(16));
   try {
-    await env.DB.prepare('INSERT INTO users (id, email, salt, hash, kdf, created_at, last_seen_at, admin) VALUES (?, ?, ?, ?, 1, ?, ?, ?)')
-      .bind(id, email, sale, await sha256(sale + k), ora, ora, primo ? 1 : 0).run();
+    await env.DB.prepare('INSERT INTO users (id, email, salt, hash, kdf, created_at, last_seen_at, admin) VALUES (?, ?, ?, ?, 1, ?, ?, 0)')
+      .bind(id, email, sale, await sha256(sale + k), ora, ora).run();
   } catch (e) {
     if (/UNIQUE/i.test(String(e?.message))) throw new Errore(409, 'esiste', 'Esiste già un account con questa email: accedi.');
     throw e;
@@ -258,20 +303,25 @@ async function registra(request, env, ctx) {
   const token = await nuovaSessione(env, id, device);
   await evento(env, id, 'register', device).run();
   if (emailAttive(env)) ctx?.waitUntil?.(emailBenvenuto(env, email));
-  return json({ token, user: { email, admin: primo }, data: await datiUtente(env, id) }, 201);
+  return json({ token, user: { email, admin: false }, data: await datiUtente(env, id) }, 201);
+}
+
+// email e password giuste (con i limiti ai tentativi): restituisce l'account
+async function controllaCredenziali(request, env, d) {
+  const email = emailPulita(d.email);
+  if (!emailValida(email)) throw new Errore(400, 'email', 'Scrivi un indirizzo email valido.');
+  const k = chiave(d.authKey);
+  await frenaAccesso(env, request, email);
+  const u = await env.DB.prepare('SELECT id, email, salt, hash, admin, blocked FROM users WHERE email = ?').bind(email).first();
+  if (!u || !uguali(await sha256(u.salt + k), u.hash)) throw new Errore(401, 'credenziali', 'Email o password non corrette.');
+  if (u.blocked) throw new Errore(403, 'sospeso', 'Questo account è sospeso.');
+  await sbloccaAccesso(env, request, email);
+  return u;
 }
 
 async function accedi(request, env) {
   const d = await corpoJson(request);
-  const email = emailPulita(d.email);
-  if (!emailValida(email)) throw new Errore(400, 'email', 'Scrivi un indirizzo email valido.');
-  const k = chiave(d.authKey);
-  await frena(env, 'ip|' + ip(request), 40, 15);
-  await frena(env, 'em|' + email, 10, 15);
-  const u = await env.DB.prepare('SELECT id, email, salt, hash, admin, blocked FROM users WHERE email = ?').bind(email).first();
-  if (!u || !uguali(await sha256(u.salt + k), u.hash)) throw new Errore(401, 'credenziali', 'Email o password non corrette.');
-  if (u.blocked) throw new Errore(403, 'sospeso', 'Questo account è sospeso.');
-  await sblocca(env, 'em|' + email);
+  const u = await controllaCredenziali(request, env, d);
   const device = stringa(d.device, 60);
   const token = await nuovaSessione(env, u.id, device);
   await env.DB.batch([evento(env, u.id, 'login', device), env.DB.prepare('UPDATE users SET last_seen_at = ? WHERE id = ?').bind(Date.now(), u.id)]);
@@ -302,6 +352,7 @@ async function cambiaPassword(request, env) {
   await env.DB.batch([
     env.DB.prepare('UPDATE users SET salt = ?, hash = ? WHERE id = ?').bind(sale, await sha256(sale + nuova), io.id),
     env.DB.prepare('DELETE FROM sessions WHERE user_id = ? AND token_hash <> ?').bind(io.id, io.tokenHash), // esce dagli altri dispositivi
+    env.DB.prepare('DELETE FROM admin_sessions WHERE user_id = ?').bind(io.id), // e dal pannello
     evento(env, io.id, 'password', io.device),
   ]);
   await sblocca(env, 'pw|' + io.id);
@@ -309,7 +360,7 @@ async function cambiaPassword(request, env) {
 }
 
 async function cancellaTutto(env, userId) {
-  await env.DB.batch(['sessions', 'prefs', 'saved', 'reads', 'events', 'resets'].map((t) => env.DB.prepare(`DELETE FROM ${t} WHERE user_id = ?`).bind(userId))
+  await env.DB.batch(['sessions', 'admin_sessions', 'prefs', 'saved', 'reads', 'events', 'resets'].map((t) => env.DB.prepare(`DELETE FROM ${t} WHERE user_id = ?`).bind(userId))
     .concat(env.DB.prepare('DELETE FROM users WHERE id = ?').bind(userId)));
 }
 async function eliminaAccount(request, env) {
@@ -337,13 +388,14 @@ async function resetValido(env, token) {
 // «Password dimenticata?»: con le email attive parte da solo il link; altrimenti la richiesta
 // compare nel pannello, dove il link si crea a mano. La risposta è sempre la stessa, così non
 // si scopre quali email hanno un account.
-async function nuovoReset(env, userId) {
+// durata: 2 ore se il link parte da solo per email, 72 se lo crei a mano dal pannello e lo mandi tu
+async function nuovoReset(env, userId, durata = RESET) {
   const token = hex(casuale(32)), ora = Date.now();
   await env.DB.batch([
     env.DB.prepare('DELETE FROM resets WHERE user_id = ?').bind(userId),
-    env.DB.prepare('INSERT INTO resets (token_hash, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)').bind(await sha256(token), userId, ora, ora + RESET),
+    env.DB.prepare('INSERT INTO resets (token_hash, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)').bind(await sha256(token), userId, ora, ora + durata),
   ]);
-  return { token, expires: ora + RESET };
+  return { token, expires: ora + durata };
 }
 async function resetRichiesta(request, env, ctx) {
   const d = await corpoJson(request);
@@ -357,7 +409,7 @@ async function resetRichiesta(request, env, ctx) {
     if (r.n < 3 && (!r.ultima || Date.now() - r.ultima > 10 * 60e3)) {
       const device = stringa(d.device, 60);
       if (emailAttive(env)) {
-        const { token, expires } = await nuovoReset(env, u.id);
+        const { token, expires } = await nuovoReset(env, u.id, RESET_EMAIL);
         const invio = emailReset(env, email, token, expires).then((ok) => evento(env, u.id, 'reset_request', device, ok ? 'email' : 'email non partita').run());
         ctx?.waitUntil ? ctx.waitUntil(invio) : await invio;
       } else await evento(env, u.id, 'reset_request', device).run();
@@ -379,10 +431,12 @@ async function resetUsa(request, env) {
   await env.DB.batch([
     env.DB.prepare('UPDATE users SET salt = ?, hash = ?, last_seen_at = ? WHERE id = ?').bind(sale, await sha256(sale + chiave(d.authKey)), Date.now(), r.user_id),
     env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(r.user_id),
+    env.DB.prepare('DELETE FROM admin_sessions WHERE user_id = ?').bind(r.user_id),
     env.DB.prepare('DELETE FROM resets WHERE user_id = ?').bind(r.user_id),
     evento(env, r.user_id, 'reset', device),
   ]);
   await sblocca(env, 'em|' + r.email);
+  await sblocca(env, 'em|' + r.email + '|' + ip(request));
   const token = await nuovaSessione(env, r.user_id, device);
   return json({ token, user: pubblico(r), data: await datiUtente(env, r.user_id) });
 }
@@ -435,21 +489,37 @@ async function sincronizza(request, env, ctx) {
     if (!o || typeof o !== 'object') continue;
     if (o.op === 'save') { const s = articolo(o.item); if (s) ultimo.set(o.item.id, { s, at: quando(o.at, ora) }); }
     else if (o.op === 'unsave' && idValido(o.id)) ultimo.set(o.id, null);
-    else if (o.op === 'read' && Array.isArray(o.ids)) for (const id of o.ids.slice(0, MAX_LETTI)) { if (idValido(id)) letti.add(id); }
+    else if (o.op === 'read' && Array.isArray(o.ids)) for (const id of o.ids.slice(0, MAX_LETTI)) { if (letti.size < MAX_LETTI && idValido(id)) letti.add(id); }
     else if (o.op === 'prefs') { const s = preferenze(o.prefs); if (s) prefs = s; }
   }
-  const salva = [], togli = [];
+  let salva = [];
+  const togli = [];
   for (const [id, v] of ultimo) v ? salva.push({ id, item: v.s, at: v.at }) : togli.push(id);
+  if (salva.length) { // al massimo MAX_SALVATI per account: oltre, gli articoli nuovi restano solo sul dispositivo
+    const c = await env.DB.prepare('SELECT COUNT(*) n FROM saved WHERE user_id = ?').bind(io.id).first();
+    const posto = Math.max(0, (Number(env.MAX_SALVATI) || MAX_SALVATI) - (c?.n || 0) + togli.length);
+    if (salva.length > posto) {
+      const gia = new Set((await env.DB.prepare('SELECT item_id FROM saved WHERE user_id = ?1 AND item_id IN (SELECT value FROM json_each(?2))')
+        .bind(io.id, JSON.stringify(salva.map((x) => x.id))).all()).results.map((x) => x.item_id));
+      let nuovi = 0;
+      salva = salva.filter((x) => gia.has(x.id) || ++nuovi <= posto);
+    }
+  }
 
   const eventi = [];
   for (const e of evs) {
-    if (!e || typeof e !== 'object' || typeof e.type !== 'string' || !/^[a-z_]{2,24}$/.test(e.type)) continue;
+    // solo l'attività dell'app: accessi, iscrizioni e password li registra il servizio, non si possono inventare
+    if (!e || typeof e !== 'object' || typeof e.type !== 'string' || !EVENTI_APP.has(e.type)) continue;
     eventi.push({
       at: quando(e.at, ora), type: e.type,
       item: stringa(e.item, 300), title: stringa(e.title, 300), k: stringa(e.k, 40),
       data: e.data && typeof e.data === 'object' ? JSON.stringify(e.data).slice(0, 1000) : null,
     });
   }
+
+  // righe che si scriveranno (vedi QUOTA_ACCOUNT); i togli non contano: liberano spazio
+  await quota(env, io.id, eventi.length * 5 + letti.size * 2 + (prefs ? 1 : 0)
+    + salva.reduce((n, x) => n + 2 + Math.floor(x.item.length / 2000), 0));
 
   const st = [];
   if (salva.length) st.push(env.DB.prepare(
@@ -474,10 +544,39 @@ async function sincronizza(request, env, ctx) {
 
 /* =============================== pannello sviluppatore =============================== */
 
+// Il pannello ha un accesso suo, che dura SESSIONE_ADMIN: la sessione lunga dell'app non basta,
+// così un codice d'accesso rubato dall'app non apre i dati di tutti.
+async function accediAdmin(request, env) {
+  const d = await corpoJson(request);
+  const u = await controllaCredenziali(request, env, d);
+  if (!u.admin) throw new Errore(403, 'permesso', 'Questo account non è amministratore.');
+  const token = hex(casuale(32)), ora = Date.now();
+  await env.DB.batch([
+    env.DB.prepare('INSERT INTO admin_sessions (token_hash, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)').bind(await sha256(token), u.id, ora, ora + SESSIONE_ADMIN),
+    evento(env, u.id, 'admin_login', 'Pannello sviluppatore'),
+  ]);
+  return json({ token, user: pubblico(u), expires: ora + SESSIONE_ADMIN });
+}
 async function admin(request, env) {
-  const io = await chiSei(request, env);
-  if (!io.admin) throw new Errore(403, 'permesso', 'Solo gli amministratori possono aprire il pannello.');
-  return io;
+  const m = /^Bearer ([0-9a-f]{64})$/.exec(request.headers.get('Authorization') || '');
+  if (!m) throw new Errore(401, 'accesso', 'Accedi al pannello.');
+  const th = await sha256(m[1]);
+  const s = await env.DB.prepare('SELECT a.user_id, a.expires_at, u.email, u.admin, u.blocked FROM admin_sessions a JOIN users u ON u.id = a.user_id WHERE a.token_hash = ?')
+    .bind(th).first();
+  if (!s || s.expires_at < Date.now()) throw new Errore(401, 'accesso', 'Accesso al pannello scaduto: accedi di nuovo.');
+  if (s.blocked) throw new Errore(403, 'sospeso', 'Questo account è sospeso.');
+  if (!s.admin) throw new Errore(403, 'permesso', 'Solo gli amministratori possono aprire il pannello.');
+  return { id: s.user_id, email: s.email, admin: true, tokenHash: th };
+}
+async function esciAdmin(request, env) {
+  const io = await admin(request, env);
+  await env.DB.prepare('DELETE FROM admin_sessions WHERE token_hash = ?').bind(io.tokenHash).run();
+  return json({ ok: true });
+}
+// per le azioni che non si possono annullare (eliminare un account, dare o togliere i permessi) si riscrive la password
+async function confermaPassword(env, io, d) {
+  await frena(env, 'pw|' + io.id, 10, 15);
+  await verificaPassword(env, io.id, chiave(d.authKey));
 }
 const numero = (v, min, max, def) => { const n = parseInt(v, 10); return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : def; };
 
@@ -574,8 +673,9 @@ async function adminReset(request, env) {
   const d = await corpoJson(request);
   const u = await env.DB.prepare('SELECT id, email FROM users WHERE id = ?').bind(String(d.id || '')).first();
   if (!u) throw new Errore(404, 'assente', 'Account non trovato.');
-  const { token, expires } = await nuovoReset(env, u.id);
-  const mandata = d.send ? await emailReset(env, u.email, token, expires) : false;
+  const perEmail = !!d.send && emailAttive(env);
+  const { token, expires } = await nuovoReset(env, u.id, perEmail ? RESET_EMAIL : RESET);
+  const mandata = perEmail ? await emailReset(env, u.email, token, expires) : false;
   return json({ token, email: u.email, expires, sent: mandata, mail: emailAttive(env) });
 }
 
@@ -586,7 +686,7 @@ async function adminSospendi(request, env) {
   if (id === io.id) throw new Errore(409, 'tu', 'Non puoi sospendere il tuo account.');
   const on = d.on ? 1 : 0;
   const st = [env.DB.prepare('UPDATE users SET blocked = ? WHERE id = ?').bind(on, id)];
-  if (on) st.push(env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(id));
+  if (on) st.push(env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(id), env.DB.prepare('DELETE FROM admin_sessions WHERE user_id = ?').bind(id));
   await env.DB.batch(st);
   return json({ ok: true });
 }
@@ -596,7 +696,10 @@ async function adminAmministratore(request, env) {
   const d = await corpoJson(request);
   const id = String(d.id || '');
   if (id === io.id) throw new Errore(409, 'tu', 'Non puoi cambiare i tuoi permessi.');
-  await env.DB.prepare('UPDATE users SET admin = ? WHERE id = ?').bind(d.on ? 1 : 0, id).run();
+  await confermaPassword(env, io, d);
+  const st = [env.DB.prepare('UPDATE users SET admin = ? WHERE id = ?').bind(d.on ? 1 : 0, id)];
+  if (!d.on) st.push(env.DB.prepare('DELETE FROM admin_sessions WHERE user_id = ?').bind(id));
+  await env.DB.batch(st);
   return json({ ok: true });
 }
 
@@ -605,6 +708,7 @@ async function adminElimina(request, env) {
   const d = await corpoJson(request);
   const id = String(d.id || '');
   if (id === io.id) throw new Errore(409, 'tu', 'Il tuo account si elimina dall\'app.');
+  await confermaPassword(env, io, d);
   await cancellaTutto(env, id);
   return json({ ok: true });
 }
@@ -614,21 +718,40 @@ async function adminElimina(request, env) {
 // Restituisce solo feed RSS/Atom (non pagine qualsiasi); se riceve la pagina di un sito cerca il feed
 // che la pagina indica (<link rel="alternate" type="application/rss+xml">). Nulla viene salvato:
 // la risposta resta 30 minuti nella cache di Cloudflare.
+// Lo usano solo il sito e l'app: le pagine di altri siti non possono servirsene come proxy (CORS).
+// Chi lo chiama da fuori da un browser (curl e simili) resta comunque sotto il limite per rete.
+const ORIGINI = ['https://marcovz00.github.io', 'https://localhost', 'capacitor://localhost'];
 const MAX_FEED = 5e6;
+const LETTURE_ORA = 300;                     // feed scaricati per rete in un'ora (le risposte già in cache non contano)
 const eFeed = (t) => /^﻿?\s*(<\?xml[^>]*\?>\s*)?(<!--[\s\S]*?-->\s*|<\?[^>]*\?>\s*|<!DOCTYPE[^>]*>\s*)*<(rss|feed|rdf:RDF)[\s>]/i.test(t.slice(0, 20000));
+// solo indirizzi web pubblici, con nome (niente indirizzi IP, localhost o porte particolari)
+function indirizzoFeed(v, base) {
+  let u;
+  try { u = new URL(v, base); } catch { throw new Errore(400, 'indirizzo', 'Indirizzo non valido.'); }
+  if (!/^https?:$/.test(u.protocol) || u.username || u.password || u.port || !/\.[a-z]{2,}$/i.test(u.hostname)) {
+    throw new Errore(400, 'indirizzo', 'Indirizzo non valido.');
+  }
+  return u;
+}
 async function scaricaFeed(href) {
-  let r;
-  try {
-    r = await fetch(href, {
-      redirect: 'follow', signal: AbortSignal.timeout(15000),
-      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; NewsRheum/1.0; +https://marcovz00.github.io/reuma-feed/)', Accept: 'application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.9, text/html;q=0.8, */*;q=0.5' },
-    });
-  } catch { throw new Errore(502, 'sito', 'Il sito non risponde: controlla l\'indirizzo o riprova più tardi.'); }
+  let r, url = href;
+  for (let salti = 0; ; salti++) { // i rinvii (redirect) si seguono a mano, controllando ogni indirizzo
+    try {
+      r = await fetch(url, {
+        redirect: 'manual', signal: AbortSignal.timeout(15000),
+        headers: { 'User-Agent': 'Mozilla/5.0 (compatible; NewsRheum/1.0; +https://marcovz00.github.io/reuma-feed/)', Accept: 'application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.9, text/html;q=0.8, */*;q=0.5' },
+      });
+    } catch { throw new Errore(502, 'sito', 'Il sito non risponde: controlla l\'indirizzo o riprova più tardi.'); }
+    if (![301, 302, 303, 307, 308].includes(r.status)) break;
+    const dove = r.headers.get('Location');
+    if (!dove || salti >= 4) throw new Errore(502, 'sito', 'Il sito rimanda troppe volte a un altro indirizzo.');
+    url = indirizzoFeed(dove, url).href;
+  }
   if (!r.ok) throw new Errore(502, 'sito', `Il sito ha risposto con un errore (${r.status}).`);
   if (+(r.headers.get('content-length') || 0) > MAX_FEED) throw new Errore(413, 'grande', 'Questa pagina è troppo grande.');
   const text = await r.text();
   if (text.length > MAX_FEED) throw new Errore(413, 'grande', 'Questa pagina è troppo grande.');
-  return { url: r.url || href, text };
+  return { url, text };
 }
 function trovaFeed(html, base) {
   for (const [tag] of html.matchAll(/<link\b[^>]*>/gi)) {
@@ -639,27 +762,32 @@ function trovaFeed(html, base) {
   }
   return null;
 }
-async function leggiFeed(url, ctx) {
-  let dest;
-  try { dest = new URL(url.searchParams.get('url') || ''); } catch { throw new Errore(400, 'indirizzo', 'Indirizzo non valido.'); }
-  if (!/^https?:$/.test(dest.protocol) || dest.username || dest.password || !/\.[a-z]{2,}$/i.test(dest.hostname))
-    throw new Errore(400, 'indirizzo', 'Indirizzo non valido.');
+async function leggiFeed(request, env, url, ctx) {
+  const origine = request.headers.get('Origin');
+  if (origine && !ORIGINI.includes(origine)) throw new Errore(403, 'origine', 'Questo servizio legge i feed solo per NewsRheum.');
+  const dest = indirizzoFeed(url.searchParams.get('url') || '');
+  // la risposta resta 30 minuti nella cache di Cloudflare, senza intestazioni CORS: si aggiungono a ogni
+  // richiesta, perché il sito e l'app hanno origini diverse
+  const cors = { 'Access-Control-Allow-Origin': origine || ORIGINI[0], Vary: 'Origin' };
+  const conCors = (res) => new Response(res.body, { status: res.status, headers: { ...Object.fromEntries(res.headers), ...cors } });
   const chiave = new Request('https://feed.rheumweek.cache/?u=' + encodeURIComponent(dest.href));
   const cache = caches.default;
   const vecchia = await cache.match(chiave);
-  if (vecchia) return vecchia;
+  if (vecchia) return conCors(vecchia);
+  await prepara(env);
+  await frena(env, 'fd|' + ip(request), Number(env.LETTURE_ORA) || LETTURE_ORA, 60);
   let r = await scaricaFeed(dest.href);
   if (!eFeed(r.text)) {
     const altro = trovaFeed(r.text, r.url);
     if (!altro) throw new Errore(422, 'nofeed', 'In questa pagina non trovo un feed RSS. Prova con l\'indirizzo del feed (spesso finisce con /feed o /rss).');
-    r = await scaricaFeed(altro);
+    r = await scaricaFeed(indirizzoFeed(altro).href);
     if (!eFeed(r.text)) throw new Errore(422, 'nofeed', 'L\'indirizzo del feed indicato dal sito non contiene un feed RSS.');
   }
   const risposta = new Response(JSON.stringify({ url: r.url, xml: r.text }), {
-    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=1800', ...CORS },
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=1800' },
   });
   ctx.waitUntil(cache.put(chiave, risposta.clone()));
-  return risposta;
+  return conCors(risposta);
 }
 
 /* =============================== ingresso =============================== */
@@ -670,7 +798,7 @@ async function instrada(request, env, ctx) {
   const url = new URL(request.url), p = url.pathname, m = request.method;
   if (m === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
   if (p === '/' || p === '/api' || p === '/api/') return json({ ok: true, servizio: 'NewsRheum' });
-  if (m === 'GET' && p === '/api/feed') return leggiFeed(url, ctx); // non usa il database
+  if (m === 'GET' && p === '/api/feed') return leggiFeed(request, env, url, ctx); // il database solo per il limite, se non è in cache
   await prepara(env);
   if (p.startsWith('/api/notify')) { const r = await NOTIFICHE.instrada(request, env, ctx, url); if (r) return r; }
 
@@ -692,6 +820,8 @@ async function instrada(request, env, ctx) {
     if (p === '/api/auth/reset') return resetUsa(request, env);
     if (p === '/api/account/delete') return eliminaAccount(request, env);
     if (p === '/api/sync') return sincronizza(request, env, ctx);
+    if (p === '/api/admin/login') return accediAdmin(request, env);
+    if (p === '/api/admin/logout') return esciAdmin(request, env);
     if (p === '/api/admin/reset') return adminReset(request, env);
     if (p === '/api/admin/block') return adminSospendi(request, env);
     if (p === '/api/admin/admin') return adminAmministratore(request, env);
@@ -715,12 +845,15 @@ export default {
   async scheduled(event, env) {
     await prepara(env);
     const t = new Date(event?.scheduledTime || Date.now());
+    // a ogni giro: via i conteggi dei tentativi scaduti, che contengono l'indirizzo IP (così non resta
+    // più di un'ora e un quarto)
+    await env.DB.prepare('DELETE FROM attempts WHERE reset_at < ?').bind(Date.now()).run().catch((e) => console.warn('Pulizia tentativi', e?.message));
     if (t.getUTCHours() === 3 && t.getUTCMinutes() < 15) {
       const ora = Date.now();
       await env.DB.batch([
         env.DB.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(ora),
+        env.DB.prepare('DELETE FROM admin_sessions WHERE expires_at < ?').bind(ora),
         env.DB.prepare('DELETE FROM resets WHERE expires_at < ?').bind(ora),
-        env.DB.prepare('DELETE FROM attempts WHERE reset_at < ?').bind(ora),
         env.DB.prepare('DELETE FROM events WHERE at < ?').bind(ora - GIORNI_EVENTI * GIORNO),
       ]);
       await puliziaNotifiche(env).catch((e) => console.warn('Pulizia notifiche', e?.message));

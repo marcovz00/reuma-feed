@@ -49,6 +49,8 @@ try {
 } catch {}
 await cp(vendored, join(WWW, 'capacitor.js'));
 
+// script comuni all'app e al pannello (common.js): index.html li carica accanto a sé
+await cp(join(ROOT, 'common.js'), join(WWW, 'common.js'));
 await cp(join(ROOT, 'fonts'), join(WWW, 'fonts'), { recursive: true, filter: (p) => !p.endsWith('.txt') });
 await cp(join(ROOT, 'icons'), join(WWW, 'icons'), { recursive: true });
 await cp(join(ROOT, 'manifest.webmanifest'), join(WWW, 'manifest.webmanifest'));

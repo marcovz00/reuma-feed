@@ -12,10 +12,9 @@ on:
         required: false
         default: "0"
 
+# di base solo lettura: ogni job riceve solo i permessi che gli servono
 permissions:
-  contents: write
-  pages: write
-  id-token: write
+  contents: read
 
 concurrency:
   group: reuma-feed
@@ -24,6 +23,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # salva il feed nel repository
     steps:
       - uses: actions/checkout@v5
 
@@ -32,7 +33,7 @@ jobs:
           node-version: 22
 
       - name: Installa dipendenze
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: Raccogli aggiornamenti
         run: |
@@ -40,6 +41,9 @@ jobs:
           node scripts/fetch.mjs
         env:
           BACKFILL_DAYS: ${{ github.event.inputs.backfill_days || '0' }}
+          # facoltativi: recapito e chiave API per PubMed (Settings → Secrets and variables → Actions)
+          NCBI_EMAIL: ${{ vars.NCBI_EMAIL }}
+          NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
 
       - name: Salva il feed nel repository
         run: |
@@ -57,11 +61,10 @@ jobs:
             done
           fi
 
+      # copia i file, controlla che gli script siano validi (se no si ferma e resta online il sito di prima)
+      # e aggiunge la Content-Security-Policy alle pagine: vedi scripts/sito.mjs
       - name: Prepara il sito
-        run: |
-          mkdir -p _site
-          cp index.html manifest.webmanifest sw.js scarica.html admin.html privacy.html _site/
-          cp -r icons data fonts _site/
+        run: node scripts/sito.mjs
 
       - name: Aggiornamenti per l'app Android
         env:
@@ -89,6 +92,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

@@ -16,7 +16,12 @@ const BACKFILL_DAYS = Math.max(0, parseInt(process.env.BACKFILL_DAYS || '0', 10)
 const MAX_PER_RSS = 40;
 const HIGHLIGHT = 4;      // punteggio minimo per "In evidenza"
 const EUTILS = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/';
-const UA = 'reuma-feed/1.0 (lettore di feed personale; +https://github.com/marcovz00/reuma-feed)';
+// PubMed chiede un recapito di chi fa le richieste (variabile NCBI_EMAIL del repository) e, con una chiave
+// API (secret NCBI_API_KEY), permette 10 richieste al secondo invece di 3.
+const NCBI = '&tool=reuma-feed' + (process.env.NCBI_EMAIL ? '&email=' + encodeURIComponent(process.env.NCBI_EMAIL) : '')
+  + (process.env.NCBI_API_KEY ? '&api_key=' + encodeURIComponent(process.env.NCBI_API_KEY) : '');
+const PAUSA = process.env.NCBI_API_KEY ? 150 : 400; // tra una richiesta a PubMed e l'altra
+const UA ='reuma-feed/1.0 (lettore di feed personale; +https://github.com/marcovz00/reuma-feed)';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -112,11 +117,11 @@ async function pubmedIds(src, range) {
   for (let start = 0; ; start += 1000) {
     const when = range ? `&mindate=${range[0]}&maxdate=${range[1]}` : `&reldate=${PUBMED_DAYS}`;
     const max = range ? 1000 : 150;
-    const es = await get(`${EUTILS}esearch.fcgi?db=pubmed&retmode=json&retmax=${max}&retstart=${start}&datetype=edat${when}&tool=reuma-feed&term=${encodeURIComponent(src.query)}`, { json: true });
+    const es = await get(`${EUTILS}esearch.fcgi?db=pubmed&retmode=json&retmax=${max}&retstart=${start}&datetype=edat${when}${NCBI}&term=${encodeURIComponent(src.query)}`, { json: true });
     const list = es?.esearchresult?.idlist ?? [];
     ids.push(...list);
     if (!range || list.length < max) return ids;
-    await sleep(400);
+    await sleep(PAUSA);
   }
 }
 
@@ -129,14 +134,14 @@ async function fromPubmed(src) {
       const b = new Date(Math.min(+end, Date.UTC(a.getUTCFullYear(), a.getUTCMonth() + 1, 1) - 864e5));
       ids.push(...(await pubmedIds(src, [ymd(a), ymd(b)])));
       a = new Date(+b + 864e5);
-      await sleep(400);
+      await sleep(PAUSA);
     }
     ids = [...new Set(ids)];
   } else ids = await pubmedIds(src);
   const out = [];
   for (let i = 0; i < ids.length; i += 100) {
-    await sleep(400);
-    const xml = await get(`${EUTILS}efetch.fcgi?db=pubmed&retmode=xml&tool=reuma-feed&id=${ids.slice(i, i + 100).join(',')}`);
+    await sleep(PAUSA);
+    const xml = await get(`${EUTILS}efetch.fcgi?db=pubmed&retmode=xml${NCBI}&id=${ids.slice(i, i + 100).join(',')}`);
     const doc = parser.parse(xml);
     for (const a of doc?.PubmedArticleSet?.PubmedArticle ?? []) {
       const it = pubmedItem(a, src);

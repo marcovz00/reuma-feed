@@ -36,6 +36,10 @@ const EUTILS = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/';
 const SITO = 'https://marcovz00.github.io/reuma-feed/';
 const MAX_TERMINI = 100;            // autori per dispositivo
 const RICHIESTE = 45;               // richieste esterne per giro del cron (il piano gratuito ne consente 50)
+// PubMed chiede un recapito di chi fa le richieste (variabile NCBI_EMAIL del Worker) e, con una chiave API
+// (segreto NCBI_API_KEY, si crea gratis dal proprio account NCBI), permette 10 richieste al secondo invece di 3.
+const ncbi = (env) => '&tool=reuma-feed' + (env.NCBI_EMAIL ? '&email=' + encodeURIComponent(env.NCBI_EMAIL) : '')
+  + (env.NCBI_API_KEY ? '&api_key=' + encodeURIComponent(env.NCBI_API_KEY) : '');
 const enc = new TextEncoder();
 
 /* ---- base64url e byte ---- */
@@ -282,7 +286,7 @@ async function controllaAutori(env, conto, giorno) {
     if (conto.n <= 2) break; // il resto al prossimo giro (ne restano per i titoli e per l'invio)
     let ids;
     try {
-      const j = await scarica(conto, `${EU}esearch.fcgi?db=pubmed&retmode=json&retmax=40&datetype=edat&reldate=4&tool=reuma-feed&term=${encodeURIComponent(term)}`);
+      const j = await scarica(conto, `${EU}esearch.fcgi?db=pubmed&retmode=json&retmax=40&datetype=edat&reldate=4${ncbi(env)}&term=${encodeURIComponent(term)}`);
       ids = j?.esearchresult?.idlist || [];
     } catch (e) { console.warn('PubMed', e.message); break; }
     const prima = stato.get(term);
@@ -293,13 +297,13 @@ async function controllaAutori(env, conto, giorno) {
     for (const [id, t] of Object.entries(visti)) if (ora - t > 14 * GIORNO) delete visti[id];
     st.push(env.DB.prepare('INSERT OR REPLACE INTO notify_terms (term, day, seen) VALUES (?, ?, ?)').bind(term, giorno, JSON.stringify(visti)));
     if (nuoviQui.length) nuovi.set(term, nuoviQui);
-    await pausa(350); // PubMed: al massimo 3 richieste al secondo
+    await pausa(env.NCBI_API_KEY ? 120 : 350); // PubMed: al massimo 3 richieste al secondo (10 con la chiave)
   }
   // titoli degli articoli nuovi
   const ids = [...new Set([...nuovi.values()].flat())].slice(0, 200), info = new Map();
   if (ids.length) {
     try {
-      const j = await scarica(conto, `${EU}esummary.fcgi?db=pubmed&retmode=json&tool=reuma-feed&id=${ids.join(',')}`);
+      const j = await scarica(conto, `${EU}esummary.fcgi?db=pubmed&retmode=json${ncbi(env)}&id=${ids.join(',')}`);
       for (const id of ids) { const x = j?.result?.[id]; if (x?.title) info.set(id, { title: pulisci(x.title).replace(/\.$/, ''), source: pulisci(x.source) }); }
     } catch (e) { console.warn('PubMed esummary', e.message); }
   }
