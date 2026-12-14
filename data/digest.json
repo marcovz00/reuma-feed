@@ -1,135 +1,120 @@
 {
- "generatedAt": "2026-12-07T05:55:00Z",
- "period": {
-  "from": "2026-11-30",
-  "to": "2026-12-06"
- },
- "lang": "en",
- "intro": "A quieter week for trials: the 2026 ACR osteoarthritis guideline takes center stage, alongside reassuring French national data on continuing TNF inhibitors in pregnancy and vagus nerve stimulation in RA after TNF inhibitors. Also: biomarkers in Still's disease, predictors of GI worsening in systemic sclerosis and glucocorticoid dosing in Takayasu arteritis.",
- "items": [
-  {
-   "id": "acr-air:6f22044bf6d8",
-   "level": 3,
-   "title": "Osteoarthritis: the 2026 ACR guideline for hand, hip and knee OA, explained by its principal investigator",
-   "why": "The ACR guideline is the main reference for everyday osteoarthritis management, and this is its first update since 2019.",
-   "summary": "In this ACR on Air episode, Sharon Kolasinski, principal investigator of the 2026 American College of Rheumatology guideline for the management of osteoarthritis, discusses how the update was developed, what has changed, the evidence behind the key recommendations and the evolving approaches to diagnosis and management. The guideline, released by the ACR in September 2026, emphasizes shared decision-making and individualized treatment.",
-   "source": "ACR on Air",
-   "url": "https://acronair.libsyn.com/2026-updated-osteoarthritis-acr-guidelines",
-   "tags": [
-    "Guideline",
-    "Podcast",
-    "Osteoarthritis"
-   ]
+  "generatedAt": "2026-12-14T05:54:46Z",
+  "period": {
+    "from": "2026-12-07",
+    "to": "2026-12-13"
   },
-  {
-   "id": "pmid:43139058",
-   "level": 1,
-   "title": "Inflammatory arthritis: continuing TNF inhibitors in pregnancy does not worsen pregnancy or infant outcomes",
-   "original": "Pregnancy, maternal, and infant outcomes in women with inflammatory arthritis continuing versus stopping TNF inhibitors after pregnancy ascertainment: a French, nationwide, emulated target trial.",
-   "why": "Supports the EULAR recommendation to continue TNF inhibitors during pregnancy when they are needed to keep the disease under control.",
-   "summary": "Emulated target trial in the French nationwide health data system (Juno register) including 2,804 singleton pregnancies in women with RA (28%) or spondyloarthritis (72%) on a TNF inhibitor; 70% stopped it at pregnancy confirmation and 30% continued. Continuing was not associated with more adverse pregnancy, maternal or infant outcomes up to one year after birth. In spondyloarthritis it was associated with fewer maternal admissions for infection (RR 0.27, 95% CI 0.09–0.83, few events) and less glucocorticoid use during pregnancy (25% vs 30%; OR 0.82).",
-   "source": "Lancet Rheumatol",
-   "url": "https://doi.org/10.1016/S2665-9913(26)00219-5",
-   "tags": [
-    "Cohort",
-    "Target trial emulation",
-    "Pregnancy",
-    "Spondyloarthritis",
-    "Rheumatoid arthritis"
-   ]
-  },
-  {
-   "id": "pmid:43119729",
-   "level": 1,
-   "title": "Still's disease: IL-18 is a good diagnostic biomarker at all ages, S100 proteins mainly in children",
-   "original": "Age-dependent diagnostic value of IL-18 and phagocyte-specific S100 proteins in Still's disease.",
-   "why": "Helps interpret the biomarkers endorsed by the EULAR/PReS recommendations when Still's disease is suspected, especially in adults.",
-   "summary": "Serum S100A8/A9, S100A12, IL-18 and free IL-18 were measured with identical assays in 307 patients with active systemic autoinflammatory diseases, including 78 pediatric and 44 adult patients with Still's disease (ImmunAID and a German multicenter cohort), and in 49 healthy controls. All markers were higher in Still's disease; S100 proteins were higher in children and free IL-18 in adults. On ROC analysis, S100 proteins discriminated well from other autoinflammatory diseases only in pediatric Still's disease, whereas IL-18 performed strongly in both age groups.",
-   "source": "Arthritis Rheumatol",
-   "url": "https://doi.org/10.1002/art.70405",
-   "tags": [
-    "Validation",
-    "Biomarkers",
-    "Still's disease"
-   ]
-  },
-  {
-   "id": "pmid:43122931",
-   "level": 1,
-   "title": "Systemic sclerosis: low DLCO is the most consistent predictor of short-term gastrointestinal worsening",
-   "original": "Predictors of short-term gastrointestinal progression in systemic sclerosis: data from the German network for systemic sclerosis cohort.",
-   "why": "Points to readily available markers that identify patients with systemic sclerosis who need closer gastrointestinal follow-up.",
-   "summary": "Retrospective analysis of the German Network for Systemic Sclerosis cohort (3,956 patients, 12,797 visits). At the first visit 60.1% had GI involvement; between paired visits about 12 months apart, GI severity worsened in 20.2% and severely in 10.2%. Lower DLCO, anti-centromere antibodies and higher mRSS were independently associated with progression, and lower DLCO and sicca symptoms with severe progression; in patients without GI involvement, lower DLCO, anti-centromere, anti-Scl-70 and higher mRSS predicted new GI disease.",
-   "source": "Rheumatology",
-   "url": "https://doi.org/10.1093/rheumatology/keag680",
-   "tags": [
-    "Cohort",
-    "Systemic sclerosis"
-   ]
-  },
-  {
-   "id": "pmid:43110442",
-   "level": 2,
-   "title": "RA after TNF inhibitors: vagus nerve stimulation beats sham in the RESET-RA subgroup",
-   "original": "Vagus Nerve-Mediated Neuroimmune Modulation for Rheumatoid Arthritis following Tumor Necrosis Factor Inhibitor Treatment: a Post-hoc Analysis of RESET-RA.",
-   "why": "Adds randomized data on an implantable, non-drug option for patients with RA who did not respond to TNF inhibitors.",
-   "summary": "Post hoc analysis of the randomized, double-blind, sham-controlled RESET-RA trial in the 124 of 242 patients whose only prior biologic exposure was to TNF inhibitors. At 3 months, ACR20 was reached by 41.8% with active stimulation versus 17.5% with sham (nominal P=0.0058), and CDAI remission or low disease activity by 26.9% versus 10.7%. Through 12 months of open-label treatment, 81.5% continued neuromodulation without adding a b/tsDMARD.",
-   "source": "Arthritis Rheumatol",
-   "url": "https://doi.org/10.1002/art.70413",
-   "tags": [
-    "RCT",
-    "Post hoc analysis",
-    "Neuromodulation",
-    "Rheumatoid arthritis"
-   ]
-  },
-  {
-   "id": "pmid:43119732",
-   "level": 1,
-   "title": "Knee chondrocalcinosis on DXA is linked to pain, osteoarthritis and knee replacement, rising with severity",
-   "original": "DXA-diagnosed chondrocalcinosis: Associations with serum calcium biochemistry and adverse musculoskeletal outcomes.",
-   "why": "Suggests that chondrocalcinosis found on imaging is not a harmless incidental finding, and links it to serum calcium.",
-   "summary": "UK Biobank study of 62,597 participants with bilateral knee DXA scans; chondrocalcinosis was present in 3.9% and graded by severity. Increasing severity was progressively associated with prolonged knee pain (OR 1.62 to 1.92), hospital-coded knee osteoarthritis (OR 1.82 to 1.94) and total knee replacement (OR up to 2.32 in severe disease). Higher serum calcium was associated with more severe chondrocalcinosis, whereas phosphate was not.",
-   "source": "Arthritis Rheumatol",
-   "url": "https://doi.org/10.1002/art.70412",
-   "tags": [
-    "Cohort",
-    "CPPD",
-    "Osteoarthritis"
-   ]
-  },
-  {
-   "id": "pmid:43108476",
-   "level": 1,
-   "title": "Takayasu arteritis: starting glucocorticoids at high dose does not reduce relapses",
-   "original": "Initial high-dose glucocorticoid therapy in Takayasu arteritis is associated with delayed tapering but not with reduced relapse.",
-   "why": "Questions routine high starting doses in Takayasu arteritis and points to early methotrexate as a way to taper glucocorticoids faster.",
-   "summary": "Multicenter retrospective study of 149 patients with Takayasu arteritis (median follow-up 74 months): 107 started prednisolone ≥30 mg/day and 42 a lower dose. The high-dose group less often reached ≤7.5 mg/day at 6 months (71% vs 88%) and had a higher cumulative dose (6.5 g vs 5.0 g), without fewer relapses (59% vs 49%) or less damage. Concomitant methotrexate strongly predicted successful early tapering (aOR 7.60).",
-   "source": "Rheumatology",
-   "url": "https://doi.org/10.1093/rheumatology/keag645",
-   "tags": [
-    "Cohort",
-    "Glucocorticoids",
-    "Vasculitis",
-    "Takayasu arteritis"
-   ]
-  },
-  {
-   "id": "pmid:43122955",
-   "level": 1,
-   "title": "Young people with IBD: prescription NSAIDs are linked to more IBD hospitalizations, mainly in Crohn's disease",
-   "original": "Prescription nonsteroidal anti-inflammatory drug safety in children and adolescents with inflammatory bowel disease.",
-   "why": "Relevant when treating arthritis and other musculoskeletal symptoms in young patients with IBD, with most caution in Crohn's disease.",
-   "summary": "Retrospective US claims cohort (Optum, 2000–2022) of 9,327 patients aged 6–21 with IBD: 2,492 with a new NSAID prescription and 6,835 matched unexposed. NSAID exposure was associated with a higher risk of IBD-related hospitalization (HR 1.39, 95% CI 1.21–1.60), significant in Crohn's disease (HR 1.43) but not in ulcerative colitis (HR 1.09, 95% CI 0.84–1.40); non-inferiority was not met in either subgroup.",
-   "source": "Rheumatology",
-   "url": "https://doi.org/10.1093/rheumatology/keag677",
-   "tags": [
-    "Cohort",
-    "Safety",
-    "NSAIDs",
-    "Inflammatory bowel disease",
-    "Pediatrics"
-   ]
-  }
- ]
+  "lang": "en",
+  "intro": "FDA approval of obinutuzumab for systemic lupus erythematosus headlines the week. Also: how rarely pain persists in RA once inflammation is fully controlled, RA-ILD ten years after treat-to-target therapy, the global burden of low back pain, and real-world data on lupus-associated haemolytic anaemia.",
+  "items": [
+    {
+      "id": "mxp:2b063077c203",
+      "level": 3,
+      "title": "SLE: FDA approves obinutuzumab for adults with active lupus on standard therapy",
+      "original": "Efficacy and Safety of Obinutuzumab in Active Systemic Lupus Erythematosus",
+      "why": "A second B-cell-depleting option is now approved for non-renal SLE, with twice-yearly dosing after the first year.",
+      "summary": "The FDA approved obinutuzumab (Gazyva), a type II anti-CD20 antibody already approved for lupus nephritis, for adults with moderate-to-severe SLE receiving standard therapy. Approval rests on the phase 3 ALLEGORY trial (303 patients randomized 1:1 to obinutuzumab 1000 mg or placebo on top of standard therapy), in which SRI-4 response at week 52 was 76.7% vs 53.5% (P<0.001); all key secondary endpoints, including BICLA response, sustained glucocorticoid reduction and time to first flare, were met. Serious infections were more frequent with obinutuzumab (8.6% vs 4.6%); efficacy has not been established in severe active CNS lupus, and the trial excluded proliferative or membranous lupus nephritis.",
+      "source": "NEJM",
+      "url": "https://doi.org/10.1056/NEJMoa2516150",
+      "tags": [
+        "Regulatory",
+        "FDA approval",
+        "Phase 3",
+        "SLE"
+      ]
+    },
+    {
+      "id": "pmid:43154909",
+      "level": 1,
+      "title": "RA: high pain despite complete inflammatory control is rare and tracks with damage, not inflammation",
+      "original": "Discordant pain patterns in patients with rheumatoid arthritis achieving inflammatory control.",
+      "why": "When pain persists without swollen joints or raised CRP, escalating immunosuppression is unlikely to help; targeted pain management is needed.",
+      "summary": "Pooled patient-level analysis of 2640 patients on biologics in 7 RCTs, validated in a routine-care cohort. Among those with CRP ≤0.5 mg/dL and no swollen joints at week 24, fewer than 1% reported high pain (>5/10), versus 11% in routine care. This subgroup had worse HAQ-DI and patient global assessment and numerically more erosions, suggesting persistent pain reflects disease duration and structural damage rather than inflammation.",
+      "source": "ARD",
+      "url": "https://doi.org/10.1016/j.ard.2026.10.3183",
+      "tags": [
+        "Pooled RCT analysis",
+        "Cohort",
+        "Rheumatoid arthritis",
+        "Pain"
+      ]
+    },
+    {
+      "id": "pmid:43148590",
+      "level": 1,
+      "title": "Low back pain remains the leading global cause of disability: GBD 2023 estimates",
+      "original": "Global, regional, and national burden of low back pain in 204 countries and territories, 1990-2023, and its attributable risk factors: a systematic analysis for the Global Burden of Disease Study 2023.",
+      "why": "The burden keeps rising in absolute terms and a growing share is attributable to high BMI, a modifiable target for prevention.",
+      "summary": "Global Burden of Disease 2023 analysis across 204 countries and territories. In 2023, 635 million people had low back pain, which remains the leading cause of years lived with disability; age-standardised rates declined modestly since 1990 while absolute case numbers kept growing. Burden was higher in women and peaked at ages 80-84; 34.5% of disability was attributable to occupational ergonomic factors, high BMI and smoking, with the share due to high BMI increasing.",
+      "source": "Lancet Rheumatol",
+      "url": "https://doi.org/10.1016/S2665-9913(26)00281-X",
+      "tags": [
+        "Epidemiology",
+        "Global Burden of Disease",
+        "Low back pain"
+      ]
+    },
+    {
+      "id": "pmid:43155754",
+      "level": 1,
+      "title": "Diffuse SSc: CD19 CAR-T cells lead to rapid, sustained improvement across all composite indices",
+      "original": "Trajectories of the EUSTAR activity index, American College of Rheumatology Scleroderma Composite Index (ACR CRISS) and Revised CRISS in patients treated with CD19-CAR T-cell therapy with diffuse cutaneous systemic sclerosis.",
+      "why": "Follow-up of up to almost three years supports durable responses to CAR-T in dcSSc and shows how composite indices can capture them.",
+      "summary": "Retrospective single-centre study of 13 patients with diffuse cutaneous SSc treated with CD19 CAR-T cells, followed for up to 1015 days. EUSTAR activity index fell from a mean of 5.1 to 2.5, and 85% reached inactive disease within a median of 189 days. All patients achieved ACR-CRISS ≥0.6 and Revised CRISS 25% and 50% responses, and 92% reached the 70% threshold.",
+      "source": "Rheumatology",
+      "url": "https://doi.org/10.1093/rheumatology/keag329",
+      "tags": [
+        "Case series",
+        "CAR-T",
+        "Systemic sclerosis"
+      ]
+    },
+    {
+      "id": "pmid:43168462",
+      "level": 1,
+      "title": "RA-ILD affects 9% of patients 10 years after early treat-to-target therapy (ARCTIC)",
+      "original": "Interstitial lung disease in patients with rheumatoid arthritis 10 years after disease onset.",
+      "why": "Contemporary prevalence data for RA-ILD under modern treatment, with older age and male sex as the main associated factors.",
+      "summary": "Ten-year follow-up of the ARCTIC treat-to-target trial in newly diagnosed RA, with HRCT, lung function and multidisciplinary assessment in 170 patients. RA-ILD was found in 9%, mostly with limited lung involvement, and a further 19% had non-specific interstitial abnormalities. Patients with ILD had lower diffusion capacity and more respiratory symptoms; male sex and older age were associated with ILD.",
+      "source": "Rheumatology",
+      "url": "https://doi.org/10.1093/rheumatology/keag700",
+      "tags": [
+        "Cohort",
+        "Long-term follow-up",
+        "Rheumatoid arthritis",
+        "ILD"
+      ]
+    },
+    {
+      "id": "pmid:43168054",
+      "level": 1,
+      "title": "Myositis: HAQ-DI is valid and responsive but has a large floor effect",
+      "original": "Validation and PROMIS physical function crosswalk of the HAQ-DI in idiopathic inflammatory myopathies: a study from the MyoCite registry.",
+      "why": "HAQ-DI feeds the IMACS Total Improvement Score; its floor effect limits it in mild or inactive disease, and MCID values aid interpretation.",
+      "summary": "Longitudinal validation in the prospective MyoCite registry (254 patients, 503 visits) following OMERACT and COSMIN standards. HAQ-DI showed high internal consistency, discriminated active from inactive disease and was responsive, with an MCID of -0.41 (physician anchor) and -0.58 (patient anchor). A floor effect was substantial (36.5% of visits scored zero, 61.9% in inactive disease), and the PROMIS Physical Function crosswalk reproduced it.",
+      "source": "Rheumatology",
+      "url": "https://doi.org/10.1093/rheumatology/keag693",
+      "tags": [
+        "Validation study",
+        "Registry",
+        "Idiopathic inflammatory myopathies",
+        "Outcome measures"
+      ]
+    },
+    {
+      "id": "pmid:43168460",
+      "level": 1,
+      "title": "Lupus haemolytic anaemia: adding an immunosuppressant improves response, and MMF cuts relapses",
+      "original": "Treatment strategies and long-term outcomes in clinically significant SLE-associated autoimmune haemolytic anaemia.",
+      "why": "Supports adding early immunosuppression to glucocorticoids in significant SLE-associated AIHA, with MMF as a candidate for prospective testing.",
+      "summary": "Retrospective multicentre cohort of 184 adults with SLE and haemoglobin <10 g/dL from autoimmune haemolysis. Response at 3-6 months was 89.1% overall and more frequent with additional immunosuppressive therapy (92.2% vs 73.3%). In the 6-month landmark analysis, MMF was associated with a lower relapse risk than no additional immunosuppression (adjusted HR 0.19), with 36-month relapse-free survival of 93.4% with MMF, 87.4% with azathioprine and 59.4% without; no relapses occurred with rituximab.",
+      "source": "Rheumatology",
+      "url": "https://doi.org/10.1093/rheumatology/keag695",
+      "tags": [
+        "Cohort",
+        "SLE",
+        "Autoimmune haemolytic anaemia"
+      ]
+    }
+  ]
 }
