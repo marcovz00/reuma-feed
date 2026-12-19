@@ -501,7 +501,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     get(k, d) { try { const v = localStorage.getItem('rf_' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
     set(k, v) { try { localStorage.setItem('rf_' + k, JSON.stringify(v)); } catch {} LS.hook?.(k, v); }, // hook: sincronizzazione con l'account
   };
-  const KINDS = [['tutto', 'All'], ['evidenza', 'Notable'], ['rivista', 'Journals'], ['lineeguida', 'Guidelines'], ['rct', 'RCTs'], ['podcast', 'Podcasts']];
+  const KINDS = [['tutto', 'All'], ['evidenza', 'Highlights'], ['rivista', 'Journals'], ['lineeguida', 'Guidelines'], ['rct', 'RCTs'], ['podcast', 'Podcasts']];
   const S = {
     feed: null, digest: null, tab: LS.get('tab', null), kind: LS.get('kind', 'tutto'), src: '', q: '', limit: 40,
     saved: LS.get('saved', {}), read: new Set(LS.get('read', [])), prevVisit: LS.get('lastVisit', null), open: new Set(),
