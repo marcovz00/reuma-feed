@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Scarica NewsRheum</title>
-<meta name="description" content="Scarica l'app NewsRheum per Android, o aggiungila alla schermata Home dell'iPhone.">
+<title>Download NewsRheum</title>
+<meta name="description" content="Download the NewsRheum app for Android, or add it to your iPhone Home Screen.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121726" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
@@ -64,44 +64,44 @@ ol li::marker{font-family:var(--serif);font-weight:600;color:var(--mute)}
     <b>NewsRheum</b>
   </a>
 
-  <h1>Scarica l'app</h1>
-  <p class="lead">Le novità che contano in reumatologia, sempre in tasca.</p>
+  <h1>Get the app</h1>
+  <p class="lead">The rheumatology news that matters, always in your pocket.</p>
 
   <section class="main" id="android">
     <h2>Android</h2>
-    <p>Si installa direttamente da qui, senza passare dal Play Store.</p>
+    <p>Install it straight from here, without going through the Play Store.</p>
     <a class="btn" id="apk" href="https://github.com/marcovz00/reuma-feed/releases/latest/download/NewsRheum.apk" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>Scarica per Android
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>Download for Android
     </a>
-    <p class="meta" id="apk-meta">Un momento…</p>
+    <p class="meta" id="apk-meta">Just a moment…</p>
     <ol>
-      <li>Tocca <b>Scarica per Android</b>. Se Chrome chiede conferma per il file, tocca <b>Scarica comunque</b>.</li>
-      <li>Apri il file scaricato. La prima volta Android chiede di consentire a Chrome di installare app: apri <b>Impostazioni</b>, attiva <b>Consenti da questa origine</b> e torna indietro.</li>
-      <li>Tocca <b>Installa</b>. Se Play Protect dice che l'app non è conosciuta, tocca <b>Altri dettagli → Installa comunque</b>: è normale per le app che non vengono dal Play Store.</li>
+      <li>Tap <b>Download for Android</b>. If Chrome asks you to confirm the file, tap <b>Download anyway</b>.</li>
+      <li>Open the downloaded file. The first time, Android asks you to let Chrome install apps: open <b>Settings</b>, turn on <b>Allow from this source</b> and go back.</li>
+      <li>Tap <b>Install</b>. If Play Protect says the app is unknown, tap <b>More details → Install anyway</b>: this is normal for apps that do not come from the Play Store.</li>
     </ol>
   </section>
 
   <section id="move" hidden>
-    <h2>Porta con te salvati e autori</h2>
+    <h2>Bring your saved items and authors</h2>
     <p id="move-txt"></p>
-    <p>Dopo aver installato l'app, tocca qui da questo telefono:</p>
-    <a class="btn sec" id="move-go" href="#">Porta i miei dati nell'app</a>
-    <p class="meta">Poi puoi togliere dalla schermata Home la vecchia icona aperta dal browser.</p>
+    <p>Once the app is installed, tap here on this phone:</p>
+    <a class="btn sec" id="move-go" href="#">Move my data to the app</a>
+    <p class="meta">You can then remove the old browser icon from your Home Screen.</p>
   </section>
 
   <section id="iphone">
-    <h2>iPhone e iPad</h2>
-    <p>Per ora si usa dal sito, come un'app:</p>
+    <h2>iPhone and iPad</h2>
+    <p>For now, use it from the website, like an app:</p>
     <ol>
-      <li>Apri <a href="./">NewsRheum</a> in Safari.</li>
-      <li>Tocca <b>Condividi</b>, poi <b>Aggiungi alla schermata Home</b>.</li>
+      <li>Open <a href="./">NewsRheum</a> in Safari.</li>
+      <li>Tap <b>Share</b>, then <b>Add to Home Screen</b>.</li>
     </ol>
-    <p class="meta">La versione per l'App Store arriverà più avanti.</p>
+    <p class="meta">The App Store version will come later.</p>
   </section>
 
   <section id="pc">
-    <h2>Dal computer</h2>
-    <p>Apri questa pagina dal telefono: <b>marcovz00.github.io/reuma-feed/scarica.html</b>. Oppure usa NewsRheum direttamente nel browser: <a href="./">apri NewsRheum</a>.</p>
+    <h2>On a computer</h2>
+    <p>Open this page on your phone: <b>marcovz00.github.io/reuma-feed/scarica.html</b>. Or use NewsRheum right in your browser: <a href="./">open NewsRheum</a>.</p>
   </section>
 </div>
 
@@ -119,12 +119,12 @@ ol li::marker{font-family:var(--serif);font-weight:600;color:var(--mute)}
   fetch('app/android.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : {})).then((a) => {
     if (!a.url) throw new Error('nessuna versione pubblicata');
     $('#apk').href = a.url; $('#apk').hidden = false;
-    const mb = a.size ? `, ${(a.size / 1048576).toFixed(1).replace('.', ',')} MB` : '';
-    $('#apk-meta').textContent = `Versione ${a.versionName}${mb}`;
+    const mb = a.size ? `, ${(a.size / 1048576).toFixed(1)} MB` : '';
+    $('#apk-meta').textContent = `Version ${a.versionName}${mb}`;
   }).catch(() => {
     $('#apk-meta').textContent = navigator.onLine === false
-      ? 'Serve la connessione per scaricare l\'app.'
-      : 'L\'app per Android sta per arrivare: riprova tra poco.';
+      ? 'You need a connection to download the app.'
+      : 'The Android app is on its way: try again shortly.';
   });
 
   // salvati, autori seguiti e articoli letti del sito → app (rheumweek://importa?d=…, compressi)
@@ -134,9 +134,9 @@ ol li::marker{font-family:var(--serif);font-weight:600;color:var(--mute)}
   if (android && (ns || na)) {
     $('#move').hidden = false;
     const parts = [];
-    if (ns) parts.push(`${ns} ${ns === 1 ? 'articolo salvato' : 'articoli salvati'}`);
-    if (na) parts.push(`${na} ${na === 1 ? 'autore seguito' : 'autori seguiti'}`);
-    $('#move-txt').textContent = `Su questo telefono, nel browser, hai ${parts.join(' e ')}. L'app non li vede da sola: si portano con un tocco.`;
+    if (ns) parts.push(`${ns} ${ns === 1 ? 'saved article' : 'saved articles'}`);
+    if (na) parts.push(`${na} ${na === 1 ? 'followed author' : 'followed authors'}`);
+    $('#move-txt').textContent = `In the browser on this phone you have ${parts.join(' and ')}. The app cannot see them by itself: you can bring them over with one tap.`;
     const pack = async (d) => {
       const gz = await new Response(new Blob([JSON.stringify(d)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();
       let bin = '';

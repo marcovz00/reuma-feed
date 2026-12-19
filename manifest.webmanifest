@@ -1,8 +1,8 @@
 {
   "name": "NewsRheum",
   "short_name": "NewsRheum",
-  "description": "Le novità che contano in reumatologia: riviste, linee guida, notizie, podcast e gli Highlights della settimana",
-  "lang": "it",
+  "description": "The rheumatology news that matters: journals, guidelines, news, podcasts and the week's Highlights",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

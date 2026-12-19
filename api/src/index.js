@@ -98,17 +98,17 @@ const stringa = (v, max) => (typeof v === 'string' ? v.slice(0, max) : null);
 const idValido = (v) => typeof v === 'string' && v.length >= 1 && v.length <= 300;
 const ip = (request) => request.headers.get('CF-Connecting-IP') || 'sconosciuto';
 function chiave(k) { // la «chiave di accesso» che manda il dispositivo: 32 byte in base64
-  if (typeof k !== 'string' || !/^[A-Za-z0-9+/]{43}=$/.test(k)) throw new Errore(400, 'dati', 'Dati di accesso non validi.');
+  if (typeof k !== 'string' || !/^[A-Za-z0-9+/]{43}=$/.test(k)) throw new Errore(400, 'dati', 'Invalid sign-in data.');
   return k;
 }
 async function corpoJson(request) {
   const len = Number(request.headers.get('Content-Length') || 0);
-  if (len > MAX_CORPO) throw new Errore(413, 'grande', 'Richiesta troppo grande.');
+  if (len > MAX_CORPO) throw new Errore(413, 'grande', 'Request too large.');
   const testo = await request.text();
-  if (testo.length > MAX_CORPO) throw new Errore(413, 'grande', 'Richiesta troppo grande.');
+  if (testo.length > MAX_CORPO) throw new Errore(413, 'grande', 'Request too large.');
   let d = null;
   try { d = JSON.parse(testo); } catch { d = null; }
-  if (!d || typeof d !== 'object') throw new Errore(400, 'dati', 'Richiesta non valida.');
+  if (!d || typeof d !== 'object') throw new Errore(400, 'dati', 'Invalid request.');
   return d;
 }
 
@@ -117,7 +117,8 @@ async function frena(env, k, max, minuti) {
   const ora = Date.now();
   const r = await env.DB.prepare('SELECT n, reset_at FROM attempts WHERE k = ?').bind(k).first();
   if (r && r.reset_at > ora && r.n >= max) {
-    throw new Errore(429, 'troppi', 'Troppi tentativi: riprova tra ' + Math.max(1, Math.ceil((r.reset_at - ora) / 60000)) + ' minuti.');
+    const min = Math.max(1, Math.ceil((r.reset_at - ora) / 60000));
+    throw new Errore(429, 'troppi', 'Too many attempts: try again in ' + min + (min === 1 ? ' minute.' : ' minutes.'));
   }
   if (!r || r.reset_at <= ora) await env.DB.prepare('INSERT OR REPLACE INTO attempts (k, n, reset_at) VALUES (?, 1, ?)').bind(k, ora + minuti * 60000).run();
   else await env.DB.prepare('UPDATE attempts SET n = n + 1 WHERE k = ?').bind(k).run();
@@ -133,13 +134,13 @@ async function nuovaSessione(env, userId, device) {
 }
 async function chiSei(request, env, ctx) {
   const m = /^Bearer ([0-9a-f]{64})$/.exec(request.headers.get('Authorization') || '');
-  if (!m) throw new Errore(401, 'accesso', 'Accedi al tuo account.');
+  if (!m) throw new Errore(401, 'accesso', 'Sign in to your account.');
   const th = await sha256(m[1]);
   const s = await env.DB.prepare(
     'SELECT s.user_id, s.device, s.expires_at, s.last_used_at, u.email, u.admin, u.blocked FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?'
   ).bind(th).first();
-  if (!s || s.expires_at < Date.now()) throw new Errore(401, 'accesso', 'Sessione scaduta: accedi di nuovo.');
-  if (s.blocked) throw new Errore(403, 'sospeso', 'Questo account è sospeso.');
+  if (!s || s.expires_at < Date.now()) throw new Errore(401, 'accesso', 'Your session has expired.');
+  if (s.blocked) throw new Errore(403, 'sospeso', 'This account has been suspended.');
   const ora = Date.now();
   if (ora - s.last_used_at > 120e3) { // ultimo accesso (al massimo una scrittura ogni 2 minuti)
     const agg = env.DB.batch([
@@ -177,7 +178,7 @@ const sito = (env) => env.SITE || 'https://marcovz00.github.io/reuma-feed/';
 const escHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // email semplice nello stile dell'app: testo, un pulsante, una riga in fondo
 function emailHtml(titolo, paragrafi, bottone, link, piede) {
-  return `<!DOCTYPE html><html lang="it"><body style="margin:0;padding:24px 12px;background:#f3f5f9;font-family:Helvetica,Arial,sans-serif;color:#1e2a4a">
+  return `<!DOCTYPE html><html lang="en"><body style="margin:0;padding:24px 12px;background:#f3f5f9;font-family:Helvetica,Arial,sans-serif;color:#1e2a4a">
 <div style="max-width:520px;margin:0 auto;background:#fff;border-radius:16px;padding:28px 26px">
 <div style="font:600 22px Georgia,serif;margin-bottom:18px"><span style="display:inline-block;width:4px;height:20px;background:#d7312a;border-radius:2px;vertical-align:-3px;margin-right:10px"></span>NewsRheum</div>
 <h1 style="font:500 24px/1.25 Georgia,serif;margin:0 0 14px">${escHtml(titolo)}</h1>
@@ -188,35 +189,35 @@ ${bottone ? `<p style="margin:22px 0"><a href="${escHtml(link)}" style="display:
 }
 async function emailReset(env, email, token, scade) {
   const link = sito(env) + '#reset=' + token;
-  const quando = new Date(scade).toLocaleString('it-IT', { timeZone: 'Europe/Rome', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+  const quando = new Date(scade).toLocaleString('en-GB', { timeZone: 'Europe/Rome', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + ' (Italian time)';
   return mandaEmail(env, {
-    to: email, subject: 'NewsRheum: scegli una password nuova',
-    text: `Ciao,
+    to: email, subject: 'NewsRheum: choose a new password',
+    text: `Hello,
 
-hai chiesto di scegliere una password nuova per NewsRheum. Apri questo link (vale fino al ${quando} e si usa una volta sola):
+you asked to choose a new password for NewsRheum. Open this link (it is valid until ${quando} and can be used only once):
 
 ${link}
 
-Se non l'hai chiesto tu, ignora questa email: la password resta quella di prima.
+If you did not ask for this, ignore this email: your password stays the same.
 `,
-    html: emailHtml('Scegli una password nuova', ['Hai chiesto di scegliere una password nuova per il tuo account NewsRheum.', `Il link vale fino al ${escHtml(quando)} e si usa una volta sola.`],
-      'Scegli la password', link, 'Se non l\'hai chiesto tu, ignora questa email: la password resta quella di prima.'),
+    html: emailHtml('Choose a new password', ['You asked to choose a new password for your NewsRheum account.', `The link is valid until ${escHtml(quando)} and can be used only once.`],
+      'Choose your password', link, 'If you did not ask for this, ignore this email: your password stays the same.'),
   });
 }
 async function emailBenvenuto(env, email) {
   const link = sito(env);
   return mandaEmail(env, {
-    to: email, subject: 'Benvenuto in NewsRheum',
-    text: `Ciao,
+    to: email, subject: 'Welcome to NewsRheum',
+    text: `Hello,
 
-il tuo account NewsRheum è pronto. Da ora salvati, autori seguiti e fonti scelte ti seguono su ogni telefono e computer: basta accedere con questa email.
+your NewsRheum account is ready. From now on, your saved items, followed authors and chosen sources follow you on every phone and computer: just sign in with this email.
 
 ${link}
 
-Informativa privacy: ${link}privacy.html
+Privacy policy: ${link}privacy.html
 `,
-    html: emailHtml('Il tuo account è pronto', ['Da ora salvati, autori seguiti e fonti scelte ti seguono su ogni telefono e computer: basta accedere con questa email.', 'Ogni lunedì trovi negli Highlights le notizie più importanti della settimana in reumatologia.'],
-      'Apri NewsRheum', link, `Hai ricevuto questa email perché hai creato un account NewsRheum. <a href="${escHtml(link)}privacy.html" style="color:#2d5bd7">Informativa privacy</a>`),
+    html: emailHtml('Your account is ready', ['From now on, your saved items, followed authors and chosen sources follow you on every phone and computer: just sign in with this email.', 'Every Monday, Highlights brings you the most important rheumatology news of the week.'],
+      'Open NewsRheum', link, `You received this email because you created a NewsRheum account. <a href="${escHtml(link)}privacy.html" style="color:#2d5bd7">Privacy policy</a>`),
   });
 }
 
@@ -239,11 +240,11 @@ async function datiUtente(env, userId) {
 async function registra(request, env, ctx) {
   const d = await corpoJson(request);
   const email = emailPulita(d.email);
-  if (!emailValida(email)) throw new Errore(400, 'email', 'Scrivi un indirizzo email valido.');
+  if (!emailValida(email)) throw new Errore(400, 'email', 'Enter a valid email address.');
   const k = chiave(d.authKey);
   await frena(env, 'reg|' + ip(request), 10, 60);
   if (await env.DB.prepare('SELECT 1 FROM users WHERE email = ?').bind(email).first()) {
-    throw new Errore(409, 'esiste', 'Esiste già un account con questa email: accedi.');
+    throw new Errore(409, 'esiste', 'An account with this email already exists: sign in.');
   }
   const primo = !(await env.DB.prepare('SELECT 1 FROM users LIMIT 1').first()); // il primo account è l'amministratore
   const id = hex(casuale(12)), ora = Date.now(), sale = b64(casuale(16));
@@ -251,7 +252,7 @@ async function registra(request, env, ctx) {
     await env.DB.prepare('INSERT INTO users (id, email, salt, hash, kdf, created_at, last_seen_at, admin) VALUES (?, ?, ?, ?, 1, ?, ?, ?)')
       .bind(id, email, sale, await sha256(sale + k), ora, ora, primo ? 1 : 0).run();
   } catch (e) {
-    if (/UNIQUE/i.test(String(e?.message))) throw new Errore(409, 'esiste', 'Esiste già un account con questa email: accedi.');
+    if (/UNIQUE/i.test(String(e?.message))) throw new Errore(409, 'esiste', 'An account with this email already exists: sign in.');
     throw e;
   }
   const device = stringa(d.device, 60);
@@ -264,13 +265,13 @@ async function registra(request, env, ctx) {
 async function accedi(request, env) {
   const d = await corpoJson(request);
   const email = emailPulita(d.email);
-  if (!emailValida(email)) throw new Errore(400, 'email', 'Scrivi un indirizzo email valido.');
+  if (!emailValida(email)) throw new Errore(400, 'email', 'Enter a valid email address.');
   const k = chiave(d.authKey);
   await frena(env, 'ip|' + ip(request), 40, 15);
   await frena(env, 'em|' + email, 10, 15);
   const u = await env.DB.prepare('SELECT id, email, salt, hash, admin, blocked FROM users WHERE email = ?').bind(email).first();
-  if (!u || !uguali(await sha256(u.salt + k), u.hash)) throw new Errore(401, 'credenziali', 'Email o password non corrette.');
-  if (u.blocked) throw new Errore(403, 'sospeso', 'Questo account è sospeso.');
+  if (!u || !uguali(await sha256(u.salt + k), u.hash)) throw new Errore(401, 'credenziali', 'Incorrect email or password.');
+  if (u.blocked) throw new Errore(403, 'sospeso', 'This account has been suspended.');
   await sblocca(env, 'em|' + email);
   const device = stringa(d.device, 60);
   const token = await nuovaSessione(env, u.id, device);
@@ -289,7 +290,7 @@ async function esci(request, env) {
 
 async function verificaPassword(env, userId, k) {
   const u = await env.DB.prepare('SELECT salt, hash FROM users WHERE id = ?').bind(userId).first();
-  if (!u || !uguali(await sha256(u.salt + k), u.hash)) throw new Errore(401, 'credenziali', 'La password attuale non è corretta.');
+  if (!u || !uguali(await sha256(u.salt + k), u.hash)) throw new Errore(401, 'credenziali', 'The current password is incorrect.');
 }
 
 async function cambiaPassword(request, env) {
@@ -319,7 +320,7 @@ async function eliminaAccount(request, env) {
   await verificaPassword(env, io.id, chiave(d.authKey));
   if (io.admin) {
     const altri = await env.DB.prepare('SELECT COUNT(*) n FROM users WHERE admin = 1 AND id <> ?').bind(io.id).first();
-    if (!altri.n) throw new Errore(409, 'ultimo', "Sei l'unico amministratore: l'account non si può eliminare.");
+    if (!altri.n) throw new Errore(409, 'ultimo', "You are the only administrator: this account cannot be deleted.");
   }
   await cancellaTutto(env, io.id);
   return json({ ok: true });
@@ -327,11 +328,11 @@ async function eliminaAccount(request, env) {
 
 /* ---- password nuova con il link creato dal pannello ---- */
 async function resetValido(env, token) {
-  if (typeof token !== 'string' || !/^[0-9a-f]{64}$/.test(token)) throw new Errore(400, 'link', 'Link non valido.');
+  if (typeof token !== 'string' || !/^[0-9a-f]{64}$/.test(token)) throw new Errore(400, 'link', 'Invalid link.');
   const r = await env.DB.prepare('SELECT r.user_id, r.expires_at, u.email, u.admin, u.blocked FROM resets r JOIN users u ON u.id = r.user_id WHERE r.token_hash = ?')
     .bind(await sha256(token)).first();
-  if (!r || r.expires_at < Date.now()) throw new Errore(410, 'link', 'Il link è scaduto o è già stato usato: chiedine uno nuovo.');
-  if (r.blocked) throw new Errore(403, 'sospeso', 'Questo account è sospeso.');
+  if (!r || r.expires_at < Date.now()) throw new Errore(410, 'link', 'This link has expired or has already been used: request a new one.');
+  if (r.blocked) throw new Errore(403, 'sospeso', 'This account has been suspended.');
   return r;
 }
 // «Password dimenticata?»: con le email attive parte da solo il link; altrimenti la richiesta
@@ -348,7 +349,7 @@ async function nuovoReset(env, userId) {
 async function resetRichiesta(request, env, ctx) {
   const d = await corpoJson(request);
   const email = emailPulita(d.email);
-  if (!emailValida(email)) throw new Errore(400, 'email', 'Scrivi un indirizzo email valido.');
+  if (!emailValida(email)) throw new Errore(400, 'email', 'Enter a valid email address.');
   await frena(env, 'rq|' + ip(request), 5, 60);
   const u = await env.DB.prepare('SELECT id FROM users WHERE email = ? AND blocked = 0').bind(email).first();
   if (u) {
@@ -623,11 +624,11 @@ async function scaricaFeed(href) {
       redirect: 'follow', signal: AbortSignal.timeout(15000),
       headers: { 'User-Agent': 'Mozilla/5.0 (compatible; NewsRheum/1.0; +https://marcovz00.github.io/reuma-feed/)', Accept: 'application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.9, text/html;q=0.8, */*;q=0.5' },
     });
-  } catch { throw new Errore(502, 'sito', 'Il sito non risponde: controlla l\'indirizzo o riprova più tardi.'); }
-  if (!r.ok) throw new Errore(502, 'sito', `Il sito ha risposto con un errore (${r.status}).`);
-  if (+(r.headers.get('content-length') || 0) > MAX_FEED) throw new Errore(413, 'grande', 'Questa pagina è troppo grande.');
+  } catch { throw new Errore(502, 'sito', 'The website is not responding: check the address or try again later.'); }
+  if (!r.ok) throw new Errore(502, 'sito', `The website responded with an error (${r.status}).`);
+  if (+(r.headers.get('content-length') || 0) > MAX_FEED) throw new Errore(413, 'grande', 'This page is too large.');
   const text = await r.text();
-  if (text.length > MAX_FEED) throw new Errore(413, 'grande', 'Questa pagina è troppo grande.');
+  if (text.length > MAX_FEED) throw new Errore(413, 'grande', 'This page is too large.');
   return { url: r.url || href, text };
 }
 function trovaFeed(html, base) {
@@ -641,9 +642,9 @@ function trovaFeed(html, base) {
 }
 async function leggiFeed(url, ctx) {
   let dest;
-  try { dest = new URL(url.searchParams.get('url') || ''); } catch { throw new Errore(400, 'indirizzo', 'Indirizzo non valido.'); }
+  try { dest = new URL(url.searchParams.get('url') || ''); } catch { throw new Errore(400, 'indirizzo', 'Invalid address.'); }
   if (!/^https?:$/.test(dest.protocol) || dest.username || dest.password || !/\.[a-z]{2,}$/i.test(dest.hostname))
-    throw new Errore(400, 'indirizzo', 'Indirizzo non valido.');
+    throw new Errore(400, 'indirizzo', 'Invalid address.');
   const chiave = new Request('https://feed.rheumweek.cache/?u=' + encodeURIComponent(dest.href));
   const cache = caches.default;
   const vecchia = await cache.match(chiave);
@@ -651,9 +652,9 @@ async function leggiFeed(url, ctx) {
   let r = await scaricaFeed(dest.href);
   if (!eFeed(r.text)) {
     const altro = trovaFeed(r.text, r.url);
-    if (!altro) throw new Errore(422, 'nofeed', 'In questa pagina non trovo un feed RSS. Prova con l\'indirizzo del feed (spesso finisce con /feed o /rss).');
+    if (!altro) throw new Errore(422, 'nofeed', 'No RSS feed found on this page. Try the feed address (it often ends in /feed or /rss).');
     r = await scaricaFeed(altro);
-    if (!eFeed(r.text)) throw new Errore(422, 'nofeed', 'L\'indirizzo del feed indicato dal sito non contiene un feed RSS.');
+    if (!eFeed(r.text)) throw new Errore(422, 'nofeed', 'The feed address given by the website does not contain an RSS feed.');
   }
   const risposta = new Response(JSON.stringify({ url: r.url, xml: r.text }), {
     headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=1800', ...CORS },
@@ -697,7 +698,7 @@ async function instrada(request, env, ctx) {
     if (p === '/api/admin/admin') return adminAmministratore(request, env);
     if (p === '/api/admin/delete') return adminElimina(request, env);
   }
-  throw new Errore(404, 'assente', 'Indirizzo non trovato.');
+  throw new Errore(404, 'assente', 'Address not found.');
 }
 
 export default {
@@ -707,7 +708,7 @@ export default {
     } catch (e) {
       if (e instanceof Errore) return json({ error: e.message, code: e.codice }, e.status);
       console.error('NewsRheum', e?.stack || e);
-      return json({ error: 'Il servizio ha avuto un problema: riprova tra poco.', code: 'interno' }, 500);
+      return json({ error: 'The service ran into a problem: please try again shortly.', code: 'interno' }, 500);
     }
   },
   // ogni 15 minuti: notifiche (notifiche.js); alle 3 di notte (ora UTC) anche la pulizia:

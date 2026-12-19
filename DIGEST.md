@@ -18,7 +18,7 @@
    - scegli prima tutti i livelli 3 della settimana, poi i 2, poi i 1 fino ad arrivare almeno a 6;
    - evita errata, lettere, commenti d'opinione, studi piccoli o solo preclinici (salvo scoperte notevoli); niente due elementi sullo stesso studio, né studi già presenti in un riepilogo precedente.
 
-4. Per ogni elemento scrivi in **inglese** (gli Highlights sono in inglese; il resto dell'app resta in italiano), basandoti solo su titolo e abstract (del feed o dello studio originale trovato al punto 2): non inventare numeri o risultati che non ci sono. Inglese medico chiaro, ortografia americana, decimali col punto.
+4. Per ogni elemento scrivi in **inglese** (tutta l'app è in inglese), basandoti solo su titolo e abstract (del feed o dello studio originale trovato al punto 2): non inventare numeri o risultati che non ci sono. Inglese medico chiaro, ortografia americana, decimali col punto.
    - `title`: titolo in inglese, chiaro, max ~110 caratteri (es. "EGPA: rituximab is not superior to azathioprine for maintenance");
    - `original`: il titolo originale dello studio, copiato così com'è dalla rivista o da PubMed (non tradotto e non riscritto); l'app lo mostra sotto il riassunto. È il titolo della pubblicazione a cui punta `url`: se hai trovato lo studio originale, il suo titolo, non quello della notizia o del research highlight. Se non c'è un titolo affidabile (es. un abstract di congresso di cui non trovi il titolo), lascia fuori il campo;
    - `why`: una frase su perché conta per la pratica clinica;

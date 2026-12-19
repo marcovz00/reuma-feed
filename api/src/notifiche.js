@@ -134,11 +134,11 @@ async function inviaWeb(env, s, dati, firme) {
 
 /* ---- testi ---- */
 const conferma = (hl, au) => ({
-  title: 'Notifiche attive',
-  body: (hl && au ? 'Ti avviso il lunedì quando escono gli Highlights e al mattino quando un autore che segui pubblica.'
-    : hl ? 'Ti avviso il lunedì quando escono i nuovi Highlights.' : 'Ti avviso al mattino quando un autore che segui pubblica un articolo.')
-    + ' Le scegli dal menu Account → Notifiche.',
-  tag: 'newsrheum-attive', link: hl ? 'week' : 'authors', topic: 'attive', ttl: 3600,
+  title: 'Notifications on',
+  body: (hl && au ? "You'll get a notification on Monday when the Highlights are out, and in the morning when an author you follow publishes."
+    : hl ? "You'll get a notification on Monday when the new Highlights are out." : "You'll get a notification in the morning when an author you follow publishes an article.")
+    + ' Choose them from Account → Notifications.',
+  tag: 'newsrheum-attive', lang: 'en', link: hl ? 'week' : 'authors', topic: 'attive', ttl: 3600,
 });
 
 /* =============================== richieste dall'app =============================== */
@@ -168,9 +168,9 @@ export function notifiche({ json, Errore, corpoJson, frena, ip }) {
   // POST /api/notify — accende, aggiorna o spegne gli avvisi del dispositivo
   async function iscrivi(request, env, ctx) {
     const d = await corpoJson(request);
-    if (!idValido(d.id)) throw new Errore(400, 'dati', 'Dispositivo non valido.');
+    if (!idValido(d.id)) throw new Errore(400, 'dati', 'Invalid device.');
     const kind = d.kind === 'android' ? 'android' : d.kind === 'web' ? 'web' : null;
-    if (!kind) throw new Errore(400, 'dati', 'Richiesta non valida.');
+    if (!kind) throw new Errore(400, 'dati', 'Invalid request.');
     const hl = !!d.highlights, au = !!d.authors;
     const prima = await env.DB.prepare('SELECT id FROM notify_subs WHERE id = ?').bind(d.id).first();
     if (!hl && !au) {
@@ -188,7 +188,7 @@ export function notifiche({ json, Errore, corpoJson, frena, ip }) {
       auth = typeof d.sub?.keys?.auth === 'string' ? d.sub.keys.auth : '';
       let ok = !!endpoint;
       try { ok = ok && da64u(p256dh).length === 65 && da64u(auth).length === 16; } catch { ok = false; }
-      if (!ok) throw new Errore(400, 'push', 'Questo browser non ha dato un indirizzo per le notifiche valido.');
+      if (!ok) throw new Errore(400, 'push', 'This browser did not provide a valid notification address.');
     }
     const t = au ? JSON.stringify(termini(d.terms)) : null, ora = Date.now();
     await env.DB.prepare(`INSERT INTO notify_subs (id, kind, endpoint, p256dh, auth, highlights, authors, terms, created_at, seen_at)
@@ -209,7 +209,7 @@ export function notifiche({ json, Errore, corpoJson, frena, ip }) {
   // GET /api/notify/pending?id=… — l'app Android ritira le notifiche in coda
   async function ritira(env, url) {
     const id = url.searchParams.get('id') || '';
-    if (!idValido(id)) throw new Errore(400, 'dati', 'Dispositivo non valido.');
+    if (!idValido(id)) throw new Errore(400, 'dati', 'Invalid device.');
     const s = await env.DB.prepare('SELECT kind FROM notify_subs WHERE id = ?').bind(id).first();
     if (!s) return json({ gone: true, items: [] }); // avvisi spenti (o dispositivo dimenticato): l'app smette di chiedere
     const r = await env.DB.prepare('SELECT id, data FROM notify_queue WHERE sub_id = ? ORDER BY id LIMIT 20').bind(id).all();
@@ -269,7 +269,7 @@ async function controllaHighlights(env, conto) {
   if (r) { // la prima volta si prende nota della settimana attuale senza avvisare
     const intro = String(d.intro || '').replace(/\s+/g, ' ').trim();
     const dati = {
-      title: "This week's Highlights", body: intro ? corto(intro, 220) : `${d.items.length} stories from the week in rheumatology.`,
+      title: "This week's Highlights", body: intro ? corto(intro, 220) : 'The most important rheumatology news of the week.',
       tag: 'newsrheum-highlights', link: 'week', topic: 'highlights', ttl: 3 * 86400, lang: 'en',
     };
     st.push(env.DB.prepare('INSERT INTO notify_queue (sub_id, at, data) SELECT id, ?, ? FROM notify_subs WHERE highlights = 1').bind(Date.now(), JSON.stringify(dati)));
@@ -395,12 +395,12 @@ async function controllaAutori(env, conto, giorno) {
     for (const id of art.keys()) mandati[id] = ora;
     const lst = [...art.keys()], primo = info.get(lst[0]);
     const chi = [...new Set([...art.values()].flat())];
-    const nomi = chi.length <= 2 ? chi.join(' e ') : `${chi.slice(0, 2).join(', ')} e altri`;
+    const nomi = chi.length <= 2 ? chi.join(' and ') : `${chi.slice(0, 2).join(', ')} and others`;
     const dati = lst.length === 1
-      ? { title: `Nuovo articolo di ${nomi}`, body: corto(primo.title + (primo.source ? ' · ' + primo.source : ''), 200) }
-      : { title: chi.length === 1 ? `${lst.length} articoli nuovi di ${chi[0]}` : `${lst.length} articoli nuovi dei tuoi autori`,
+      ? { title: `New article by ${nomi}`, body: corto(primo.title + (primo.source ? ' · ' + primo.source : ''), 200) }
+      : { title: chi.length === 1 ? `${lst.length} new articles by ${chi[0]}` : `${lst.length} new articles by your authors`,
         body: corto((chi.length === 1 ? '' : nomi + ': ') + primo.title, 200) };
-    Object.assign(dati, { tag: 'newsrheum-autori', link: 'authors', topic: 'autori', ttl: 86400 });
+    Object.assign(dati, { tag: 'newsrheum-autori', link: 'authors', topic: 'autori', ttl: 86400, lang: 'en' });
     st.push(
       env.DB.prepare('INSERT INTO notify_queue (sub_id, at, data) VALUES (?, ?, ?)').bind(s.id, ora, JSON.stringify(dati)),
       env.DB.prepare('UPDATE notify_subs SET sent_ids = ? WHERE id = ?').bind(JSON.stringify(mandati), s.id),

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NewsRheum</title>
-<meta name="description" content="Gli aggiornamenti più importanti in reumatologia: riviste, linee guida, notizie e podcast.">
+<meta name="description" content="The most important updates in rheumatology: journals, guidelines, news and podcasts.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121726" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
@@ -213,11 +213,10 @@ details.arch-yd[open]>summary .ico{transform:rotate(180deg)}
 .arch-y{margin:22px 0 2px;padding:0 2px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--mute)}
 details.arch-w>summary{display:block;list-style:none;cursor:pointer}
 details.arch-w>summary::-webkit-details-marker{display:none}
-.mini .cnt{position:absolute;top:15px;right:16px;font-size:12.5px;color:var(--mute)}
 details.arch-w .intro{margin:14px 0 0;font-size:15px;line-height:1.55;color:var(--mute);max-width:66ch}
 #arch-list>.count{padding:14px 4px}
 .mini{position:relative;padding:14px 16px 12px;border-radius:14px;background:var(--surf)}
-.mini h3{margin:0;padding-right:90px;font:500 22px/1.12 var(--serif);letter-spacing:-.01em}
+.mini h3{margin:0;font:500 22px/1.12 var(--serif);letter-spacing:-.01em}
 .mini .tl{display:block;height:22px;margin-top:10px}
 .arch-w>.au{margin:12px 0 0}
 
@@ -413,72 +412,72 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path class="lr" d="M8.26 9.7V37.7"/><path class="lR" d="M14.04 35.22V34.68L16.86 33.28V14.72L14.04 13.32V12.78H24.48Q28.05 12.78 30.11 14.26Q32.16 15.74 32.16 18.32Q32.16 20.23 30.89 21.64Q29.61 23.05 27.54 23.83L33.9 33.35L36.28 34.68V35.22H29.92L23.49 24.85H21.11V33.25L23.66 34.68V35.22ZM22.85 14.65H21.11V23.12H23.05Q25.16 23.12 26.47 21.91Q27.78 20.7 27.78 18.83Q27.78 16.86 26.49 15.75Q25.19 14.65 22.85 14.65Z"/><circle class="ld" cx="37.63" cy="32.71" r="3.71"/></svg>
       <h1>NewsRheum</h1>
     </div>
-    <button class="login-btn" id="acct-btn" type="button" aria-haspopup="dialog" aria-label="Accedi o crea un account">Accedi</button>
+    <button class="login-btn" id="acct-btn" type="button" aria-haspopup="dialog" aria-label="Sign in or create an account">Sign in</button>
   </div>
   <div class="wrap">
     <div class="install" id="install" hidden>
       <p id="install-txt"></p>
-      <button id="install-go" hidden>Installa</button>
-      <button id="install-x">Chiudi</button>
+      <button id="install-go" hidden>Install</button>
+      <button id="install-x">Close</button>
     </div>
   </div>
 </header>
 <div class="ptr" id="ptr" aria-hidden="true"><svg class="ico"><use href="#i-refresh"/></svg></div>
 
 <main class="pages" id="pages">
-  <section class="page" data-page="week" aria-label="Highlights" lang="en"><div class="wrap" id="v-week"></div></section>
+  <section class="page" data-page="week" aria-label="Highlights"><div class="wrap" id="v-week"></div></section>
 
   <section class="page" data-page="feed" aria-label="Feed"><div class="wrap" id="v-feed">
     <div class="tools">
       <div class="bar">
-        <label class="field"><svg class="ico"><use href="#i-search"/></svg><input id="q" type="search" enterkeyhint="search" placeholder="Cerca, anche su PubMed…" autocomplete="off" aria-label="Cerca nel feed e su PubMed"></label>
-        <button class="srcbtn" id="open-src" type="button" aria-haspopup="dialog">Fonti</button>
+        <label class="field"><svg class="ico"><use href="#i-search"/></svg><input id="q" type="search" enterkeyhint="search" placeholder="Search the feed and PubMed…" autocomplete="off" aria-label="Search the feed and PubMed"></label>
+        <button class="srcbtn" id="open-src" type="button" aria-haspopup="dialog">Sources</button>
       </div>
-      <div class="scope" id="scope" role="group" aria-label="Dove cercare" hidden></div>
+      <div class="scope" id="scope" role="group" aria-label="Where to search" hidden></div>
       <div class="chips" id="kinds"></div>
       <p class="count" id="count"></p>
     </div>
     <div id="list"></div>
-    <button class="more" id="more" hidden>Mostra altri</button>
+    <button class="more" id="more" hidden>Show more</button>
   </div></section>
 
-  <section class="page" data-page="authors" aria-label="Autori"><div class="wrap" id="v-authors-page">
+  <section class="page" data-page="authors" aria-label="Authors"><div class="wrap" id="v-authors-page">
     <form class="tools" id="au-form" autocomplete="off" role="search">
-      <div class="field"><svg class="ico"><use href="#i-search"/></svg><input id="au-q" type="search" enterkeyhint="search" placeholder="Nome e cognome, ORCID…" aria-label="Cerca un autore"><button class="go" type="submit">Cerca</button></div>
+      <div class="field"><svg class="ico"><use href="#i-search"/></svg><input id="au-q" type="search" enterkeyhint="search" placeholder="Full name, ORCID…" aria-label="Search for an author"><button class="go" type="submit">Search</button></div>
     </form>
     <div id="au-follow"></div>
     <div id="au-res"></div>
   </div></section>
 
-  <section class="page" data-page="saved" aria-label="Salvati"><div class="wrap" id="v-saved"></div></section>
+  <section class="page" data-page="saved" aria-label="Saved"><div class="wrap" id="v-saved"></div></section>
 </main>
 
-<nav class="tabbar" aria-label="Sezioni">
+<nav class="tabbar" aria-label="Sections">
   <div class="tabs" role="tablist">
     <button role="tab" data-tab="week" aria-selected="false"><svg class="ico"><use href="#i-week"/></svg>Highlights</button>
     <button role="tab" data-tab="feed" aria-selected="false"><svg class="ico"><use href="#i-feed"/></svg>Feed<span class="n" id="n-new" hidden></span></button>
-    <button role="tab" data-tab="authors" aria-selected="false"><svg class="ico"><use href="#i-person"/></svg>Autori</button>
-    <button role="tab" data-tab="saved" aria-selected="false"><svg class="ico"><use href="#i-mark"/></svg>Salvati</button>
+    <button role="tab" data-tab="authors" aria-selected="false"><svg class="ico"><use href="#i-person"/></svg>Authors</button>
+    <button role="tab" data-tab="saved" aria-selected="false"><svg class="ico"><use href="#i-mark"/></svg>Saved</button>
     <span class="ind" id="ind"></span>
   </div>
 </nav>
 
 <dialog class="sheet" id="sheet" aria-labelledby="sheet-t">
   <div class="sheet-in">
-    <div class="sheet-hd"><h2 id="sheet-t">Fonti</h2><button class="icon-btn" type="button" data-close aria-label="Chiudi"><svg class="ico"><use href="#i-x"/></svg></button></div>
+    <div class="sheet-hd"><h2 id="sheet-t">Sources</h2><button class="icon-btn" type="button" data-close aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button></div>
     <form class="addsrc" id="add-src" autocomplete="off" role="search">
-      <label class="lab" for="add-q">Aggiungi una fonte</label>
-      <div class="field"><svg class="ico"><use href="#i-search"/></svg><input id="add-q" type="search" enterkeyhint="search" placeholder="Rivista, sito o podcast"><button class="go" type="submit">Cerca</button></div>
+      <label class="lab" for="add-q">Add a source</label>
+      <div class="field"><svg class="ico"><use href="#i-search"/></svg><input id="add-q" type="search" enterkeyhint="search" placeholder="Journal, website or podcast"><button class="go" type="submit">Search</button></div>
       <div id="add-res"></div>
     </form>
-    <div class="src-bar"><div class="txt-btns"><button type="button" data-all="1">Tutte</button><button type="button" data-all="0">Nessuna</button></div></div>
+    <div class="src-bar"><div class="txt-btns"><button type="button" data-all="1">All</button><button type="button" data-all="0">None</button></div></div>
     <ul class="src" id="sources"></ul>
   </div>
 </dialog>
 
 <dialog class="sheet" id="acct" aria-labelledby="acct-t">
   <div class="sheet-in">
-    <div class="sheet-hd"><h2 id="acct-t">Account</h2><button class="icon-btn" type="button" data-close aria-label="Chiudi"><svg class="ico"><use href="#i-x"/></svg></button></div>
+    <div class="sheet-hd"><h2 id="acct-t">Account</h2><button class="icon-btn" type="button" data-close aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button></div>
     <div id="acct-body"></div>
   </div>
 </dialog>
@@ -502,7 +501,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     get(k, d) { try { const v = localStorage.getItem('rf_' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
     set(k, v) { try { localStorage.setItem('rf_' + k, JSON.stringify(v)); } catch {} LS.hook?.(k, v); }, // hook: sincronizzazione con l'account
   };
-  const KINDS = [['tutto', 'Tutto'], ['evidenza', 'In evidenza'], ['rivista', 'Riviste'], ['lineeguida', 'Linee guida'], ['rct', 'RCT'], ['podcast', 'Podcast']];
+  const KINDS = [['tutto', 'All'], ['evidenza', 'Notable'], ['rivista', 'Journals'], ['lineeguida', 'Guidelines'], ['rct', 'RCTs'], ['podcast', 'Podcasts']];
   const S = {
     feed: null, digest: null, tab: LS.get('tab', null), kind: LS.get('kind', 'tutto'), src: '', q: '', limit: 40,
     saved: LS.get('saved', {}), read: new Set(LS.get('read', [])), prevVisit: LS.get('lastVisit', null), open: new Set(),
@@ -523,10 +522,10 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   function rel(iso) {
     const d = new Date(iso); if (isNaN(d)) return '';
     const days = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(d).setHours(0, 0, 0, 0)) / DAY);
-    if (days <= 0) return 'oggi';
-    if (days === 1) return 'ieri';
-    if (days < 7) return days + ' giorni fa';
-    return d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' });
+    if (days <= 0) return 'today';
+    if (days === 1) return 'yesterday';
+    if (days < 7) return days + ' days ago';
+    return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
   }
   const dur = (s) => { const p = String(s).split(':').map(Number); if (p.some(isNaN)) return ''; const sec = p.reduce((a, b) => a * 60 + b, 0); return sec >= 60 ? Math.round(sec / 60) + ' min' : ''; };
   const isNew = (it) => S.prevVisit && it.firstSeen > S.prevVisit && !S.read.has(it.id);
@@ -562,7 +561,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     const L = (items || []).map(lvDigest), n = L.length || 1, step = Math.min(12, 300 / n), w = Math.ceil(step * (n - 1) + 9);
     const reds = L.filter((l) => l >= 2).length;
     const marks = L.map((l, i) => { const x = (4.5 + i * step).toFixed(1), b = i % 2 ? .6 : -.6; return `<path class="t${l}" d="M${x} 4c${b} 7 ${-b} 15 0 22"/>`; }).join('');
-    return `<svg class="tl" viewBox="0 0 ${w} 30" width="${w}" role="img" aria-label="${L.length} ${L.length === 1 ? 'story' : 'stories'}: ${reds} red, ${L.length - reds} blue">${marks}</svg>`;
+    return `<svg class="tl" viewBox="0 0 ${w} 30" width="${w}" role="img" aria-label="Importance marks: ${reds} red, ${L.length - reds} blue">${marks}</svg>`;
   }
   // Numero della settimana (ISO, da lunedì)
   function isoWeek(iso) {
@@ -580,7 +579,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     }).join('');
   }
 
-  const saveBtn = (saved) => `<button class="save" data-act="save" aria-pressed="${saved}" aria-label="Salva" title="${saved ? 'Salvato: tocca per togliere' : 'Salva'}">${ico('mark')}</button>`;
+  const saveBtn = (saved) => `<button class="save" data-act="save" aria-pressed="${saved}" aria-label="Save" title="${saved ? 'Saved: tap to remove' : 'Save'}">${ico('mark')}</button>`;
   // l'articolo di una notizia degli Highlights: quello del feed se c'è, altrimenti ricostruito dalla notizia
   function hlItem(id) {
     const weeks = [S.digest, ...(S.archive || []), ...Object.values(S.yearWeeks || {}).flat()];
@@ -614,17 +613,17 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     const audio = https(it.audio), d = it.duration && dur(it.duration), pm = https(it.pubmed) && it.url !== it.pubmed;
     const hom = unsure(it);
     return `<article class="it${S.read.has(it.id) ? ' read' : ''}"${lvAttr(lvl(it))} data-id="${esc(it.id)}">
-      <div class="meta">${isNew(it) ? '<span class="new" role="img" aria-label="Nuovo"></span>' : ''}<b>${esc(it.srcName)}</b><span>${esc(rel(it.date))}</span>${d ? `<span>${esc(d)}</span>` : ''}</div>
+      <div class="meta">${isNew(it) ? '<span class="new" role="img" aria-label="New"></span>' : ''}<b>${esc(it.srcName)}</b><span>${esc(rel(it.date))}</span>${d ? `<span>${esc(d)}</span>` : ''}</div>
       ${saveBtn(saved)}
       <h3>${link(it.url || it.pubmed, it.title)}</h3>
       ${it.authors ? `<p class="au">${esc(it.authors)}</p>` : ''}
       ${it.followed?.length ? `<div class="tags">${it.followed.map((a) => `<span class="tag tag-au">${esc(a)}</span>`).join('')}</div>` : ''}
       ${it.aff ? `<p class="aff">${esc(it.aff)}</p>` : ''}
-      ${open ? `<div class="sum">${it.summary ? abstract(it.summary) : '<p class="none">Nessun testo disponibile.</p>'}${audio ? `<audio controls preload="none" src="${esc(audio)}"></audio>` : ''}</div>` : ''}
+      ${open ? `<div class="sum">${it.summary ? abstract(it.summary) : '<p class="none">No text available.</p>'}${audio ? `<audio controls preload="none" src="${esc(audio)}"></audio>` : ''}</div>` : ''}
       ${it.summary || audio || pm || hom.length ? `<div class="acts">
-        ${it.summary || audio ? `<button class="act" data-act="toggle" aria-expanded="${open}">${ico(pod && audio && !open ? 'play' : 'chev')}<span>${open ? 'Chiudi' : pod ? 'Ascolta' : 'Abstract'}</span></button>` : ''}
+        ${it.summary || audio ? `<button class="act" data-act="toggle" aria-expanded="${open}">${ico(pod && audio && !open ? 'play' : 'chev')}<span>${open ? 'Close' : pod ? 'Listen' : 'Abstract'}</span></button>` : ''}
         ${pm ? `<a class="act" href="${esc(it.pubmed)}" target="_blank" rel="noopener" data-act="open">PubMed</a>` : ''}
-        ${hom.map((l) => `<button class="act hom" data-act="homonym" data-au="${esc(l)}" title="Non è l'autore che segui: toglilo">${hom.length > 1 ? `${esc(l)}: omonimo` : 'È un omonimo'}</button>`).join('')}
+        ${hom.map((l) => `<button class="act hom" data-act="homonym" data-au="${esc(l)}" title="Not the author you follow: remove it">${hom.length > 1 ? `${esc(l)}: different person` : 'Different person'}</button>`).join('')}
       </div>` : ''}
     </article>`;
   }
@@ -796,45 +795,45 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
 
   function renderFeed() {
     const only = S.src && allSources().find((s) => s.id === S.src);
-    $('#kinds').innerHTML = (only ? `<button class="chip only" type="button" data-clear-src aria-label="Solo ${esc(only.name)}: mostra tutte le fonti">Solo ${esc(only.short || only.name)}${ico('x')}</button>` : '')
+    $('#kinds').innerHTML = (only ? `<button class="chip only" type="button" data-clear-src aria-label="Only ${esc(only.name)}: show all sources">Only ${esc(only.short || only.name)}${ico('x')}</button>` : '')
       + (KINDS.some(([k]) => k === S.kind) ? '' : ((S.kind = 'tutto'), ''))
       + KINDS.map(([k, l]) => `<button class="chip" type="button" data-kind="${k}" aria-pressed="${S.kind === k}">${l}</button>`).join('');
     if (!S.feed) return;
     const all = localResults();
     const P = S.pm, pmOn = pmShown(all.length);
     $('#scope').hidden = !P;
-    if (P) $('#scope').innerHTML = `<button type="button" data-scope="feed" aria-pressed="${!pmOn}">Nel feed <small>${all.length.toLocaleString('it-IT')}</small></button>`
-      + `<button type="button" data-scope="pubmed" aria-pressed="${pmOn}">Tutto PubMed <small>${P.count == null ? (P.error ? '!' : '…') : P.count.toLocaleString('it-IT')}</small></button>`;
+    if (P) $('#scope').innerHTML = `<button type="button" data-scope="feed" aria-pressed="${!pmOn}">In the feed <small>${all.length.toLocaleString('en-GB')}</small></button>`
+      + `<button type="button" data-scope="pubmed" aria-pressed="${pmOn}">All of PubMed <small>${P.count == null ? (P.error ? '!' : '…') : P.count.toLocaleString('en-GB')}</small></button>`;
     if (pmOn) return renderPubmed(P);
     const shown = all.slice(0, S.limit);
     $('#count').textContent = '';
     const none = allSources().every((s) => S.off.has(s.id));
     $('#list').innerHTML = shown.length ? shown.map(row).join('')
-      : `<div class="empty"><h2>${none ? 'Nessuna fonte inclusa' : 'Niente da mostrare'}</h2><p>${none ? 'Apri Fonti e scegline almeno una.' : 'Nessun elemento con questi filtri. Prova un\'altra parola o torna a Tutto.'}</p>${none ? '<button class="btn-p" type="button" data-open-src>Scegli le fonti</button>' : ''}</div>`;
+      : `<div class="empty"><h2>${none ? 'No sources selected' : 'Nothing to show'}</h2><p>${none ? 'Open Sources and pick at least one.' : 'Nothing matches these filters. Try another word or go back to All.'}</p>${none ? '<button class="btn-p" type="button" data-open-src>Choose sources</button>' : ''}</div>`;
     // in fondo: altri elementi già scaricati, poi i mesi precedenti
     const rest = restMonths(), more = $('#more');
     more.hidden = all.length <= S.limit && !rest.length;
     more.disabled = S.monthBusy;
-    more.textContent = all.length > S.limit ? 'Mostra altri'
-      : S.monthBusy ? 'Caricamento…'
-      : S.monthErr ? 'Non caricato: tocca per riprovare'
-      : filtering() ? `Cerca anche nei mesi precedenti, fino a ${monthName(rest.at(-1)?.m)}`
-      : `Mostra ${monthName(rest[0]?.m)}`;
+    more.textContent = all.length > S.limit ? 'Show more'
+      : S.monthBusy ? 'Loading…'
+      : S.monthErr ? 'Not loaded: tap to try again'
+      : filtering() ? `Also search earlier months, back to ${monthName(rest.at(-1)?.m)}`
+      : `Show ${monthName(rest[0]?.m)}`;
   }
   // ---------- ricerca su tutto PubMed dalla barra del feed ----------
   const pmShown = (local) => !!S.pm && (S.pmView ?? local === 0);
   function renderPubmed(P) {
-    $('#kinds').innerHTML = [['relevance', 'Più pertinenti'], ['pub_date', 'Più recenti']]
+    $('#kinds').innerHTML = [['relevance', 'Most relevant'], ['pub_date', 'Most recent']]
       .map(([k, l]) => `<button class="chip" type="button" data-pmsort="${k}" aria-pressed="${P.sort === k}">${l}</button>`).join('');
-    $('#count').textContent = P.error ? '' : P.count == null ? 'Ricerca su PubMed…' : `${P.count.toLocaleString('it-IT')} ${P.count === 1 ? 'risultato' : 'risultati'} su PubMed${P.term !== P.q ? ` per «${P.term}»` : ''}`;
+    $('#count').textContent = P.error ? '' : P.count == null ? 'Searching PubMed…' : `${P.count.toLocaleString('en-GB')} ${P.count === 1 ? 'result' : 'results'} on PubMed${P.term !== P.q ? ` for “${P.term}”` : ''}`;
     $('#list').innerHTML = P.error ? `<p class="err">${esc(P.error)}</p>`
       : P.results.length ? P.results.map(row).join('')
-      : P.count === 0 ? '<div class="empty"><h2>Nessun risultato su PubMed</h2><p>PubMed cerca in inglese: prova per esempio «rheumatoid arthritis» invece di «artrite reumatoide». Puoi usare anche AND, OR e i campi di PubMed, come Smolen JS[au].</p></div>'
+      : P.count === 0 ? '<div class="empty"><h2>No results on PubMed</h2><p>Check the spelling or try fewer words. You can also use AND, OR and PubMed fields, such as Smolen JS[au].</p></div>'
       : '';
     const more = $('#more');
     more.hidden = !P.error && !(P.count > P.results.length);
     more.disabled = P.loading;
-    more.textContent = P.loading ? 'Caricamento…' : P.error ? 'Riprova' : 'Altri risultati da PubMed';
+    more.textContent = P.loading ? 'Loading…' : P.error ? 'Try again' : 'More results from PubMed';
   }
   let pmT;
   function pmSchedule(now = false) {
@@ -859,12 +858,12 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       for (const it of items) { it.src = 'pubmed'; it.kind = 'pubmed'; it.firstSeen = ''; it.highlight = false; delete it.authorList; }
       P.count = count; P.results.push(...items);
     } catch (e) {
-      if (S.pm === P) P.error = 'Non riesco a contattare PubMed: ' + e.message + '. Riprova tra poco.';
+      if (S.pm === P) P.error = 'Could not reach PubMed (' + e.message + '). Please try again shortly.';
     }
     P.loading = false;
     if (S.pm === P) renderFeed();
   }
-  const monthName = (m) => (m ? new Date(m + '-15T12:00:00Z').toLocaleDateString('it-IT', { month: 'long', year: 'numeric' }) : '');
+  const monthName = (m) => (m ? new Date(m + '-15T12:00:00Z').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }) : '');
   const restMonths = () => (S.feed?.months || []).filter((x) => !S.monthsIn.has(x.m));
   const filtering = () => !!(S.q || S.src || S.kind !== 'tutto');
   async function loadMonths(list) {
@@ -882,15 +881,16 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
 
   function renderSources() {
     if (!S.feed) return;
-    const groups = ['Riviste', 'Linee guida', 'Notizie', 'Podcast'];
+    const groups = ['Riviste', 'Linee guida', 'Notizie', 'Podcast']; // nomi dei gruppi nei dati (scripts/fetch.mjs)
+    const GRP = { Riviste: 'Journals', 'Linee guida': 'Guidelines', Notizie: 'News', Podcast: 'Podcasts' };
     const base = [...S.feed.sources].sort((a, b) => groups.indexOf(a.group) - groups.indexOf(b.group));
     const mine = mySources(), list = [...mine, ...base];
     if (S.off.has(S.src)) S.src = '';
-    const li = (s) => `<li class="${s.mine ? 'mine' : ''}${S.off.has(s.id) ? ' off' : ''}"><label><input type="checkbox" data-src="${esc(s.id)}"${S.off.has(s.id) ? '' : ' checked'}><span class="nm">${esc(s.name)}${!s.ok ? '<small class="ko">Al momento non raggiungibile</small>' : s.mine ? `<small>${esc(s.what)}</small>` : ''}</span></label>`
-      + (s.mine ? `<button type="button" class="del" data-src-del="${esc(s.id)}" aria-label="Togli ${esc(s.name)} dalle fonti" title="Togli dalle fonti">${ico('x')}</button>` : '') + '</li>';
+    const li = (s) => `<li class="${s.mine ? 'mine' : ''}${S.off.has(s.id) ? ' off' : ''}"><label><input type="checkbox" data-src="${esc(s.id)}"${S.off.has(s.id) ? '' : ' checked'}><span class="nm">${esc(s.name)}${!s.ok ? '<small class="ko">Currently unreachable</small>' : s.mine ? `<small>${esc(s.what)}</small>` : ''}</span></label>`
+      + (s.mine ? `<button type="button" class="del" data-src-del="${esc(s.id)}" aria-label="Remove ${esc(s.name)} from sources" title="Remove from sources">${ico('x')}</button>` : '') + '</li>';
     // a gruppi: prima quelle aggiunte da te, poi Riviste, Linee guida, Notizie, Podcast
-    let html = mine.length ? `<li class="g">Aggiunte da te</li>${mine.map(li).join('')}` : '', g0 = '';
-    for (const s of base) { if (s.group !== g0) { g0 = s.group; html += `<li class="g">${esc(g0)}</li>`; } html += li(s); }
+    let html = mine.length ? `<li class="g">Added by you</li>${mine.map(li).join('')}` : '', g0 = '';
+    for (const s of base) { if (s.group !== g0) { g0 = s.group; html += `<li class="g">${esc(GRP[g0] || g0)}</li>`; } html += li(s); }
     $('#sources').innerHTML = html;
   }
 
@@ -901,7 +901,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   // aggiornato ogni 3 ore; con l'account le fonti aggiunte sono uguali su ogni dispositivo.
   const MY = { err: {}, busy: false };
   const hashStr = (x) => { let h = 2166136261; for (const c of String(x)) h = Math.imul(h ^ c.codePointAt(0), 16777619); return (h >>> 0).toString(36); };
-  const mySources = () => S.mine.map((s) => ({ id: s.id, name: s.name, short: s.short, mine: true, ok: !MY.err[s.id], what: s.type === 'pubmed' ? `Rivista · ${s.short}` : s.kind === 'podcast' ? 'Podcast' : 'Sito' }));
+  const mySources = () => S.mine.map((s) => ({ id: s.id, name: s.name, short: s.short, mine: true, ok: !MY.err[s.id], what: s.type === 'pubmed' ? `Journal · ${s.short}` : s.kind === 'podcast' ? 'Podcast' : 'Website' }));
   const allSources = () => [...(S.feed?.sources || []), ...mySources()];
   const myKey = () => S.mine.map((s) => s.id).join('|');
   const saveMine = (at) => LS.set('myCache', { key: myKey(), at: at || LS.get('myCache', null)?.at || new Date(0).toISOString(), items: S.myItems });
@@ -916,7 +916,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   const plainText = (html) => new DOMParser().parseFromString(html, 'text/html').body.textContent.replace(/\s+/g, ' ').trim();
   function parseFeedXml(xml) {
     const doc = new DOMParser().parseFromString(xml, 'application/xml');
-    if (doc.querySelector('parsererror')) throw new Error('Il feed di questo sito non si legge.');
+    if (doc.querySelector('parsererror')) throw new Error('The feed of this website could not be read.');
     const head = doc.getElementsByTagNameNS('*', 'channel')[0] || doc.documentElement;
     const items = [...doc.getElementsByTagNameNS('*', 'item'), ...doc.getElementsByTagNameNS('*', 'entry')].map((x) => {
       const links = [...x.children].filter((c) => c.localName === 'link');
@@ -939,9 +939,9 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   }
   async function readFeed(url) {
     let r;
-    try { r = await fetch(API + 'feed?url=' + encodeURIComponent(url)); } catch { throw new Error('Nessuna connessione: riprova quando sei online.'); }
+    try { r = await fetch(API + 'feed?url=' + encodeURIComponent(url)); } catch { throw new Error('No connection: try again when you are online.'); }
     const j = await r.json().catch(() => ({}));
-    if (!r.ok || !j.xml) throw new Error(j.error || 'Non riesco a leggere questo indirizzo.');
+    if (!r.ok || !j.xml) throw new Error(j.error || 'Could not read this address.');
     return { url: j.url || url, ...parseFeedXml(j.xml) };
   }
   function myRss(src, feed) {
@@ -1020,17 +1020,17 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   const ADD = { state: '', q: '', list: [], feed: null, msg: '', tok: 0 };
   function renderAdd() {
     const el = $('#add-res'), A = ADD;
-    const cand = (attr, have, title, sub) => `<li><button type="button" ${attr}${have ? ' disabled' : ''}><b>${esc(title)}</b><span>${esc(sub)}</span><small>${have ? 'Già tra le fonti' : 'Aggiungi'}</small></button></li>`;
-    if (A.state === 'loading') el.innerHTML = `<p class="hint">${isUrl(A.q) ? 'Leggo il sito…' : 'Cerco la rivista su PubMed…'}</p>`;
+    const cand = (attr, have, title, sub) => `<li><button type="button" ${attr}${have ? ' disabled' : ''}><b>${esc(title)}</b><span>${esc(sub)}</span><small>${have ? 'Already in your sources' : 'Add'}</small></button></li>`;
+    if (A.state === 'loading') el.innerHTML = `<p class="hint">${isUrl(A.q) ? 'Reading the website…' : 'Looking for the journal on PubMed…'}</p>`;
     else if (A.state === 'error') el.innerHTML = `<p class="err">${esc(A.msg)}</p>`;
     else if (A.state === 'journals') el.innerHTML = A.list.length
-      ? `<ul class="cands">${A.list.map((j, i) => cand(`data-add="${i}"`, haveJournal(j), j.title, `Rivista · ${j.ta}${j.from ? ' · dal ' + j.from : ''}`)).join('')}</ul>`
-      : `<p class="hint">Nessuna rivista trovata per «${esc(A.q)}». Prova con il nome completo o con l'abbreviazione di PubMed (per esempio «J Rheumatol»).</p>`;
+      ? `<ul class="cands">${A.list.map((j, i) => cand(`data-add="${i}"`, haveJournal(j), j.title, `Journal · ${j.ta}${j.from ? ' · since ' + j.from : ''}`)).join('')}</ul>`
+      : `<p class="hint">No journal found for “${esc(A.q)}”. Try the full name or the PubMed abbreviation (for example “J Rheumatol”).</p>`;
     else if (A.state === 'feed') {
       const f = A.feed, n = f.items.length, pod = f.items.filter((x) => x.audio).length * 2 >= n;
       const last = f.items.map((x) => x.date).filter(Boolean).sort().at(-1);
       el.innerHTML = `<ul class="cands">${cand('data-add="feed"', haveFeed(f), f.title || new URL(f.url).hostname,
-        `${pod ? 'Podcast' : 'Sito'} · ${n} ${pod ? (n === 1 ? 'episodio' : 'episodi') : n === 1 ? 'articolo' : 'articoli'}${last ? `, l'ultimo ${rel(last)}` : ''}`)}</ul>`;
+        `${pod ? 'Podcast' : 'Website'} · ${n} ${pod ? (n === 1 ? 'episode' : 'episodes') : n === 1 ? 'article' : 'articles'}${last ? `, latest ${rel(last)}` : ''}`)}</ul>`;
     } else if (A.state === 'done') el.innerHTML = `<p class="ok">${esc(A.msg)}</p>`;
     else el.innerHTML = '';
   }
@@ -1044,11 +1044,11 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     try {
       if (isUrl(q)) {
         const f = await readFeed(/^https?:\/\//i.test(q) ? q : 'https://' + q);
-        if (!f.items.length) throw new Error('Ho trovato il feed, ma per ora è vuoto.');
+        if (!f.items.length) throw new Error('Found the feed, but it is empty for now.');
         next = { state: 'feed', feed: f };
       } else next = { state: 'journals', list: await findJournals(q) };
     } catch (err) {
-      next = { state: 'error', msg: isUrl(q) ? err.message : 'Non riesco a contattare PubMed: ' + err.message + '. Riprova tra poco.' };
+      next = { state: 'error', msg: isUrl(q) ? err.message : 'Could not reach PubMed (' + err.message + '). Please try again shortly.' };
     }
     if (tok !== ADD.tok) return; // nel frattempo è partita un'altra ricerca
     Object.assign(ADD, next); renderAdd();
@@ -1064,7 +1064,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       src = { id: 'my-' + hashStr(j.ta), type: 'pubmed', name: j.title, short: j.ta, query: `"${j.ta}"[ta]`, kind: 'rivista' };
     }
     addSource(src, items);
-    ADD.state = 'done'; ADD.msg = `Aggiunta: ${src.name}. I nuovi contenuti compaiono nel Feed.`; ADD.tok++;
+    ADD.state = 'done'; ADD.msg = `Added: ${src.name}. New content will appear in the Feed.`; ADD.tok++;
     $('#add-q').value = ''; renderAdd();
   }
 
@@ -1097,13 +1097,12 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       el.innerHTML = `<div class="empty"><h2>Highlights</h2><p>Every Monday morning, the week's most important news in rheumatology. The next Highlights will appear here.</p><button class="btn-p" data-go="feed">Open the feed</button></div>`;
       return;
     }
-    const n = d.items.length;
     const wk = d.period?.from ? isoWeek(d.period.from) : '';
     el.innerHTML = `<header class="mast">
         <div class="k"><b>Highlights</b>${wk ? `<span>Week ${wk}</span>` : ''}</div>
         <h2>${periodHTML(d.period)}</h2>
         ${d.intro ? `<p${langAttr(d)}>${esc(d.intro)}</p>` : ''}
-        <div class="tally">${tally(d.items)}<span>${n} ${n === 1 ? 'story' : 'stories'}</span></div></header>
+        <div class="tally">${tally(d.items)}</div></header>
       <div${langAttr(d)}>${weekItems(d.items)}</div>
       <details class="arch" id="arch"${S.archOpen ? ' open' : ''}><summary>Past Highlights${ico('chev')}</summary><div id="arch-list">${S.archive ? archiveHTML() : '<p class="count">Loading…</p>'}</div></details>`;
     $('#arch').addEventListener('toggle', (e) => { S.archOpen = e.target.open; if (S.archOpen) loadArchive(); });
@@ -1115,11 +1114,10 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   function weeksHTML(list, heads) {
     let year = '';
     return list.map((a) => {
-      const n = a.items?.length || 0;
       const y = a.period.from.slice(0, 4);
       const head = heads && y !== year ? `<h4 class="arch-y">${esc(y)}</h4>` : '';
       year = y;
-      return `${head}<details class="arch-w"><summary class="mini"><span class="cnt">${n} ${n === 1 ? 'story' : 'stories'}</span><h3>${periodHTML(a.period)}</h3>${tally(a.items)}</summary>
+      return `${head}<details class="arch-w"><summary class="mini"><h3>${periodHTML(a.period)}</h3>${tally(a.items)}</summary>
         <div${langAttr(a)}>${a.intro ? `<p class="intro">${esc(a.intro)}</p>` : ''}${weekItems(a.items)}</div></details>`;
     }).join('');
   }
@@ -1169,8 +1167,8 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     const items = Object.values(S.saved).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
     const acct = logged();
     $('#v-saved').innerHTML = items.length
-      ? `<div class="tools">${acct ? '' : '<p class="hint">Con un account li ritrovi su ogni telefono e computer.<button type="button" data-acct>Accedi</button></p>'}<p class="count">${items.length} ${items.length === 1 ? 'salvato' : 'salvati'} ${acct ? 'nel tuo account' : 'su questo dispositivo'}</p></div>${items.map(row).join('')}`
-      : `<div class="empty"><h2>Niente di salvato</h2><p>Tocca Salva su un articolo per ritrovarlo qui.${acct ? '' : ' Con un account i salvati restano anche se cambi telefono.'}</p>${acct ? '' : '<button class="btn-p" type="button" data-acct>Accedi o crea un account</button>'}</div>`;
+      ? `<div class="tools">${acct ? '' : '<p class="hint">With an account, you can find them on any phone or computer.<button type="button" data-acct>Sign in</button></p>'}<p class="count">${items.length} ${items.length === 1 ? 'saved item' : 'saved items'} ${acct ? 'in your account' : 'on this device'}</p></div>${items.map(row).join('')}`
+      : `<div class="empty"><h2>Nothing saved</h2><p>Tap the bookmark on an article to find it here.${acct ? '' : ' With an account, your saved items stay with you even if you change phones.'}</p>${acct ? '' : '<button class="btn-p" type="button" data-acct>Sign in or create an account</button>'}</div>`;
   }
 
   function renderStat() {
@@ -1223,7 +1221,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     nextCall = Date.now() + wait + 380;
     if (wait) await sleep(wait);
     const r = await fetch(EU + path + '&tool=reuma-feed');
-    if (!r.ok) throw new Error('PubMed ha risposto ' + r.status);
+    if (!r.ok) throw new Error('PubMed error ' + r.status);
     return r;
   }
   async function esearch(term, { retmax = 20, retstart = 0, reldate = 0, sort = '' } = {}) {
@@ -1551,7 +1549,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
         D.items.push({ ...it, followed: who, au });
       }
     } catch (e) {
-      D.error = 'Non riesco a contattare PubMed: ' + e.message + '. Riprova tra poco.';
+      D.error = 'Could not reach PubMed (' + e.message + '). Please try again shortly.';
     }
     D.loading = false;
     if (AF.data[key] === D && afKey() === key && !S.au) renderAuthorSearch();
@@ -1575,8 +1573,8 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   function renderFollow() {
     const list = ranked();
     $('#au-follow').innerHTML = list.length
-      ? `<div class="follow"><p class="lab">Autori seguiti</p><div class="chips" role="group" aria-label="Mostra gli articoli di">`
-        + `<button class="chip" type="button" data-af-sel="">Tutti</button>`
+      ? `<div class="follow"><p class="lab">Followed authors</p><div class="chips" role="group" aria-label="Show articles by">`
+        + `<button class="chip" type="button" data-af-sel="">All</button>`
         + list.map((a) => `<button class="chip" type="button" data-af-sel="${esc(a.term)}">${esc(a.label)}</button>`).join('')
         + '</div></div>'
       : '';
@@ -1593,7 +1591,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     const el = $('#au-res');
     if (!S.authors.length && !AF.sel) {
       AF.shown = [];
-      el.innerHTML = '<div class="empty"><h2>Nessun autore seguito</h2><p>Cerca un autore per nome e cognome, per cognome e iniziali o per ORCID e tocca «Segui»: qui troverai tutti i suoi articoli, dal più recente.</p></div>';
+      el.innerHTML = '<div class="empty"><h2>No followed authors</h2><p>Search for an author by full name, by surname and initials or by ORCID and tap “Follow”: all their articles will appear here, newest first.</p></div>';
       return;
     }
     const D = AF.data[afKey()], all = afList(), shown = all.slice(0, AF.limit);
@@ -1601,16 +1599,16 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     let head = '';
     if (AF.sel) {
       const f = S.authors.some((a) => a.term === AF.sel.term);
-      head = `<div class="au-head"><div><h2>${esc(AF.sel.label)}</h2><p class="count">${D?.count != null ? `${D.count.toLocaleString('it-IT')} ${D.count === 1 ? 'articolo' : 'articoli'} su PubMed` : D?.loading ? 'Ricerca in corso…' : ''}</p></div>`
-        + `<button type="button" class="btn-p" data-af-follow aria-pressed="${f}">${f ? 'Segui già' : 'Segui'}</button></div>` + homsBox(all);
+      head = `<div class="au-head"><div><h2>${esc(AF.sel.label)}</h2><p class="count">${D?.count != null ? `${D.count.toLocaleString('en-GB')} ${D.count === 1 ? 'article' : 'articles'} on PubMed` : D?.loading ? 'Searching…' : ''}</p></div>`
+        + `<button type="button" class="btn-p" data-af-follow aria-pressed="${f}">${f ? 'Following' : 'Follow'}</button></div>` + homsBox(all);
     }
     const more = all.length > AF.limit || (D && !D.done);
     el.innerHTML = head
       + (shown.length ? shown.map(row).join('')
-        : !D || D.loading ? '<p class="count wait">Cerco gli articoli su PubMed…</p>'
-        : D.error ? '' : '<div class="empty"><p>Nessun articolo trovato su PubMed.</p></div>')
+        : !D || D.loading ? '<p class="count wait">Looking for articles on PubMed…</p>'
+        : D.error ? '' : '<div class="empty"><p>No articles found on PubMed.</p></div>')
       + (D?.error ? `<p class="err">${esc(D.error)}</p>` : '')
-      + (more ? `<button class="more" type="button" data-af-more>${all.length > AF.limit ? 'Mostra altri' : D?.loading ? 'Caricamento…' : D?.error ? 'Riprova' : 'Mostra altri'}</button>` : '');
+      + (more ? `<button class="more" type="button" data-af-more>${all.length > AF.limit ? 'Show more' : D?.loading ? 'Loading…' : D?.error ? 'Try again' : 'Show more'}</button>` : '');
   }
   // più persone con lo stesso nome tra gli articoli dell'autore scelto (e non hai ancora detto quale segui): chiedilo
   function homsBox(all) {
@@ -1622,31 +1620,31 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     const groups = clusterize(occ).filter((g) => g.some((x) => x.w.length || x.o));
     if (groups.length < 2) return '';
     AF.homs = groups.slice(0, 6);
-    return `<div class="homs"><p><b>Più persone con questo nome.</b> Tra gli articoli ci sono autori diversi: tocca quello che segui e gli altri spariscono.</p>
+    return `<div class="homs"><p><b>Several people with this name.</b> These articles are by different authors: tap the one you follow and the others will disappear.</p>
       <ul class="cands">${AF.homs.map((g, i) => {
-        const x = groupInfo(g), aff = x.aff ? (x.aff.length > 150 ? x.aff.slice(0, 150) + '…' : x.aff) : 'Affiliazione non indicata';
-        return `<li><button type="button" data-hom="${i}"><b>${esc(x.fore ? `${last}, ${x.fore}` : `${last} ${x.init}`)}</b><span>${esc(aff)}</span><small>${x.n} ${x.n === 1 ? 'articolo' : 'articoli'}${x.orcid ? ', con ORCID' : ''}</small></button></li>`;
+        const x = groupInfo(g), aff = x.aff ? (x.aff.length > 150 ? x.aff.slice(0, 150) + '…' : x.aff) : 'Affiliation not given';
+        return `<li><button type="button" data-hom="${i}"><b>${esc(x.fore ? `${last}, ${x.fore}` : `${last} ${x.init}`)}</b><span>${esc(aff)}</span><small>${x.n} ${x.n === 1 ? 'article' : 'articles'}${x.orcid ? ', with ORCID' : ''}</small></button></li>`;
       }).join('')}</ul>
-      <button type="button" class="same" data-hom="all">Sono tutti la stessa persona</button></div>`;
+      <button type="button" class="same" data-hom="all">They are all the same person</button></div>`;
   }
   function renderSearch() {
     const el = $('#au-res'), A = S.au;
     if (A.error) { el.innerHTML = `<p class="err">${esc(A.error)}</p>`; return; }
     if (A.picking) {
-      if (A.loading) { el.innerHTML = `<div class="au-head"><div><h2>${esc(A.query)}</h2><p class="count">Cerco gli autori…</p></div></div>`; return; }
+      if (A.loading) { el.innerHTML = `<div class="au-head"><div><h2>${esc(A.query)}</h2><p class="count">Looking for authors…</p></div></div>`; return; }
       el.innerHTML = A.cands.length
-        ? `<div class="au-head"><div><h2>Quale autore?</h2><p class="count">${A.cands.length} ${A.cands.length === 1 ? 'autore' : 'autori'} per «${esc(A.query)}»</p></div></div>
-          <ul class="cands">${A.cands.map((c, i) => `<li><button type="button" data-au-pick="${i}"><b>${esc(c.spec.label)}</b><span>${esc(c.aff ? (c.aff.length > 150 ? c.aff.slice(0, 150) + '…' : c.aff) : 'Affiliazione non indicata')}</span><small>${c.n} ${c.n === 1 ? 'articolo recente' : 'articoli recenti'}${c.orcid ? ', con ORCID' : ''}</small></button></li>`).join('')}</ul>
-          <p class="help">Elenco ricavato dai 100 articoli più recenti. Se non vedi chi cerchi, scrivi nome e cognome (per esempio «Josef Smolen»).</p>`
-        : `<div class="empty"><h2>Nessun autore</h2><p>Nessun autore trovato per «${esc(A.query)}». Controlla come è scritto il nome.</p></div>`;
+        ? `<div class="au-head"><div><h2>Which author?</h2><p class="count">${A.cands.length} ${A.cands.length === 1 ? 'author' : 'authors'} for “${esc(A.query)}”</p></div></div>
+          <ul class="cands">${A.cands.map((c, i) => `<li><button type="button" data-au-pick="${i}"><b>${esc(c.spec.label)}</b><span>${esc(c.aff ? (c.aff.length > 150 ? c.aff.slice(0, 150) + '…' : c.aff) : 'Affiliation not given')}</span><small>${c.n} ${c.n === 1 ? 'recent article' : 'recent articles'}${c.orcid ? ', with ORCID' : ''}</small></button></li>`).join('')}</ul>
+          <p class="help">List based on the 100 most recent articles. If you cannot see who you are looking for, type their full name (for example “Josef Smolen”).</p>`
+        : `<div class="empty"><h2>No authors</h2><p>No authors found for “${esc(A.query)}”. Check how the name is spelled.</p></div>`;
       return;
     }
     const followed = S.authors.some((a) => a.term === A.spec.term);
-    el.innerHTML = `${A.from ? `<button type="button" class="back" data-au-back>${ico('left')}Altri autori per «${esc(A.from.query)}»</button>` : ''}
-      <div class="au-head"><div><h2>${esc(A.spec.label)}</h2><p class="count">${A.loading && !A.results.length ? 'Ricerca in corso…' : `${A.count.toLocaleString('it-IT')} ${A.count === 1 ? 'articolo' : 'articoli'} su PubMed`}</p></div>
-      ${A.count || followed ? `<button type="button" class="btn-p" data-au-follow aria-pressed="${followed}">${followed ? 'Segui già' : 'Segui'}</button>` : ''}</div>
-      ${A.results.length ? A.results.map(row).join('') : A.loading ? '' : '<div class="empty"><p>Nessun articolo trovato. Prova con nome e cognome completi.</p></div>'}
-      ${A.results.length < A.count ? `<button class="more" type="button" data-au-more>${A.loading ? 'Caricamento…' : 'Mostra altri'}</button>` : ''}`;
+    el.innerHTML = `${A.from ? `<button type="button" class="back" data-au-back>${ico('left')}Other authors for “${esc(A.from.query)}”</button>` : ''}
+      <div class="au-head"><div><h2>${esc(A.spec.label)}</h2><p class="count">${A.loading && !A.results.length ? 'Searching…' : `${A.count.toLocaleString('en-GB')} ${A.count === 1 ? 'article' : 'articles'} on PubMed`}</p></div>
+      ${A.count || followed ? `<button type="button" class="btn-p" data-au-follow aria-pressed="${followed}">${followed ? 'Following' : 'Follow'}</button>` : ''}</div>
+      ${A.results.length ? A.results.map(row).join('') : A.loading ? '' : '<div class="empty"><p>No articles found. Try the full first and last name.</p></div>'}
+      ${A.results.length < A.count ? `<button class="more" type="button" data-au-more>${A.loading ? 'Loading…' : 'Show more'}</button>` : ''}`;
   }
   function toggleFollow(spec) {
     const i = S.authors.findIndex((a) => a.term === spec.term);
@@ -1687,7 +1685,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       A.cands = cands; A.loading = false;
       if (cands.length === 1) return searchAuthor(cands[0].spec, rheum);
     } catch (e) {
-      if (S.au === A) { A.loading = false; A.error = 'Non riesco a contattare PubMed: ' + e.message + '. Riprova tra poco.'; }
+      if (S.au === A) { A.loading = false; A.error = 'Could not reach PubMed (' + e.message + '). Please try again shortly.'; }
     }
     if (S.au === A) renderAuthorSearch();
   }
@@ -1701,7 +1699,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       if (S.au !== A) return; // nel frattempo è partita un'altra ricerca
       A.count = count; A.results.push(...items);
     } catch (e) {
-      if (S.au === A) A.error = 'Non riesco a contattare PubMed: ' + e.message + '. Riprova tra poco.';
+      if (S.au === A) A.error = 'Could not reach PubMed (' + e.message + '). Please try again shortly.';
     }
     A.loading = false;
     if (S.au === A) renderAuthorSearch();
@@ -1782,7 +1780,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     S.archive = null; // l'archivio si riscarica alla prossima apertura
     if (force) AF.data = {};
     if (!S.feed) {
-      $('#list').innerHTML = '<p class="err">Il feed non si è caricato. Controlla la connessione e trascina verso il basso per riprovare.</p>';
+      $('#list').innerHTML = '<p class="err">The feed did not load. Check your connection and pull down to try again.</p>';
     }
     rebuild();
     renderStat(); renderSources(); renderFollow();
@@ -1851,7 +1849,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       const before = markHomonym(label, it);
       if (before === null || !box) return;
       const note = Object.assign(document.createElement('p'), { className: 'gone' });
-      note.innerHTML = `<span>Tolto: è di un omonimo di ${esc(label)}.</span><button type="button" data-undo-hom>Annulla</button>`;
+      note.innerHTML = `<span>Removed: by someone else named ${esc(label)}.</span><button type="button" data-undo-hom>Undo</button>`;
       note._undo = { label, before };
       const ref = next && box.querySelector(`[data-id="${CSS.escape(next)}"]`);
       if (ref) ref.before(note); else box.append(note);
@@ -1996,11 +1994,11 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
         headers: { ...(body ? { 'Content-Type': 'application/json' } : {}), ...(AC.token ? { Authorization: 'Bearer ' + AC.token } : {}) },
         body: body ? JSON.stringify(body) : undefined,
       });
-    } catch { throw Object.assign(new Error('Nessuna connessione: riprova quando sei online.'), { net: true }); }
+    } catch { throw Object.assign(new Error('No connection: try again when you are online.'), { net: true }); }
     const j = await r.json().catch(() => ({}));
     if (!r.ok) {
       if (AC.token && (j.code === 'accesso' || j.code === 'sospeso')) lostSession(j.error);
-      throw Object.assign(new Error(j.error || 'Il servizio non risponde: riprova tra poco.'), { status: r.status, code: j.code });
+      throw Object.assign(new Error(j.error || 'The service is not responding: please try again shortly.'), { status: r.status, code: j.code });
     }
     return j;
   }
@@ -2150,7 +2148,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
           NT.msg = '';
         } catch (e) {
           console.warn('Notifiche', e);
-          NT.msg = e.net ? 'Nessuna connessione: le scelte partono quando torni online.' : 'Non sono riuscito ad aggiornare le notifiche: riprovo tra poco.';
+          NT.msg = e.net ? 'No connection: your choices will be sent when you are back online.' : 'Could not update notifications: trying again shortly.';
           clearTimeout(NT.retry); NT.retry = setTimeout(ntfSync, 60000);
         }
       } while (NT.again);
@@ -2170,36 +2168,36 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   // riga del menu Account e pagina Notifiche
   function ntfState() {
     const mode = ntfMode(), on = NT.on.hl || NT.on.au;
-    if (mode === 'old-app' || mode === 'none' || mode === 'ios') return 'Non disponibili';
-    if (!on) return 'Spente';
+    if (mode === 'old-app' || mode === 'none' || mode === 'ios') return 'Not available';
+    if (!on) return 'Off';
     // accese: nessuna scritta accanto a Notifiche (si segnala solo quando qualcosa non va)
-    return NT.perm === 'denied' ? 'Bloccate' : NT.perm === 'default' ? 'Da permettere' : '';
+    return NT.perm === 'denied' ? 'Blocked' : NT.perm === 'default' ? 'Needs permission' : '';
   }
   function ntfPage() {
     const mode = ntfMode(), u = apkUpd(), on = NT.on.hl || NT.on.au;
     const sw = (attr, label, sub, checked, dis) => `<label class="sw"><span>${label}${sub ? `<small>${sub}</small>` : ''}</span><input type="checkbox" role="switch" ${attr}${checked ? ' checked' : ''}${dis ? ' disabled' : ''}></label>`;
     let note = '';
-    if (mode === 'ios') note = 'Su iPhone e iPad le notifiche funzionano con NewsRheum sulla schermata Home: tocca Condividi, poi «Aggiungi alla schermata Home», e apri NewsRheum da lì.';
-    else if (mode === 'old-app') note = 'Per le notifiche serve la versione nuova dell\'app.';
-    else if (mode === 'none') note = 'Questo browser non riceve notifiche.';
-    else if (on && NT.perm === 'denied') note = mode === 'native' ? 'Le notifiche di NewsRheum sono disattivate nelle impostazioni del telefono.' : 'Il browser blocca le notifiche di NewsRheum: consentile nelle impostazioni del sito.';
-    else if (on && NT.perm === 'default') note = mode === 'native' ? 'Manca il permesso del telefono per mostrare le notifiche.' : 'Manca il permesso del browser per mostrare le notifiche.';
-    const act = mode === 'old-app' && u ? '<button class="btn-p" type="button" data-apk>Scarica la versione nuova</button>'
-      : on && NT.perm === 'default' ? '<button class="btn-p" type="button" data-ntf-ask>Permetti le notifiche</button>'
-      : on && NT.perm === 'denied' && mode === 'native' ? '<button class="btn-p" type="button" data-ntf-set>Apri impostazioni</button>' : '';
+    if (mode === 'ios') note = 'On iPhone and iPad, notifications work with NewsRheum on the Home Screen: tap Share, then “Add to Home Screen”, and open NewsRheum from there.';
+    else if (mode === 'old-app') note = 'Notifications need the new version of the app.';
+    else if (mode === 'none') note = 'This browser cannot receive notifications.';
+    else if (on && NT.perm === 'denied') note = mode === 'native' ? 'NewsRheum notifications are turned off in your phone settings.' : 'Your browser is blocking NewsRheum notifications: allow them in the site settings.';
+    else if (on && NT.perm === 'default') note = mode === 'native' ? 'Your phone has not yet allowed NewsRheum to show notifications.' : 'Your browser has not yet allowed NewsRheum to show notifications.';
+    const act = mode === 'old-app' && u ? '<button class="btn-p" type="button" data-apk>Download the new version</button>'
+      : on && NT.perm === 'default' ? '<button class="btn-p" type="button" data-ntf-ask>Allow notifications</button>'
+      : on && NT.perm === 'denied' && mode === 'native' ? '<button class="btn-p" type="button" data-ntf-set>Open settings</button>' : '';
     const dis = mode !== 'web' && mode !== 'native';
     const off = new Set(NT.off);
     // dove le notifiche non possono arrivare, gli interruttori restano spenti e senza elenco degli autori
     const list = S.authors.map((a) => ({ term: auTerm(a), label: a.label })).filter((a) => a.term);
     const authors = !NT.on.au || dis ? ''
-      : list.length ? `<p class="grp">Quali autori</p>${list.map((a) => sw(`data-ntf-au="${esc(a.term)}"`, esc(a.label), '', !off.has(a.term), dis)).join('')}`
-      : '<p class="foot">Non segui ancora nessun autore. <button type="button" class="linkbtn" data-goto="authors">Cerca un autore</button></p>';
+      : list.length ? `<p class="grp">Which authors</p>${list.map((a) => sw(`data-ntf-au="${esc(a.term)}"`, esc(a.label), '', !off.has(a.term), dis)).join('')}`
+      : '<p class="foot">You are not following any authors yet. <button type="button" class="linkbtn" data-goto="authors">Find an author</button></p>';
     return `${note ? `<p class="acct-lead">${esc(note)}</p>` : ''}${act ? `<div class="form">${act}</div>` : ''}
       ${NT.msg ? `<p class="msg" role="alert">${esc(NT.msg)}</p>` : ''}
-      <div class="ntf-list">${sw('data-ntf="hl"', 'Highlights del lunedì', 'Una notifica quando escono i nuovi Highlights.', NT.on.hl && !dis, dis)}
-      ${sw('data-ntf="au"', 'Autori seguiti', 'Una notifica al mattino quando un autore che segui pubblica su PubMed.', NT.on.au && !dis, dis)}</div>
+      <div class="ntf-list">${sw('data-ntf="hl"', 'Monday Highlights', 'A notification when the new Highlights are out.', NT.on.hl && !dis, dis)}
+      ${sw('data-ntf="au"', 'Followed authors', 'A morning notification when an author you follow publishes on PubMed.', NT.on.au && !dis, dis)}</div>
       ${authors}
-      <button type="button" class="linkbtn" data-av="${logged() ? 'me' : 'login'}">${ico('left')} Indietro</button>`;
+      <button type="button" class="linkbtn" data-av="${logged() ? 'me' : 'login'}">${ico('left')} Back</button>`;
   }
   // un interruttore toccato nel menu: la scelta vale subito; se serve, si chiede il permesso (nello stesso tocco)
   function ntfChange(t) {
@@ -2325,7 +2323,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   }
   function lostSession(why) {
     forget();
-    banner((why || 'Sessione scaduta.') + ' Salvati e preferenze sono al sicuro nell\'account: accedi di nuovo.', { go: 'Accedi', onGo: () => { $('#install').hidden = true; openAcct('login'); } });
+    banner((why || 'Your session has expired.') + ' Your saved items and preferences are safe in your account: sign in again.', { go: 'Sign in', onGo: () => { $('#install').hidden = true; openAcct('login'); } });
   }
   async function logout(force) {
     if (!force) {
@@ -2346,11 +2344,11 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     if (acctSheet.open) renderAcct();
   }
   function renderAcctBtn() {
-    const b = $('#acct-btn'), upd = apkUpd() ? ' (è pronta una versione nuova dell\'app)' : '';
+    const b = $('#acct-btn'), upd = apkUpd() ? ' (a new version of the app is ready)' : '';
     b.className = logged() ? 'icon-btn on' : 'login-btn';
     b.classList.toggle('has-upd', !!upd);
     if (logged()) { b.textContent = (AC.user?.email || '?')[0].toUpperCase(); b.setAttribute('aria-label', 'Account: ' + (AC.user?.email || '') + upd); }
-    else { b.textContent = 'Accedi'; b.setAttribute('aria-label', 'Accedi o crea un account' + upd); }
+    else { b.textContent = 'Sign in'; b.setAttribute('aria-label', 'Sign in or create an account' + upd); }
   }
   function openAcct(view) {
     AC.view = view || (logged() ? 'me' : 'login'); AC.msg = '';
@@ -2365,95 +2363,95 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     if (logged() && AC.view === 'me') { flush(); if (Date.now() - AC.pulledAt > 60e3) pullAccount().then(() => { if (acctSheet.open && AC.view === 'me') renderAcct(); }); }
   }
   function closeAcct() { if (acctSheet.close) acctSheet.close(); else acctSheet.removeAttribute('open'); }
-  const pwField = (name, label, ac) => `<label class="fld"><span>${label}</span><span class="pw"><input class="inp" name="${name}" type="password" autocomplete="${ac}" required${ac === 'new-password' ? ' minlength="8"' : ''}><button type="button" class="show" data-show>Mostra</button></span></label>`;
+  const pwField = (name, label, ac) => `<label class="fld"><span>${label}</span><span class="pw"><input class="inp" name="${name}" type="password" autocomplete="${ac}" required${ac === 'new-password' ? ' minlength="8"' : ''}><button type="button" class="show" data-show>Show</button></span></label>`;
   const emailField = () => `<label class="fld"><span>Email</span><input class="inp" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required value="${esc(AC.email)}"></label>`;
   function renderAcct() {
     const v = AC.view, el = $('#acct-body');
     const msg = AC.msg ? `<p class="msg${AC.ok ? ' ok' : ''}" role="alert">${esc(AC.msg)}</p>` : '';
-    $('#acct-t').textContent = { forgot: 'Password dimenticata', password: 'Cambia password', delete: 'Elimina account', logout: 'Esci', reset: 'Password nuova', ntf: 'Notifiche' }[v] || 'Account';
+    $('#acct-t').textContent = { forgot: 'Forgot password', password: 'Change password', delete: 'Delete account', logout: 'Sign out', reset: 'New password', ntf: 'Notifications' }[v] || 'Account';
     const row = (attrs, label, right) => `<button type="button" ${attrs}><span>${label}</span><span class="r">${right}${ico('chev')}</span></button>`;
-    const ntfRow = `<div class="rows">${row('data-av="ntf"', 'Notifiche', esc(ntfState()))}</div>`;
+    const ntfRow = `<div class="rows">${row('data-av="ntf"', 'Notifications', esc(ntfState()))}</div>`;
     // voce con icona grigia a sinistra (pagina Account con accesso)
     const irow = (attrs, icon, label, right = '', end = 'chev', tag = 'button') =>
       `<${tag}${tag === 'button' ? ' type="button"' : ''} ${attrs}>${ico(icon)}<span class="t"><span>${label}</span><span class="r">${right}${end === 'chev' ? ico('chev').replace('class="ico"', 'class="ico chev"') : ico(end)}</span></span></${tag}>`;
     if (v === 'login' || v === 'register') {
       const reg = v === 'register';
-      el.innerHTML = `<div class="scope" role="group" aria-label="Accedi o crea un account"><button type="button" data-av="login" aria-pressed="${!reg}">Accedi</button><button type="button" data-av="register" aria-pressed="${reg}">Crea account</button></div>
-        <form class="form" data-f="${v}" novalidate>${emailField()}${pwField('password', reg ? 'Password (almeno 8 caratteri)' : 'Password', reg ? 'new-password' : 'current-password')}
-          ${msg}<button class="btn-p" type="submit">${reg ? 'Crea account' : 'Accedi'}</button>
-          ${reg ? `<p class="foot">Con l'account NewsRheum registra come usi l'app (sezioni aperte, articoli letti e salvati, ricerche, autori seguiti) per capire cosa serve e migliorarla. Puoi eliminare l'account con tutti i suoi dati quando vuoi. Creando l'account confermi di aver letto l'<a href="${PRIVACY}" target="_blank" rel="noopener">informativa privacy</a>.</p>` : '<button type="button" class="linkbtn" data-av="forgot">Password dimenticata?</button>'}
+      el.innerHTML = `<div class="scope" role="group" aria-label="Sign in or create an account"><button type="button" data-av="login" aria-pressed="${!reg}">Sign in</button><button type="button" data-av="register" aria-pressed="${reg}">Create account</button></div>
+        <form class="form" data-f="${v}" novalidate>${emailField()}${pwField('password', reg ? 'Password (at least 8 characters)' : 'Password', reg ? 'new-password' : 'current-password')}
+          ${msg}<button class="btn-p" type="submit">${reg ? 'Create account' : 'Sign in'}</button>
+          ${reg ? `<p class="foot">With an account, NewsRheum records how you use the app (sections opened, articles read and saved, searches, authors followed) to understand what is useful and improve it. You can delete your account and all its data at any time. By creating an account you confirm that you have read the <a href="${PRIVACY}" target="_blank" rel="noopener">privacy policy</a>.</p>` : '<button type="button" class="linkbtn" data-av="forgot">Forgot your password?</button>'}
         </form>
-        <p class="grp">Su questo dispositivo</p>${ntfRow}`;
+        <p class="grp">On this device</p>${ntfRow}`;
     } else if (v === 'ntf') {
       el.innerHTML = ntfPage();
     } else if (v === 'forgot') {
-      el.innerHTML = `<p class="acct-lead">Scrivi l'email del tuo account: riceverai un link per scegliere una password nuova.</p>
-        <form class="form" data-f="forgot" novalidate>${emailField()}${msg}${AC.ok ? '' : '<button class="btn-p" type="submit">Chiedi il link</button>'}
-          <button type="button" class="linkbtn" data-av="login">${ico('left')} Torna all'accesso</button></form>`;
+      el.innerHTML = `<p class="acct-lead">Enter your account email: you will receive a link to choose a new password.</p>
+        <form class="form" data-f="forgot" novalidate>${emailField()}${msg}${AC.ok ? '' : '<button class="btn-p" type="submit">Send me the link</button>'}
+          <button type="button" class="linkbtn" data-av="login">${ico('left')} Back to sign in</button></form>`;
     } else if (v === 'reset') {
       const R = AC.reset || {};
       el.innerHTML = R.email
-        ? `<p class="acct-lead">Scegli una password nuova per <b>${esc(R.email)}</b>.</p><form class="form" data-f="reset" novalidate>${pwField('password', 'Password nuova (almeno 8 caratteri)', 'new-password')}${msg}<button class="btn-p" type="submit">Salva e accedi</button></form>`
-        : R.error ? `<div class="form"><p class="msg" role="alert">${esc(R.error)}</p><button type="button" class="linkbtn" data-av="forgot">Chiedi un link nuovo</button></div>`
-        : '<p class="acct-lead">Controllo il link…</p>';
+        ? `<p class="acct-lead">Choose a new password for <b>${esc(R.email)}</b>.</p><form class="form" data-f="reset" novalidate>${pwField('password', 'New password (at least 8 characters)', 'new-password')}${msg}<button class="btn-p" type="submit">Save and sign in</button></form>`
+        : R.error ? `<div class="form"><p class="msg" role="alert">${esc(R.error)}</p><button type="button" class="linkbtn" data-av="forgot">Request a new link</button></div>`
+        : '<p class="acct-lead">Checking the link…</p>';
     } else if (v === 'me' && logged()) {
       const pend = AC.q.filter((x) => !x.ev).length;
-      const status = pend ? (AC.err ? `${pend} ${pend === 1 ? 'modifica' : 'modifiche'} da inviare: ${AC.err}` : 'Sincronizzazione…') : '';
+      const status = pend ? (AC.err ? `${pend} ${pend === 1 ? 'change' : 'changes'} waiting to be sent: ${AC.err}` : 'Syncing…') : '';
       const n = Object.keys(S.saved).length, na = S.authors.length;
       const ADMIN = NATIVE ? SITE + 'admin.html' : 'admin.html';
       el.innerHTML = `<div class="who"><span class="av" aria-hidden="true">${esc((AC.user.email || '?')[0].toUpperCase())}</span><div><b>${esc(AC.user.email)}</b>${status ? `<small${pend && AC.err ? ' class="ko"' : ''}>${esc(status)}</small>` : ''}</div></div>
         ${msg ? `<div class="form">${msg}</div>` : ''}
-        <div class="irows">${irow('data-goto="saved"', 'mark', 'Salvati', `<b>${n}</b>`)}${irow('data-goto="authors"', 'person', 'Autori seguiti', `<b>${na}</b>`)}</div>
-        <div class="irows">${irow('data-av="ntf"', 'bell', 'Notifiche', esc(ntfState()))}</div>
-        <div class="irows">${irow('data-av="password"', 'key', 'Cambia password')}${AC.user.admin ? irow(`href="${ADMIN}" target="_blank" rel="noopener"`, 'chart', 'Pannello sviluppatore', '', 'ext', 'a') : ''}${irow('data-logout', 'out', 'Esci')}</div>
-        <div class="acct-foot"><a href="${PRIVACY}" target="_blank" rel="noopener">Informativa privacy</a><span aria-hidden="true">·</span><button type="button" data-av="delete">Elimina account</button></div>`;
+        <div class="irows">${irow('data-goto="saved"', 'mark', 'Saved', `<b>${n}</b>`)}${irow('data-goto="authors"', 'person', 'Followed authors', `<b>${na}</b>`)}</div>
+        <div class="irows">${irow('data-av="ntf"', 'bell', 'Notifications', esc(ntfState()))}</div>
+        <div class="irows">${irow('data-av="password"', 'key', 'Change password')}${AC.user.admin ? irow(`href="${ADMIN}" target="_blank" rel="noopener"`, 'chart', 'Developer panel', '', 'ext', 'a') : ''}${irow('data-logout', 'out', 'Sign out')}</div>
+        <div class="acct-foot"><a href="${PRIVACY}" target="_blank" rel="noopener">Privacy policy</a><span aria-hidden="true">·</span><button type="button" data-av="delete">Delete account</button></div>`;
     } else if (v === 'password') {
-      el.innerHTML = `<form class="form" data-f="password" novalidate>${pwField('old', 'Password attuale', 'current-password')}${pwField('password', 'Password nuova (almeno 8 caratteri)', 'new-password')}${msg}
-        <button class="btn-p" type="submit">Cambia password</button><p class="foot">Sugli altri dispositivi dovrai accedere di nuovo.</p><button type="button" class="linkbtn" data-av="me">${ico('left')} Indietro</button></form>`;
+      el.innerHTML = `<form class="form" data-f="password" novalidate>${pwField('old', 'Current password', 'current-password')}${pwField('password', 'New password (at least 8 characters)', 'new-password')}${msg}
+        <button class="btn-p" type="submit">Change password</button><p class="foot">You will need to sign in again on your other devices.</p><button type="button" class="linkbtn" data-av="me">${ico('left')} Back</button></form>`;
     } else if (v === 'delete') {
-      el.innerHTML = `<p class="acct-lead">Si cancellano per sempre l'account, i salvati e le preferenze nell'account e la sua attività. Su questo dispositivo i salvati restano.</p>
-        <form class="form" data-f="delete" novalidate>${pwField('password', 'Password, per conferma', 'current-password')}${msg}<button class="btn-p danger" type="submit">Elimina account</button><button type="button" class="linkbtn" data-av="me">${ico('left')} Indietro</button></form>`;
+      el.innerHTML = `<p class="acct-lead">This permanently deletes your account, the saved items and preferences in it, and its activity. Saved items on this device stay.</p>
+        <form class="form" data-f="delete" novalidate>${pwField('password', 'Password, to confirm', 'current-password')}${msg}<button class="btn-p danger" type="submit">Delete account</button><button type="button" class="linkbtn" data-av="me">${ico('left')} Back</button></form>`;
     } else if (v === 'logout') {
       const pend = AC.q.filter((x) => !x.ev).length;
-      el.innerHTML = `<p class="acct-lead">${pend} ${pend === 1 ? 'modifica non è ancora stata inviata' : 'modifiche non sono ancora state inviate'} all'account (${esc(AC.err || 'manca la rete')}). Se esci adesso, ${pend === 1 ? 'si perde' : 'si perdono'}.</p>
-        <div class="form"><button class="btn-p" type="button" data-av="me">Resta dentro</button><button type="button" class="linkbtn danger" data-logout-force>Esci comunque</button></div>`;
+      el.innerHTML = `<p class="acct-lead">${pend} ${pend === 1 ? 'change has' : 'changes have'} not been sent to your account yet (${esc(AC.err || 'no connection')}). If you sign out now, ${pend === 1 ? 'it will be' : 'they will be'} lost.</p>
+        <div class="form"><button class="btn-p" type="button" data-av="me">Stay signed in</button><button type="button" class="linkbtn danger" data-logout-force>Sign out anyway</button></div>`;
     } else { AC.view = logged() ? 'me' : 'login'; return renderAcct(); }
     const u = apkUpd();
-    if (u && ['login', 'register', 'me'].includes(v) || u && v === 'ntf' && ntfMode() !== 'old-app') el.insertAdjacentHTML('afterbegin', `<div class="upd"><p>È pronta la versione ${esc(u.versionName)} dell'app.</p><button type="button" data-apk>Scarica</button></div>`);
+    if (u && ['login', 'register', 'me'].includes(v) || u && v === 'ntf' && ntfMode() !== 'old-app') el.insertAdjacentHTML('afterbegin', `<div class="upd"><p>Version ${esc(u.versionName)} of the app is ready.</p><button type="button" data-apk>Download</button></div>`);
   }
   async function submitAcct(f) {
     const fd = new FormData(f), kind = f.dataset.f, btn = f.querySelector('[type=submit]');
     const email = String(fd.get('email') || '').trim().toLowerCase(), pass = String(fd.get('password') || '');
     if (fd.has('email')) AC.email = email;
     AC.msg = ''; AC.ok = false;
-    if (btn) { btn.disabled = true; btn.textContent = 'Attendi…'; }
+    if (btn) { btn.disabled = true; btn.textContent = 'Please wait…'; }
     try {
-      if (fd.has('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) throw new Error('Scrivi un indirizzo email valido.');
-      if (['register', 'reset', 'password'].includes(kind) && pass.length < 8) throw new Error('La password deve avere almeno 8 caratteri.');
-      if ((kind === 'login' || kind === 'delete') && !pass) throw new Error('Scrivi la password.');
+      if (fd.has('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) throw new Error('Enter a valid email address.');
+      if (['register', 'reset', 'password'].includes(kind) && pass.length < 8) throw new Error('The password must be at least 8 characters long.');
+      if ((kind === 'login' || kind === 'delete') && !pass) throw new Error('Enter your password.');
       if (kind === 'login' || kind === 'register') {
         const r = await api('auth/' + kind, { email, authKey: await authKey(email, pass), device: deviceName() });
         const added = signedIn(r);
         track('app', { data: { app: NATIVE ? 'android' : standalone ? 'web-app' : 'browser', tab: TABN[S.tab], after: kind } });
         AC.view = 'me'; AC.ok = true;
-        AC.msg = kind === 'register' ? (added ? `Account creato. ${added === 1 ? 'L\'articolo salvato' : `I ${added} articoli salvati`} su questo dispositivo ${added === 1 ? 'è già' : 'sono già'} nel tuo account.` : 'Account creato: da ora salvati e preferenze ti seguono su ogni dispositivo.')
-          : added ? `Bentornato. ${added === 1 ? 'Un articolo salvato' : added + ' articoli salvati'} su questo dispositivo ${added === 1 ? 'è stato aggiunto' : 'sono stati aggiunti'} al tuo account.` : '';
+        AC.msg = kind === 'register' ? (added ? `Account created. ${added === 1 ? 'The article saved' : `The ${added} articles saved`} on this device ${added === 1 ? 'is' : 'are'} already in your account.` : 'Account created: your saved items and preferences now follow you on every device.')
+          : added ? `Welcome back. ${added === 1 ? 'One article saved' : added + ' articles saved'} on this device ${added === 1 ? 'has' : 'have'} been added to your account.` : '';
       } else if (kind === 'forgot') {
         const r = await api('auth/reset/request', { email, device: deviceName() });
         AC.ok = true;
-        AC.msg = r.email ? 'Se questa email ha un account NewsRheum, ti è appena arrivato un link per scegliere una password nuova. Controlla anche lo spam.'
-          : 'Richiesta inviata. Riceverai il link all\'indirizzo email dell\'account, di solito entro un giorno.';
+        AC.msg = r.email ? 'If this email has a NewsRheum account, a link to choose a new password is on its way. Check your spam folder too.'
+          : 'Request sent. You will receive the link at your account email address, usually within a day.';
       } else if (kind === 'reset') {
         const r = await api('auth/reset', { token: AC.reset.token, authKey: await authKey(AC.reset.email, pass), device: deviceName() });
         signedIn(r); AC.reset = null;
-        AC.view = 'me'; AC.ok = true; AC.msg = 'Password nuova salvata: sei dentro.';
+        AC.view = 'me'; AC.ok = true; AC.msg = 'New password saved: you are signed in.';
       } else if (kind === 'password') {
         await api('auth/password', { authKey: await authKey(AC.user.email, String(fd.get('old') || '')), newAuthKey: await authKey(AC.user.email, pass) });
-        AC.view = 'me'; AC.ok = true; AC.msg = 'Password cambiata.';
+        AC.view = 'me'; AC.ok = true; AC.msg = 'Password changed.';
       } else if (kind === 'delete') {
         await api('account/delete', { authKey: await authKey(AC.user.email, pass) });
         forget(); closeAcct();
-        return banner('Account eliminato, con i suoi dati. I salvati restano su questo dispositivo.');
+        return banner('Account and its data deleted. Your saved items remain on this device.');
       }
     } catch (e) { AC.msg = e.message; AC.ok = false; }
     renderAcct();
@@ -2471,7 +2469,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   acctSheet.addEventListener('click', (e) => {
     if (e.target === acctSheet || e.target.closest('[data-close]')) return closeAcct();
     const sh = e.target.closest('[data-show]');
-    if (sh) { const i = sh.previousElementSibling; i.type = i.type === 'password' ? 'text' : 'password'; sh.textContent = i.type === 'password' ? 'Mostra' : 'Nascondi'; return; }
+    if (sh) { const i = sh.previousElementSibling; i.type = i.type === 'password' ? 'text' : 'password'; sh.textContent = i.type === 'password' ? 'Show' : 'Hide'; return; }
     const av = e.target.closest('[data-av]');
     if (av) { const em = acctSheet.querySelector('[name="email"]'); if (em) AC.email = em.value.trim(); AC.view = av.dataset.av; AC.msg = ''; AC.ok = false; renderAcct(); acctSheet.querySelector('.inp')?.focus(); if (AC.view === 'ntf') ntfSync(); return; }
     const go = e.target.closest('[data-goto]');
@@ -2492,7 +2490,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     openAcct('reset');
     try {
       const r = await api('auth/reset/check', { token: m[1] });
-      if (logged() && AC.user?.email !== r.email) AC.reset.error = `Sei dentro con ${AC.user.email}: esci prima di usare il link per ${r.email}.`;
+      if (logged() && AC.user?.email !== r.email) AC.reset.error = `You are signed in as ${AC.user.email}: sign out before using the link for ${r.email}.`;
       else AC.reset.email = r.email;
     } catch (e) { AC.reset.error = e.message; }
     if (AC.view === 'reset') renderAcct();
@@ -2518,16 +2516,16 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       // su Android c'è l'app vera (appena è pubblicata): la pagina di download spiega come installarla
       // e come portarci i salvati
       fetch('app/android.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((a) => {
-        if (a?.url) banner("NewsRheum ora è un'app per Android.", { go: 'Scarica', key: 'hideApk', onGo: () => { location.href = 'scarica.html'; } });
+        if (a?.url) banner('NewsRheum is now an Android app.', { go: 'Download', key: 'hideApk', onGo: () => { location.href = 'scarica.html'; } });
       }).catch(() => {});
     } else if (!standalone) {
       addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault(); deferred = e;
-        banner("Installa NewsRheum sulla schermata Home per aprirlo come un'app.", { go: 'Installa', key: 'hideInstall', onGo: async () => {
+        banner('Install NewsRheum on your Home Screen to open it like an app.', { go: 'Install', key: 'hideInstall', onGo: async () => {
           if (!deferred) return; deferred.prompt(); await deferred.userChoice.catch(() => {}); deferred = null; $('#install').hidden = true;
         } });
       });
-      if (/iphone|ipad|ipod/i.test(navigator.userAgent)) banner('Per averla come app: tocca Condividi, poi "Aggiungi alla schermata Home".', { key: 'hideInstall' });
+      if (/iphone|ipad|ipod/i.test(navigator.userAgent)) banner('To use it as an app: tap Share, then "Add to Home Screen".', { key: 'hideInstall' });
     }
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   }
@@ -2603,7 +2601,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
         if (+a.versionCode > +info.build) {
           setApkUpd({ versionCode: +a.versionCode, versionName: a.versionName, url: a.url });
           if ($('#install').hidden) // non copre un altro avviso già aperto
-            banner(`È pronta la versione ${a.versionName} dell'app.`, { go: 'Scarica', key: 'skipApk' + a.versionCode, onGo: () => { location.href = a.url; } });
+            banner(`Version ${a.versionName} of the app is ready.`, { go: 'Download', key: 'skipApk' + a.versionCode, onGo: () => { location.href = a.url; } });
         } else if (LS.get('apkUpd', null)) setApkUpd(null);
       } catch {}
     }
@@ -2632,11 +2630,11 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       if (x.srcOff && localStorage.getItem('rf_srcOff') == null) LS.set('srcOff', x.srcOff);
       LS.set('importedTag', tag);
       const ns = Object.keys(x.saved || {}).length, na = (x.authors || []).length;
-      LS.set('importDone', `Fatto: ${ns} ${ns === 1 ? 'articolo salvato' : 'articoli salvati'} e ${na} ${na === 1 ? 'autore seguito' : 'autori seguiti'} portati dal sito.`);
+      LS.set('importDone', `Done: ${ns} ${ns === 1 ? 'saved article' : 'saved articles'} and ${na} ${na === 1 ? 'followed author' : 'followed authors'} brought over from the website.`);
       location.reload();
     } catch (e) {
       console.warn(e);
-      banner('Non sono riuscito a portare i dati dal sito: riprova dalla pagina di download.');
+      banner('Could not bring over your data from the website: try again from the download page.');
     }
   }
 

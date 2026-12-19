@@ -39,7 +39,7 @@ self.addEventListener('push', (e) => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch {}
   e.waitUntil(self.registration.showNotification(d.title || 'NewsRheum', {
-    body: d.body || '', tag: d.tag || 'newsrheum', lang: d.lang || 'it',
+    body: d.body || '', tag: d.tag || 'newsrheum', lang: d.lang || 'en',
     icon: 'icons/icon-192.png', badge: 'icons/badge-96.png', data: { tab: d.link || 'feed' },
   }));
 });

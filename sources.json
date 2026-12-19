@@ -8,7 +8,7 @@
     { "id": "rheum", "name": "Rheumatology (Oxford)", "short": "Rheumatology", "query": "\"Rheumatology (Oxford)\"[ta]", "weight": 0 },
     {
       "id": "eular-acr",
-      "name": "Raccomandazioni e linee guida EULAR/ACR",
+      "name": "EULAR/ACR recommendations and guidelines",
       "short": "EULAR/ACR",
       "query": "(EULAR[ti] OR \"American College of Rheumatology\"[ti] OR ACR[ti]) AND (recommendation*[ti] OR guideline*[ti] OR \"classification criteria\"[ti] OR \"points to consider\"[ti])",
       "weight": 1,
@@ -17,7 +17,7 @@
   ],
   "rss": [
     { "id": "rheumnow", "name": "RheumNow", "short": "RheumNow", "html": "https://rheumnow.com/news", "linkPattern": "^/news/[a-z0-9-]+$" },
-    { "id": "mxp", "name": "Medical Xpress · Reumatologia", "short": "Medical Xpress", "url": "https://medicalxpress.com/rss-feed/rheumatology-news/" },
+    { "id": "mxp", "name": "Medical Xpress · Rheumatology", "short": "Medical Xpress", "url": "https://medicalxpress.com/rss-feed/rheumatology-news/" },
     { "id": "addr", "name": "Autoimmune Drug Development Report", "short": "Autoimmune Drug Dev", "url": "https://autoimmunedevreport.substack.com/feed", "mirror": "mirrors/autoimmune-drug-dev.json" }
   ],
   "podcasts": [
