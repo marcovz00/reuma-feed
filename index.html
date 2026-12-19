@@ -21,7 +21,7 @@
 /* STILE "MARGINE": una rivista letta con la matita in mano. Pagina bianca, inchiostro blu scuro,
    titoli e riassunti in Spectral, interfaccia in Atkinson Hyperlegible Next (disegnato per la leggibilità).
    IMPORTANZA: una riga a matita nel margine sinistro, tre livelli — blu sottile (da guardare),
-   rossa sottile (in evidenza), rossa spessa (importante). Il rosso compare solo dove richiama questa scala.
+   rossa sottile (rilevante), rossa spessa (importante); il filtro In evidenza li mostra tutti. Il rosso compare solo dove richiama questa scala.
    LAYOUT: una colonna fino a 720px, testata compatta in alto, schede in basso a portata di pollice. */
 @font-face{font-family:"Spectral";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/spectral-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Spectral";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/spectral-latin-ext-400.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -532,7 +532,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   const isNew = (it) => S.prevVisit && it.firstSeen > S.prevVisit && !S.read.has(it.id);
   const link = (url, text) => (https(url) ? `<a href="${esc(url)}" target="_blank" rel="noopener" data-act="open">${esc(text)}</a>` : esc(text));
 
-  // Importanza in tre livelli: 1 blu sottile, 2 rossa sottile (= In evidenza), 3 rossa spessa. Un articolo scelto per gli
+  // Importanza in tre livelli: 1 blu sottile, 2 rossa sottile, 3 rossa spessa (In evidenza: tutti e tre). Un articolo scelto per gli
   // Highlights ha ovunque il livello degli Highlights (deciso leggendo lo studio originale: `hl`, scritto nel feed da
   // scripts/fetch.mjs, o il riepilogo della settimana appena arrivato); gli altri quello del punteggio delle regole fisse:
   // 2–3 blu, 4 rossa sottile, 5 e più rossa spessa
@@ -785,7 +785,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   function match(it) {
     if (S.off.has(it.src)) return false;
     const k = S.kind;
-    if (k === 'evidenza' && lvl(it) < 2) return false; // le righe rosse, come le vedi
+    if (k === 'evidenza' && !lvl(it)) return false; // tutti quelli con una riga a margine, blu o rossa
     if (k === 'lineeguida' && !(it.kind === 'lineeguida' || (it.tags || []).includes('Linea guida'))) return false;
     if (k === 'rct' && !((it.tags || []).includes('RCT') || (it.types || []).some((t) => /randomized controlled trial/i.test(t)))) return false;
     if (['rivista', 'podcast'].includes(k) && it.kind !== k) return false;
@@ -1265,7 +1265,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
         summary, types, tags, score: tags.includes('Linea guida') ? 5 : tags.includes('RCT') || tags.includes('Meta-analisi') ? 4 : 0,
       };
     }).filter((x) => x.title);
-    for (const x of arts) x.highlight = x.score >= 4;
+    for (const x of arts) x.highlight = x.score >= 2;
     const order = new Map(ids.map((id, i) => ['pmid:' + id, i]));
     return arts.sort((x, y) => (order.get(x.id) ?? 0) - (order.get(y.id) ?? 0));
   }

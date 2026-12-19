@@ -14,7 +14,7 @@ const ARCHIVE_MONTHS = 24; // poi passano nei file mensili data/feed-AAAA-MM.jso
 // cerca su PubMed per finestre mensili e tiene tutti gli episodi dei podcast nel periodo.
 const BACKFILL_DAYS = Math.max(0, parseInt(process.env.BACKFILL_DAYS || '0', 10) || 0);
 const MAX_PER_RSS = 40;
-const HIGHLIGHT = 4;      // punteggio minimo per "In evidenza"
+const HIGHLIGHT = 2;      // punteggio minimo per "In evidenza" (la riga blu a margine)
 const EUTILS = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/';
 const UA = 'reuma-feed/1.0 (lettore di feed personale; +https://github.com/marcovz00/reuma-feed)';
 
@@ -351,7 +351,7 @@ const all = [...byId.values()]
     const firstSeen = prevById.get(it.id)?.firstSeen ?? it.firstSeen ?? ((BACKFILL_DAYS || newSrc.has(it.src)) && it.date && it.date < now ? it.date : now);
     const date = it.date ?? firstSeen;
     const hl = HL.get(it.id);
-    return { ...it, firstSeen, date, ...(hl ? { hl } : {}), highlight: hl ? hl >= 2 : it.score >= HIGHLIGHT };
+    return { ...it, firstSeen, date, ...(hl ? { hl } : {}), highlight: hl ? hl >= 1 : it.score >= HIGHLIGHT };
   })
   .sort((a, b) => b.date.localeCompare(a.date) || b.score - a.score);
 const items = all.filter((it) => Date.parse(it.date) >= cutoff).slice(0, MAX_ITEMS);
