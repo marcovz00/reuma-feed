@@ -335,13 +335,23 @@ for (const it of prevById.values()) if (!byId.has(it.id)) byId.set(it.id, it);
 
 // fonte appena aggiunta (o mai letta prima): i suoi post già usciti non contano come nuovi
 const newSrc = new Set(status.map((s) => s.id).filter((id) => prev.sources && !prev.sources.some((p) => p.id === id && (p.ok || p.lastOk))));
+// articoli scelti per gli Highlights: nel feed prendono il loro livello (1 blu, 2 rossa, 3 rossa spessa), deciso nel
+// riepilogo dallo studio originale, così hanno la stessa riga a margine in tutte le sezioni dell'app
+const HL = new Map();
+for (const f of ['archive-' + (new Date().getUTCFullYear() - 1) + '.json', 'archive.json', 'digest.json']) {
+  try {
+    const j = JSON.parse(await readFile(new URL('data/' + f, ROOT), 'utf8'));
+    for (const w of j.weeks ?? [j]) for (const x of w.items ?? []) if ([1, 2, 3].includes(+x.level) && x.id) HL.set(x.id, +x.level);
+  } catch {}
+}
 const cutoff = Date.now() - KEEP_DAYS * 864e5;
 const all = [...byId.values()]
-  .map((it) => {
+  .map(({ hl: _old, ...it }) => {
     // nel recupero del passato un articolo "arriva" quando è uscito, così non risulta nuovo
     const firstSeen = prevById.get(it.id)?.firstSeen ?? it.firstSeen ?? ((BACKFILL_DAYS || newSrc.has(it.src)) && it.date && it.date < now ? it.date : now);
     const date = it.date ?? firstSeen;
-    return { ...it, firstSeen, date, highlight: it.score >= HIGHLIGHT };
+    const hl = HL.get(it.id);
+    return { ...it, firstSeen, date, ...(hl ? { hl } : {}), highlight: hl ? hl >= 2 : it.score >= HIGHLIGHT };
   })
   .sort((a, b) => b.date.localeCompare(a.date) || b.score - a.score);
 const items = all.filter((it) => Date.parse(it.date) >= cutoff).slice(0, MAX_ITEMS);
@@ -378,4 +388,4 @@ for (const f of (await readdir(DATA)).sort().reverse()) {
 }
 
 await writeFile(OUT, JSON.stringify({ generatedAt: now, sources: status, months, items }));
-console.log(`Totale: ${items.length} elementi, ${items.filter((i) => i.highlight).length} in evidenza; archivio: ${months.map((x) => `${x.m} (${x.n})`).join(', ') || 'vuoto'}`);
+console.log(`Totale: ${items.length} elementi, ${items.filter((i) => i.highlight).length} in evidenza, ${items.filter((i) => i.hl).length} negli Highlights; archivio: ${months.map((x) => `${x.m} (${x.n})`).join(', ') || 'vuoto'}`);

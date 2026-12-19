@@ -532,8 +532,20 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   const isNew = (it) => S.prevVisit && it.firstSeen > S.prevVisit && !S.read.has(it.id);
   const link = (url, text) => (https(url) ? `<a href="${esc(url)}" target="_blank" rel="noopener" data-act="open">${esc(text)}</a>` : esc(text));
 
-  // Importanza in tre livelli, dal punteggio delle regole fisse: 2–3 blu sottile, 4 rossa sottile (= In evidenza), 5 e più rossa spessa
-  const lvl = (it) => { const s = +it.score || 0; return s >= 5 ? 3 : s >= 4 ? 2 : s >= 2 ? 1 : 0; };
+  // Importanza in tre livelli: 1 blu sottile, 2 rossa sottile (= In evidenza), 3 rossa spessa. Un articolo scelto per gli
+  // Highlights ha ovunque il livello degli Highlights (deciso leggendo lo studio originale: `hl`, scritto nel feed da
+  // scripts/fetch.mjs, o il riepilogo della settimana appena arrivato); gli altri quello del punteggio delle regole fisse:
+  // 2–3 blu, 4 rossa sottile, 5 e più rossa spessa
+  let hlMemo = { d: undefined, m: new Map() };
+  const hlLevel = (id) => {
+    if (hlMemo.d !== S.digest) hlMemo = { d: S.digest, m: new Map((S.digest?.items || []).filter((x) => [1, 2, 3].includes(+x.level)).map((x) => [x.id, +x.level])) };
+    return hlMemo.m.get(id) || 0;
+  };
+  const lvl = (it) => {
+    const h = [1, 2, 3].includes(+it.hl) ? +it.hl : hlLevel(it.id);
+    if (h) return h;
+    const s = +it.score || 0; return s >= 5 ? 3 : s >= 4 ? 2 : s >= 2 ? 1 : 0;
+  };
   const lvAttr = (l) => (l ? ` data-lv="${l}"` : '');
   // Highlights: il livello scritto nel riepilogo; per le settimane vecchie quello dell'articolo nel feed o, se non c'è più, dal tipo di studio. Mai sotto il blu: sono già scelti.
   let byIdCache = null;
@@ -574,7 +586,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     const weeks = [S.digest, ...(S.archive || []), ...Object.values(S.yearWeeks || {}).flat()];
     for (const w of weeks) {
       const x = w?.items?.find((y) => y.id === id); if (!x) continue;
-      return { id, src: 'highlights', kind: 'rivista', srcName: x.source, title: x.original || x.title, url: x.url, date: w.period?.to || w.period?.from || '', summary: x.summary || '' };
+      return { id, src: 'highlights', kind: 'rivista', srcName: x.source, title: x.original || x.title, url: x.url, date: w.period?.to || w.period?.from || '', summary: x.summary || '', hl: lvDigest(x) };
     }
   }
   // l'autore seguito è certamente lui (ORCID o istituto noti)? Se no, sulla riga c'è «È un omonimo»
@@ -773,7 +785,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   function match(it) {
     if (S.off.has(it.src)) return false;
     const k = S.kind;
-    if (k === 'evidenza' && !it.highlight) return false;
+    if (k === 'evidenza' && lvl(it) < 2) return false; // le righe rosse, come le vedi
     if (k === 'lineeguida' && !(it.kind === 'lineeguida' || (it.tags || []).includes('Linea guida'))) return false;
     if (k === 'rct' && !((it.tags || []).includes('RCT') || (it.types || []).some((t) => /randomized controlled trial/i.test(t)))) return false;
     if (['rivista', 'podcast'].includes(k) && it.kind !== k) return false;
@@ -1994,7 +2006,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   }
 
   // ---- coda: modifiche (op) e attività (ev) ----
-  const KEEP = ['id', 'src', 'kind', 'srcName', 'title', 'authors', 'aff', 'date', 'firstSeen', 'url', 'pubmed', 'summary', 'tags', 'types', 'score', 'highlight', 'audio', 'duration'];
+  const KEEP = ['id', 'src', 'kind', 'srcName', 'title', 'authors', 'aff', 'date', 'firstSeen', 'url', 'pubmed', 'summary', 'tags', 'types', 'score', 'highlight', 'hl', 'audio', 'duration'];
   const slim = (it) => Object.fromEntries(KEEP.filter((k) => it?.[k] != null).map((k) => [k, it[k]]));
   const prefsLS = () => ({ authors: LS.get('authors', []), srcOff: LS.get('srcOff', []), kind: LS.get('kind', 'tutto'), share: LS.get('share', true), mySrc: LS.get('mySrc', []) });
   let flushT;
