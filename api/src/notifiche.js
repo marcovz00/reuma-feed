@@ -150,7 +150,15 @@ function termini(v) {
   for (const a of v) {
     if (!a || typeof a.term !== 'string' || !a.term.trim() || a.term.length > 600 || visti.has(a.term)) continue;
     visti.add(a.term);
-    out.push({ term: a.term, label: typeof a.label === 'string' && a.label.trim() ? a.label.slice(0, 120) : a.term.slice(0, 60) });
+    const str = (x, n) => (typeof x === 'string' && x.length <= n ? x : undefined);
+    const lista = (x, k, n) => (Array.isArray(x) ? x.filter((y) => typeof y === 'string' && y.length <= n).slice(-k) : undefined);
+    const w = a.who && typeof a.who === 'object' ? a.who : null;
+    out.push({
+      term: a.term, label: typeof a.label === 'string' && a.label.trim() ? a.label.slice(0, 120) : a.term.slice(0, 60),
+      // per riconoscere gli omonimi (vedi stessaPersona): nome cercato e profilo della persona seguita
+      kind: str(a.kind, 10), last: str(a.last, 80), fore: str(a.fore, 80), init: str(a.init, 10), orcid: str(a.orcid, 20),
+      ...(w ? { who: { ok: w.ok ? 1 : undefined, f: lista(w.f, 10, 80), o: lista(w.o, 10, 20), a: lista(w.a, 30, 40), nf: lista(w.nf, 20, 80), no: lista(w.no, 20, 20), na: lista(w.na, 60, 40), x: lista(w.x, 300, 30) } } : {}),
+    });
     if (out.length >= MAX_TERMINI) break;
   }
   return out;
@@ -242,6 +250,13 @@ async function scarica(conto, url) {
   if (!r.ok) throw new Error(`${new URL(url).hostname} ha risposto ${r.status}`);
   return r.json();
 }
+async function scaricaTesto(conto, url) {
+  if (conto.n <= 0) throw new Error('richieste finite per questo giro');
+  conto.n--;
+  const r = await fetch(url, { headers: { 'User-Agent': 'NewsRheum/1.0 (+https://marcovz00.github.io/reuma-feed/)' }, signal: AbortSignal.timeout(20000) });
+  if (!r.ok) throw new Error(`${new URL(url).hostname} ha risposto ${r.status}`);
+  return r.text();
+}
 
 // I nuovi Highlights: si confronta la settimana di data/digest.json con l'ultima annunciata
 async function controllaHighlights(env, conto) {
@@ -267,6 +282,61 @@ const pulisci = (s) => String(s || '').replace(/<[^>]+>/g, '').replace(/&#x([0-9
   .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&(amp|lt|gt|quot|apos);/g, (_, n) => ({ amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" }[n]))
   .replace(/\s+/g, ' ').trim();
 const corto = (s, n) => (s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : s);
+
+
+/* ---- omonimi: la stessa regola dell'app (index.html, «Omonimi: il nome non basta»); se la cambi lì, cambiala qui ---- */
+const GENERICHE = new Set(('and the for with from via of di de del della delle dei degli des der den und von van la le el los las et '
+  + 'department departments dept division unit units section service servizio laboratory lab university universita universidad universite universitat universitario universitaria '
+  + 'hospital hospitals ospedale ospedaliera ospedaliero azienda fondazione foundation irccs policlinico polyclinic medical medicine medicina sciences science school faculty college '
+  + 'institute institut instituto istituto center centre centro research clinical clinic clinica clinics health healthcare care national general public internal translational experimental '
+  + 'san santa santo saint italy italia italian usa united states kingdom france germany spain china japan netherlands switzerland austria belgium sweden denmark norway finland '
+  + 'canada australia brazil india korea greece portugal poland turkey israel ireland mexico argentina electronic address').split(' '));
+const minuscolo = (x) => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const semplice = (x) => minuscolo(x).replace(/[^a-z]/g, '');
+const paroleAff = (aff) => [...new Set(minuscolo(String(aff || '').replace(/electronic address.*$/i, '').replace(/\S+@\S+/g, ' ')).split(/[^a-z]+/).filter((w) => w.length > 2 && !GENERICHE.has(w)))];
+const nomeProprio = (fr) => semplice(String(fr || '').replace(/\./g, ' ').split(/\s+/).filter((w) => w.replace(/[^\p{L}]/gu, '').length > 1).join(' '));
+function stessaPersona(p, x) {
+  if (!p) return true;
+  const o = x.orcid || '', fk = nomeProprio(x.foreRaw), w = paroleAff(x.aff);
+  const conta = (l) => (l || []).reduce((n, v) => n + (w.includes(v) ? 1 : 0), 0);
+  if (o && p.o?.includes(o)) return true;
+  if (o && p.no?.includes(o)) return false;
+  const pos = conta(p.a), neg = conta(p.na);
+  if (pos > neg) return true;
+  if (fk && p.nf?.includes(fk)) return false;
+  if (fk && p.f?.length && !p.f.includes(fk)) return false;
+  if (neg >= 2 && neg > pos) return false;
+  if (o && p.o?.length) return false;
+  return true;
+}
+const stessoNome = (a, x) => a.kind === 'orcid' ? x.orcid === a.orcid
+  : a.kind === 'fau' ? x.last === a.last && (!a.fore || x.fore.startsWith(a.fore))
+  : a.kind === 'au' ? x.last === a.last && (!a.init || x.init.startsWith(a.init))
+  : true;
+// autori di ogni articolo (PMID → elenco) dall'XML di PubMed
+function autoriXml(xml) {
+  const out = new Map();
+  for (const [, art] of String(xml).matchAll(/<PubmedArticle>([\s\S]*?)<\/PubmedArticle>/g)) {
+    const pmid = /<PMID[^>]*>(\d+)<\/PMID>/.exec(art)?.[1];
+    if (!pmid) continue;
+    const lista = [];
+    for (const [, au] of art.matchAll(/<Author\b[^>]*>([\s\S]*?)<\/Author>/g)) {
+      const tag = (n) => pulisci(new RegExp(`<${n}\\b[^>]*>([\\s\\S]*?)</${n}>`).exec(au)?.[1] || '');
+      const lastRaw = tag('LastName'), foreRaw = tag('ForeName');
+      const orc = /<Identifier[^>]*Source="ORCID"[^>]*>([^<]*)</.exec(au)?.[1] || '';
+      lista.push({ last: semplice(lastRaw), fore: semplice(foreRaw), foreRaw, init: tag('Initials').toUpperCase(),
+        orcid: (orc.match(/\d{4}-\d{4}-\d{4}-\d{3}[\dX]/i)?.[0] || '').toUpperCase(), aff: tag('Affiliation') });
+    }
+    out.set(pmid, lista);
+  }
+  return out;
+}
+// l'articolo è davvero della persona seguita? (senza dati, come per le app vecchie, si tiene)
+const diLui = (a, id, autori) => {
+  if (a.who?.x?.includes('pmid:' + id)) return false;
+  if (!a.kind || !autori?.has(id)) return true;
+  return autori.get(id).some((x) => stessoNome(a, x) && stessaPersona(a.who, x));
+};
 
 // Gli autori seguiti: una ricerca PubMed per autore al giorno (dopo le 8), articoli comparsi negli ultimi 4 giorni
 async function controllaAutori(env, conto, giorno) {
@@ -303,6 +373,11 @@ async function controllaAutori(env, conto, giorno) {
       for (const id of ids) { const x = j?.result?.[id]; if (x?.title) info.set(id, { title: pulisci(x.title).replace(/\.$/, ''), source: pulisci(x.source) }); }
     } catch (e) { console.warn('PubMed esummary', e.message); }
   }
+  // autori con nome, ORCID e affiliazione, per non avvisare sugli articoli degli omonimi (se serve e se restano richieste)
+  let autori = null;
+  if (ids.length && conto.n > 1 && subs.some((s) => s.terms?.includes('"kind"'))) {
+    try { autori = autoriXml(await scaricaTesto(conto, `${EU}efetch.fcgi?db=pubmed&retmode=xml&tool=reuma-feed&id=${ids.join(',')}`)); } catch (e) { console.warn('PubMed efetch', e.message); }
+  }
   // una notifica per dispositivo con gli articoli nuovi dei suoi autori (mai lo stesso articolo due volte)
   let n = 0;
   for (const s of subs) {
@@ -311,7 +386,7 @@ async function controllaAutori(env, conto, giorno) {
     try { mandati = s.sent_ids ? JSON.parse(s.sent_ids) : {}; } catch {}
     const art = new Map(); // pmid → autori seguiti che lo firmano
     for (const a of lista) for (const id of nuovi.get(a.term) || []) {
-      if (id in mandati || !info.has(id)) continue;
+      if (id in mandati || !info.has(id) || !diLui(a, id, autori)) continue;
       if (!art.has(id)) art.set(id, []);
       art.get(id).push(a.label);
     }

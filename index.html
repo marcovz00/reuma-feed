@@ -162,6 +162,14 @@ h1{font:600 25px/1.05 var(--serif);letter-spacing:-.015em;margin:0}
 .act{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 10px;border:0;border-radius:21px;background:none;color:var(--mute);font-size:14px;font-weight:500;text-decoration:none;cursor:pointer}
 .act .ico{width:18px;height:18px;stroke-width:1.9;transition:transform .2s}
 .act[aria-expanded=true] .ico{transform:rotate(180deg)}
+.act.hom{margin-left:auto;font-size:13px;font-weight:400}
+.gone{display:flex;align-items:center;gap:8px;margin:0;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.gone button{margin-left:auto;min-height:40px;padding:0 6px;border:0;background:none;color:var(--acc);font:inherit;font-weight:600;cursor:pointer}
+.homs{margin:2px 0 6px;padding:14px 0 6px;border-bottom:1px solid var(--line)}
+.homs > p{margin:0;font-size:14px;line-height:1.45;color:var(--ink2)}
+.homs .cands{margin-top:6px}
+.homs .cands li:last-child button{border-bottom:0}
+.homs .same{min-height:42px;margin:0 -6px;padding:0 6px;border:0;background:none;color:var(--acc);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .more{display:block;width:100%;min-height:48px;margin:20px 0;border:1px solid var(--line);border-radius:14px;background:none;font-weight:600;cursor:pointer}
 .err{padding:24px 0;color:var(--red)}
 
@@ -569,9 +577,30 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       return { id, src: 'highlights', kind: 'rivista', srcName: x.source, title: x.original || x.title, url: x.url, date: w.period?.to || w.period?.from || '', summary: x.summary || '' };
     }
   }
+  // l'autore seguito è certamente lui (ORCID o istituto noti)? Se no, sulla riga c'è «È un omonimo»
+  // quante persone diverse firmano come quell'autore tra gli articoli scaricati (senza profilo, il pulsante serve solo se più d'una)
+  let homMemo = { src: null, n: {} };
+  function homCount(label) {
+    if (homMemo.src !== S.auItems) {
+      const by = {};
+      for (const it of S.auItems) for (const l of it.followed || []) if (it.au?.[l]) (by[l] ||= []).push(occOf({ last: '', lastRaw: '', ...auOcc(it.au[l]) }));
+      homMemo = { src: S.auItems, n: Object.fromEntries(Object.entries(by).map(([l, occ]) => [l, clusterize(occ).filter((g) => g.some((x) => x.w.length || x.o)).length])) };
+    }
+    return homMemo.n[label] || 0;
+  }
+  function unsure(it) {
+    return (it.followed || []).filter((l) => {
+      const o = it.au?.[l], p = S.authors.find((a) => a.label === l)?.who;
+      if (!o) return false;
+      if (!p?.ok && !p?.a?.length) return homCount(l) >= 2;
+      const w = affWords(o.a), hits = (k) => (p[k] || []).reduce((n, v) => n + (w.includes(v) ? 1 : 0), 0);
+      return !((o.o && p.o?.includes(o.o)) || (hits('a') > 0 && hits('a') > hits('na')));
+    });
+  }
   function row(it) {
     const saved = !!S.saved[it.id], open = S.open.has(it.id), pod = it.kind === 'podcast';
     const audio = https(it.audio), d = it.duration && dur(it.duration), pm = https(it.pubmed) && it.url !== it.pubmed;
+    const hom = unsure(it);
     return `<article class="it${S.read.has(it.id) ? ' read' : ''}"${lvAttr(lvl(it))} data-id="${esc(it.id)}">
       <div class="meta">${isNew(it) ? '<span class="new" role="img" aria-label="Nuovo"></span>' : ''}<b>${esc(it.srcName)}</b><span>${esc(rel(it.date))}</span>${d ? `<span>${esc(d)}</span>` : ''}</div>
       ${saveBtn(saved)}
@@ -580,9 +609,10 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       ${it.followed?.length ? `<div class="tags">${it.followed.map((a) => `<span class="tag tag-au">${esc(a)}</span>`).join('')}</div>` : ''}
       ${it.aff ? `<p class="aff">${esc(it.aff)}</p>` : ''}
       ${open ? `<div class="sum">${it.summary ? abstract(it.summary) : '<p class="none">Nessun testo disponibile.</p>'}${audio ? `<audio controls preload="none" src="${esc(audio)}"></audio>` : ''}</div>` : ''}
-      ${it.summary || audio || pm ? `<div class="acts">
+      ${it.summary || audio || pm || hom.length ? `<div class="acts">
         ${it.summary || audio ? `<button class="act" data-act="toggle" aria-expanded="${open}">${ico(pod && audio && !open ? 'play' : 'chev')}<span>${open ? 'Chiudi' : pod ? 'Ascolta' : 'Abstract'}</span></button>` : ''}
         ${pm ? `<a class="act" href="${esc(it.pubmed)}" target="_blank" rel="noopener" data-act="open">PubMed</a>` : ''}
+        ${hom.map((l) => `<button class="act hom" data-act="homonym" data-au="${esc(l)}" title="Non è l'autore che segui: toglilo">${hom.length > 1 ? `${esc(l)}: omonimo` : 'È un omonimo'}</button>`).join('')}
       </div>` : ''}
     </article>`;
   }
@@ -1261,12 +1291,139 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     return uniq.length === 1 ? uniq[0] : { kind: 'any', opts: uniq, label: s, term: '(' + uniq.map((o) => o.term).join(' OR ') + ')' };
   }
   const authorTerm = (a) => a.term; // tutti gli articoli dell'autore, di qualsiasi area
-  const isAuthor = (f, x) =>
-    f.kind === 'any' ? f.opts.some((o) => isAuthor(o, x))
+  const nameMatch = (f, x) =>
+    f.kind === 'any' ? f.opts.some((o) => nameMatch(o, x))
     : f.kind === 'orcid' ? x.orcid === f.orcid
     : f.kind === 'fau' ? x.last === f.last && (!f.fore || x.fore.startsWith(f.fore))
     : f.kind === 'prefix' ? x.last.startsWith(f.last)
     : x.last === f.last && (!f.init || x.init.startsWith(f.init));
+  // stesso nome e, per gli autori seguiti, la stessa persona (vedi «Omonimi» qui sotto)
+  const isAuthor = (f, x) => nameMatch(f, x) && sameId(f.who, x);
+  // ---------- Omonimi: il nome non basta ----------
+  // Su PubMed «Manzo, Antonio» può essere il reumatologo di Pavia o «Manzo, Antonio Pio», oculista a Roma. Per ogni autore
+  // seguito si tiene un profilo (who): nomi propri, ORCID e parole dell'affiliazione di chi segui (f, o, a), degli omonimi
+  // (nf, no, na) e gli articoli segnati a mano come «di un omonimo» (x). Nasce quando scegli l'autore tra quelli trovati,
+  // quando indichi quale segui tra più persone con lo stesso nome e quando tocchi «È un omonimo» su un articolo.
+  // La stessa regola è in api/src/notifiche.js (avvisi sugli articoli nuovi): se la cambi qui, cambiala anche lì.
+  const GENERIC = new Set(('and the for with from via of di de del della delle dei degli des der den und von van la le el los las et '
+    + 'department departments dept division unit units section service servizio laboratory lab university universita universidad universite universitat universitario universitaria '
+    + 'hospital hospitals ospedale ospedaliera ospedaliero azienda fondazione foundation irccs policlinico polyclinic medical medicine medicina sciences science school faculty college '
+    + 'institute institut instituto istituto center centre centro research clinical clinic clinica clinics health healthcare care national general public internal translational experimental '
+    + 'san santa santo saint italy italia italian usa united states kingdom france germany spain china japan netherlands switzerland austria belgium sweden denmark norway finland '
+    + 'canada australia brazil india korea greece portugal poland turkey israel ireland mexico argentina electronic address').split(' '));
+  const affWords = (aff) => [...new Set(norm(String(aff || '').replace(/electronic address.*$/i, '').replace(/\S+@\S+/g, ' ')).split(/[^a-z]+/).filter((w) => w.length > 2 && !GENERIC.has(w)))];
+  // nome proprio senza le iniziali: «Josef S.» → Josef, «Antonio Pio» → Antonio Pio, «A» → ''
+  const fullFore = (fr) => String(fr || '').replace(/\./g, ' ').split(/\s+/).filter((w) => w.replace(/[^\p{L}]/gu, '').length > 1).join(' ');
+  const foreKey = (fr) => plain(fullFore(fr));
+  function sameId(p, x) {
+    if (!p) return true;
+    const o = x.orcid || '', fk = foreKey(x.foreRaw), w = affWords(x.aff);
+    const hits = (l) => (l || []).reduce((n, v) => n + (w.includes(v) ? 1 : 0), 0);
+    if (o && p.o?.includes(o)) return true;
+    if (o && p.no?.includes(o)) return false;
+    const pos = hits(p.a), neg = hits(p.na);
+    if (pos > neg) return true;                                   // l'istituto di chi segui
+    if (fk && p.nf?.includes(fk)) return false;                   // il nome proprio di un omonimo
+    if (fk && p.f?.length && !p.f.includes(fk)) return false;     // un altro nome proprio: Antonio Pio non è Antonio
+    if (neg >= 2 && neg > pos) return false;                      // l'istituto di un omonimo
+    if (o && p.o?.length) return false;                           // un ORCID diverso da quello di chi segui
+    return true;                                                  // nel dubbio (posto nuovo, nessuna affiliazione) si tiene
+  }
+  // persone diverse con lo stesso nome tra gli autori trovati: stesso ORCID = stessa persona; ORCID o iniziali diverse =
+  // persone diverse; altrimenti stessa persona se le affiliazioni hanno parole in comune (almeno 3 se i nomi propri differiscono)
+  function clusterize(occ) {
+    const par = occ.map((_, i) => i);
+    const find = (i) => (par[i] === i ? i : (par[i] = find(par[i])));
+    const share = (a, b) => a.reduce((n, w) => n + (b.includes(w) ? 1 : 0), 0);
+    for (let i = 0; i < occ.length; i++) for (let j = i + 1; j < occ.length; j++) {
+      const A = occ[i], B = occ[j];
+      if (A.last !== B.last) continue;
+      if (A.o && B.o) { if (A.o === B.o) par[find(i)] = find(j); continue; }
+      if (A.init[0] && B.init[0] && A.init[0] !== B.init[0]) continue;
+      const s = share(A.w, B.w);
+      if (A.fk && B.fk && A.fk !== B.fk ? s >= 3 : A.fk && A.fk === B.fk ? s >= 1 : s >= 2) par[find(i)] = find(j);
+    }
+    const by = new Map();
+    occ.forEach((x, i) => { const r = find(i); if (!by.has(r)) by.set(r, []); by.get(r).push(x); });
+    // chi compare senza affiliazione né ORCID va con l'unico gruppo del suo stesso nome, se ce n'è uno solo
+    const all = [...by.values()], bare = all.filter((g) => g.length === 1 && !g[0].w.length && !g[0].o), list = all.filter((g) => !bare.includes(g));
+    for (const [x] of bare) {
+      const same = list.filter((g) => g.some((y) => y.last === x.last && (x.fk ? y.fk === x.fk : y.init[0] === x.init[0])));
+      if (same.length === 1) same[0].push(x); else list.push([x]);
+    }
+    return list.sort((a, b) => b.length - a.length);
+  }
+  const occOf = (x, extra) => ({ last: x.last, lastRaw: x.lastRaw, fr: x.foreRaw || '', fk: foreKey(x.foreRaw), init: x.init || '', o: x.orcid || '', w: affWords(x.aff), aff: x.aff || '', ...extra });
+  function groupInfo(g) {
+    const top = (arr) => { const m = new Map(); for (const v of arr) if (v) m.set(v, (m.get(v) || 0) + 1); return [...m.entries()].sort((a, b) => b[1] - a[1]).map((e) => e[0]); };
+    const fks = top(g.map((x) => x.fk));
+    const fk = fks.find((k) => fks.every((o) => o.startsWith(k))) || fks[0] || ''; // il nome più corto che copre gli altri
+    const s = g.find((x) => x.fk === fk) || g[0];
+    return { n: g.length, last: s.last, lastRaw: s.lastRaw, fore: fullFore(s.fr), init: top(g.map((x) => x.init[0]))[0] || '', aff: g.find((x) => x.aff)?.aff || '', orcid: g.find((x) => x.o)?.o || '' };
+  }
+  // profilo di chi segui (me) rispetto agli omonimi (others); le parole presenti in entrambi non distinguono e si tolgono
+  function profile(me, others) {
+    const top = (g, k) => { const m = new Map(); for (const x of g) for (const w of x.w) m.set(w, (m.get(w) || 0) + 1); return [...m.entries()].sort((a, b) => b[1] - a[1]).map((e) => e[0]).slice(0, k); };
+    const A = top(me, 25), N = top(others, 40), both = new Set(A.filter((w) => N.includes(w)));
+    const f = [...new Set(me.map((x) => x.fk).filter(Boolean))].slice(0, 6), o = [...new Set(me.map((x) => x.o).filter(Boolean))].slice(0, 4);
+    return {
+      ok: 1, f, o, a: A.filter((w) => !both.has(w)).slice(0, 15), na: N.filter((w) => !both.has(w)).slice(0, 30),
+      nf: [...new Set(others.map((x) => x.fk).filter((k) => k && !f.includes(k)))].slice(0, 10),
+      no: [...new Set(others.map((x) => x.o).filter((k) => k && !o.includes(k)))].slice(0, 10),
+    };
+  }
+  // autori seguiti che firmano l'articolo (tolti gli omonimi), con nome, ORCID e affiliazione con cui compaiono
+  function markFollowed(it, pool) {
+    const who = [], au = {};
+    for (const f of pool) {
+      if (f.who?.x?.includes(it.id)) continue;
+      const x = it.authorList.find((y) => isAuthor(f, y)); if (!x) continue;
+      who.push(f.label); au[f.label] = { f: x.foreRaw, i: x.init, o: x.orcid, a: x.aff.slice(0, 400) };
+    }
+    return { who, au };
+  }
+  const auOcc = (o) => ({ foreRaw: o.f, init: o.i, orcid: o.o, aff: o.a });
+  // dopo un cambio di profilo: via subito gli articoli che non sono più di chi segui, poi si riscarica
+  function refilter() {
+    const keep = (it) => {
+      it.followed = (it.followed || []).filter((l) => {
+        const f = S.authors.find((a) => a.label === l), o = it.au?.[l];
+        return !f || (!f.who?.x?.includes(it.id) && (!o || sameId(f.who, auOcc(o))));
+      });
+      if (it.au && it.followed[0] && it.au[it.followed[0]]) { const a = it.au[it.followed[0]].a; it.aff = a.length > 170 ? a.slice(0, 170) + '…' : a; }
+      return it.followed.length > 0;
+    };
+    S.auItems = S.auItems.filter(keep);
+    for (const D of Object.values(AF.data)) if (D) D.items = D.items.filter(keep);
+    const c = LS.get('auCache', null);
+    if (c) LS.set('auCache', { ...c, items: S.auItems });
+    if (AF.sel) AF.sel = { ...(S.authors.find((a) => a.term === AF.sel.term) || AF.sel) };
+    rebuild(); renderFeed(); renderStat(); renderAuthorSearch();
+  }
+  // more: il profilo ora accetta anche articoli tolti prima, quindi si riscaricano
+  function setWho(a, who, more = false) {
+    a.who = who; LS.set('authors', S.authors);
+    refilter();
+    if (more) { AF.data = {}; updateFollowed(true); if (S.tab === 'authors') ensureAf(); }
+  }
+  // «È un omonimo» su un articolo: via l'articolo e chi gli somiglia (stesso nome proprio diverso, stesso istituto, stesso ORCID)
+  function markHomonym(label, it) {
+    const a = S.authors.find((x) => x.label === label); if (!a) return null;
+    const before = a.who ? JSON.parse(JSON.stringify(a.who)) : undefined;
+    const p = JSON.parse(JSON.stringify(a.who || {})), o = it.au?.[label];
+    const add = (k, v, n) => { if (v && !(p[k] || []).includes(v)) p[k] = [...(p[k] || []), v].slice(-n); };
+    add('x', it.id, 300);
+    if (o) {
+      const fk = foreKey(o.f), mine = new Set([...(p.f || []), a.fore || '']);
+      if (fk && !mine.has(fk)) add('nf', fk, 20);
+      if (o.o && !(p.o || []).includes(o.o)) add('no', o.o, 20);
+      for (const w of affWords(o.a)) if (!(p.a || []).includes(w)) add('na', w, 60);
+    }
+    track('homonym', { title: label, item: it.id, data: { title: dec(it.title) } });
+    setWho(a, p);
+    return before;
+  }
+
   // affiliazione dell'autore cercato: aiuta a distinguere gli omonimi
   function withAff(items, f) {
     for (const it of items) {
@@ -1289,18 +1446,17 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   }
   async function updateFollowed(force) {
     if (!S.authors.length) { if (S.auItems.length) { S.auItems = []; LS.set('auCache', null); rebuild(); renderFeed(); renderStat(); } return; }
-    const key = S.authors.map((a) => authorTerm(a)).join('|');
+    const key = 'v2|' + S.authors.map((a) => authorTerm(a) + (a.who ? JSON.stringify(a.who) : '')).join('|');
     const c = LS.get('auCache', null);
     if (!force && c?.key === key && Date.now() - Date.parse(c.at) < 3 * 36e5) return;
     try {
       const { ids } = await esearch(S.authors.map(authorTerm).join(' OR '), { retmax: 150, reldate: 120 });
       const arts = await efetch(ids);
       S.auItems = arts.map((it) => {
-        const who = S.authors.filter((f) => it.authorList.some((x) => isAuthor(f, x))).map((f) => f.label);
+        const { who, au } = markFollowed(it, S.authors);
         if (!who.length) return null;
-        const f = S.authors.find((a) => a.label === who[0]);
-        withAff([it], f);
-        return { ...it, followed: who };
+        withAff([it], S.authors.find((a) => a.label === who[0]));
+        return { ...it, followed: who, au };
       }).filter(Boolean);
       LS.set('auCache', { key, at: new Date().toISOString(), items: S.auItems });
       rebuild(); renderFeed(); renderStat(); renderAuthorSearch();
@@ -1367,19 +1523,20 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     const D = (AF.data[key] ||= { items: [], next: 0, count: null, done: false, loading: false, error: '', at: Date.now() });
     if (D.loading || D.done) return;
     D.loading = true; D.error = ''; renderAuthorSearch();
-    const need = AF.sel ? [AF.sel] : S.authors.slice();
-    const pool = AF.sel && !S.authors.some((a) => a.term === AF.sel.term) ? [...S.authors, AF.sel] : S.authors.slice();
+    const sel = AF.sel && (S.authors.find((a) => a.term === AF.sel.term) || AF.sel);
+    const need = sel ? [sel] : S.authors.slice();
+    const pool = sel && !S.authors.includes(sel) ? [...S.authors, sel] : S.authors.slice();
     try {
       const { count, ids } = await esearch(key, { retmax: 40, retstart: D.next });
       const arts = await efetch(ids);
       D.count = count; D.next += ids.length; D.done = !ids.length || D.next >= count;
       const have = new Set(D.items.map((i) => i.id));
       for (const it of arts) {
-        const has = (f) => it.authorList.some((x) => isAuthor(f, x));
-        if (have.has(it.id) || !need.some(has)) continue;
-        const who = pool.filter(has);
-        withAff([it], AF.sel || who[0]);
-        D.items.push({ ...it, followed: who.map((f) => f.label) });
+        if (have.has(it.id)) continue;
+        const { who, au } = markFollowed(it, pool);
+        if (!need.some((f) => who.includes(f.label))) continue;
+        withAff([it], sel || pool.find((f) => f.label === who[0]));
+        D.items.push({ ...it, followed: who, au });
       }
     } catch (e) {
       D.error = 'Non riesco a contattare PubMed: ' + e.message + '. Riprova tra poco.';
@@ -1433,7 +1590,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     if (AF.sel) {
       const f = S.authors.some((a) => a.term === AF.sel.term);
       head = `<div class="au-head"><div><h2>${esc(AF.sel.label)}</h2><p class="count">${D?.count != null ? `${D.count.toLocaleString('it-IT')} ${D.count === 1 ? 'articolo' : 'articoli'} su PubMed` : D?.loading ? 'Ricerca in corso…' : ''}</p></div>`
-        + `<button type="button" class="btn-p" data-af-follow aria-pressed="${f}">${f ? 'Segui già' : 'Segui'}</button></div>`;
+        + `<button type="button" class="btn-p" data-af-follow aria-pressed="${f}">${f ? 'Segui già' : 'Segui'}</button></div>` + homsBox(all);
     }
     const more = all.length > AF.limit || (D && !D.done);
     el.innerHTML = head
@@ -1442,6 +1599,23 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
         : D.error ? '' : '<div class="empty"><p>Nessun articolo trovato su PubMed.</p></div>')
       + (D?.error ? `<p class="err">${esc(D.error)}</p>` : '')
       + (more ? `<button class="more" type="button" data-af-more>${all.length > AF.limit ? 'Mostra altri' : D?.loading ? 'Caricamento…' : D?.error ? 'Riprova' : 'Mostra altri'}</button>` : '');
+  }
+  // più persone con lo stesso nome tra gli articoli dell'autore scelto (e non hai ancora detto quale segui): chiedilo
+  function homsBox(all) {
+    AF.homs = null;
+    const a = S.authors.find((x) => x.term === AF.sel.term);
+    if (!a || a.who?.ok) return '';
+    const last = a.label.split(',')[0].replace(/\s+\S+$/, (m) => (a.kind === 'au' ? '' : m)).trim();
+    const occ = all.filter((it) => it.au?.[a.label]).map((it) => occOf({ last: a.last, lastRaw: last, ...auOcc(it.au[a.label]) }, { id: it.id }));
+    const groups = clusterize(occ).filter((g) => g.some((x) => x.w.length || x.o));
+    if (groups.length < 2) return '';
+    AF.homs = groups.slice(0, 6);
+    return `<div class="homs"><p><b>Più persone con questo nome.</b> Tra gli articoli ci sono autori diversi: tocca quello che segui e gli altri spariscono.</p>
+      <ul class="cands">${AF.homs.map((g, i) => {
+        const x = groupInfo(g), aff = x.aff ? (x.aff.length > 150 ? x.aff.slice(0, 150) + '…' : x.aff) : 'Affiliazione non indicata';
+        return `<li><button type="button" data-hom="${i}"><b>${esc(x.fore ? `${last}, ${x.fore}` : `${last} ${x.init}`)}</b><span>${esc(aff)}</span><small>${x.n} ${x.n === 1 ? 'articolo' : 'articoli'}${x.orcid ? ', con ORCID' : ''}</small></button></li>`;
+      }).join('')}</ul>
+      <button type="button" class="same" data-hom="all">Sono tutti la stessa persona</button></div>`;
   }
   function renderSearch() {
     const el = $('#au-res'), A = S.au;
@@ -1470,35 +1644,24 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     renderFollow(); renderAuthorSearch(); renderFeed(); updateFollowed(true);
     if (!S.au) ensureAf();
   }
-  // Raggruppa gli autori che corrispondono alla ricerca nei 100 articoli più recenti
+  // Raggruppa gli autori che corrispondono alla ricerca nei 100 articoli più recenti: una voce per persona
+  // (stesso nome in istituti diversi = persone diverse), e chi scegli si porta dietro il profilo contro gli omonimi
   function candidates(arts, spec) {
-    const groups = new Map();
-    for (const a of arts) for (const x of a.authorList || []) {
-      if (!x.last || !isAuthor(spec, x)) continue;
-      const first = (x.foreRaw.split(/\s+/)[0] || '').replace(/\./g, '');
-      const full = first.length > 1;
-      const key = x.last + '|' + (full ? plain(first) : 'i:' + (x.init[0] || ''));
-      let g = groups.get(key);
-      if (!g) groups.set(key, (g = { key, last: x.last, lastRaw: x.lastRaw, first: full ? first : '', init: x.init[0] || '', foreRaw: x.foreRaw, n: 0, aff: '', orcid: '' }));
-      g.n++;
-      if (!g.aff && x.aff) g.aff = x.aff;            // gli articoli arrivano dal più recente
-      if (!g.orcid && x.orcid) g.orcid = x.orcid;
-      if (x.foreRaw.length > g.foreRaw.length) g.foreRaw = x.foreRaw;
-    }
-    // chi compare solo con l'iniziale si unisce all'unico nome completo compatibile, se c'è
-    for (const g of [...groups.values()].filter((g) => !g.first)) {
-      const same = [...groups.values()].filter((h) => h.first && h.last === g.last && plain(h.first).startsWith(g.init.toLowerCase()));
-      if (same.length === 1) { same[0].n += g.n; same[0].aff ||= g.aff; same[0].orcid ||= g.orcid; groups.delete(g.key); }
-    }
+    const occ = [];
+    for (const a of arts) for (const x of a.authorList || []) if (x.last && nameMatch(spec, x)) occ.push(occOf(x));
+    const groups = clusterize(occ);
     // chi ha esattamente il cognome scritto viene prima di chi lo ha solo come inizio (Rossi prima di Rossini)
     const lasts = new Set((spec.opts || [spec]).map((o) => o.last));
-    const exact = (g) => (lasts.has(g.last) ? 0 : 1);
-    return [...groups.values()].sort((a, b) => exact(a) - exact(b) || b.n - a.n).slice(0, 15).map((g) => ({
-      ...g,
-      spec: g.first
-        ? { kind: 'fau', last: g.last, fore: plain(g.first), label: `${g.lastRaw}, ${g.first}`, term: trunc(`${g.lastRaw}, ${g.first}`, 'fau') }
-        : { kind: 'au', last: g.last, init: g.init, label: `${g.lastRaw} ${g.init}`, term: trunc(`${g.lastRaw} ${g.init}`, 'au') },
-    }));
+    const exact = (g) => (lasts.has(g[0].last) ? 0 : 1);
+    return groups.sort((x, y) => exact(x) - exact(y) || y.length - x.length).slice(0, 15).map((g) => {
+      const i = groupInfo(g);
+      const s = i.fore
+        ? { kind: 'fau', last: i.last, fore: plain(i.fore), label: `${i.lastRaw}, ${i.fore}`, term: trunc(`${i.lastRaw}, ${i.fore}`, 'fau') }
+        : { kind: 'au', last: i.last, init: i.init, label: `${i.lastRaw} ${i.init}`, term: trunc(`${i.lastRaw} ${i.init}`, 'au') };
+      // omonimi: chi ha un nome che questa ricerca prenderebbe, ma è un'altra persona
+      const others = groups.filter((h) => h !== g).flat().filter((x) => nameMatch(s, { last: x.last, fore: plain(x.fr), init: x.init, orcid: x.o }));
+      return { ...i, spec: { ...s, who: profile(g, others) } };
+    });
   }
   async function findAuthor(query, rheum) {
     const spec = parseAuthor(query);
@@ -1557,6 +1720,17 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     }
     if (e.target.closest('[data-af-more]')) { afMore(); return; }
     if (e.target.closest('[data-af-follow]')) { toggleFollow(AF.sel); return; }
+    const hm = e.target.closest('[data-hom]');
+    if (hm && AF.homs) {
+      const a = S.authors.find((x) => x.term === AF.sel?.term); if (!a) return;
+      const old = a.who || {}, i = hm.dataset.hom;
+      if (i === 'all') { setWho(a, { ...old, ok: 1 }, true); track('homonym', { title: a.label, data: { choice: 'stessa persona' } }); return; }
+      const me = AF.homs[+i], p = profile(me, AF.homs.filter((g) => g !== me).flat());
+      for (const k of ['x', 'nf', 'no', 'na']) if (old[k]) p[k] = [...new Set([...p[k] || [], ...old[k]])].filter((v) => !(p.f.includes(v) || p.a.includes(v) || p.o.includes(v)));
+      track('homonym', { title: a.label, data: { choice: groupInfo(me).aff.slice(0, 120) } });
+      setWho(a, p, true);
+      return;
+    }
     if (e.target.closest('[data-au-more]')) { if (!S.au.loading) searchAuthor(S.au.spec, S.au.rheum, true); return; }
     const pick = e.target.closest('[data-au-pick]');
     if (pick) { const P = S.au; searchAuthor(P.cands[+pick.dataset.auPick].spec, P.rheum, false, P); $('#v-authors-page').closest('.page').scrollTo({ top: 0 }); return; }
@@ -1647,12 +1821,30 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     if (sort) { if (S.pmSort !== sort.dataset.pmsort) { S.pmSort = sort.dataset.pmsort; S.pm && pmSearch(S.pm.q); } return; }
     const chip = e.target.closest('[data-kind]');
     if (chip) { S.kind = chip.dataset.kind; S.limit = 40; LS.set('kind', S.kind); track('filter', { title: chip.textContent.trim() }); return renderFeed(); }
+    const undo = e.target.closest('[data-undo-hom]');
+    if (undo) {
+      const note = undo.closest('.gone'), u = note?._undo, a = u && S.authors.find((x) => x.label === u.label);
+      if (a) { if (u.before) a.who = u.before; else delete a.who; LS.set('authors', S.authors); AF.data = {}; updateFollowed(true); if (S.tab === 'authors') ensureAf(); }
+      note?.remove(); return;
+    }
     const act = e.target.closest('[data-act]'); if (!act) return;
     const art = act.closest('[data-id]'); if (!art) return;
     const id = art.dataset.id;
     const it = findItem(id, art);
     if (!it) return;
     const info = { item: id, title: dec(it.title), data: { src: it.srcName, url: it.url || it.pubmed, ...(art.closest('#v-saved') ? { from: 'Salvati' } : art.closest('.wk') ? { from: 'Highlights' } : S.pm && art.closest('#list') && pmShown(localResults().length) ? { from: 'PubMed' } : art.closest('#au-res') ? { from: 'Autori' } : {}) } };
+    if (act.dataset.act === 'homonym') {
+      // via l'articolo (e chi gli somiglia); al suo posto una riga con Annulla
+      const box = art.parentElement, next = art.nextElementSibling?.dataset?.id, label = act.dataset.au;
+      const before = markHomonym(label, it);
+      if (before === null || !box) return;
+      const note = Object.assign(document.createElement('p'), { className: 'gone' });
+      note.innerHTML = `<span>Tolto: è di un omonimo di ${esc(label)}.</span><button type="button" data-undo-hom>Annulla</button>`;
+      note._undo = { label, before };
+      const ref = next && box.querySelector(`[data-id="${CSS.escape(next)}"]`);
+      if (ref) ref.before(note); else box.append(note);
+      return;
+    }
     if (act.dataset.act === 'open') { track('open', info); bump(it.followed, S.read.has(id) ? 1 : 3); S.read.add(id); LS.set('read', [...S.read].slice(-3000)); art.classList.add('read'); art.querySelector('.new')?.remove(); renderStat(); return; }
     e.preventDefault();
     if (act.dataset.act === 'toggle') {
@@ -1899,10 +2091,10 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   function ntfWant() {
     if (NT.perm !== 'granted') return { hl: false, au: false, terms: [] };
     const off = new Set(NT.off);
-    const terms = NT.on.au ? S.authors.map((a) => ({ term: auTerm(a), label: a.label })).filter((a) => a.term && !off.has(a.term)) : [];
+    const terms = NT.on.au ? S.authors.map((a) => ({ term: auTerm(a), label: a.label, kind: a.kind, last: a.last, fore: a.fore, init: a.init, orcid: a.orcid, who: a.who })).filter((a) => a.term && !off.has(a.term)) : [];
     return { hl: !!NT.on.hl, au: terms.length > 0, terms };
   }
-  const ntfSig = (w, ep) => JSON.stringify([w.hl, w.au, w.terms.map((a) => a.term), ep || '']);
+  const ntfSig = (w, ep) => JSON.stringify([w.hl, w.au, w.terms.map((a) => a.term + (a.who ? JSON.stringify(a.who) : '')), ep || '']);
   async function webSub(create) {
     const reg = await Promise.race([navigator.serviceWorker.ready, sleep(30000).then(() => { throw new Error('service worker'); })]);
     let sub = await reg.pushManager.getSubscription();
