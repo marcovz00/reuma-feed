@@ -626,10 +626,80 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       return !((o.o && p.o?.includes(o.o)) || (hits('a') > 0 && hits('a') > hits('na')));
     });
   }
+  // ---------- PDF libero dell'articolo, quando c'è ----------
+  // Si cerca solo per gli articoli che arrivano sullo schermo (o quasi) e si ricorda sul dispositivo.
+  // Europe PMC dice quali hanno il PDF depositato in PubMed Central; Unpaywall quali sono liberi dall'editore.
+  // Se ci sono entrambi vince PubMed Central, che apre subito il file. PDF.m[id] = [PMC… | indirizzo | '' se non c'è, giorno]
+  const PDF = { m: LS.get('pdf', null) || {}, want: new Map(), asked: new Set(), t: 0 };
+  const today = () => Math.floor(Date.now() / 864e5);
+  const pdfUrl = (id) => { const v = PDF.m[id]?.[0] || ''; return /^PMC\d+$/.test(v) ? `https://europepmc.org/articles/${v}?pdf=render` : https(v); };
+  const pdfLink = (u) => `<a class="act pdf" href="${esc(u)}" target="_blank" rel="noopener" data-act="open">PDF</a>`;
+  // un «non c'è» si ricontrolla dopo 2 giorni (molti articoli diventano liberi, o vengono censiti, dopo l'uscita)
+  const pdfKnown = (id) => { const v = PDF.m[id]; return !!v && (/^PMC/.test(v[0]) || today() - v[1] < (v[0] ? 60 : 2)); };
+  const getOut = (u) => fetch(u, { signal: AbortSignal.timeout?.(20e3) });
+  function pdfPut(id, v) {
+    const was = pdfUrl(id);
+    PDF.m[id] = [v, today()];
+    const url = pdfUrl(id); if (url === was) return;
+    for (const art of document.querySelectorAll(`article.it[data-id="${CSS.escape(id)}"]`)) {
+      const old = art.querySelector('.act.pdf'), acts = art.querySelector('.acts');
+      if (old) { if (url) old.href = url; else old.remove(); continue; }
+      if (!url) continue;
+      const pm = acts?.querySelector('a.act') || acts?.querySelector('[data-act="toggle"]');
+      if (pm) pm.insertAdjacentHTML('afterend', pdfLink(url));
+      else { const it = findItem(id, art); if (it) art.replaceWith(Object.assign(document.createElement('template'), { innerHTML: row(it) }).content); }
+    }
+  }
+  // articoli liberi di cui Unpaywall non sa l'indirizzo del PDF: per queste riviste si ricava
+  function pdfGuess(doi, pii) {
+    if (/^10\.1002\/art\./i.test(doi)) return 'https://onlinelibrary.wiley.com/doi/pdfdirect/' + doi;
+    const j = doi.match(/^10\.1016\/j\.(ard|ero)\./i); if (j && pii) return `https://${j[1].toLowerCase()}.eular.org/article/${pii}/pdf`;
+    const l = doi.match(/^10\.1016\/(S(?:2665-9913|0140-6736)\(\d\d\)\d{5}-[\dX])$/i); if (l) return 'https://www.thelancet.com/action/showPdf?pii=' + encodeURIComponent(l[1]);
+    return '';
+  }
+  async function pdfAsk(list) { // [[id, doi], …], al massimo 50
+    const sure = new Map(list.map(([id]) => [id, 0])), hit = new Set(), pmc = new Set(), needPii = [];
+    const found = (id, v) => { hit.add(id); if (!pmc.has(id)) pdfPut(id, v); };
+    const epmc = async () => {
+      const r = await getOut('https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&resultType=idlist&pageSize=100&query='
+        + encodeURIComponent(`SRC:MED AND HAS_PDF:Y AND (${list.map(([id]) => 'EXT_ID:' + id.slice(5)).join(' OR ')})`));
+      if (!r.ok) throw new Error('Europe PMC ' + r.status);
+      for (const x of (await r.json()).resultList?.result || []) {
+        const id = 'pmid:' + (x.pmid || x.id);
+        if (sure.has(id) && /^PMC\d+$/.test(x.pmcid || '')) { found(id, x.pmcid); pmc.add(id); }
+      }
+      for (const [id] of list) sure.set(id, sure.get(id) + 1);
+    };
+    const upw = async ([id, doi]) => {
+      if (doi) {
+        // Unpaywall chiede un contatto di chi gestisce l'app: è quello pubblico dell'informativa privacy
+        const r = await getOut(`https://api.unpaywall.org/v2/${encodeURIComponent(doi)}?email=marco.vanzanelli00@gmail.com`);
+        if (!r.ok && r.status !== 404 && r.status !== 422) throw new Error('Unpaywall ' + r.status);
+        const j = r.ok ? await r.json() : {};
+        if (j.is_oa) {
+          const locs = [j.best_oa_location, ...(j.oa_locations || [])].filter((l) => l && l.version !== 'submittedVersion'); // niente bozze
+          const url = locs.map((l) => https(l.url_for_pdf)).find(Boolean) || (locs.some((l) => l.host_type === 'publisher') ? pdfGuess(doi) : '');
+          if (url) found(id, url);
+          else if (/^10\.1016\/j\.(ard|ero)\./i.test(doi) && locs.some((l) => l.host_type === 'publisher')) needPii.push([id, doi]);
+        }
+      }
+      sure.set(id, sure.get(id) + 1);
+    };
+    await Promise.allSettled([epmc(), ...list.map(upw)]);
+    const pii = needPii.filter(([id]) => !hit.has(id));
+    if (pii.length) try {
+      const j = await (await eu(`esummary.fcgi?db=pubmed&retmode=json&id=${pii.map(([id]) => id.slice(5)).join(',')}`)).json();
+      for (const [id, doi] of pii) { const v = pdfGuess(doi, j.result?.[id.slice(5)]?.articleids?.find((a) => a.idtype === 'pii')?.value); if (v) found(id, v); }
+    } catch { for (const [id] of pii) sure.set(id, 0); }
+    for (const [id, n] of sure) { if (n === 2 && !hit.has(id)) pdfPut(id, ''); if (n < 2) PDF.asked.delete(id); }
+    const all = Object.entries(PDF.m);
+    if (all.length > 4000) PDF.m = Object.fromEntries(all.sort((a, b) => b[1][1] - a[1][1]).slice(0, 3000));
+    LS.set('pdf', PDF.m);
+  }
   function row(it) {
     const saved = !!S.saved[it.id], open = S.open.has(it.id), pod = it.kind === 'podcast';
     const audio = https(it.audio), d = it.duration && dur(it.duration), pm = https(it.pubmed) && it.url !== it.pubmed;
-    const hom = unsure(it);
+    const hom = unsure(it), pdf = pdfUrl(it.id);
     return `<article class="it${S.read.has(it.id) ? ' read' : ''}"${lvAttr(lvl(it))} data-id="${esc(it.id)}">
       <div class="meta">${isNew(it) ? '<span class="new" role="img" aria-label="New"></span>' : ''}<b>${esc(it.srcName)}</b><span>${esc(rel(it.date))}</span>${d ? `<span>${esc(d)}</span>` : ''}</div>
       ${saveBtn(saved)}
@@ -638,9 +708,10 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       ${it.followed?.length ? `<div class="tags">${it.followed.map((a) => `<span class="tag tag-au">${esc(a)}</span>`).join('')}</div>` : ''}
       ${it.aff ? `<p class="aff">${esc(it.aff)}</p>` : ''}
       ${open ? `<div class="sum">${it.summary ? abstract(it.summary) : '<p class="none">No text available.</p>'}${audio ? `<audio controls preload="none" src="${esc(audio)}"></audio>` : ''}</div>` : ''}
-      ${it.summary || audio || pm || hom.length ? `<div class="acts">
+      ${it.summary || audio || pm || pdf || hom.length ? `<div class="acts">
         ${it.summary || audio ? `<button class="act" data-act="toggle" aria-expanded="${open}">${ico(pod && audio && !open ? 'play' : 'chev')}<span>${open ? 'Close' : pod ? 'Listen' : 'Abstract'}</span></button>` : ''}
         ${pm ? `<a class="act" href="${esc(it.pubmed)}" target="_blank" rel="noopener" data-act="open">PubMed</a>` : ''}
+        ${pdf ? pdfLink(pdf) : ''}
         ${hom.map((l) => `<button class="act hom" data-act="homonym" data-au="${esc(l)}" title="Not the author you follow: remove it">${hom.length > 1 ? `${esc(l)}: different person` : 'Different person'}</button>`).join('')}
       </div>` : ''}
     </article>`;
@@ -2170,6 +2241,32 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     }
   }
 
+  // PDF: si chiedono gli articoli che stanno per arrivare sullo schermo, a gruppi
+  function pdfSoon() {
+    clearTimeout(PDF.t);
+    PDF.t = setTimeout(() => {
+      const list = [...PDF.want].slice(0, 50); if (!list.length) return;
+      for (const [id] of list) { PDF.want.delete(id); PDF.asked.add(id); }
+      pdfAsk(list).catch((e) => console.warn(e));
+      if (PDF.want.size) pdfSoon();
+    }, 250);
+  }
+  for (const sel of ['#list', '#au-res', '#v-saved']) {
+    const box = $(sel);
+    const io = new IntersectionObserver((es) => {
+      for (const e of es) {
+        if (!e.isIntersecting) continue;
+        const id = e.target.dataset.id; io.unobserve(e.target);
+        if (pdfKnown(id) || PDF.asked.has(id)) continue;
+        PDF.want.set(id, (e.target.querySelector('h3 a')?.getAttribute('href').match(/^https:\/\/(?:dx\.)?doi\.org\/(10\..+)$/i) || [])[1]);
+      }
+      if (PDF.want.size) pdfSoon();
+    }, { root: box.closest('.page'), rootMargin: '700px 0px' });
+    const watch = () => { for (const a of box.querySelectorAll('article.it[data-id^="pmid:"]')) if (!a._pdf) { a._pdf = 1; io.observe(a); } };
+    new MutationObserver(watch).observe(box, { childList: true, subtree: true });
+    watch();
+  }
+
   // Avvisi in alto: invito a installare l'app, nuova versione, dati importati
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   const ANDROID = /android/i.test(navigator.userAgent);
@@ -2537,7 +2634,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     AF.sel = null; AF.data = {}; for (const k in RANK) delete RANK[k]; LS.set('auRank', null);
     S.mine = []; LS.set('mySrc', []); S.myItems = []; LS.set('myCache', null);
     S.off = new Set(); LS.set('srcOff', []);
-    BM.s = {}; LS.set('marks', null);
+    BM.s = {}; LS.set('marks', null); PDF.m = {}; LS.set('pdf', null);
     AC.quiet = false;
     rebuild(); renderSources(); renderFollow(); renderFeed(); renderSaved(); renderStat(); renderAuthorSearch();
   }
