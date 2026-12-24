@@ -170,6 +170,21 @@ h1{font:600 25px/1.05 var(--serif);letter-spacing:-.015em;margin:0}
 .homs .cands{margin-top:6px}
 .homs .cands li:last-child button{border-bottom:0}
 .homs .same{min-height:42px;margin:0 -6px;padding:0 6px;border:0;background:none;color:var(--acc);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+/* segnalibro: il punto dove hai smesso di scorrere (riga d'inchiostro con un nastro) e il pulsante che ci riporta */
+.here{position:absolute;left:0;right:0;top:-10px;height:19px;display:flex;align-items:center;pointer-events:none;color:var(--ink);font:600 12px/19px var(--sans);letter-spacing:0}
+.here b{display:flex;align-items:center;gap:6px;padding-right:9px;background:var(--bg);font-weight:600}
+.here::after{content:"";flex:1;height:1px;background:var(--ink)}
+.here svg,.resume svg.rib{width:9px;height:15px;fill:currentColor}
+.mini>.here{top:-19px}
+.arch-w:has(>summary>.here){margin-top:30px}
+.resume-w{position:relative;z-index:4;flex:none;width:100%;max-width:720px;height:0;margin:0 auto}
+.resume{position:absolute;right:var(--gut);bottom:14px;display:flex;align-items:center;min-height:46px;padding:0 15px;border:0;border-radius:23px;background:var(--ink);color:var(--bg);font-size:14.5px;font-weight:600;white-space:nowrap;box-shadow:0 4px 18px rgb(18 23 38 / .24);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility .2s}
+.resume.on{opacity:1;visibility:visible;transform:none}
+.resume span{max-width:230px;margin:0 8px 0 9px;overflow:hidden;transition:max-width .25s,margin .25s,opacity .2s}
+.resume .ico{width:17px;height:17px;stroke-width:2.2}
+.resume.busy .ico{animation:spin .9s linear infinite}
+/* mentre leggi resta piccolo: solo nastro e freccia */
+.resume.small span{max-width:0;margin:0 4px;opacity:0}
 .more{display:block;width:100%;min-height:48px;margin:20px 0;border:1px solid var(--line);border-radius:14px;background:none;font-weight:600;cursor:pointer}
 .err{padding:24px 0;color:var(--red)}
 
@@ -395,6 +410,8 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   <symbol id="i-feed" viewBox="0 0 24 24"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></symbol>
   <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c.6-3.8 3.6-6 7.5-6s6.9 2.2 7.5 6"/></symbol>
   <symbol id="i-mark" viewBox="0 0 24 24"><path d="M6.5 4.5c0-.6.4-1 1-1h9c.6 0 1 .4 1 1v15.8l-5.5-3.9-5.5 3.9z"/></symbol>
+  <symbol id="i-rib" viewBox="0 0 9 15"><path d="M0 0h9v15l-4.5-3.8L0 15z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6.5 13.5L12 19l5.5-5.5"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol>
   <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.8v12.4c0 .6.6.9 1.1.6l9.6-6.2c.4-.3.4-.9 0-1.2L9.1 5.2c-.5-.3-1.1 0-1.1.6z"/></symbol>
@@ -452,6 +469,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   <section class="page" data-page="saved" aria-label="Saved"><div class="wrap" id="v-saved"></div></section>
 </main>
 
+<div class="resume-w"><button class="resume" id="resume" type="button"><svg class="rib" aria-hidden="true"><use href="#i-rib"/></svg><span id="resume-t">Where you left off</span><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></button></div>
 <nav class="tabbar" aria-label="Sections">
   <div class="tabs" role="tablist">
     <button role="tab" data-tab="week" aria-selected="false"><svg class="ico"><use href="#i-week"/></svg>Highlights</button>
@@ -510,7 +528,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     mine: LS.get('mySrc', []),            // fonti aggiunte da te (riviste, siti, podcast)
     myItems: (LS.get('myCache', null) || {}).items || [],
     share: LS.get('share', true),         // con l'account: registra l'attività per migliorare l'app (attiva di default)
-    yearOpen: new Set(), yearWeeks: {}, yearLoading: new Set(), archYears: [], // anni passati dell'archivio
+    yearOpen: new Set(), weekOpen: new Set(), yearWeeks: {}, yearLoading: new Set(), archYears: [], // anni passati dell'archivio
     auItems: (LS.get('auCache', null) || {}).items || [],
     items: [],                            // feed + mesi precedenti caricati + articoli degli autori seguiti
     old: [], monthsIn: new Set(), monthBusy: false, monthErr: false, // mesi precedenti (data/feed-AAAA-MM.json)
@@ -966,7 +984,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     MY.busy = false;
     if (myKey() !== key) return updateMine(true); // nel frattempo hai aggiunto o tolto una fonte
     S.myItems = next; saveMine(failed ? null : new Date().toISOString()); // se qualcosa non è arrivato si riprova alla prossima apertura
-    rebuild(); renderFeed(); renderStat(); renderSources();
+    steady(() => { rebuild(); renderFeed(); renderStat(); renderSources(); });
   }
   async function addSource(src, items) {
     if (S.mine.some((s) => s.id === src.id)) return;
@@ -1091,6 +1109,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       ${x.original ? `<p class="orig">${esc(x.original)}</p>` : ''}
     </li>`).join('')}</ul>`;
   }
+  const wkKey = (p) => (p?.from ? `${p.from}_${p.to || ''}` : 'week');
   function renderWeek() {
     const d = S.digest, el = $('#v-week');
     if (!d?.items?.length) {
@@ -1103,7 +1122,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
         <h2>${periodHTML(d.period)}</h2>
         ${d.intro ? `<p${langAttr(d)}>${esc(d.intro)}</p>` : ''}
         <div class="tally">${tally(d.items)}</div></header>
-      <div${langAttr(d)}>${weekItems(d.items)}</div>
+      <div data-w="${esc(wkKey(d.period))}"${langAttr(d)}>${weekItems(d.items)}</div>
       <details class="arch" id="arch"${S.archOpen ? ' open' : ''}><summary>Past Highlights${ico('chev')}</summary><div id="arch-list">${S.archive ? archiveHTML() : '<p class="count">Loading…</p>'}</div></details>`;
     $('#arch').addEventListener('toggle', (e) => { S.archOpen = e.target.open; if (S.archOpen) loadArchive(); });
     if (S.archOpen) loadArchive();
@@ -1117,7 +1136,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       const y = a.period.from.slice(0, 4);
       const head = heads && y !== year ? `<h4 class="arch-y">${esc(y)}</h4>` : '';
       year = y;
-      return `${head}<details class="arch-w"><summary class="mini"><h3>${periodHTML(a.period)}</h3>${tally(a.items)}</summary>
+      return `${head}<details class="arch-w" data-w="${esc(wkKey(a.period))}"${S.weekOpen.has(wkKey(a.period)) ? ' open' : ''}><summary class="mini"><h3>${periodHTML(a.period)}</h3>${tally(a.items)}</summary>
         <div${langAttr(a)}>${a.intro ? `<p class="intro">${esc(a.intro)}</p>` : ''}${weekItems(a.items)}</div></details>`;
     }).join('');
   }
@@ -1128,6 +1147,11 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     return weeksHTML(S.archive, true) + older.map((x) => `<details class="arch-yd" data-y="${esc(x.y)}"${S.yearOpen.has(x.y) ? ' open' : ''}><summary><span>${esc(x.y)}</span><span class="cnt">${x.n} weeks</span>${ico('chev')}</summary>
       <div class="arch-yl">${S.yearWeeks[x.y] ? weeksHTML(S.yearWeeks[x.y], false) : '<p class="count">Loading…</p>'}</div></details>`).join('');
   }
+  // le settimane aperte restano aperte anche quando la sezione si ridisegna
+  $('#v-week').addEventListener('toggle', (e) => {
+    const d = e.target;
+    if (d.matches('.arch-w') && d.isConnected) S.weekOpen[d.open ? 'add' : 'delete'](d.dataset.w);
+  }, true);
   function bindArchive() {
     for (const d of document.querySelectorAll('details.arch-yd')) {
       d.addEventListener('toggle', () => { const y = d.dataset.y; if (d.open) { S.yearOpen.add(y); loadYear(y); } else S.yearOpen.delete(y); });
@@ -1150,9 +1174,10 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   async function loadArchive() {
     if (S.archive || S.archLoading) return;
     S.archLoading = true;
-    let data = {};
+    let data = null;
     try { data = await getJson('data/archive.json'); } catch {}
     S.archLoading = false;
+    if (!data) { const b = $('#arch-list'); if (b) b.innerHTML = '<p class="count">Not loaded. Check your connection, then close and reopen this section.</p>'; return; }
     S.archYears = data.years || [];
     const seen = new Set();
     const cur = S.digest?.period?.from;
@@ -1184,8 +1209,9 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function markTab(t) {
     if (t !== S.tab && booted) track('tab', { title: TABN[t] });
-    if (t !== S.tab && booted) { if (t === 'authors') ensureAf(); else renderFollow(); }
+    if (t !== S.tab && booted) { bmStop(S.tab); if (t === 'authors') ensureAf(); else renderFollow(); }
     S.tab = t; LS.set('tab', t);
+    if (booted) bmPill();
     for (const b of document.querySelectorAll('.tabs [data-tab]')) b.setAttribute('aria-selected', b.dataset.tab === t);
   }
   function setTab(t, smooth = true) {
@@ -1193,7 +1219,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     if (i < 0) return;
     const page = pagesEl.children[i];
     // toccare la scheda già aperta riporta in cima
-    if (smooth && t === S.tab && Math.abs(pagesEl.scrollLeft - i * pagesEl.clientWidth) < 4) page.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    if (smooth && t === S.tab && Math.abs(pagesEl.scrollLeft - i * pagesEl.clientWidth) < 4) { bmLeave(t); page.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); }
     markTab(t);
     pagesEl.scrollTo({ left: i * pagesEl.clientWidth, behavior: smooth && !reduce ? 'smooth' : 'auto' });
   }
@@ -1469,7 +1495,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
         return { ...it, followed: who, au };
       }).filter(Boolean);
       LS.set('auCache', { key, at: new Date().toISOString(), items: S.auItems });
-      rebuild(); renderFeed(); renderStat(); renderAuthorSearch();
+      steady(() => { rebuild(); renderFeed(); renderStat(); renderAuthorSearch(); });
     } catch { /* senza rete restano gli articoli già scaricati */ }
   }
 
@@ -1772,20 +1798,27 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       throw e;
     }
   }
+  let loadedAt = 0;
   async function load(force = false) {
+    loadedAt = Date.now();
     if (logged()) pullAccount(); // salvati e preferenze dall'account, intanto che arriva il feed
     const [f, d] = await Promise.allSettled([getJson('data/feed.json'), getJson('data/digest.json')]);
     if (f.status === 'fulfilled' && Array.isArray(f.value.items)) S.feed = f.value;
-    if (d.status === 'fulfilled') S.digest = d.value;
-    S.archive = null; // l'archivio si riscarica alla prossima apertura
+    // gli Highlights si ridisegnano (e l'archivio si riscarica) solo se sono cambiati: chi sta leggendo non perde il posto
+    const newWeek = !booted || force || (d.status === 'fulfilled' && JSON.stringify(d.value) !== JSON.stringify(S.digest));
+    if (d.status === 'fulfilled' && newWeek) S.digest = d.value;
+    if (newWeek) S.archive = null;
     if (force) AF.data = {};
     if (!S.feed) {
       $('#list').innerHTML = '<p class="err">The feed did not load. Check your connection and pull down to try again.</p>';
     }
-    rebuild();
-    renderStat(); renderSources(); renderFollow();
     if (!PAGES.includes(S.tab)) S.tab = S.digest?.items?.length ? 'week' : 'feed';
-    renderWeek(); renderFeed(); renderSaved(); renderAuthorSearch();
+    steady(() => {
+      rebuild();
+      renderStat(); renderSources(); renderFollow();
+      if (newWeek) renderWeek();
+      renderFeed(); renderSaved(); renderAuthorSearch();
+    });
     setTab(S.tab, false);
     if (S.tab === 'authors') ensureAf();
     if (S.feed) LS.set('lastVisit', new Date().toISOString()); // i "nuovi" di questa sessione restano quelli calcolati all'apertura
@@ -1944,7 +1977,198 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   };
   pagesEl.addEventListener('touchend', endPull);
   pagesEl.addEventListener('touchcancel', endPull);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && S.feed && Date.now() - Date.parse(S.feed.generatedAt) > 6 * 36e5) load(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && S.feed && Date.now() - Date.parse(S.feed.generatedAt) > 6 * 36e5 && Date.now() - loadedAt > 10 * 60e3) load(); });
+
+  // ---------- Segnalibro: dove hai smesso di scorrere ----------
+  // Uno per ogni lista (Highlights, ogni filtro del Feed, tutti gli autori seguiti e ciascuno di loro), sul dispositivo.
+  // f = il segnalibro che si vede: dove ti eri fermato l'ultima volta. l = dove ti sei fermato adesso: ci si ferma
+  // restando 2 secondi sullo stesso punto, cambiando sezione o lasciando l'app; nella prima mezza schermata non conta.
+  // l prende il posto di f alla riapertura (anche dopo 10 minuti in secondo piano), oppure subito, se il segnalibro
+  // vecchio l'hai già raggiunto (past) e torni in cima. Così dando un'occhiata alle novità non si perde.
+  // Il punto è l'articolo in alto sullo schermo, non i pixel: con gli articoli nuovi sopra resta giusto.
+  const BM = { s: {}, key: {}, el: {}, dirty: new Set(), touched: {}, hid: 0, busy: false, err: false, t1: 0, t2: 0, raf: 0 };
+  for (const [k, x] of Object.entries(LS.get('marks', null) || {})) if (x?.l || x?.f) BM.s[k] = { f: x.l || x.f, l: null, past: false };
+  const BMBOX = { week: '#v-week', feed: '#list', authors: '#au-res' };
+  const bmPage = (tab) => pagesEl.children[PAGES.indexOf(tab)];
+  const bmSave = () => LS.set('marks', Object.fromEntries(Object.entries(BM.s).filter(([, x]) => x.f || x.l).map(([k, { f, l }]) => [k, { f, l }])));
+  // quale lista si sta guardando; nelle ricerche e nei salvati niente segnalibro
+  function bmKey(tab) {
+    if (tab === 'week') return S.digest?.items?.length ? 'week' : null;
+    if (tab === 'feed') return !S.feed || S.q || S.src || S.pm ? null : 'feed|' + S.kind;
+    if (tab === 'authors') return S.au || (!AF.sel && !S.authors.length) ? null : 'authors|' + (AF.sel?.term || '');
+    return null;
+  }
+  const bmShut = (el) => !!(el.matches('summary') ? el.parentElement.parentElement : el).closest('details:not([open])');
+  const bmRows = (tab) => [...$(BMBOX[tab]).querySelectorAll(tab === 'week' ? '.wk li, summary.mini' : 'article.it')].filter((el) => tab !== 'week' || !bmShut(el));
+  const bmList = (tab) => (tab === 'feed' ? localResults() : afList());
+  // il primo articolo che si legge in alto sullo schermo
+  function bmTop(tab) {
+    const top = bmPage(tab).getBoundingClientRect().top;
+    return bmRows(tab).find((el) => { const r = el.getBoundingClientRect(); return r.bottom > top + Math.min(90, r.height / 2); });
+  }
+  function bmRef(tab, el) {
+    if (tab !== 'week') return { id: el.dataset.id, d: bmList(tab).find((x) => x.id === el.dataset.id)?.date || '' };
+    return { w: el.closest('[data-w]').dataset.w, i: el.matches('li') ? [...el.parentElement.children].indexOf(el) : -1, id: el.dataset.id || '' };
+  }
+  // posizione nella lista; se l'articolo non c'è più, quello subito dopo per data; -1 se quel periodo non è ancora scaricato
+  function bmIdx(tab, ref) {
+    const list = bmList(tab), i = list.findIndex((x) => x.id === ref.id);
+    if (i >= 0 || !list.length) return i;
+    const D = AF.data[afKey()];
+    if (tab === 'feed' ? restMonths().some((x) => x.m >= ref.d.slice(0, 7)) : !(D?.done || (list.at(-1).date || '') < ref.d)) return -1;
+    const j = list.findIndex((x) => (x.date || '') <= ref.d);
+    return j < 0 ? list.length - 1 : j;
+  }
+  // la riga del segnalibro, se è sullo schermo o più in là nella pagina (null se è ancora da caricare o in una settimana chiusa)
+  function bmEl(tab, ref) {
+    const box = $(BMBOX[tab]);
+    if (tab === 'week') {
+      const w = box.querySelector(`[data-w="${CSS.escape(ref.w)}"]`); if (!w) return null;
+      const el = ref.i < 0 ? w.querySelector('summary.mini') || w.querySelector('.wk li')
+        : (ref.id && w.querySelector(`.wk li[data-id="${CSS.escape(ref.id)}"]`)) || w.querySelectorAll('.wk li')[ref.i];
+      return el && !bmShut(el) ? el : null;
+    }
+    const i = bmIdx(tab, ref);
+    return i < 0 ? null : box.querySelector(`article.it[data-id="${CSS.escape(bmList(tab)[i].id)}"]`);
+  }
+  // mostra abbastanza articoli da poter portare in alto quello in posizione i
+  function bmRoom(tab, i) {
+    if (tab === 'feed') { if (i + 12 > S.limit) { S.limit = i + 20; renderFeed(); } }
+    else if (i + 12 > AF.limit) { AF.limit = i + 20; renderAuthorSearch(); }
+  }
+  // come sopra, ma carica e apre quello che serve per arrivarci
+  async function bmReach(tab, ref) {
+    if (tab === 'week') {
+      if (ref.w !== wkKey(S.digest?.period)) {
+        const arch = $('#arch'), find = () => document.querySelector(`#arch-list [data-w="${CSS.escape(ref.w)}"]`);
+        if (!arch) return null;
+        S.archOpen = true; arch.open = true;
+        loadArchive();
+        while (S.archLoading) await sleep(60);
+        if (!find()) {
+          const y = ref.w.slice(0, 4), yd = document.querySelector(`details.arch-yd[data-y="${CSS.escape(y)}"]`);
+          if (!yd) return null;
+          S.yearOpen.add(y); yd.open = true;
+          loadYear(y);
+          while (S.yearLoading.has(y)) await sleep(60);
+        }
+        const w = find(); if (!w) return null;
+        if (ref.i >= 0) { S.weekOpen.add(ref.w); w.open = true; }
+      }
+      return bmEl(tab, ref);
+    }
+    if (tab === 'feed') {
+      while (S.monthBusy) await sleep(60);
+      if (bmIdx(tab, ref) < 0) { await loadMonths(restMonths().filter((x) => x.m >= ref.d.slice(0, 7))); renderFeed(); renderStat(); }
+      const i = bmIdx(tab, ref); if (i < 0) return null;
+      bmRoom(tab, i);
+      return bmEl(tab, ref);
+    }
+    const key = afKey();
+    for (const t0 = Date.now(); bmIdx(tab, ref) < 0 && afKey() === key && Date.now() - t0 < 30e3;) {
+      if (AF.data[key]?.loading) { await sleep(100); continue; }
+      if (AF.data[key]?.done) break;
+      await afFetch();
+      if (AF.data[key]?.error) return null;
+    }
+    const i = bmIdx(tab, ref); if (i < 0 || afKey() !== key) return null;
+    bmRoom(tab, i);
+    return bmEl(tab, ref);
+  }
+  // annota dove sei adesso
+  function bmStop(tab) {
+    const key = bmKey(tab), page = bmPage(tab);
+    if (!key || !BM.dirty.has(key) || page.scrollTop < page.clientHeight / 2) return;
+    const el = bmTop(tab); if (!el) return;
+    (BM.s[key] ||= { f: null, l: null, past: true }).l = bmRef(tab, el);
+    BM.dirty.delete(key); bmSave();
+  }
+  // te ne vai dal punto dove eri arrivato: il segnalibro resta lì
+  function bmFreeze(s) { if (s?.past && s.l) { s.f = s.l; s.past = false; bmSave(); bmSync(); } }
+  function bmLeave(tab) { const k = bmKey(tab); if (!k) return; bmStop(tab); BM.touched[tab] = false; bmFreeze(BM.s[k]); }
+  // dopo ogni ridisegno: rimette il segnalibro nelle liste
+  function bmSync() {
+    for (const tab in BMBOX) {
+      const key = bmKey(tab), was = BM.key[tab];
+      if (was !== key) { BM.key[tab] = key; const o = BM.s[was]; if (o?.past && o.l) { o.f = o.l; o.past = false; bmSave(); } }
+      const f = BM.s[key]?.f, el = f ? bmEl(tab, f) : null;
+      for (const h of $(BMBOX[tab]).querySelectorAll('.here')) if (h.parentElement !== el) h.remove();
+      if (el && !el.querySelector('.here')) el.insertAdjacentHTML('beforeend', '<div class="here"><b><svg aria-hidden="true"><use href="#i-rib"/></svg>You left off here</b></div>');
+      BM.el[tab] = el;
+    }
+    bmMo.takeRecords();
+    bmPill();
+  }
+  const bmMo = new MutationObserver(bmSync);
+  for (const tab in BMBOX) bmMo.observe($(BMBOX[tab]), { childList: true, subtree: true });
+  $('#v-week').addEventListener('toggle', bmSync, true); // settimana aperta o chiusa
+  // il pulsante: c'è finché il segnalibro è più in giù e non ci sei ancora arrivato
+  function bmPill() {
+    const tab = S.tab, s = BM.s[bmKey(tab)], el = BM.el[tab], page = bmPage(tab), b = $('#resume');
+    if (!page) return;
+    const seen = !!el?.isConnected && el.getBoundingClientRect().top < page.getBoundingClientRect().bottom - 60;
+    if (s && !s.past && seen && BM.touched[tab]) s.past = true;
+    b.classList.toggle('on', !!s?.f && !s.past && !seen);
+    b.classList.toggle('small', page.scrollTop > 160 && !BM.err);
+    b.classList.toggle('busy', BM.busy);
+    b.querySelector('.ico use').setAttribute('href', BM.busy ? '#i-refresh' : '#i-down');
+    const t = BM.err ? 'Not loaded: tap to try again' : 'Where you left off';
+    $('#resume-t').textContent = t; b.setAttribute('aria-label', BM.err ? t : 'Go back to where you left off');
+  }
+  $('#resume').addEventListener('click', async () => {
+    const tab = S.tab, key = bmKey(tab), s = BM.s[key];
+    if (!s?.f || BM.busy) return;
+    BM.busy = true; BM.err = false; bmPill();
+    let el = null;
+    try { el = await bmReach(tab, s.f); } catch (e) { console.warn(e); }
+    BM.busy = false;
+    if (S.tab !== tab || bmKey(tab) !== key) return bmPill();
+    if (!el) { BM.err = true; setTimeout(() => { BM.err = false; bmPill(); }, 6000); return bmPill(); }
+    s.past = true; s.l = s.f; BM.touched[tab] = false; bmSync();
+    // da lontano arriva subito vicino, poi scorre l'ultimo tratto
+    const page = bmPage(tab), H = page.clientHeight;
+    const to = () => Math.max(0, page.scrollTop + el.getBoundingClientRect().top - page.getBoundingClientRect().top - 26);
+    if (!reduce && to() - page.scrollTop > 1.5 * H) page.scrollTop = to() - 0.7 * H;
+    page.scrollTo({ top: to(), behavior: reduce ? 'auto' : 'smooth' });
+  });
+  // contano solo gli scorrimenti fatti da te, non quelli dell'app
+  for (const t of ['pointerdown', 'touchstart', 'wheel']) pagesEl.addEventListener(t, (e) => { const p = e.target.closest?.('.page'); if (p) BM.touched[p.dataset.page] = true; }, { passive: true });
+  document.addEventListener('keydown', () => { BM.touched[S.tab] = true; });
+  pagesEl.addEventListener('scroll', (e) => {
+    const tab = e.target.dataset?.page, key = tab && bmKey(tab); if (!key) return;
+    if (BM.touched[tab]) BM.dirty.add(key);
+    if (tab === S.tab) BM.raf ||= requestAnimationFrame(() => { BM.raf = 0; bmPill(); });
+    clearTimeout(BM.t1); clearTimeout(BM.t2);
+    BM.t1 = setTimeout(() => { // tornando su a mano di oltre due schermate, il segnalibro resta dov'eri
+      const s = BM.s[key], l = BM.touched[tab] && bmKey(tab) === key && s?.past && s.l && bmEl(tab, s.l), p = bmPage(tab).getBoundingClientRect();
+      if (l && l.getBoundingClientRect().top > p.bottom + p.height) bmFreeze(s);
+    }, 150);
+    BM.t2 = setTimeout(() => { if (bmKey(tab) === key) bmStop(tab); }, 2000);
+  }, { passive: true, capture: true });
+  addEventListener('pagehide', () => bmStop(S.tab));
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { BM.hid = Date.now(); bmStop(S.tab); return; }
+    if (!BM.hid || Date.now() - BM.hid < 10 * 60e3) return;
+    for (const s of Object.values(BM.s)) if (s.l) { s.f = s.l; s.l = null; s.past = false; } // come se l'avessi riaperta
+    for (const t in BM.touched) BM.touched[t] = false;
+    bmSync();
+  });
+  // Ridisegna senza spostare quello che stai leggendo (articoli nuovi arrivati in cima, altro dispositivo, ritorno all'app)
+  function steady(draw) {
+    const at = [];
+    if (booted) for (const tab in BMBOX) {
+      const page = bmPage(tab), key = bmKey(tab), el = key && page.scrollTop > page.clientHeight / 2 && bmTop(tab);
+      if (el) at.push({ tab, key, ref: bmRef(tab, el), y: el.getBoundingClientRect().top, top: page.scrollTop });
+    }
+    draw();
+    for (const a of at) {
+      const page = bmPage(a.tab), put = (el) => { if (el && bmKey(a.tab) === a.key) page.scrollTop += el.getBoundingClientRect().top - a.y; };
+      if (a.tab !== 'week') { const i = bmIdx(a.tab, a.ref); if (i >= 0) bmRoom(a.tab, i); }
+      const el = bmEl(a.tab, a.ref);
+      if (el) put(el);
+      else if (a.tab === 'week') bmReach('week', a.ref).then(put).catch(() => {}); // archivio da riscaricare
+    }
+  }
 
   // Avvisi in alto: invito a installare l'app, nuova versione, dati importati
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
@@ -2268,7 +2492,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     S.mine = Array.isArray(p.mySrc) ? p.mySrc : []; LS.set('mySrc', S.mine);
     if (myChanged) { const keep = new Set(S.mine.map((x) => x.id)); S.myItems = S.myItems.filter((i) => keep.has(i.src)); }
     AC.quiet = false;
-    rebuild(); renderSources(); renderFollow(); renderFeed(); renderSaved(); renderStat(); renderAuthorSearch();
+    steady(() => { rebuild(); renderSources(); renderFollow(); renderFeed(); renderSaved(); renderStat(); renderAuthorSearch(); });
     if (auChanged) { updateFollowed(true); if (S.tab === 'authors') ensureAf(); }
     if (myChanged) updateMine(true);
   }
@@ -2313,6 +2537,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     AF.sel = null; AF.data = {}; for (const k in RANK) delete RANK[k]; LS.set('auRank', null);
     S.mine = []; LS.set('mySrc', []); S.myItems = []; LS.set('myCache', null);
     S.off = new Set(); LS.set('srcOff', []);
+    BM.s = {}; LS.set('marks', null);
     AC.quiet = false;
     rebuild(); renderSources(); renderFollow(); renderFeed(); renderSaved(); renderStat(); renderAuthorSearch();
   }
