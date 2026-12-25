@@ -42,11 +42,13 @@ NewsRheum is a news service for healthcare professionals. It is not a medical de
 ## Images (this folder)
 
 - icon-512.png: app icon
-- feature-1024x500.png: feature graphic. Alt text: NewsRheum logo with red and blue pencil marks
-- phone-1.png … phone-6.png: phone screenshots, 1080 × 1920
-  1. Highlights of the week 14–20 December 2026
-  2. A Highlight with its summary and the title of the original
-  3. The feed filtered by journals
-  4. The list of sources, with the search to add one
-  5. The archive of past Highlights
-  6. A Highlight in dark mode
+- feature-1024x500.png: feature graphic. Alt text: NewsRheum logo and a red and blue sound wave
+- phone-1.png … phone-8.png: phone screenshots, 1080 × 1920, with the articles chosen for the tutorial
+  1. Highlights of the week 7–13 December 2026
+  2. A Highlight with its summary: obinutuzumab in systemic lupus erythematosus
+  3. The feed, with articles from journals
+  4. An article with abstract, PubMed, free PDF and bookmark
+  5. Followed authors and their latest papers
+  6. The sources, by group, with one added by the reader
+  7. Saved articles
+  8. The Highlights in dark mode
