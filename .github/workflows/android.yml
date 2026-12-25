@@ -1,9 +1,10 @@
 name: App Android
 
-# Costruisce l'app per Android (APK da scaricare dal sito + AAB per il Play Store).
+# Costruisce l'app per Android: l'AAB da caricare su Google Play e un APK per le prove.
 # Parte da sola quando cambia la parte nativa (cartella app/). Le modifiche all'interfaccia
-# (index.html) NON richiedono un APK nuovo: arrivano alle app già installate con gli aggiornamenti
+# (index.html) NON richiedono una versione nuova: arrivano alle app già installate con gli aggiornamenti
 # automatici pubblicati dal workflow del sito.
+# L'app non si pubblica più tra le release di GitHub: si prende solo dal Play Store.
 
 on:
   push:
@@ -17,8 +18,7 @@ on:
         default: false
 
 permissions:
-  contents: write
-  actions: write
+  contents: write   # solo per il ramo «prova-emulatore»
 
 concurrency:
   group: android-${{ github.ref }}
@@ -27,8 +27,6 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    outputs:
-      signed: ${{ steps.key.outputs.signed }}
     steps:
       - uses: actions/checkout@v5
 
@@ -53,17 +51,14 @@ jobs:
         run: npm run sync
 
       - name: Chiave di firma
-        id: key
         env:
           KS: ${{ secrets.RW_KEYSTORE_BASE64 }}
         run: |
           if [ -n "$KS" ]; then
             echo "$KS" | base64 -d > "$RUNNER_TEMP/rw.jks"
             echo "RW_KEYSTORE_FILE=$RUNNER_TEMP/rw.jks" >> "$GITHUB_ENV"
-            echo "signed=true" >> "$GITHUB_OUTPUT"
           else
             echo "::warning::Manca la chiave di firma (secret RW_KEYSTORE_BASE64): costruisco solo una versione di prova, non pubblicabile."
-            echo "signed=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Costruisci APK e AAB
@@ -133,26 +128,3 @@ jobs:
           git init -q && git checkout -q -b prova-emulatore
           git add -A && git -c user.name="reuma-feed bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Prova emulatore ${{ github.run_number }}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" prova-emulatore
-
-  release:
-    needs: build
-    if: github.ref == 'refs/heads/main' && needs.build.outputs.signed == 'true'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-
-      - uses: actions/download-artifact@v5
-        with:
-          name: rheumweek-android
-          path: out
-
-      - name: Pubblica l'APK
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release create "android-v${{ github.run_number }}" out/NewsRheum.apk \
-            --title "NewsRheum per Android 1.0.${{ github.run_number }}" \
-            --notes "Si scarica da https://marcovz00.github.io/reuma-feed/scarica.html" \
-            --latest
-          # ripubblica il sito, così l'app vede la versione nuova (app/android.json)
-          gh workflow run update.yml --ref main
