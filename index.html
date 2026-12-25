@@ -628,18 +628,20 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   }
   // ---------- PDF libero dell'articolo, quando c'è ----------
   // Si cerca solo per gli articoli che arrivano sullo schermo (o quasi) e si ricorda sul dispositivo.
-  // Europe PMC dice quali hanno il PDF depositato in PubMed Central; Unpaywall quali sono liberi dall'editore.
-  // Se ci sono entrambi vince PubMed Central, che apre subito il file. PDF.m[id] = [PMC… | indirizzo | '' se non c'è, giorno]
+  // Unpaywall dice quali sono liberi sul sito della rivista; Europe PMC quali hanno il PDF depositato in PubMed Central.
+  // Ordine: 3 = PDF della rivista, 2 = Europe PMC, 1 = altro archivio (es. università), 0 = non c'è.
+  // PDF.m[id] = [PMC… | indirizzo | '', giorno, ordine]
   const PDF = { m: LS.get('pdf', null) || {}, want: new Map(), asked: new Set(), t: 0 };
   const today = () => Math.floor(Date.now() / 864e5);
   const pdfUrl = (id) => { const v = PDF.m[id]?.[0] || ''; return /^PMC\d+$/.test(v) ? `https://europepmc.org/articles/${v}?pdf=render` : https(v); };
   const pdfLink = (u) => `<a class="act pdf" href="${esc(u)}" target="_blank" rel="noopener" data-act="open">PDF</a>`;
-  // un «non c'è» si ricontrolla dopo 2 giorni (molti articoli diventano liberi, o vengono censiti, dopo l'uscita)
-  const pdfKnown = (id) => { const v = PDF.m[id]; return !!v && (/^PMC/.test(v[0]) || today() - v[1] < (v[0] ? 60 : 2)); };
+  // un «non c'è» si ricontrolla dopo 2 giorni (molti articoli diventano liberi, o vengono censiti, dopo l'uscita),
+  // una copia fuori dal sito della rivista dopo 14: intanto può essere arrivato il PDF della rivista
+  const pdfKnown = (id) => { const v = PDF.m[id]; return v?.[2] !== undefined && today() - v[1] < [2, 14, 14, 60][v[2]]; };
   const getOut = (u) => fetch(u, { signal: AbortSignal.timeout?.(20e3) });
-  function pdfPut(id, v) {
+  function pdfPut(id, v, rank, day = today()) {
     const was = pdfUrl(id);
-    PDF.m[id] = [v, today()];
+    PDF.m[id] = [v, day, rank];
     const url = pdfUrl(id); if (url === was) return;
     for (const art of document.querySelectorAll(`article.it[data-id="${CSS.escape(id)}"]`)) {
       const old = art.querySelector('.act.pdf'), acts = art.querySelector('.acts');
@@ -658,15 +660,20 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     return '';
   }
   async function pdfAsk(list) { // [[id, doi], …], al massimo 50
-    const sure = new Map(list.map(([id]) => [id, 0])), hit = new Set(), pmc = new Set(), needPii = [];
-    const found = (id, v) => { hit.add(id); if (!pmc.has(id)) pdfPut(id, v); };
+    const sure = new Map(list.map(([id]) => [id, 0])), best = new Map(), needPii = [];
+    // il pulsante compare appena c'è un PDF; se poi si trova quello della rivista, passa a quello
+    const found = (id, v, rank) => {
+      if ((best.get(id)?.[1] || 0) >= rank) return;
+      best.set(id, [v, rank]);
+      if (rank === 3 || !pdfUrl(id)) pdfPut(id, v, rank);
+    };
     const epmc = async () => {
       const r = await getOut('https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&resultType=idlist&pageSize=100&query='
         + encodeURIComponent(`SRC:MED AND HAS_PDF:Y AND (${list.map(([id]) => 'EXT_ID:' + id.slice(5)).join(' OR ')})`));
       if (!r.ok) throw new Error('Europe PMC ' + r.status);
       for (const x of (await r.json()).resultList?.result || []) {
         const id = 'pmid:' + (x.pmid || x.id);
-        if (sure.has(id) && /^PMC\d+$/.test(x.pmcid || '')) { found(id, x.pmcid); pmc.add(id); }
+        if (sure.has(id) && /^PMC\d+$/.test(x.pmcid || '')) found(id, x.pmcid, 2);
       }
       for (const [id] of list) sure.set(id, sure.get(id) + 1);
     };
@@ -678,20 +685,25 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
         const j = r.ok ? await r.json() : {};
         if (j.is_oa) {
           const locs = [j.best_oa_location, ...(j.oa_locations || [])].filter((l) => l && l.version !== 'submittedVersion'); // niente bozze
-          const url = locs.map((l) => https(l.url_for_pdf)).find(Boolean) || (locs.some((l) => l.host_type === 'publisher') ? pdfGuess(doi) : '');
-          if (url) found(id, url);
-          else if (/^10\.1016\/j\.(ard|ero)\./i.test(doi) && locs.some((l) => l.host_type === 'publisher')) needPii.push([id, doi]);
+          const pdfOf = (l) => l.map((x) => https(x.url_for_pdf)).find(Boolean), journal = locs.filter((l) => l.host_type === 'publisher');
+          const url = pdfOf(journal) || (journal.length ? pdfGuess(doi) : ''), other = pdfOf(locs.filter((l) => l.host_type !== 'publisher'));
+          if (url) found(id, url, 3);
+          else if (journal.length && /^10\.1016\/j\.(ard|ero)\./i.test(doi)) needPii.push([id, doi]);
+          if (other) found(id, other, 1);
         }
       }
       sure.set(id, sure.get(id) + 1);
     };
     await Promise.allSettled([epmc(), ...list.map(upw)]);
-    const pii = needPii.filter(([id]) => !hit.has(id));
-    if (pii.length) try {
-      const j = await (await eu(`esummary.fcgi?db=pubmed&retmode=json&id=${pii.map(([id]) => id.slice(5)).join(',')}`)).json();
-      for (const [id, doi] of pii) { const v = pdfGuess(doi, j.result?.[id.slice(5)]?.articleids?.find((a) => a.idtype === 'pii')?.value); if (v) found(id, v); }
-    } catch { for (const [id] of pii) sure.set(id, 0); }
-    for (const [id, n] of sure) { if (n === 2 && !hit.has(id)) pdfPut(id, ''); if (n < 2) PDF.asked.delete(id); }
+    if (needPii.length) try {
+      const j = await (await eu(`esummary.fcgi?db=pubmed&retmode=json&id=${needPii.map(([id]) => id.slice(5)).join(',')}`)).json();
+      for (const [id, doi] of needPii) { const v = pdfGuess(doi, j.result?.[id.slice(5)]?.articleids?.find((a) => a.idtype === 'pii')?.value); if (v) found(id, v, 3); }
+    } catch { for (const [id] of needPii) sure.set(id, 0); }
+    for (const [id, n] of sure) {
+      const b = best.get(id) || ['', 0];
+      if (n === 2) pdfPut(id, ...b);
+      else { PDF.asked.delete(id); if (b[1] && b[1] >= (PDF.m[id]?.[2] || 0)) pdfPut(id, ...b, 0); } // risposta a metà: si richiede la prossima volta
+    }
     const all = Object.entries(PDF.m);
     if (all.length > 4000) PDF.m = Object.fromEntries(all.sort((a, b) => b[1][1] - a[1][1]).slice(0, 3000));
     LS.set('pdf', PDF.m);
