@@ -2,7 +2,7 @@
    NewsRheum — notifiche
 
    Due avvisi, che ogni dispositivo accende e spegne da sé (non serve l'account):
-   - «Highlights»: il lunedì, appena sul sito escono i nuovi Highlights (data/digest.json),
+   - «Highlights»: il lunedì, appena escono i nuovi Highlights (digest.json),
      tra le 7 e le 22 (ora italiana).
    - «Autori seguiti»: ogni mattina dopo le 8, se su PubMed sono comparsi articoli nuovi degli
      autori che il dispositivo segue.
@@ -258,9 +258,9 @@ async function scaricaTesto(conto, url) {
   return r.text();
 }
 
-// I nuovi Highlights: si confronta la settimana di data/digest.json con l'ultima annunciata
-async function controllaHighlights(env, conto) {
-  const d = await scarica(conto, (env.SITE || SITO) + 'data/digest.json?t=' + Date.now());
+// I nuovi Highlights: si confronta la settimana di digest.json con l'ultima annunciata
+async function controllaHighlights(env) {
+  const d = await env.DATI.get('digest.json', 'json'); // li manda qui GitHub Actions (vedi accesso.js)
   const sett = d?.period?.from;
   if (!sett || !d.items?.length) return 0;
   const r = await env.DB.prepare("SELECT v FROM notify_kv WHERE k = 'hl_week'").first();
@@ -441,12 +441,12 @@ async function inviaCoda(env, conto) {
 }
 
 // ogni 15 minuti (vedi wrangler.jsonc)
-export async function cronNotifiche(env) {
+export async function cronNotifiche(env, usate = 0) { // usate: richieste già fatte in questo giro (Google Play)
   const { ora, giorno } = roma(env);
-  const conto = { n: env.RICHIESTE_PROVA ? +env.RICHIESTE_PROVA : RICHIESTE };
+  const conto = { n: (env.RICHIESTE_PROVA ? +env.RICHIESTE_PROVA : RICHIESTE) - usate };
   const esito = { highlights: 0, autori: 0, inviate: 0 };
   if (ora >= 7 && ora < 22) {
-    try { esito.highlights = await controllaHighlights(env, conto); } catch (e) { console.warn('Highlights', e.message); }
+    try { esito.highlights = await controllaHighlights(env); } catch (e) { console.warn('Highlights', e.message); }
   }
   if (ora >= 8 && ora < 21) {
     try { esito.autori = await controllaAutori(env, conto, giorno); } catch (e) { console.warn('Autori', e.message); }

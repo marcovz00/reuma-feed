@@ -18,12 +18,14 @@
    - La password: il dispositivo manda solo una «chiave di accesso» ricavata dalla
      password (PBKDF2, 300.000 passaggi); qui se ne conserva l'impronta con un sale.
 
+   - Chi può leggere (inviti da 3 mesi, abbonamento su Google Play) e i dati protetti: vedi accesso.js.
    - Notifiche (Highlights del lunedì, articoli nuovi degli autori seguiti): vedi notifiche.js.
 
    Il database si prepara da solo alla prima richiesta (tabelle in SCHEMA).
    ========================================================================== */
 
 import { SCHEMA_NOTIFICHE, notifiche, cronNotifiche, puliziaNotifiche } from './notifiche.js';
+import { SCHEMA_ACCESSO, CAMPI_ACCESSO, accesso, accessoDi, codicePulito, cronPlay, eliminaAccesso, impostazioni, valuta } from './accesso.js';
 
 const GIORNO = 864e5;
 const SESSIONE = 365 * GIORNO;               // sul telefono si resta dentro un anno (si rinnova usando l'app)
@@ -59,6 +61,7 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS resets (token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL, created_at INTEGER NOT NULL, expires_at INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS attempts (k TEXT PRIMARY KEY, n INTEGER NOT NULL, reset_at INTEGER NOT NULL)`,
   ...SCHEMA_NOTIFICHE,
+  ...SCHEMA_ACCESSO,
 ];
 let pronto = null;
 function prepara(env) {
@@ -137,7 +140,8 @@ async function chiSei(request, env, ctx) {
   if (!m) throw new Errore(401, 'accesso', 'Sign in to your account.');
   const th = await sha256(m[1]);
   const s = await env.DB.prepare(
-    'SELECT s.user_id, s.device, s.expires_at, s.last_used_at, u.email, u.admin, u.blocked FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?'
+    `SELECT s.user_id, s.device, s.expires_at, s.last_used_at, u.email, u.admin, u.blocked, ${CAMPI_ACCESSO}
+     FROM sessions s JOIN users u ON u.id = s.user_id LEFT JOIN access a ON a.user_id = s.user_id WHERE s.token_hash = ?`
   ).bind(th).first();
   if (!s || s.expires_at < Date.now()) throw new Errore(401, 'accesso', 'Your session has expired.');
   if (s.blocked) throw new Errore(403, 'sospeso', 'This account has been suspended.');
@@ -149,7 +153,7 @@ async function chiSei(request, env, ctx) {
     ]);
     if (ctx?.waitUntil) ctx.waitUntil(agg.catch(() => {})); else await agg;
   }
-  return { id: s.user_id, email: s.email, admin: !!s.admin, device: s.device, tokenHash: th };
+  return { id: s.user_id, email: s.email, admin: !!s.admin, device: s.device, tokenHash: th, access: valuta(await impostazioni(env), s) };
 }
 const pubblico = (u) => ({ email: u.email, admin: !!u.admin });
 
@@ -242,7 +246,11 @@ async function registra(request, env, ctx) {
   const email = emailPulita(d.email);
   if (!emailValida(email)) throw new Errore(400, 'email', 'Enter a valid email address.');
   const k = chiave(d.authKey);
-  await frena(env, 'reg|' + ip(request), 10, 60);
+  // con un link d'invito: se non è buono lo si dice subito, prima di creare l'account
+  const invito = d.invite ? codicePulito(d.invite) : null;
+  if (d.invite) { await frena(env, 'inv|' + ip(request), 80, 15); await ACCESSO.invitoValido(env, invito); }
+  // gli invitati possono essere tanti sulla stessa rete (un reparto, un congresso); gli altri 10 all'ora
+  await frena(env, (invito ? 'regi|' : 'reg|') + ip(request), invito ? 100 : 10, 60);
   if (await env.DB.prepare('SELECT 1 FROM users WHERE email = ?').bind(email).first()) {
     throw new Errore(409, 'esiste', 'An account with this email already exists: sign in.');
   }
@@ -258,8 +266,9 @@ async function registra(request, env, ctx) {
   const device = stringa(d.device, 60);
   const token = await nuovaSessione(env, id, device);
   await evento(env, id, 'register', device).run();
+  if (invito) await ACCESSO.riscatta(env, id, invito, device).catch((e) => { if (!(e instanceof Errore)) throw e; }); // preso da altri un attimo prima: l'account c'è, i mesi no
   if (emailAttive(env)) ctx?.waitUntil?.(emailBenvenuto(env, email));
-  return json({ token, user: { email, admin: primo }, data: await datiUtente(env, id) }, 201);
+  return json({ token, user: { email, admin: primo }, data: await datiUtente(env, id), access: await accessoDi(env, id) }, 201);
 }
 
 async function accedi(request, env) {
@@ -276,7 +285,7 @@ async function accedi(request, env) {
   const device = stringa(d.device, 60);
   const token = await nuovaSessione(env, u.id, device);
   await env.DB.batch([evento(env, u.id, 'login', device), env.DB.prepare('UPDATE users SET last_seen_at = ? WHERE id = ?').bind(Date.now(), u.id)]);
-  return json({ token, user: pubblico(u), data: await datiUtente(env, u.id) });
+  return json({ token, user: pubblico(u), data: await datiUtente(env, u.id), access: await accessoDi(env, u.id) });
 }
 
 async function esci(request, env) {
@@ -311,7 +320,7 @@ async function cambiaPassword(request, env) {
 
 async function cancellaTutto(env, userId) {
   await env.DB.batch(['sessions', 'prefs', 'saved', 'reads', 'events', 'resets'].map((t) => env.DB.prepare(`DELETE FROM ${t} WHERE user_id = ?`).bind(userId))
-    .concat(env.DB.prepare('DELETE FROM users WHERE id = ?').bind(userId)));
+    .concat(eliminaAccesso(env, userId), env.DB.prepare('DELETE FROM users WHERE id = ?').bind(userId)));
 }
 async function eliminaAccount(request, env) {
   const io = await chiSei(request, env);
@@ -385,7 +394,7 @@ async function resetUsa(request, env) {
   ]);
   await sblocca(env, 'em|' + r.email);
   const token = await nuovaSessione(env, r.user_id, device);
-  return json({ token, user: pubblico(r), data: await datiUtente(env, r.user_id) });
+  return json({ token, user: pubblico(r), data: await datiUtente(env, r.user_id), access: await accessoDi(env, r.user_id) });
 }
 
 /* =============================== dati =============================== */
@@ -532,9 +541,10 @@ async function utenti(request, env) {
       (SELECT json_array_length(p.data, '$.authors') FROM prefs p WHERE p.user_id = u.id) autori,
       (SELECT COUNT(*) FROM events e WHERE e.user_id = u.id AND e.at >= ?1) eventi,
       (SELECT COUNT(*) FROM events e WHERE e.user_id = u.id AND e.type = 'open' AND e.at >= ?1) aperti,
-      (SELECT x.device FROM sessions x WHERE x.user_id = u.id ORDER BY x.last_used_at DESC LIMIT 1) device
-    FROM users u ORDER BY COALESCE(u.last_seen_at, u.created_at) DESC LIMIT 2000`).bind(da).all();
-  return json({ users: r.results });
+      (SELECT x.device FROM sessions x WHERE x.user_id = u.id ORDER BY x.last_used_at DESC LIMIT 1) device, ${CAMPI_ACCESSO}
+    FROM users u LEFT JOIN access a ON a.user_id = u.id ORDER BY COALESCE(u.last_seen_at, u.created_at) DESC LIMIT 2000`).bind(da).all();
+  const i = await impostazioni(env);
+  return json({ users: r.results.map(({ free_until, free_why, play_until, play_state, play_renews, ...u }) => ({ ...u, access: valuta(i, { admin: u.admin, free_until, free_why, play_until, play_state, play_renews }) })) });
 }
 
 async function utente(request, env, url) {
@@ -553,7 +563,7 @@ async function utente(request, env, url) {
   if (!u.results[0]) throw new Errore(404, 'assente', 'Account non trovato.');
   let prefs = null;
   try { prefs = pref.results[0] ? JSON.parse(pref.results[0].data) : null; } catch {}
-  return json({ user: u.results[0], sessions: sess.results, saved: sal.results, prefs, reads: letti.results[0].n, types: tipi.results });
+  return json({ user: u.results[0], access: await accessoDi(env, id), sessions: sess.results, saved: sal.results, prefs, reads: letti.results[0].n, types: tipi.results });
 }
 
 async function attivita(request, env, url) {
@@ -666,18 +676,20 @@ async function leggiFeed(url, ctx) {
 /* =============================== ingresso =============================== */
 
 const NOTIFICHE = notifiche({ json, Errore, corpoJson, frena, ip });
+const ACCESSO = accesso({ json, Errore, corpoJson, frena, ip, chiSei, admin, evento, CORS });
 
 async function instrada(request, env, ctx) {
   const url = new URL(request.url), p = url.pathname, m = request.method;
   if (m === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
   if (p === '/' || p === '/api' || p === '/api/') return json({ ok: true, servizio: 'NewsRheum' });
-  if (m === 'GET' && p === '/api/feed') return leggiFeed(url, ctx); // non usa il database
   await prepara(env);
+  if (m === 'GET' && p === '/api/feed') { await ACCESSO.serveAccesso(request, env, ctx); return leggiFeed(url, ctx); }
   if (p.startsWith('/api/notify')) { const r = await NOTIFICHE.instrada(request, env, ctx, url); if (r) return r; }
+  { const r = await ACCESSO.instrada(request, env, ctx, url); if (r) return r; }
 
   if (m === 'GET') {
-    if (p === '/api/stato') return json({ ok: true, servizio: 'NewsRheum' });
-    if (p === '/api/me') { const io = await chiSei(request, env, ctx); return json({ user: pubblico(io), data: await datiUtente(env, io.id) }); }
+    if (p === '/api/stato') { const i = await impostazioni(env); return json({ ok: true, servizio: 'NewsRheum', closed: i.chiuso, store: i.play }); }
+    if (p === '/api/me') { const io = await chiSei(request, env, ctx); return json({ user: pubblico(io), data: await datiUtente(env, io.id), access: io.access }); }
     if (p === '/api/admin/overview') return panoramica(request, env, url);
     if (p === '/api/admin/users') return utenti(request, env);
     if (p === '/api/admin/user') return utente(request, env, url);
@@ -706,7 +718,7 @@ export default {
     try {
       return await instrada(request, env, ctx);
     } catch (e) {
-      if (e instanceof Errore) return json({ error: e.message, code: e.codice }, e.status);
+      if (e instanceof Errore) return json({ error: e.message, code: e.codice, ...e.extra }, e.status);
       console.error('NewsRheum', e?.stack || e);
       return json({ error: 'The service ran into a problem: please try again shortly.', code: 'interno' }, 500);
     }
@@ -726,7 +738,8 @@ export default {
       ]);
       await puliziaNotifiche(env).catch((e) => console.warn('Pulizia notifiche', e?.message));
     }
-    const esito = await cronNotifiche(env);
+    const usate = await cronPlay(env).catch((e) => { console.warn('Google Play', e?.message); return 0; });
+    const esito = await cronNotifiche(env, usate);
     if (esito.highlights || esito.autori || esito.inviate) console.log('Notifiche', JSON.stringify(esito));
   },
 };

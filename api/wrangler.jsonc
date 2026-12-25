@@ -13,11 +13,18 @@
       "database_id": "6dc5231f-a3a4-4aa3-8c42-b9b8171334f1"
     }
   ],
-  // ogni 15 minuti: notifiche (Highlights del lunedì, autori seguiti); alle 3 (ora UTC) anche la pulizia
+  // dati dell'app (feed, Highlights, archivio): li manda GitHub Actions, si danno solo a chi ha l'accesso (src/accesso.js)
+  "kv_namespaces": [{ "binding": "DATI", "id": "dbe4efef077242bba1de82131616e8b4" }],
+  // ogni 15 minuti: abbonamenti da ricontrollare con Google Play; notifiche (Highlights del lunedì, autori seguiti); alle 3 (ora UTC) anche la pulizia
   // di sessioni e link scaduti e dell'attività più vecchia di due anni
   "triggers": { "crons": ["*/15 * * * *"] },
   "observability": { "enabled": true },
-  "vars": { "SITE": "https://marcovz00.github.io/reuma-feed/" },
+  "vars": {
+    "SITE": "https://marcovz00.github.io/reuma-feed/",
+    "DATI_REPO": "marcovz00/reuma-feed",
+    "PLAY_PACKAGE": "io.github.marcovz00.rheumweek",
+    "PLAY_PRODUCT": "newsrheum_monthly"
+  },
   // le variabili aggiunte dal pannello di Cloudflare (MAIL_FROM, MAIL_REPLY_TO) restano dopo ogni pubblicazione
   "keep_vars": true
 }

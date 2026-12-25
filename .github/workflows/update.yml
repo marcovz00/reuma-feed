@@ -95,3 +95,17 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # feed, Highlights e archivio vanno al servizio (Cloudflare, cartella api/), che li dà solo a chi ha un invito o
+  # l'abbonamento. Il servizio riconosce questo workflow dal token firmato da GitHub (permesso id-token qui sopra).
+  dati:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main   # con il feed appena salvato
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node scripts/pubblica-dati.mjs
