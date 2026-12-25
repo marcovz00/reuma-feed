@@ -2,6 +2,125 @@
   "weeks": [
     {
       "period": {
+        "from": "2026-12-07",
+        "to": "2026-12-13"
+      },
+      "intro": "FDA approval of obinutuzumab for systemic lupus erythematosus headlines the week. Also: how rarely pain persists in RA once inflammation is fully controlled, RA-ILD ten years after treat-to-target therapy, the global burden of low back pain, and real-world data on lupus-associated haemolytic anaemia.",
+      "items": [
+        {
+          "id": "mxp:2b063077c203",
+          "level": 3,
+          "title": "SLE: FDA approves obinutuzumab for adults with active lupus on standard therapy",
+          "original": "Efficacy and Safety of Obinutuzumab in Active Systemic Lupus Erythematosus",
+          "why": "A second B-cell-depleting option is now approved for non-renal SLE, with twice-yearly dosing after the first year.",
+          "summary": "The FDA approved obinutuzumab (Gazyva), a type II anti-CD20 antibody already approved for lupus nephritis, for adults with moderate-to-severe SLE receiving standard therapy. Approval rests on the phase 3 ALLEGORY trial (303 patients randomized 1:1 to obinutuzumab 1000 mg or placebo on top of standard therapy), in which SRI-4 response at week 52 was 76.7% vs 53.5% (P<0.001); all key secondary endpoints, including BICLA response, sustained glucocorticoid reduction and time to first flare, were met. Serious infections were more frequent with obinutuzumab (8.6% vs 4.6%); efficacy has not been established in severe active CNS lupus, and the trial excluded proliferative or membranous lupus nephritis.",
+          "source": "NEJM",
+          "url": "https://doi.org/10.1056/NEJMoa2516150",
+          "tags": [
+            "Regulatory",
+            "FDA approval",
+            "Phase 3",
+            "SLE"
+          ]
+        },
+        {
+          "id": "pmid:43154909",
+          "level": 1,
+          "title": "RA: high pain despite complete inflammatory control is rare and tracks with damage, not inflammation",
+          "original": "Discordant pain patterns in patients with rheumatoid arthritis achieving inflammatory control.",
+          "why": "When pain persists without swollen joints or raised CRP, escalating immunosuppression is unlikely to help; targeted pain management is needed.",
+          "summary": "Pooled patient-level analysis of 2640 patients on biologics in 7 RCTs, validated in a routine-care cohort. Among those with CRP ≤0.5 mg/dL and no swollen joints at week 24, fewer than 1% reported high pain (>5/10), versus 11% in routine care. This subgroup had worse HAQ-DI and patient global assessment and numerically more erosions, suggesting persistent pain reflects disease duration and structural damage rather than inflammation.",
+          "source": "ARD",
+          "url": "https://doi.org/10.1016/j.ard.2026.10.3183",
+          "tags": [
+            "Pooled RCT analysis",
+            "Cohort",
+            "Rheumatoid arthritis",
+            "Pain"
+          ]
+        },
+        {
+          "id": "pmid:43148590",
+          "level": 1,
+          "title": "Low back pain remains the leading global cause of disability: GBD 2023 estimates",
+          "original": "Global, regional, and national burden of low back pain in 204 countries and territories, 1990-2023, and its attributable risk factors: a systematic analysis for the Global Burden of Disease Study 2023.",
+          "why": "The burden keeps rising in absolute terms and a growing share is attributable to high BMI, a modifiable target for prevention.",
+          "summary": "Global Burden of Disease 2023 analysis across 204 countries and territories. In 2023, 635 million people had low back pain, which remains the leading cause of years lived with disability; age-standardised rates declined modestly since 1990 while absolute case numbers kept growing. Burden was higher in women and peaked at ages 80-84; 34.5% of disability was attributable to occupational ergonomic factors, high BMI and smoking, with the share due to high BMI increasing.",
+          "source": "Lancet Rheumatol",
+          "url": "https://doi.org/10.1016/S2665-9913(26)00281-X",
+          "tags": [
+            "Epidemiology",
+            "Global Burden of Disease",
+            "Low back pain"
+          ]
+        },
+        {
+          "id": "pmid:43155754",
+          "level": 1,
+          "title": "Diffuse SSc: CD19 CAR-T cells lead to rapid, sustained improvement across all composite indices",
+          "original": "Trajectories of the EUSTAR activity index, American College of Rheumatology Scleroderma Composite Index (ACR CRISS) and Revised CRISS in patients treated with CD19-CAR T-cell therapy with diffuse cutaneous systemic sclerosis.",
+          "why": "Follow-up of up to almost three years supports durable responses to CAR-T in dcSSc and shows how composite indices can capture them.",
+          "summary": "Retrospective single-centre study of 13 patients with diffuse cutaneous SSc treated with CD19 CAR-T cells, followed for up to 1015 days. EUSTAR activity index fell from a mean of 5.1 to 2.5, and 85% reached inactive disease within a median of 189 days. All patients achieved ACR-CRISS ≥0.6 and Revised CRISS 25% and 50% responses, and 92% reached the 70% threshold.",
+          "source": "Rheumatology",
+          "url": "https://doi.org/10.1093/rheumatology/keag329",
+          "tags": [
+            "Case series",
+            "CAR-T",
+            "Systemic sclerosis"
+          ]
+        },
+        {
+          "id": "pmid:43168462",
+          "level": 1,
+          "title": "RA-ILD affects 9% of patients 10 years after early treat-to-target therapy (ARCTIC)",
+          "original": "Interstitial lung disease in patients with rheumatoid arthritis 10 years after disease onset.",
+          "why": "Contemporary prevalence data for RA-ILD under modern treatment, with older age and male sex as the main associated factors.",
+          "summary": "Ten-year follow-up of the ARCTIC treat-to-target trial in newly diagnosed RA, with HRCT, lung function and multidisciplinary assessment in 170 patients. RA-ILD was found in 9%, mostly with limited lung involvement, and a further 19% had non-specific interstitial abnormalities. Patients with ILD had lower diffusion capacity and more respiratory symptoms; male sex and older age were associated with ILD.",
+          "source": "Rheumatology",
+          "url": "https://doi.org/10.1093/rheumatology/keag700",
+          "tags": [
+            "Cohort",
+            "Long-term follow-up",
+            "Rheumatoid arthritis",
+            "ILD"
+          ]
+        },
+        {
+          "id": "pmid:43168054",
+          "level": 1,
+          "title": "Myositis: HAQ-DI is valid and responsive but has a large floor effect",
+          "original": "Validation and PROMIS physical function crosswalk of the HAQ-DI in idiopathic inflammatory myopathies: a study from the MyoCite registry.",
+          "why": "HAQ-DI feeds the IMACS Total Improvement Score; its floor effect limits it in mild or inactive disease, and MCID values aid interpretation.",
+          "summary": "Longitudinal validation in the prospective MyoCite registry (254 patients, 503 visits) following OMERACT and COSMIN standards. HAQ-DI showed high internal consistency, discriminated active from inactive disease and was responsive, with an MCID of -0.41 (physician anchor) and -0.58 (patient anchor). A floor effect was substantial (36.5% of visits scored zero, 61.9% in inactive disease), and the PROMIS Physical Function crosswalk reproduced it.",
+          "source": "Rheumatology",
+          "url": "https://doi.org/10.1093/rheumatology/keag693",
+          "tags": [
+            "Validation study",
+            "Registry",
+            "Idiopathic inflammatory myopathies",
+            "Outcome measures"
+          ]
+        },
+        {
+          "id": "pmid:43168460",
+          "level": 1,
+          "title": "Lupus haemolytic anaemia: adding an immunosuppressant improves response, and MMF cuts relapses",
+          "original": "Treatment strategies and long-term outcomes in clinically significant SLE-associated autoimmune haemolytic anaemia.",
+          "why": "Supports adding early immunosuppression to glucocorticoids in significant SLE-associated AIHA, with MMF as a candidate for prospective testing.",
+          "summary": "Retrospective multicentre cohort of 184 adults with SLE and haemoglobin <10 g/dL from autoimmune haemolysis. Response at 3-6 months was 89.1% overall and more frequent with additional immunosuppressive therapy (92.2% vs 73.3%). In the 6-month landmark analysis, MMF was associated with a lower relapse risk than no additional immunosuppression (adjusted HR 0.19), with 36-month relapse-free survival of 93.4% with MMF, 87.4% with azathioprine and 59.4% without; no relapses occurred with rituximab.",
+          "source": "Rheumatology",
+          "url": "https://doi.org/10.1093/rheumatology/keag695",
+          "tags": [
+            "Cohort",
+            "SLE",
+            "Autoimmune haemolytic anaemia"
+          ]
+        }
+      ],
+      "lang": "en"
+    },
+    {
+      "period": {
         "from": "2026-11-30",
         "to": "2026-12-06"
       },

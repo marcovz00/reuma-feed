@@ -1,119 +1,153 @@
 {
-  "generatedAt": "2026-12-14T05:54:46Z",
+  "generatedAt": "2026-12-25T16:56:17Z",
   "period": {
-    "from": "2026-12-07",
-    "to": "2026-12-13"
+    "from": "2026-12-14",
+    "to": "2026-12-20"
   },
   "lang": "en",
-  "intro": "FDA approval of obinutuzumab for systemic lupus erythematosus headlines the week. Also: how rarely pain persists in RA once inflammation is fully controlled, RA-ILD ten years after treat-to-target therapy, the global burden of low back pain, and real-world data on lupus-associated haemolytic anaemia.",
+  "intro": "Two regulatory turns: the FDA approves ianalumab for severe Sjögren's disease, while the BSR revises its ANCA vasculitis recommendations after regulatory action on avacopan. Also a new Behçet's living guideline, a consensus definition of severe lupus, deucravacitinib in cutaneous lupus, and large cohorts on VTE and RA-ILD mortality.",
   "items": [
     {
-      "id": "mxp:2b063077c203",
+      "id": "mxp:43c09b1f466a",
       "level": 3,
-      "title": "SLE: FDA approves obinutuzumab for adults with active lupus on standard therapy",
-      "original": "Efficacy and Safety of Obinutuzumab in Active Systemic Lupus Erythematosus",
-      "why": "A second B-cell-depleting option is now approved for non-renal SLE, with twice-yearly dosing after the first year.",
-      "summary": "The FDA approved obinutuzumab (Gazyva), a type II anti-CD20 antibody already approved for lupus nephritis, for adults with moderate-to-severe SLE receiving standard therapy. Approval rests on the phase 3 ALLEGORY trial (303 patients randomized 1:1 to obinutuzumab 1000 mg or placebo on top of standard therapy), in which SRI-4 response at week 52 was 76.7% vs 53.5% (P<0.001); all key secondary endpoints, including BICLA response, sustained glucocorticoid reduction and time to first flare, were met. Serious infections were more frequent with obinutuzumab (8.6% vs 4.6%); efficacy has not been established in severe active CNS lupus, and the trial excluded proliferative or membranous lupus nephritis.",
-      "source": "NEJM",
-      "url": "https://doi.org/10.1056/NEJMoa2516150",
+      "title": "Sjögren's disease: FDA approves ianalumab, the first targeted therapy for severe disease",
+      "original": "FDA approves Khondaya for severe Sjögren disease",
+      "why": "The first approved disease-targeted treatment for systemic Sjögren's, although the effect on ESSDAI over placebo in the pivotal trials was modest.",
+      "summary": "The FDA approved ianalumab (Khondaya), a subcutaneous anti-BAFF receptor antibody that depletes B cells and blocks their activation, for adults with severe Sjögren's disease, given every 4 weeks. Approval is based on the phase 3 NEPTUNUS-1 (275 patients) and NEPTUNUS-2 (504 patients) trials, in which monthly ianalumab reduced ESSDAI at week 48 more than placebo (differences of -1.3 and -1.0 points). Injection-related reactions and neutropenia were the most common adverse events; hepatitis B screening is required.",
+      "source": "Medical Xpress",
+      "url": "https://medicalxpress.com/news/2026-12-fda-khondaya-severe-sjgren-disease.html",
       "tags": [
         "Regulatory",
         "FDA approval",
-        "Phase 3",
-        "SLE"
+        "Sjögren's disease"
       ]
     },
     {
-      "id": "pmid:43154909",
+      "id": "pmid:43212767",
       "level": 1,
-      "title": "RA: high pain despite complete inflammatory control is rare and tracks with damage, not inflammation",
-      "original": "Discordant pain patterns in patients with rheumatoid arthritis achieving inflammatory control.",
-      "why": "When pain persists without swollen joints or raised CRP, escalating immunosuppression is unlikely to help; targeted pain management is needed.",
-      "summary": "Pooled patient-level analysis of 2640 patients on biologics in 7 RCTs, validated in a routine-care cohort. Among those with CRP ≤0.5 mg/dL and no swollen joints at week 24, fewer than 1% reported high pain (>5/10), versus 11% in routine care. This subgroup had worse HAQ-DI and patient global assessment and numerically more erosions, suggesting persistent pain reflects disease duration and structural damage rather than inflammation.",
-      "source": "ARD",
-      "url": "https://doi.org/10.1016/j.ard.2026.10.3183",
+      "title": "VTE risk is about twice as high in RA, ankylosing spondylitis and PsA as in matched controls",
+      "original": "Risk of venous thromboembolism in rheumatoid arthritis, ankylosing spondylitis, and psoriatic arthritis: a nationwide cohort study.",
+      "why": "Thrombotic risk is raised in spondyloarthritis as well as RA, which matters when weighing VTE risk factors and treatment choices.",
+      "summary": "Korean nationwide cohort of 100,775 patients with inflammatory arthritis matched 1:3 to 302,325 controls and followed for a mean of 7 years. Inflammatory arthritis was associated with a higher risk of incident VTE (sHR 2.28), elevated in RA (2.34), ankylosing spondylitis (2.06) and PsA (2.08). Results held after additional adjustment for lifestyle factors.",
+      "source": "Rheumatology",
+      "url": "https://doi.org/10.1093/rheumatology/keag704",
       "tags": [
-        "Pooled RCT analysis",
         "Cohort",
         "Rheumatoid arthritis",
-        "Pain"
+        "Spondyloarthritis",
+        "Psoriatic arthritis",
+        "VTE"
       ]
     },
     {
-      "id": "pmid:43148590",
-      "level": 1,
-      "title": "Low back pain remains the leading global cause of disability: GBD 2023 estimates",
-      "original": "Global, regional, and national burden of low back pain in 204 countries and territories, 1990-2023, and its attributable risk factors: a systematic analysis for the Global Burden of Disease Study 2023.",
-      "why": "The burden keeps rising in absolute terms and a growing share is attributable to high BMI, a modifiable target for prevention.",
-      "summary": "Global Burden of Disease 2023 analysis across 204 countries and territories. In 2023, 635 million people had low back pain, which remains the leading cause of years lived with disability; age-standardised rates declined modestly since 1990 while absolute case numbers kept growing. Burden was higher in women and peaked at ages 80-84; 34.5% of disability was attributable to occupational ergonomic factors, high BMI and smoking, with the share due to high BMI increasing.",
+      "id": "pmid:43211656",
+      "level": 2,
+      "title": "Cutaneous lupus: deucravacitinib reduces skin activity in the phase 2 PAISLEY CLE trial",
+      "original": "Deucravacitinib in patients with cutaneous lupus erythematosus subtypes (PAISLEY CLE): a randomised, placebo-controlled, phase 2 trial.",
+      "why": "An oral TYK2 inhibitor shows a signal in discoid and subacute cutaneous lupus, a population with few effective options.",
+      "summary": "Double-blind phase 2 RCT in 74 patients with active, moderate-to-severe discoid or subacute cutaneous lupus, with or without SLE, randomized to deucravacitinib 3 mg or 6 mg twice daily or placebo. At week 16, CLASI-A improved more than with placebo by 19.1 percentage points with 3 mg (p=0.067) and 21.6 with 6 mg (p=0.039), significant at the prespecified 10% alpha level. Acneiform dermatitis and upper respiratory infections were the most frequent adverse events.",
       "source": "Lancet Rheumatol",
-      "url": "https://doi.org/10.1016/S2665-9913(26)00281-X",
+      "url": "https://doi.org/10.1016/S2665-9913(26)00313-9",
       "tags": [
-        "Epidemiology",
-        "Global Burden of Disease",
-        "Low back pain"
+        "RCT",
+        "Phase 2",
+        "Cutaneous lupus",
+        "Deucravacitinib"
       ]
     },
     {
-      "id": "pmid:43155754",
-      "level": 1,
-      "title": "Diffuse SSc: CD19 CAR-T cells lead to rapid, sustained improvement across all composite indices",
-      "original": "Trajectories of the EUSTAR activity index, American College of Rheumatology Scleroderma Composite Index (ACR CRISS) and Revised CRISS in patients treated with CD19-CAR T-cell therapy with diffuse cutaneous systemic sclerosis.",
-      "why": "Follow-up of up to almost three years supports durable responses to CAR-T in dcSSc and shows how composite indices can capture them.",
-      "summary": "Retrospective single-centre study of 13 patients with diffuse cutaneous SSc treated with CD19 CAR-T cells, followed for up to 1015 days. EUSTAR activity index fell from a mean of 5.1 to 2.5, and 85% reached inactive disease within a median of 189 days. All patients achieved ACR-CRISS ≥0.6 and Revised CRISS 25% and 50% responses, and 92% reached the 70% threshold.",
+      "id": "pmid:43192981",
+      "level": 3,
+      "title": "ANCA vasculitis: BSR revises its 2025 recommendations after regulatory action on avacopan",
+      "original": "Revision to the 2025 British Society for Rheumatology management recommendations for ANCA-associated vasculitis following regulatory change for avacopan.",
+      "why": "Avacopan’s efficacy is no longer considered established, so its place in AAV regimens needs to be reviewed for both new and current patients.",
+      "summary": "The British Society for Rheumatology has published a revision of the avacopan recommendations in its 2025 AAV management guideline, prompted by the regulatory change for the drug. In 2026 the EMA recommended revoking avacopan’s EU authorization after concluding that the pivotal ADVOCATE trial breached good clinical practice, advising no new starts and switching current patients; the FDA has proposed withdrawing approval, and NEJM retracted the ADVOCATE publication. Avacopan is also associated with drug-induced liver injury, including vanishing bile duct syndrome.",
       "source": "Rheumatology",
-      "url": "https://doi.org/10.1093/rheumatology/keag329",
+      "url": "https://doi.org/10.1093/rheumatology/keag614",
       "tags": [
-        "Case series",
-        "CAR-T",
-        "Systemic sclerosis"
+        "Guideline",
+        "Regulatory",
+        "ANCA-associated vasculitis",
+        "Avacopan"
       ]
     },
     {
-      "id": "pmid:43168462",
+      "id": "pmid:43212773",
       "level": 1,
-      "title": "RA-ILD affects 9% of patients 10 years after early treat-to-target therapy (ARCTIC)",
-      "original": "Interstitial lung disease in patients with rheumatoid arthritis 10 years after disease onset.",
-      "why": "Contemporary prevalence data for RA-ILD under modern treatment, with older age and male sex as the main associated factors.",
-      "summary": "Ten-year follow-up of the ARCTIC treat-to-target trial in newly diagnosed RA, with HRCT, lung function and multidisciplinary assessment in 170 patients. RA-ILD was found in 9%, mostly with limited lung involvement, and a further 19% had non-specific interstitial abnormalities. Patients with ILD had lower diffusion capacity and more respiratory symptoms; male sex and older age were associated with ILD.",
+      "title": "RA-ILD on biologics: 5-year mortality is 2.5 times higher than in RA without ILD",
+      "original": "All-cause mortality following interstitial lung disease in patients with rheumatoid arthritis treated with biologic DMARDs- a Nordic register-based study.",
+      "why": "Even in the b/tsDMARD era, ILD remains a major driver of mortality in RA, independent of disease activity.",
+      "summary": "Register study from five Nordic countries comparing 328 RA patients who developed ILD after starting b/tsDMARDs with 2314 matched RA comparators, plus general-population ILD cases and referents. Five-year mortality was 27.7% in RA-ILD vs 11.9% in RA comparators (adjusted HR 2.5) and was not modified by disease activity. In the general population, ILD carried an HR of 7.8, a difference that may partly reflect earlier ILD detection in RA.",
       "source": "Rheumatology",
-      "url": "https://doi.org/10.1093/rheumatology/keag700",
+      "url": "https://doi.org/10.1093/rheumatology/keag702",
       "tags": [
-        "Cohort",
-        "Long-term follow-up",
-        "Rheumatoid arthritis",
-        "ILD"
-      ]
-    },
-    {
-      "id": "pmid:43168054",
-      "level": 1,
-      "title": "Myositis: HAQ-DI is valid and responsive but has a large floor effect",
-      "original": "Validation and PROMIS physical function crosswalk of the HAQ-DI in idiopathic inflammatory myopathies: a study from the MyoCite registry.",
-      "why": "HAQ-DI feeds the IMACS Total Improvement Score; its floor effect limits it in mild or inactive disease, and MCID values aid interpretation.",
-      "summary": "Longitudinal validation in the prospective MyoCite registry (254 patients, 503 visits) following OMERACT and COSMIN standards. HAQ-DI showed high internal consistency, discriminated active from inactive disease and was responsive, with an MCID of -0.41 (physician anchor) and -0.58 (patient anchor). A floor effect was substantial (36.5% of visits scored zero, 61.9% in inactive disease), and the PROMIS Physical Function crosswalk reproduced it.",
-      "source": "Rheumatology",
-      "url": "https://doi.org/10.1093/rheumatology/keag693",
-      "tags": [
-        "Validation study",
         "Registry",
-        "Idiopathic inflammatory myopathies",
-        "Outcome measures"
+        "Cohort",
+        "Rheumatoid arthritis",
+        "ILD",
+        "Mortality"
       ]
     },
     {
-      "id": "pmid:43168460",
+      "id": "pmid:43192590",
+      "level": 2,
+      "title": "Severe SLE: an international consensus definition from the DORIS group (ENDORSED)",
+      "original": "Definition of severe systemic lupus erythematosus (ENDORSED): a multi-stakeholder consensus proposal by the international DORIS group.",
+      "why": "A shared definition of severe lupus can standardize trial inclusion, patient stratification and access to advanced therapies.",
+      "summary": "Delphi-based consensus of international SLE experts and patients within the DORIS collaboration. Severe SLE is defined by severe disease activity (organ- or life-threatening disease, ≥1 BILAG A, SLEDAI-2K >12 or PGA ≥2.5), severe damage (SDI ≥3), refractoriness to hydroxychloroquine, conventional and targeted biologic therapy, organ failure, or specific severe manifestations. Severe impact on life is defined separately and is not sufficient alone; patient representatives unanimously endorsed the definition.",
+      "source": "Lancet Rheumatol",
+      "url": "https://doi.org/10.1016/S2665-9913(26)00319-X",
+      "tags": [
+        "Consensus definition",
+        "SLE",
+        "Disease severity"
+      ]
+    },
+    {
+      "id": "pmid:43194523",
       "level": 1,
-      "title": "Lupus haemolytic anaemia: adding an immunosuppressant improves response, and MMF cuts relapses",
-      "original": "Treatment strategies and long-term outcomes in clinically significant SLE-associated autoimmune haemolytic anaemia.",
-      "why": "Supports adding early immunosuppression to glucocorticoids in significant SLE-associated AIHA, with MMF as a candidate for prospective testing.",
-      "summary": "Retrospective multicentre cohort of 184 adults with SLE and haemoglobin <10 g/dL from autoimmune haemolysis. Response at 3-6 months was 89.1% overall and more frequent with additional immunosuppressive therapy (92.2% vs 73.3%). In the 6-month landmark analysis, MMF was associated with a lower relapse risk than no additional immunosuppression (adjusted HR 0.19), with 36-month relapse-free survival of 93.4% with MMF, 87.4% with azathioprine and 59.4% without; no relapses occurred with rituximab.",
+      "title": "Refractory uveitis in axSpA: bimekizumab cuts anterior uveitis flares in real-world use",
+      "original": "Bimekizumab in refractory uveitis associated with axial spondyloarthritis: a multicentre real-world study.",
+      "why": "Supports bimekizumab as an option for difficult-to-treat uveitis in axSpA, including after IL-17A inhibitor failure.",
+      "summary": "Multicentre observational study of 84 patients with axSpA or PsA and refractory uveitis (median of three prior DMARDs). Over a median of 9 months, recurrent anterior uveitis flares fell from 17.0 to 4.6 per 100 patient-years, regardless of prior biologic failure including IL-17A inhibitors. Oral candidiasis occurred in 12 patients and 19% discontinued treatment.",
       "source": "Rheumatology",
-      "url": "https://doi.org/10.1093/rheumatology/keag695",
+      "url": "https://doi.org/10.1093/rheumatology/keag698",
       "tags": [
         "Cohort",
+        "Real-world",
+        "Axial spondyloarthritis",
+        "Uveitis",
+        "Bimekizumab"
+      ]
+    },
+    {
+      "id": "pmid:43205441",
+      "level": 3,
+      "title": "Behçet's: the 2026 update of the BAD/BSR living guideline",
+      "original": "British Association of Dermatologists and British Society for Rheumatology living guideline for managing people with Behçets 2026.",
+      "why": "Behçet's care spans dermatology, rheumatology and other specialties, and this joint UK guideline is updated as new evidence emerges.",
+      "summary": "The British Association of Dermatologists and the British Society for Rheumatology have published the 2026 update of their joint living guideline for managing people with Behçet's, following the 2025 version. The guideline was developed by a multidisciplinary group including dermatologists, rheumatologists and international Behçet's experts.",
+      "source": "Rheumatology",
+      "url": "https://doi.org/10.1093/rheumatology/keag707",
+      "tags": [
+        "Guideline",
+        "Behçet's"
+      ]
+    },
+    {
+      "id": "pmid:43198579",
+      "level": 1,
+      "title": "SLE: anti-RNP plus anti-Sm copositivity marks an inflammatory, flare-prone subgroup",
+      "original": "Anti‑RNP and anti-Sm copositivity, inflammatory signatures, and clinical outcomes in systemic lupus erythematosus: an integrated, multicohort, post-hoc analysis.",
+      "why": "A routine serological profile may identify patients at higher risk of flares, treatment escalation and poor response to B-cell depletion.",
+      "summary": "Post-hoc analysis of 525 patients from three RCTs and two UK cohorts, integrating clinical, transcriptomic, proteomic and immunophenotyping data. Anti-RNP plus anti-Sm copositivity identified a subgroup with myeloid and interferon-associated inflammation, more nephritis, vasculitis and enteritis, and a higher flare burden (HR 2.41); these patients were nearly twice as likely to need biologics or cyclophosphamide and responded less to B-cell depletion. Ferritin correlated strongly with disease activity only in this subgroup.",
+      "source": "Lancet Rheumatol",
+      "url": "https://doi.org/10.1016/S2665-9913(26)00316-4",
+      "tags": [
+        "Cohort",
+        "Post-hoc analysis",
         "SLE",
-        "Autoimmune haemolytic anaemia"
+        "Biomarkers"
       ]
     }
   ]
