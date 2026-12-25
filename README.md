@@ -50,7 +50,9 @@ del pannello sviluppatore, `AbbonamentoPlugin.java` (acquisti su Android).
   riaprire a tutti con *Apri a tutti*.
 - **Inviti.** Pannello → *Inviti* → *Crea il link*: per una o più persone, con o senza scadenza del link. I 3 mesi
   partono quando la persona lo usa, senza carta e senza rinnovo. Lo stesso link vale una volta per account; con
-  un link nuovo si danno altri 3 mesi a chi li ha finiti. Il numero di mesi è `MESI_INVITO`.
+  un link nuovo si danno altri 3 mesi a chi li ha finiti. Il numero di mesi è `MESI_INVITO`. L'invito si usa solo
+  aprendo il link (non c'è un campo per il codice): chi ha l'app Android crea l'account dal link, nel browser, e poi
+  entra nell'app con lo stesso account.
 - **Dati.** Il workflow del sito manda feed, Highlights e archivio al servizio (`scripts/pubblica-dati.mjs`, job
   *dati*), che li tiene in KV (`DATI`) e li dà con `GET /api/data/<file>`. Il servizio riconosce il workflow dal
   token firmato da GitHub (OIDC) e accetta solo il repository scritto in `DATI_REPO` (`api/wrangler.jsonc`), ramo `main`.
