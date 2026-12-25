@@ -102,7 +102,8 @@ body.gated :is(.pages,.tabbar,.resume-w,.ptr){display:none}
 .peek li{position:relative;padding:15px 0;border-bottom:1px solid var(--line);font:500 18px/1.3 var(--serif);letter-spacing:-.005em;text-wrap:pretty}
 .peek li[data-lv]::before{top:17px;bottom:15px}
 .peek small{display:block;margin-bottom:3px;font:600 13px/1.4 var(--sans);letter-spacing:0;color:var(--mute)}
-.gate .legal{margin-top:16px}
+.gate .legals{display:flex;flex-wrap:wrap;gap:0 22px;margin:16px 0 0}
+.gate .legals .legal{margin:0}
 .late{opacity:0;animation:late .2s .7s forwards}
 @keyframes late{to{opacity:1}}
 .btn-p.sec{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
@@ -2322,7 +2323,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   // ne ricava una «chiave di accesso» (PBKDF2) e manda quella. Le modifiche e l'attività vanno in una
   // coda (salvata sul dispositivo) che si svuota appena c'è rete, quindi funziona anche offline.
   const API = 'https://rheumweek.marco-vanzanelli00.workers.dev/api/';
-  const PRIVACY = NATIVE ? SITE + 'privacy.html' : 'privacy.html';
+  const PRIVACY = NATIVE ? SITE + 'privacy.html' : 'privacy.html', ABOUT = NATIVE ? SITE + 'about.html' : 'about.html'; // «About»: chi pubblica e come scrivergli, lo chiede Google alle app di notizie
   const TABN = { week: 'Highlights', feed: 'Feed', authors: 'Autori', saved: 'Salvati' };
   const AC0 = LS.get('acct', null);
   const AC = { token: AC0?.token || null, user: AC0?.user || null, q: LS.get('acctQ', []), at: LS.get('acctAt', null), err: '', view: '', msg: '', ok: false, email: '', quiet: false, flushing: null, pulledAt: 0, reset: null, invite: null };
@@ -2701,9 +2702,9 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   // regalato: lo decide il servizio (api/src/accesso.js) e qui se ne tiene l'ultima risposta (AX.a), così l'app si apre
   // subito e anche senza rete, finché il periodo non è finito. Senza accesso si vede solo la schermata #gate.
   // AX.a = { closed, store: l'app è su Google Play, ok, why: invite|gift|play|admin|open, until, ended, play: { state, until, renews } }
-  const STORE = 'https://play.google.com/store/apps/details?id=io.github.marcovz00.rheumweek';
+  const STORE = 'https://play.google.com/store/apps/details?id=io.github.marcovz00.newsrheum';
   const PRODUCT = 'newsrheum_monthly', PRICE = '€1 a month';
-  const MANAGE = `https://play.google.com/store/account/subscriptions?sku=${PRODUCT}&package=io.github.marcovz00.rheumweek`;
+  const MANAGE = `https://play.google.com/store/account/subscriptions?sku=${PRODUCT}&package=io.github.marcovz00.newsrheum`;
   // acquisti dentro l'app: solo nell'app Android che ha il plugin (AbbonamentoPlugin.java)
   const BP = NATIVE && window.Capacitor?.isPluginAvailable?.('Abbonamento') ? window.Capacitor.registerPlugin('Abbonamento') : null;
   const BUY = { price: '', ready: null, busy: false, err: '' };
@@ -2782,7 +2783,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     $('#gate-in').innerHTML = `<div class="gate-hd"><h2>${esc(h)}</h2><p>${esc(p)}</p>${BUY.err ? `<p class="msg" role="alert">${esc(BUY.err)}</p>` : ''}${go ? `<div class="gate-go">${go}</div>` : ''}${fine ? `<p class="fine">${fine}</p>` : ''}</div>
       ${P?.first ? `<header class="mast"><div class="k"><b>Highlights</b>${wk ? `<span>Week ${wk}</span>` : ''}</div><h3>${periodHTML(P.period)}</h3>${P.intro ? `<p>${esc(P.intro)}</p>` : ''}<div class="tally">${tally([P.first, ...P.others])}</div></header>
       ${weekItems([P.first])}<ul class="peek">${P.others.map((x) => `<li${lvAttr(lvDigest(x))}><small>${esc(x.source)}</small>${esc(x.title)}</li>`).join('')}</ul>` : ''}
-      <a class="legal" href="${PRIVACY}" target="_blank" rel="noopener">Privacy policy</a>`;
+      <p class="legals"><a class="legal" href="${ABOUT}" target="_blank" rel="noopener">About and contact</a><a class="legal" href="${PRIVACY}" target="_blank" rel="noopener">Privacy policy</a></p>`;
     if (!P && !AX.peeking) { // l'assaggio: il primo Highlight della settimana e i titoli degli altri
       AX.peeking = true;
       api('preview').then((r) => { AX.peek = r; if (!canRead()) renderGate(); }).catch(() => {}).finally(() => { AX.peeking = false; });
@@ -2984,7 +2985,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
         ${canRead() ? `<div class="irows">${irow('data-goto="saved"', 'mark', 'Saved', `<b>${n}</b>`)}${irow('data-goto="authors"', 'person', 'Followed authors', `<b>${na}</b>`)}</div>` : ''}
         <div class="irows">${AX.a?.closed && !AC.user.admin ? irow('data-av="sub"', 'card', 'Subscription', esc(subState())) : ''}${canRead() ? irow('data-av="ntf"', 'bell', 'Notifications', esc(ntfState())) : ''}</div>
         <div class="irows">${irow('data-av="password"', 'key', 'Change password')}${AC.user.admin ? irow(`href="${ADMIN}" target="_blank" rel="noopener"`, 'chart', 'Developer panel', '', 'ext', 'a') : ''}${irow('data-logout', 'out', 'Sign out')}</div>
-        <div class="acct-foot"><a href="${PRIVACY}" target="_blank" rel="noopener">Privacy policy</a><span aria-hidden="true">·</span><button type="button" data-av="delete">Delete account</button></div>`;
+        <div class="acct-foot"><a href="${ABOUT}" target="_blank" rel="noopener">About and contact</a><span aria-hidden="true">·</span><a href="${PRIVACY}" target="_blank" rel="noopener">Privacy policy</a><span aria-hidden="true">·</span><button type="button" data-av="delete">Delete account</button></div>`;
     } else if (v === 'password') {
       el.innerHTML = `<form class="form" data-f="password" novalidate>${pwField('old', 'Current password', 'current-password')}${pwField('password', 'New password (at least 8 characters)', 'new-password')}${msg}
         <button class="btn-p" type="submit">Change password</button><p class="foot">You will need to sign in again on your other devices.</p><button type="button" class="linkbtn" data-av="me">${ico('left')} Back</button></form>`;

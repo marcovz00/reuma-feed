@@ -4,7 +4,7 @@ android {
     namespace = "io.github.marcovz00.rheumweek"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "io.github.marcovz00.rheumweek"
+        applicationId "io.github.marcovz00.newsrheum" // il nome su Google Play: dopo il primo caricamento non si può più cambiare. Il codice Java resta in io.github.marcovz00.rheumweek
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         // numero di versione: lo passa la build su GitHub Actions (-PversionCode=… -PversionName=…)

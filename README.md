@@ -1,7 +1,9 @@
 # NewsRheum
 
 Prima si chiamava RheumWeek (e prima ancora Reuma Feed): i nomi tecnici (servizio `rheumweek` su Cloudflare, database,
-`io.github.marcovz00.rheumweek` per Android, schema `rheumweek://`) restano quelli, così account e app installate continuano a funzionare.
+codice Java, schema `rheumweek://`) restano quelli, così gli account continuano a funzionare. Su Google Play il pacchetto è
+`io.github.marcovz00.newsrheum`; l'app che si scaricava dal sito era `io.github.marcovz00.rheumweek`, quindi sono due app diverse:
+chi ha la vecchia la toglie dopo aver installato quella del Play Store.
 
 App per il telefono con gli aggiornamenti più importanti in reumatologia. Dal 25 dicembre 2026 si legge solo con
 un account che ha un **invito** (3 mesi gratis) o l'**abbonamento** su Google Play (1 € al mese): vedi
@@ -20,7 +22,8 @@ un account che ha un **invito** (3 mesi gratis) o l'**abbonamento** su Google Pl
 ## App per Android
 
 NewsRheum è anche un'app vera per Android, nella cartella `app/` (Capacitor 8). Non si scarica più dal sito:
-si prenderà solo da Google Play. `scarica.html` spiega come usare NewsRheum sul telefono.
+si prenderà solo da Google Play. `scarica.html` spiega come usare NewsRheum sul telefono; `about.html` dice chi lo
+pubblica e come scrivergli (Google lo chiede alle app di notizie, con un link anche dentro l'app).
 
 - **Stessa interfaccia del sito.** L'app usa `index.html`; i dati (feed, Highlights, archivio) li chiede
   al servizio e ne tiene una copia per quando non c'è rete.
@@ -62,9 +65,10 @@ del pannello sviluppatore, `AbbonamentoPlugin.java` (acquisti su Android).
 
 ### Accendere gli abbonamenti (quando c'è l'account Google Play)
 
-1. **Play Console**: crea l'app con il pacchetto `io.github.marcovz00.rheumweek`. Alla prima versione, in *Firma
-   dell'app*, scegli di usare la chiave esistente (quella nei secrets `RW_KEYSTORE_*`): così chi ha l'app presa dal
-   sito la aggiorna dal Play Store senza disinstallarla. Poi carica l'AAB.
+1. **Play Console**: serve un account «Organizzazione» (le app mediche si pubblicano solo da lì), quindi il numero D-U-N-S.
+   Crea l'app: il pacchetto `io.github.marcovz00.newsrheum` lo prende dal primo AAB caricato e da lì non cambia più. In
+   *Firma dell'app* lascia che la chiave la crei Google: quella nei secrets `RW_KEYSTORE_*` resta la chiave di caricamento.
+   Testi, immagini e risposte ai moduli sono in `play/`.
 2. **Prodotto**: Monetizza → Abbonamenti → `newsrheum_monthly`, piano base mensile con rinnovo automatico, 1 €.
 3. **Chiave per il servizio**: in Google Cloud attiva *Google Play Android Developer API*, crea un account di
    servizio e una chiave JSON; in Play Console → *Utenti e autorizzazioni* invita la sua email con i permessi

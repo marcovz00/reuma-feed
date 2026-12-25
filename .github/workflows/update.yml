@@ -61,7 +61,7 @@ jobs:
         run: |
           mkdir -p _site
           # i dati (cartella data/) non vanno sul sito: li dà il servizio, solo a chi ha l'accesso (job «dati»)
-          cp index.html manifest.webmanifest sw.js scarica.html admin.html privacy.html _site/
+          cp index.html manifest.webmanifest sw.js scarica.html admin.html privacy.html about.html _site/
           cp -r icons fonts _site/
 
       - name: Aggiornamenti per l'app Android

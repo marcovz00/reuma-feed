@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About and contact · NewsRheum</title>
+<meta name="description" content="Who publishes NewsRheum, how to get in touch, where the news comes from and how the Highlights are made.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121726" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Spectral";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/spectral-latin-500.woff2) format("woff2")}
+@font-face{font-family:"Spectral";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/spectral-latin-600.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/atkinson-next-latin-v2.woff2) format("woff2")}
+:root{--bg:#fff;--surf:#f3f5f9;--line:#e4e7ee;--ink:#1e2a4a;--ink2:#38415a;--mute:#5e6573;--acc:#2d5bd7;--blue:#2d5bd7;--red:#d7312a;
+  --serif:"Spectral",Georgia,"Times New Roman",serif;--sans:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#121726;--surf:#1b2235;--line:#283049;--ink:#e9edf6;--ink2:#c3cadb;--mute:#9aa3b8;--acc:#8aa8ff;--blue:#7d9cff;--red:#ff6a5c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+a{color:var(--acc)}
+.top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+.top div,main{max-width:720px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
+.top div{display:flex;align-items:center;gap:11px;min-height:60px;padding-top:env(safe-area-inset-top,0px)}
+.top a{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+.logo{width:28px;height:28px}
+.logo path{fill:none;stroke-linecap:round}
+/* logo «R.»: riga rossa a margine, la R di Spectral e il pallino blu */
+.logo .lr{stroke:var(--red);stroke-width:3.2}
+.logo .lR{fill:var(--ink);stroke:none}
+.logo .ld{fill:var(--blue)}
+.top b{font:600 22px/1 var(--serif);letter-spacing:-.015em}
+main{padding-bottom:60px}
+h1{font:500 clamp(32px,7vw,42px)/1.08 var(--serif);letter-spacing:-.02em;margin:32px 0 8px}
+.upd{margin:0 0 22px;color:var(--mute);font-size:14.5px}
+.lead{font-size:18.5px;color:var(--ink2)}
+h2{position:relative;font:600 21px/1.25 var(--serif);margin:38px 0 10px;padding-left:16px;scroll-margin-top:84px}
+h2::before{content:"";position:absolute;left:0;top:.2em;bottom:.2em;width:3px;border-radius:2px;background:var(--blue)}
+p,li{color:var(--ink2)}
+ul{padding-left:1.2em}
+li{margin:6px 0}
+b,strong{color:var(--ink);font-weight:700}
+.box{margin:22px 0;padding:16px 18px;border-radius:16px;background:var(--surf)}
+.box p{margin:0}
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin:10px 0}
+th,td{text-align:left;vertical-align:top;padding:10px 8px;border-top:1px solid var(--line)}
+th{color:var(--mute);font-size:13px;font-weight:600;border-top:0}
+.foot{margin-top:44px;font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="top"><div><a href="./"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path class="lr" d="M8.26 9.7V37.7"/><path class="lR" d="M14.04 35.22V34.68L16.86 33.28V14.72L14.04 13.32V12.78H24.48Q28.05 12.78 30.11 14.26Q32.16 15.74 32.16 18.32Q32.16 20.23 30.89 21.64Q29.61 23.05 27.54 23.83L33.9 33.35L36.28 34.68V35.22H29.92L23.49 24.85H21.11V33.25L23.66 34.68V35.22ZM22.85 14.65H21.11V23.12H23.05Q25.16 23.12 26.47 21.91Q27.78 20.7 27.78 18.83Q27.78 16.86 26.49 15.75Q25.19 14.65 22.85 14.65Z"/><circle class="ld" cx="37.63" cy="32.71" r="3.71"/></svg><b>NewsRheum</b></a></div></header>
+<main>
+<h1>About NewsRheum</h1>
+<p class="lead">NewsRheum gathers what is new in rheumatology: journals, guidelines, medical news and podcasts, with the week's Highlights every Monday. It is for healthcare professionals.</p>
+
+<h2 id="contact">Contact</h2>
+<p>NewsRheum is published by <b>Marco Vanzanelli</b>, Italy. For questions, corrections or problems with the app, write to <a href="mailto:marco.vanzanelli00@gmail.com">marco.vanzanelli00@gmail.com</a>.</p>
+
+<h2>Where the news comes from</h2>
+<p>Every article shows its source and links to the original. The sources are:</p>
+<ul>
+  <li><b>Journals</b>: Annals of the Rheumatic Diseases, Arthritis &amp; Rheumatology, The Lancet Rheumatology, Nature Reviews Rheumatology, Rheumatology (Oxford)</li>
+  <li><b>Guidelines</b>: EULAR and ACR recommendations</li>
+  <li><b>News</b>: RheumNow, Medical Xpress, Autoimmune Drug Development Report</li>
+  <li><b>Podcasts</b>: ACR on Air, ACR Journals on Air, Evidence Based Rheumatology, RheumNow Podcast</li>
+</ul>
+<p>Journal articles are found through PubMed. You can also add your own sources. NewsRheum is independent and is not affiliated with the journals, societies and websites it lists.</p>
+
+<h2>How the Highlights are made</h2>
+<p>Every Monday, the most important news of the week is chosen and summed up by <b>artificial intelligence</b>, working from the original publications. There can be mistakes: before relying on a result, read the original, linked in each Highlight.</p>
+
+<h2>Medical disclaimer</h2>
+<p>NewsRheum is a news service. It is not a medical device and does not diagnose, treat, cure or prevent any medical condition. It does not replace clinical judgement or the official information on a medicine. If you are a patient, ask a healthcare professional for medical advice, diagnosis or treatment.</p>
+
+<p class="foot"><a href="./">Back to NewsRheum</a> · <a href="privacy.html">Privacy policy</a></p>
+</main>
+</body>
+</html>

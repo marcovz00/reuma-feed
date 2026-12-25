@@ -22,7 +22,7 @@
   "vars": {
     "SITE": "https://marcovz00.github.io/reuma-feed/",
     "DATI_REPO": "marcovz00/reuma-feed",
-    "PLAY_PACKAGE": "io.github.marcovz00.rheumweek",
+    "PLAY_PACKAGE": "io.github.marcovz00.newsrheum",
     "PLAY_PRODUCT": "newsrheum_monthly"
   },
   // le variabili aggiunte dal pannello di Cloudflare (MAIL_FROM, MAIL_REPLY_TO) restano dopo ogni pubblicazione
