@@ -1,5 +1,5 @@
-// Service worker: app utilizzabile anche offline con l'ultimo feed scaricato, e notifiche (Web Push).
-const CACHE = 'newsrheum-v3';
+// Service worker: l'app si apre anche offline, e notifiche (Web Push).
+const CACHE = 'newsrheum-v4';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon.svg',
   './fonts/atkinson-next-latin-v2.woff2', './fonts/spectral-latin-500.woff2', './fonts/spectral-latin-600.woff2',
@@ -11,11 +11,12 @@ self.addEventListener('install', (e) => {
 });
 
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))));
+  // «rw-data»: la copia dei dati che tiene l'app (index.html), per leggere senza rete
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== 'rw-data').map((k) => caches.delete(k)))));
   self.clients.claim();
 });
 
-// Prima la rete (dati sempre freschi), poi la copia salvata se si è offline.
+// Prima la rete (interfaccia sempre aggiornata), poi la copia salvata se si è offline.
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;

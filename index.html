@@ -79,17 +79,35 @@ h1{font:600 25px/1.05 var(--serif);letter-spacing:-.015em;margin:0}
 .install{display:flex;gap:10px;align-items:center;margin:0 0 10px;padding:10px 6px 10px 14px;border-radius:14px;background:var(--surf);font-size:14px;line-height:1.4}
 .install p{margin:0;flex:1}
 .install button{flex:none;min-height:40px;padding:0 10px;border:0;background:none;color:var(--acc);font-weight:600;cursor:pointer}
-/* nuova versione dell'app Android: resta nel foglio Account (e c'è un pallino sul pulsante) finché non si aggiorna */
-.upd{display:flex;gap:10px;align-items:center;margin:2px 0 18px;padding:10px 6px 10px 14px;border-radius:14px;background:var(--surf);font-size:14px;line-height:1.4}
-.upd p{margin:0;flex:1}
-.upd button{flex:none;min-height:40px;padding:0 10px;border:0;background:none;color:var(--acc);font-size:14px;font-weight:600;cursor:pointer}
-#acct-btn{position:relative}
-#acct-btn.has-upd::after{content:"";position:absolute;top:-2px;right:-2px;width:11px;height:11px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px var(--bg)}
 
 /* ---------- sezioni affiancate: si scorre a destra e sinistra ---------- */
 .pages{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
 .pages::-webkit-scrollbar{display:none}
 .page{flex:0 0 100%;height:100%;overflow-y:auto;overscroll-behavior-y:contain;scroll-snap-align:start;scroll-snap-stop:always;padding-bottom:36px}
+
+/* ---------- schermata di accesso: per chi non ha (ancora) un invito o l'abbonamento ---------- */
+body.gated :is(.pages,.tabbar,.resume-w,.ptr){display:none}
+.gate{flex:1;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;padding-bottom:calc(30px + var(--sb))}
+.gate-hd{padding:30px 0 30px;border-bottom:1px solid var(--line)}
+.gate-hd h2{font:500 clamp(34px,10.2vw,54px)/1.04 var(--serif);letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+.gate-hd p{margin:0;max-width:50ch;font-size:16.5px;line-height:1.55;color:var(--ink2);text-wrap:pretty}
+.gate-go{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+.gate-go .btn-p{min-height:50px;padding:0 24px;border-radius:25px;font-size:16px}
+.gate-hd .fine{margin-top:16px;font-size:14px;line-height:1.5;color:var(--mute)}
+.gate-hd .fine button{padding:6px 0;margin:-6px 0;border:0;background:none;color:var(--acc);font:inherit;font-weight:600;cursor:pointer}
+.gate-hd .msg{margin-top:18px;max-width:50ch}
+.gate .mast{padding-top:26px}
+.gate .mast h3{font:500 clamp(26px,7.4vw,38px)/1.08 var(--serif);letter-spacing:-.018em;margin:6px 0 12px}
+/* degli altri Highlights solo i titoli, con la loro riga a margine */
+.peek{list-style:none;margin:0;padding:0}
+.peek li{position:relative;padding:15px 0;border-bottom:1px solid var(--line);font:500 18px/1.3 var(--serif);letter-spacing:-.005em;text-wrap:pretty}
+.peek li[data-lv]::before{top:17px;bottom:15px}
+.peek small{display:block;margin-bottom:3px;font:600 13px/1.4 var(--sans);letter-spacing:0;color:var(--mute)}
+.gate .legal{margin-top:16px}
+.late{opacity:0;animation:late .2s .7s forwards}
+@keyframes late{to{opacity:1}}
+.btn-p.sec{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+a.btn-p{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 
 /* ---------- schede in basso ---------- */
 .tabbar{flex:none;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding-bottom:var(--sb)}
@@ -324,6 +342,8 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
 .pw .inp{padding-right:84px}
 .pw .show{position:absolute;right:4px;top:50%;transform:translateY(-50%);min-height:42px;padding:0 12px;border:0;background:none;color:var(--acc);font-size:14px;font-weight:600;cursor:pointer}
 .form .btn-p{width:100%;min-height:52px;border-radius:26px;margin-top:2px}
+.msg a{color:var(--acc);font-weight:600}
+.back-me{margin-top:18px}
 .form .btn-p:disabled{opacity:.6;cursor:default}
 .btn-p.danger{background:var(--red);color:#fff}
 .msg{margin:0;padding:11px 14px;border-radius:12px;background:var(--surf);font-size:14.5px;line-height:1.45;box-shadow:inset 3px 0 0 var(--red)}
@@ -420,6 +440,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   <symbol id="i-out" viewBox="0 0 24 24"><path d="M9.5 6.5h-3v11h3"/><path d="M13.5 8.5l4 3.5-4 3.5M17.5 12h-8"/></symbol>
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6.5 16.5v-5a5.5 5.5 0 0 1 11 0v5l1.5 2h-14z"/><path d="M10 21h4"/></symbol>
   <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8.5" cy="15.5" r="4"/><path d="M11.5 12.5l8-8M17 7l2.5 2.5M14.5 9.5l2 2"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12.5" rx="2.2"/><path d="M3.5 10.3h17M7 14.8h3.6"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4.5 19.5h15"/><path d="M7.5 16v-5M12 16V7M16.5 16v-3"/></symbol>
 </svg>
 
@@ -468,6 +489,8 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
 
   <section class="page" data-page="saved" aria-label="Saved"><div class="wrap" id="v-saved"></div></section>
 </main>
+
+<section class="gate" id="gate" aria-label="Welcome" hidden><div class="wrap" id="gate-in"></div></section>
 
 <div class="resume-w"><button class="resume" id="resume" type="button"><svg class="rib" aria-hidden="true"><use href="#i-rib"/></svg><span id="resume-t">Where you left off</span><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></button></div>
 <nav class="tabbar" aria-label="Sections">
@@ -1040,7 +1063,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   }
   async function readFeed(url) {
     let r;
-    try { r = await fetch(API + 'feed?url=' + encodeURIComponent(url)); } catch { throw new Error('No connection: try again when you are online.'); }
+    try { r = await fetch(API + 'feed?url=' + encodeURIComponent(url), { headers: auth() }); } catch { throw new Error('No connection: try again when you are online.'); }
     const j = await r.json().catch(() => ({}));
     if (!r.ok || !j.xml) throw new Error(j.error || 'Could not read this address.');
     return { url: j.url || url, ...parseFeedXml(j.xml) };
@@ -1857,35 +1880,38 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     if (e.target.closest('[data-au-follow]')) toggleFollow(S.au.spec);
   });
 
-  async function getJson(path) {
-    if (NATIVE) return getJsonNative(path);
-    const r = await fetch(path + '?t=' + Date.now(), { cache: 'no-store' });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    return r.json();
-  }
-  // Nell'app: scarica dal sito e tiene una copia, così senza rete si legge l'ultimo feed scaricato
-  async function getJsonNative(path) {
-    const url = SITE + path;
-    let cache = null;
-    try { cache = await caches.open('rw-data'); } catch {}
-    try {
-      const r = await fetch(url + '?t=' + Date.now(), { cache: 'no-store' });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      const text = await r.text();
-      const data = JSON.parse(text);
-      cache?.put(url, new Response(text, { headers: { 'content-type': 'application/json' } })).catch(() => {});
+  // I dati (feed, Highlights, archivio) li dà il servizio NewsRheum, solo a chi ha l'accesso. Se ne tiene una copia
+  // sul dispositivo: senza rete si legge l'ultimo feed scaricato.
+  const COPY = 'rw-data';
+  const auth = () => (AC.token ? { Authorization: 'Bearer ' + AC.token } : {});
+  async function getJson(path) { // path: 'data/feed.json'
+    const url = API + path;
+    let copy = null, r = null;
+    try { copy = await caches.open(COPY); } catch {}
+    try { r = await fetch(url, { cache: 'no-cache', headers: auth() }); } catch {}
+    if (r?.ok) {
+      const text = await r.text(), data = JSON.parse(text);
+      copy?.put(url, new Response(text, { headers: { 'content-type': 'application/json' } })).catch(() => {});
       return data;
-    } catch (e) {
-      const saved = await cache?.match(url).catch(() => null);
-      if (saved) return saved.json();
-      throw e;
     }
+    if ([401, 402, 403].includes(r?.status)) { // accesso finito, o sessione scaduta: si torna alla schermata di accesso
+      const j = await r.json().catch(() => ({}));
+      if (j.access) setAccess(j.access);
+      else if (AC.token) lostSession(j.error);
+      else askAccess();
+      throw new Error(j.error || 'HTTP ' + r.status);
+    }
+    const saved = await copy?.match(url).catch(() => null);
+    if (saved) return saved.json();
+    throw new Error('HTTP ' + (r?.status || 0));
   }
   let loadedAt = 0;
   async function load(force = false) {
+    if (!canRead()) return;
     loadedAt = Date.now();
     if (logged()) pullAccount(); // salvati e preferenze dall'account, intanto che arriva il feed
     const [f, d] = await Promise.allSettled([getJson('data/feed.json'), getJson('data/digest.json')]);
+    if (!canRead()) return; // il servizio ha detto che l'accesso è finito
     if (f.status === 'fulfilled' && Array.isArray(f.value.items)) S.feed = f.value;
     // gli Highlights si ridisegnano (e l'archivio si riscarica) solo se sono cambiati: chi sta leggendo non perde il posto
     const newWeek = !booted || force || (d.status === 'fulfilled' && JSON.stringify(d.value) !== JSON.stringify(S.digest));
@@ -2300,8 +2326,9 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   const PRIVACY = NATIVE ? SITE + 'privacy.html' : 'privacy.html';
   const TABN = { week: 'Highlights', feed: 'Feed', authors: 'Autori', saved: 'Salvati' };
   const AC0 = LS.get('acct', null);
-  const AC = { token: AC0?.token || null, user: AC0?.user || null, q: LS.get('acctQ', []), at: LS.get('acctAt', null), err: '', view: '', msg: '', ok: false, email: '', quiet: false, flushing: null, pulledAt: 0, reset: null };
+  const AC = { token: AC0?.token || null, user: AC0?.user || null, q: LS.get('acctQ', []), at: LS.get('acctAt', null), err: '', view: '', msg: '', ok: false, email: '', quiet: false, flushing: null, pulledAt: 0, reset: null, invite: null };
   var booted = false; // var: lo legge markTab, definita prima
+  const AX = { a: LS.get('access', null), asked: false, err: '', on: false, peek: null, peeking: false }; // accesso: vedi «Accesso: inviti e abbonamento»
   function logged() { return !!AC.token; }
 
   function deviceName() {
@@ -2432,7 +2459,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   }
   // cosa deve sapere il servizio: le scelte dell'utente, gli autori seguiti tolti quelli esclusi
   function ntfWant() {
-    if (NT.perm !== 'granted') return { hl: false, au: false, terms: [] };
+    if (NT.perm !== 'granted' || !canRead()) return { hl: false, au: false, terms: [] };
     const off = new Set(NT.off);
     const terms = NT.on.au ? S.authors.map((a) => ({ term: auTerm(a), label: a.label, kind: a.kind, last: a.last, fore: a.fore, init: a.init, orcid: a.orcid, who: a.who })).filter((a) => a.term && !off.has(a.term)) : [];
     return { hl: !!NT.on.hl, au: terms.length > 0, terms };
@@ -2507,7 +2534,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     return NT.perm === 'denied' ? 'Blocked' : NT.perm === 'default' ? 'Needs permission' : '';
   }
   function ntfPage() {
-    const mode = ntfMode(), u = apkUpd(), on = NT.on.hl || NT.on.au;
+    const mode = ntfMode(), on = NT.on.hl || NT.on.au;
     const sw = (attr, label, sub, checked, dis) => `<label class="sw"><span>${label}${sub ? `<small>${sub}</small>` : ''}</span><input type="checkbox" role="switch" ${attr}${checked ? ' checked' : ''}${dis ? ' disabled' : ''}></label>`;
     let note = '';
     if (mode === 'ios') note = 'On iPhone and iPad, notifications work with NewsRheum on the Home Screen: tap Share, then “Add to Home Screen”, and open NewsRheum from there.';
@@ -2515,8 +2542,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     else if (mode === 'none') note = 'This browser cannot receive notifications.';
     else if (on && NT.perm === 'denied') note = mode === 'native' ? 'NewsRheum notifications are turned off in your phone settings.' : 'Your browser is blocking NewsRheum notifications: allow them in the site settings.';
     else if (on && NT.perm === 'default') note = mode === 'native' ? 'Your phone has not yet allowed NewsRheum to show notifications.' : 'Your browser has not yet allowed NewsRheum to show notifications.';
-    const act = mode === 'old-app' && u ? '<button class="btn-p" type="button" data-apk>Download the new version</button>'
-      : on && NT.perm === 'default' ? '<button class="btn-p" type="button" data-ntf-ask>Allow notifications</button>'
+    const act = on && NT.perm === 'default' ? '<button class="btn-p" type="button" data-ntf-ask>Allow notifications</button>'
       : on && NT.perm === 'denied' && mode === 'native' ? '<button class="btn-p" type="button" data-ntf-set>Open settings</button>' : '';
     const dis = mode !== 'web' && mode !== 'native';
     const off = new Set(NT.off);
@@ -2613,8 +2639,9 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       const r = await api('me');
       AC.user = r.user; LS.set('acct', { token: AC.token, user: r.user });
       applyData(r.data, AC.q);
-      AC.pulledAt = Date.now();
-    } catch {}
+      AC.pulledAt = Date.now(); AX.err = '';
+      if (r.access) setAccess(r.access);
+    } catch (e) { if (logged()) AX.err = e.message; }
     AC.pulling = false;
     renderAcctBtn();
   }
@@ -2636,6 +2663,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     for (const o of pending) enqueue({ ...o, at });
     AC.pulledAt = Date.now();
     renderAcctBtn(); renderSaved(); flush();
+    if (r.access) setAccess(r.access);
     return pending.filter((o) => o.op === 'save').length;
   }
   function clearDevice() { // i dati restano nell'account: su questo dispositivo si riparte da zero
@@ -2654,6 +2682,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     AC.token = null; AC.user = null; AC.q = []; AC.err = ''; AC.at = null;
     LS.set('acct', null); LS.set('acctQ', []); LS.set('acctAt', null);
     renderAcctBtn(); renderSaved();
+    setAccess(AX.a?.closed === false ? { ...AX.a, ok: true, why: 'open' } : { closed: true, store: !!AX.a?.store, ok: false, why: '' });
   }
   function lostSession(why) {
     forget();
@@ -2668,21 +2697,238 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     forget(); clearDevice(); closeAcct();
   }
 
+  // ---------- Accesso: inviti e abbonamento ----------
+  // NewsRheum si legge con un account che ha un invito (3 mesi gratis), un abbonamento su Google Play o un periodo
+  // regalato: lo decide il servizio (api/src/accesso.js) e qui se ne tiene l'ultima risposta (AX.a), così l'app si apre
+  // subito e anche senza rete, finché il periodo non è finito. Senza accesso si vede solo la schermata #gate.
+  // AX.a = { closed, store: l'app è su Google Play, ok, why: invite|gift|play|admin|open, until, ended, play: { state, until, renews } }
+  const STORE = 'https://play.google.com/store/apps/details?id=io.github.marcovz00.rheumweek';
+  const PRODUCT = 'newsrheum_monthly', PRICE = '€1 a month';
+  const MANAGE = `https://play.google.com/store/account/subscriptions?sku=${PRODUCT}&package=io.github.marcovz00.rheumweek`;
+  // acquisti dentro l'app: solo nell'app Android che ha il plugin (AbbonamentoPlugin.java)
+  const BP = NATIVE && window.Capacitor?.isPluginAvailable?.('Abbonamento') ? window.Capacitor.registerPlugin('Abbonamento') : null;
+  const BUY = { price: '', ready: null, busy: false, err: '' };
+  const dayOf = (t) => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+  function canRead() {
+    const a = AX.a;
+    if (!a?.ok) return false;
+    if (a.why === 'open') return true;
+    // l'abbonamento che si rinnova ha due giorni di margine: senza rete non si sa ancora se il pagamento è andato bene
+    return logged() && (!a.until || a.until + (a.why === 'play' ? 2 * DAY : 0) > Date.now());
+  }
+  function setAccess(a) {
+    AX.a = a; AX.asked = true; LS.set('access', a);
+    gate();
+    if (acctSheet.open && ['me', 'sub'].includes(AC.view)) renderAcct();
+  }
+  // chiede al servizio se questo dispositivo può leggere
+  async function askAccess() {
+    AX.err = '';
+    if (logged()) await pullAccount(); // se non risponde lascia il perché in AX.err
+    else {
+      try { const r = await api('stato'), open = r.closed === false; setAccess({ closed: !open, store: !!r.store, ok: open, why: open ? 'open' : '' }); } catch (e) { AX.err = e.message; }
+    }
+    AX.asked = true; gate();
+    if (BP && logged() && !canRead() && !AX.err) buyRestore(true); // l'abbonamento può essere già sul telefono (app reinstallata)
+  }
+  // mostra l'app oppure la schermata di accesso
+  function gate() {
+    if (canRead()) {
+      document.body.classList.remove('gated'); $('#gate').hidden = true;
+      if (!AX.on) { AX.on = true; renderFeed(); load(); ntfSync(); ntfFirstAsk(); homeHint(); }
+      return endSoon();
+    }
+    if (AX.on) { // l'accesso è finito, o si è usciti: via gli articoli da questo dispositivo, notifiche spente
+      AX.on = false;
+      S.feed = S.digest = S.archive = null; S.old = []; S.monthsIn = new Set(); S.yearWeeks = {};
+      try { caches.delete(COPY).catch(() => {}); } catch {}
+      if (sheet.open) sheet.close();
+      ntfSync();
+    }
+    renderGate();
+  }
+  function renderGate() {
+    const a = AX.a || {}, inv = !logged() && AC.invite?.ok, st = logged() ? a.play?.state : '';
+    document.body.classList.add('gated'); $('#gate').hidden = false;
+    const btn = (attr, label, sec) => `<button class="btn-p${sec ? ' sec' : ''}" type="button" ${attr}>${label}</button>`;
+    const out = (url, label, sec) => `<a class="btn-p${sec ? ' sec' : ''}" href="${url}" target="_blank" rel="noopener">${label}</a>`;
+    const invite = (sec) => btn('data-open="invite"', 'I have an invitation', sec);
+    let h, p, go, fine = '';
+    if (!AX.asked) { $('#gate-in').innerHTML = '<p class="count wait late">Just a moment…</p>'; return; }
+    if (AX.err) {
+      h = 'You are offline'; p = 'NewsRheum needs a connection to check your access. Your account and everything in it are safe.';
+      if (!/connection/i.test(AX.err)) { h = 'NewsRheum is not responding'; p = AX.err; }
+      go = btn('data-ask', 'Try again');
+    } else if (inv) {
+      h = 'You are invited'; p = 'You have 3 months of free access to NewsRheum, starting the day you create your account. No payment details, and nothing renews by itself.';
+      go = btn('data-open="register"', 'Create account') + btn('data-open="login"', 'Sign in', 1);
+    } else if (!logged()) {
+      h = 'The rheumatology news that matters'; p = 'Every Monday, the studies, guidelines and approvals worth knowing, each summed up in a few lines. Every day, new articles from the journals, podcasts and authors you follow.';
+      go = a.store ? btn('data-open="register"', 'Create account') + btn('data-open="login"', 'Sign in', 1) : invite() + btn('data-open="login"', 'Sign in', 1);
+      fine = a.store ? `${PRICE} on Google Play. Cancel any time. <button type="button" data-open="invite">I have an invitation</button>`
+        : 'NewsRheum is by invitation for now. The app is coming to Google Play.';
+    } else if (st === 'sospeso' || st === 'pausa') {
+      [h, p] = st === 'pausa' ? ['Your subscription is paused', 'Resume it on Google Play and NewsRheum opens again.']
+        : ['Your subscription is on hold', 'Google Play could not take the last payment. Update your payment method there and NewsRheum opens again.'];
+      go = out(esc(MANAGE), 'Open Google Play') + btn('data-ask', 'Check again', 1);
+    } else if (st === 'attesa') {
+      h = 'Your payment is on its way'; p = 'Google Play is still confirming it. NewsRheum opens as soon as it does.'; go = btn('data-ask', 'Check again');
+    } else {
+      const what = BP ? 'Subscribe here, or use an invitation.' : a.store ? 'Subscribe in the Android app, then sign in here with the same account. Or use an invitation.' : 'NewsRheum opens with an invitation for now. Subscriptions start when the app arrives on Google Play.';
+      h = a.ended ? 'Your access has ended' : 'One step left';
+      p = a.ended ? `It ran until ${dayOf(a.ended)}. Your saved items, followed authors and sources are safe in your account. ${what}` : `Your account is ready. ${what}`;
+      go = (BP ? buyBtn() : a.store ? out(STORE, 'Get it on Google Play') : '') + invite(BP || a.store);
+      fine = BP ? buyFine() : a.store ? `${PRICE}. Cancel any time.` : '';
+    }
+    const P = AX.peek, wk = P?.period?.from ? isoWeek(P.period.from) : '';
+    $('#gate-in').innerHTML = `<div class="gate-hd"><h2>${esc(h)}</h2><p>${esc(p)}</p>${BUY.err ? `<p class="msg" role="alert">${esc(BUY.err)}</p>` : ''}<div class="gate-go">${go}</div>${fine ? `<p class="fine">${fine}</p>` : ''}</div>
+      ${P?.first ? `<header class="mast"><div class="k"><b>Highlights</b>${wk ? `<span>Week ${wk}</span>` : ''}</div><h3>${periodHTML(P.period)}</h3>${P.intro ? `<p>${esc(P.intro)}</p>` : ''}<div class="tally">${tally([P.first, ...P.others])}</div></header>
+      ${weekItems([P.first])}<ul class="peek">${P.others.map((x) => `<li${lvAttr(lvDigest(x))}><small>${esc(x.source)}</small>${esc(x.title)}</li>`).join('')}</ul>` : ''}
+      <a class="legal" href="${PRIVACY}" target="_blank" rel="noopener">Privacy policy</a>`;
+    if (!P && !AX.peeking) { // l'assaggio: il primo Highlight della settimana e i titoli degli altri
+      AX.peeking = true;
+      api('preview').then((r) => { AX.peek = r; if (!canRead()) renderGate(); }).catch(() => {}).finally(() => { AX.peeking = false; });
+    }
+    if (BP && logged() && BUY.ready === null) buyInfo();
+  }
+  // negli ultimi 7 giorni del periodo gratis lo si ricorda, una volta
+  function endSoon() {
+    const a = AX.a;
+    if (!a.closed || a.why === 'play' || !a.until || a.until - Date.now() > 7 * DAY || !$('#install').hidden) return;
+    banner(`Your free access ends on ${dayOf(a.until)}.`, { go: 'Details', key: 'endSoon' + a.until, onGo: () => { $('#install').hidden = true; openAcct('sub'); } });
+  }
+
+  // ---- inviti ----
+  // link creato dal pannello: …/reuma-feed/#invite=<codice>; si può anche incollare il link, o scrivere il solo codice
+  const codeOf = (t) => String(t || '').toUpperCase().replace(/^[^]*INVITE=/, '').replace(/[^0-9A-Z]/g, '').slice(0, 20);
+  async function openInvite(raw) {
+    const code = codeOf(raw);
+    AC.invite = { code, ok: false, err: code ? '' : 'Enter the invitation link or its code.' };
+    openAcct('invite');
+    if (!code) return;
+    try { await api('invite?code=' + code); AC.invite.ok = true; LS.set('invite', code); } catch (e) { AC.invite.err = e.message; }
+    if (AC.view !== 'invite') return;
+    if (AC.invite.ok && !logged()) AC.view = 'register';
+    renderAcct(); if (!canRead()) renderGate();
+  }
+  function dropInvite() { AC.invite = null; LS.set('invite', null); }
+  function fromHash() {
+    const m = /[#&]invite=([0-9A-Za-z-]{4,30})/.exec(location.hash);
+    if (!m) return;
+    history.replaceState(null, '', location.pathname + location.search);
+    openInvite(m[1]);
+  }
+  addEventListener('hashchange', fromHash);
+  const FREE3 = '3 months of free access, starting today. No payment details, and nothing renews by itself.';
+  function invitePage(msg) {
+    const I = AC.invite;
+    if (I?.code && !I.ok && !I.err) return '<p class="acct-lead">Checking the invitation…</p>';
+    if (I?.ok) return `<p class="acct-lead">You have an invitation: ${FREE3}</p>${msg ? `<div class="form">${msg}</div>` : ''}<div class="form"><button class="btn-p" type="button" data-redeem>Start my free access</button></div>`;
+    return `<p class="acct-lead">An invitation opens NewsRheum for 3 months, without payment details.</p>
+      <form class="form" data-f="invite" novalidate><label class="fld"><span>Invitation link or code</span><input class="inp" name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(I?.code || '')}"></label>
+      ${I?.err ? `<p class="msg" role="alert">${esc(I.err)}</p>` : ''}<button class="btn-p" type="submit">Continue</button></form>`;
+  }
+  async function redeem(btn) {
+    btn.disabled = true; btn.textContent = 'Please wait…'; AC.msg = '';
+    try {
+      const r = await api('invite', { code: AC.invite.code });
+      dropInvite(); AC.view = 'me'; AC.ok = true; AC.msg = `Your free access runs until ${dayOf(r.access.until)}.`;
+      setAccess(r.access);
+    } catch (e) {
+      AC.msg = e.message; AC.ok = false;
+      if (e.code === 'invito') { AC.invite = { code: AC.invite.code, ok: false, err: e.message }; LS.set('invite', null); AC.msg = ''; } // non vale più
+      if (e.code === 'gia') { dropInvite(); AC.view = AC.user?.admin ? 'me' : canRead() ? 'sub' : 'invite'; } // ha già l'accesso: il link resta buono per dopo
+    }
+    renderAcct();
+  }
+
+  // ---- abbonamento su Google Play (solo nell'app Android con il plugin) ----
+  const buyPrice = () => (BUY.price ? BUY.price + ' a month' : PRICE);
+  const buyBtn = () => `<button class="btn-p" type="button" data-buy${BUY.busy || BUY.ready === false ? ' disabled' : ''}>${BUY.busy ? 'Please wait…' : 'Subscribe for ' + esc(buyPrice())}</button>`;
+  const buyFine = () => 'It renews every month until you cancel. Cancel any time on Google Play, under Subscriptions. <button type="button" data-restore>I already subscribed</button>';
+  function buyDraw() { if (!canRead()) renderGate(); if (acctSheet.open && AC.view === 'sub') renderAcct(); }
+  async function buyInfo() { // il prezzo lo dice Google, nella valuta di chi compra
+    BUY.ready = 'asking';
+    try { BUY.price = (await BP.prodotto({ id: PRODUCT })).prezzo || ''; BUY.ready = true; BUY.err = ''; }
+    catch (e) { console.warn('Google Play', e); BUY.ready = false; BUY.err = 'Google Play is not available on this phone right now: check that you are signed in to the Play Store.'; }
+    buyDraw();
+  }
+  async function buySend(token) { const r = await api('play', { token }); setAccess(r.access); return !!r.access.ok; }
+  async function buy() {
+    if (BUY.busy) return;
+    BUY.busy = true; BUY.err = ''; buyDraw();
+    try {
+      // a Google va solo un'impronta dell'account, per legare l'acquisto a chi lo fa
+      const id = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('NewsRheum|' + AC.user.email)))].map((b) => b.toString(16).padStart(2, '0')).join('');
+      const r = await BP.acquista({ id: PRODUCT, account: id });
+      if (r.esito === 'attesa') { if (r.token) await buySend(r.token); else BUY.err = 'Your payment is being confirmed by Google Play: NewsRheum opens as soon as it is.'; }
+      else if (r.esito === 'ok') await buySend(r.token);
+      else if (r.esito === 'gia') { BUY.busy = false; await buyRestore(false); }
+    } catch (e) { console.warn('Google Play', e); BUY.err = e.message || 'The purchase did not go through: please try again.'; }
+    BUY.busy = false; buyDraw();
+  }
+  // abbonamento già attivo sul telefono (app reinstallata, altro telefono): si riconosce da solo
+  async function buyRestore(quiet) {
+    let why = 'No active NewsRheum subscription was found for the Google account on this phone.';
+    try {
+      const { token = [] } = await BP.acquisti();
+      for (const t of token) { try { if (await buySend(t)) return true; } catch (e) { why = e.message; } }
+    } catch { why = 'Google Play is not responding: please try again shortly.'; }
+    if (!quiet) { BUY.err = why; buyDraw(); }
+    return false;
+  }
+  // pagina Account → Subscription
+  function subState() {
+    const a = AX.a || {}, short = (t) => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+    if (a.why === 'play') return a.play.state === 'tolleranza' ? 'Payment problem' : a.play.state === 'disdetto' ? 'Ends ' + short(a.until) : 'Active';
+    return a.ok ? (a.until ? 'Free until ' + short(a.until) : 'Free') : 'Not active';
+  }
+  function subPage(msg) {
+    const a = AX.a || {}, st = a.play?.state, manage = `<a class="btn-p" href="${esc(MANAGE)}" target="_blank" rel="noopener">Manage on Google Play</a>`;
+    let text, act = '';
+    if (a.why === 'play') {
+      text = st === 'disdetto' ? `Your subscription is cancelled. You can read NewsRheum until ${dayOf(a.until)}.`
+        : st === 'tolleranza' ? 'Google Play could not take the last payment. Update your payment method there to keep your access.'
+        : `Your subscription is active and renews on ${dayOf(a.until)}.`;
+      act = manage;
+    } else if (a.ok) {
+      text = a.until ? `Your free access runs until ${dayOf(a.until)}. Nothing renews by itself: after that, NewsRheum is ${buyPrice()} on Google Play.` : 'You have free access to NewsRheum.';
+      if (BP && a.until && a.until - Date.now() < 14 * DAY) act = buyBtn() + `<p class="foot">${buyFine()}</p>`;
+    } else {
+      text = a.ended ? `Your access ended on ${dayOf(a.ended)}.` : 'Your account does not have a subscription yet.';
+      act = BP ? buyBtn() + `<p class="foot">${buyFine()}</p>` : a.store ? `<a class="btn-p" href="${STORE}" target="_blank" rel="noopener">Get it on Google Play</a>` : '';
+      act += '<button class="btn-p sec" type="button" data-av="invite">I have an invitation</button>';
+    }
+    if (BP && act && BUY.ready === null) buyInfo();
+    return `<p class="acct-lead">${esc(text)}</p>${msg ? `<div class="form">${msg}</div>` : ''}${BUY.err && !a.ok ? `<div class="form"><p class="msg" role="alert">${esc(BUY.err)}</p></div>` : ''}${act ? `<div class="form">${act}</div>` : ''}
+      <button type="button" class="linkbtn back-me" data-av="me">${ico('left')} Back</button>`;
+  }
+  document.addEventListener('click', (e) => {
+    const o = e.target.closest('[data-open]');
+    if (o) { if (o.dataset.open === 'invite') AC.invite = AC.invite?.ok ? AC.invite : null; return openAcct(o.dataset.open); }
+    if (e.target.closest('[data-ask]')) { AX.asked = false; renderGate(); return askAccess(); }
+    const r = e.target.closest('[data-redeem]'); if (r) return redeem(r);
+    if (e.target.closest('[data-buy]')) return buy();
+    if (e.target.closest('[data-restore]')) return buyRestore(false);
+  });
+  // all'apertura: si mostra subito quello che si sa già, poi si chiede al servizio
+  function begin() {
+    try { caches.open(COPY).then(async (c) => { for (const r of await c.keys()) if (!r.url.startsWith(API)) c.delete(r); }).catch(() => {}); } catch {} // copie di quando i dati stavano sul sito
+    if (!logged() && LS.get('invite', null)) AC.invite = { code: LS.get('invite'), ok: true, err: '' };
+    AX.asked = !!AX.a;
+    gate();
+    if (!canRead() || !logged()) askAccess(); // chi legge con il suo account lo sa già da load()
+    fromHash();
+  }
+
   // ---- foglio Account ----
   const acctSheet = $('#acct');
-  // versione nuova dell'APK (solo nell'app Android): chiuso l'avviso, si ritrova nel foglio Account finché non si aggiorna
-  const apkUpd = () => (NATIVE ? LS.get('apkUpd', null) : null);
-  function setApkUpd(u) {
-    LS.set('apkUpd', u || null);
-    renderAcctBtn();
-    if (acctSheet.open) renderAcct();
-  }
   function renderAcctBtn() {
-    const b = $('#acct-btn'), upd = apkUpd() ? ' (a new version of the app is ready)' : '';
+    const b = $('#acct-btn');
     b.className = logged() ? 'icon-btn on' : 'login-btn';
-    b.classList.toggle('has-upd', !!upd);
-    if (logged()) { b.textContent = (AC.user?.email || '?')[0].toUpperCase(); b.setAttribute('aria-label', 'Account: ' + (AC.user?.email || '') + upd); }
-    else { b.textContent = 'Sign in'; b.setAttribute('aria-label', 'Sign in or create an account' + upd); }
+    if (logged()) { b.textContent = (AC.user?.email || '?')[0].toUpperCase(); b.setAttribute('aria-label', 'Account: ' + (AC.user?.email || '')); }
+    else { b.textContent = 'Sign in'; b.setAttribute('aria-label', 'Sign in or create an account'); }
   }
   function openAcct(view) {
     AC.view = view || (logged() ? 'me' : 'login'); AC.msg = '';
@@ -2702,7 +2948,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   function renderAcct() {
     const v = AC.view, el = $('#acct-body');
     const msg = AC.msg ? `<p class="msg${AC.ok ? ' ok' : ''}" role="alert">${esc(AC.msg)}</p>` : '';
-    $('#acct-t').textContent = { forgot: 'Forgot password', password: 'Change password', delete: 'Delete account', logout: 'Sign out', reset: 'New password', ntf: 'Notifications' }[v] || 'Account';
+    $('#acct-t').textContent = { forgot: 'Forgot password', password: 'Change password', delete: 'Delete account', logout: 'Sign out', reset: 'New password', ntf: 'Notifications', sub: 'Subscription', invite: 'Invitation' }[v] || 'Account';
     const row = (attrs, label, right) => `<button type="button" ${attrs}><span>${label}</span><span class="r">${right}${ico('chev')}</span></button>`;
     const ntfRow = `<div class="rows">${row('data-av="ntf"', 'Notifications', esc(ntfState()))}</div>`;
     // voce con icona grigia a sinistra (pagina Account con accesso)
@@ -2710,12 +2956,16 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       `<${tag}${tag === 'button' ? ' type="button"' : ''} ${attrs}>${ico(icon)}<span class="t"><span>${label}</span><span class="r">${right}${end === 'chev' ? ico('chev').replace('class="ico"', 'class="ico chev"') : ico(end)}</span></span></${tag}>`;
     if (v === 'login' || v === 'register') {
       const reg = v === 'register';
-      el.innerHTML = `<div class="scope" role="group" aria-label="Sign in or create an account"><button type="button" data-av="login" aria-pressed="${!reg}">Sign in</button><button type="button" data-av="register" aria-pressed="${reg}">Create account</button></div>
+      el.innerHTML = `${AC.invite?.ok ? `<p class="acct-lead">You have an invitation: ${reg ? FREE3 : '3 months of free access. Sign in to use it.'}</p>` : ''}<div class="scope" role="group" aria-label="Sign in or create an account"><button type="button" data-av="login" aria-pressed="${!reg}">Sign in</button><button type="button" data-av="register" aria-pressed="${reg}">Create account</button></div>
         <form class="form" data-f="${v}" novalidate>${emailField()}${pwField('password', reg ? 'Password (at least 8 characters)' : 'Password', reg ? 'new-password' : 'current-password')}
           ${msg}<button class="btn-p" type="submit">${reg ? 'Create account' : 'Sign in'}</button>
           ${reg ? `<p class="foot">With an account, NewsRheum records how you use the app (sections opened, articles read and saved, searches, authors followed) to understand what is useful and improve it. You can delete your account and all its data at any time. By creating an account you confirm that you have read the <a href="${PRIVACY}" target="_blank" rel="noopener">privacy policy</a>.</p>` : '<button type="button" class="linkbtn" data-av="forgot">Forgot your password?</button>'}
         </form>
-        <p class="grp">On this device</p>${ntfRow}`;
+        ${canRead() ? `<p class="grp">On this device</p>${ntfRow}` : ''}`;
+    } else if (v === 'invite') {
+      el.innerHTML = invitePage(msg);
+    } else if (v === 'sub' && logged()) {
+      el.innerHTML = subPage(msg);
     } else if (v === 'ntf') {
       el.innerHTML = ntfPage();
     } else if (v === 'forgot') {
@@ -2735,23 +2985,23 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       const ADMIN = NATIVE ? SITE + 'admin.html' : 'admin.html';
       el.innerHTML = `<div class="who"><span class="av" aria-hidden="true">${esc((AC.user.email || '?')[0].toUpperCase())}</span><div><b>${esc(AC.user.email)}</b>${status ? `<small${pend && AC.err ? ' class="ko"' : ''}>${esc(status)}</small>` : ''}</div></div>
         ${msg ? `<div class="form">${msg}</div>` : ''}
-        <div class="irows">${irow('data-goto="saved"', 'mark', 'Saved', `<b>${n}</b>`)}${irow('data-goto="authors"', 'person', 'Followed authors', `<b>${na}</b>`)}</div>
-        <div class="irows">${irow('data-av="ntf"', 'bell', 'Notifications', esc(ntfState()))}</div>
+        ${canRead() ? `<div class="irows">${irow('data-goto="saved"', 'mark', 'Saved', `<b>${n}</b>`)}${irow('data-goto="authors"', 'person', 'Followed authors', `<b>${na}</b>`)}</div>` : ''}
+        <div class="irows">${AX.a?.closed && !AC.user.admin ? irow('data-av="sub"', 'card', 'Subscription', esc(subState())) : ''}${canRead() ? irow('data-av="ntf"', 'bell', 'Notifications', esc(ntfState())) : ''}</div>
         <div class="irows">${irow('data-av="password"', 'key', 'Change password')}${AC.user.admin ? irow(`href="${ADMIN}" target="_blank" rel="noopener"`, 'chart', 'Developer panel', '', 'ext', 'a') : ''}${irow('data-logout', 'out', 'Sign out')}</div>
         <div class="acct-foot"><a href="${PRIVACY}" target="_blank" rel="noopener">Privacy policy</a><span aria-hidden="true">·</span><button type="button" data-av="delete">Delete account</button></div>`;
     } else if (v === 'password') {
       el.innerHTML = `<form class="form" data-f="password" novalidate>${pwField('old', 'Current password', 'current-password')}${pwField('password', 'New password (at least 8 characters)', 'new-password')}${msg}
         <button class="btn-p" type="submit">Change password</button><p class="foot">You will need to sign in again on your other devices.</p><button type="button" class="linkbtn" data-av="me">${ico('left')} Back</button></form>`;
     } else if (v === 'delete') {
-      el.innerHTML = `<p class="acct-lead">This permanently deletes your account, the saved items and preferences in it, and its activity. Saved items on this device stay.</p>
+      const renews = ['attivo', 'tolleranza', 'sospeso'].includes(AX.a?.play?.state);
+      el.innerHTML = `<p class="acct-lead">This permanently deletes your account, the saved items and preferences in it, and its activity.${AX.a?.closed ? '' : ' Saved items on this device stay.'}</p>
+        ${renews ? `<p class="msg">Your Google Play subscription is separate: <a href="${esc(MANAGE)}" target="_blank" rel="noopener">cancel it on Google Play</a> first, or it keeps renewing.</p>` : ''}
         <form class="form" data-f="delete" novalidate>${pwField('password', 'Password, to confirm', 'current-password')}${msg}<button class="btn-p danger" type="submit">Delete account</button><button type="button" class="linkbtn" data-av="me">${ico('left')} Back</button></form>`;
     } else if (v === 'logout') {
       const pend = AC.q.filter((x) => !x.ev).length;
       el.innerHTML = `<p class="acct-lead">${pend} ${pend === 1 ? 'change has' : 'changes have'} not been sent to your account yet (${esc(AC.err || 'no connection')}). If you sign out now, ${pend === 1 ? 'it will be' : 'they will be'} lost.</p>
         <div class="form"><button class="btn-p" type="button" data-av="me">Stay signed in</button><button type="button" class="linkbtn danger" data-logout-force>Sign out anyway</button></div>`;
     } else { AC.view = logged() ? 'me' : 'login'; return renderAcct(); }
-    const u = apkUpd();
-    if (u && ['login', 'register', 'me'].includes(v) || u && v === 'ntf' && ntfMode() !== 'old-app') el.insertAdjacentHTML('afterbegin', `<div class="upd"><p>Version ${esc(u.versionName)} of the app is ready.</p><button type="button" data-apk>Download</button></div>`);
   }
   async function submitAcct(f) {
     const fd = new FormData(f), kind = f.dataset.f, btn = f.querySelector('[type=submit]');
@@ -2764,12 +3014,23 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       if (['register', 'reset', 'password'].includes(kind) && pass.length < 8) throw new Error('The password must be at least 8 characters long.');
       if ((kind === 'login' || kind === 'delete') && !pass) throw new Error('Enter your password.');
       if (kind === 'login' || kind === 'register') {
-        const r = await api('auth/' + kind, { email, authKey: await authKey(email, pass), device: deviceName() });
+        const inv = AC.invite?.ok ? AC.invite.code : null;
+        const r = await api('auth/' + kind, { email, authKey: await authKey(email, pass), device: deviceName(), ...(kind === 'register' && inv ? { invite: inv } : {}) });
+        if (kind === 'register' || r.access?.ok) dropInvite();
         const added = signedIn(r);
         track('app', { data: { app: NATIVE ? 'android' : standalone ? 'web-app' : 'browser', tab: TABN[S.tab], after: kind } });
         AC.view = 'me'; AC.ok = true;
         AC.msg = kind === 'register' ? (added ? `Account created. ${added === 1 ? 'The article saved' : `The ${added} articles saved`} on this device ${added === 1 ? 'is' : 'are'} already in your account.` : 'Account created: your saved items and preferences now follow you on every device.')
+          : inv && r.access?.ok ? 'Welcome back. You already have access: you can use the invitation when it ends.'
           : added ? `Welcome back. ${added === 1 ? 'One article saved' : added + ' articles saved'} on this device ${added === 1 ? 'has' : 'have'} been added to your account.` : '';
+        if (r.access && !r.access.ok) { // account senza accesso: si usa l'invito, se c'è; altrimenti la schermata dice come entrare
+          AC.msg = '';
+          if (kind === 'login' && inv) { AC.view = 'invite'; return renderAcct(); }
+          return closeAcct();
+        }
+        if (kind === 'register' && r.access?.why === 'invite') AC.msg = `Welcome to NewsRheum. Your free access runs until ${dayOf(r.access.until)}.`;
+      } else if (kind === 'invite') {
+        return openInvite(fd.get('code'));
       } else if (kind === 'forgot') {
         const r = await api('auth/reset/request', { email, device: deviceName() });
         AC.ok = true;
@@ -2778,16 +3039,21 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       } else if (kind === 'reset') {
         const r = await api('auth/reset', { token: AC.reset.token, authKey: await authKey(AC.reset.email, pass), device: deviceName() });
         signedIn(r); AC.reset = null;
+        if (r.access && !r.access.ok) return closeAcct();
         AC.view = 'me'; AC.ok = true; AC.msg = 'New password saved: you are signed in.';
       } else if (kind === 'password') {
         await api('auth/password', { authKey: await authKey(AC.user.email, String(fd.get('old') || '')), newAuthKey: await authKey(AC.user.email, pass) });
         AC.view = 'me'; AC.ok = true; AC.msg = 'Password changed.';
       } else if (kind === 'delete') {
         await api('account/delete', { authKey: await authKey(AC.user.email, pass) });
-        forget(); closeAcct();
-        return banner('Account and its data deleted. Your saved items remain on this device.');
+        const shut = AX.a?.closed;
+        forget(); if (shut) clearDevice(); closeAcct();
+        return banner('Account and its data deleted.' + (shut ? '' : ' Your saved items remain on this device.'));
       }
-    } catch (e) { AC.msg = e.message; AC.ok = false; }
+    } catch (e) {
+      AC.msg = e.message; AC.ok = false;
+      if (kind === 'register' && e.code === 'invito') { AC.view = 'invite'; AC.invite = { code: AC.invite?.code || '', ok: false, err: e.message }; LS.set('invite', null); AC.msg = ''; } // l'invito non vale più
+    }
     renderAcct();
     if (!AC.ok) acctSheet.querySelector('.inp[name="password"], .inp')?.focus();
   }
@@ -2810,7 +3076,6 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     if (go) { closeAcct(); return setTab(go.dataset.goto); }
     if (e.target.closest('[data-logout]')) return logout(false);
     if (e.target.closest('[data-logout-force]')) return logout(true);
-    if (e.target.closest('[data-apk]')) { const u = apkUpd(); if (u) location.href = u.url; }
     if (e.target.closest('[data-ntf-ask]')) ntfAsk().then(ntfSync);
     if (e.target.closest('[data-ntf-set]')) NP?.apriImpostazioni().catch(() => {});
   });
@@ -2844,25 +3109,20 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
   renderAcctBtn();
   checkReset();
 
-  if (NATIVE) nativeApp();
-  else {
-    if (ANDROID) {
-      // su Android c'è l'app vera (appena è pubblicata): la pagina di download spiega come installarla
-      // e come portarci i salvati
-      fetch('app/android.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((a) => {
-        if (a?.url) banner('NewsRheum is now an Android app.', { go: 'Download', key: 'hideApk', onGo: () => { location.href = 'scarica.html'; } });
-      }).catch(() => {});
-    } else if (!standalone) {
-      addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault(); deferred = e;
-        banner('Install NewsRheum on your Home Screen to open it like an app.', { go: 'Install', key: 'hideInstall', onGo: async () => {
-          if (!deferred) return; deferred.prompt(); await deferred.userChoice.catch(() => {}); deferred = null; $('#install').hidden = true;
-        } });
-      });
-      if (/iphone|ipad|ipod/i.test(navigator.userAgent)) banner('To use it as an app: tap Share, then "Add to Home Screen".', { key: 'hideInstall' });
-    }
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  // invito a prendere l'app dal Play Store (quando c'è) o a mettere NewsRheum sulla schermata Home
+  if (!NATIVE) addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; if (AX.on) homeHint(); });
+  function homeHint() {
+    const store = AX.a?.store, open = () => { location.href = STORE; };
+    if (NATIVE) { if (store && !BP) banner('NewsRheum is now on Google Play: install it from there to keep getting updates.', { go: 'Open', key: 'toStore', onGo: open }); return; }
+    if (ANDROID && store) return banner('NewsRheum is on Google Play.', { go: 'Open', key: 'hideStore', onGo: open });
+    if (standalone) return;
+    if (deferred) banner('Install NewsRheum on your Home Screen to open it like an app.', { go: 'Install', key: 'hideInstall', onGo: async () => {
+      if (!deferred) return; deferred.prompt(); await deferred.userChoice.catch(() => {}); deferred = null; $('#install').hidden = true;
+    } });
+    else if (IOS) banner('To use it as an app: tap Share, then "Add to Home Screen".', { key: 'hideInstall' });
   }
+  if (NATIVE) nativeApp();
+  else if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
   // ---------- App per Android ----------
   async function nativeApp() {
@@ -2879,6 +3139,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       const a = e.target.closest('a[href]');
       if (!a || !/^https?:/i.test(a.href) || new URL(a.href).origin === location.origin) return;
       e.preventDefault();
+      if (BP && /^https:\/\/play\.google\.com\//.test(a.href)) return BP.apri({ url: a.href }).catch(() => {}); // nell'app Play Store
       Browser.open({ url: a.href }).catch(() => { location.href = a.href; });
     }, true);
 
@@ -2890,9 +3151,10 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
       App.minimizeApp();
     });
 
-    // salvati e autori portati dal sito (pagina scarica.html → rheumweek://importa?d=…)
+    // salvati e autori portati dal sito (rheumweek://importa?d=…, usato dalle prime versioni)
     const onUrl = (url) => {
       if (url && /^rheumweek:\/\/importa/i.test(url)) importData(url);
+      else if (url && /^rheumweek:\/\/invito/i.test(url)) openInvite(new URL(url).searchParams.get('c')); // rheumweek://invito?c=<codice>
       else if (url && /^rheumweek:\/\/apri/i.test(url)) { // tocco su una notifica: rheumweek://apri?tab=week&n=<numero>
         const q = new URL(url).searchParams, t = q.get('tab'), n = q.get('n');
         if (n && LS.get('ntfOpen', '') === n) return; // ogni tocco vale una volta (l'app può rileggere lo stesso indirizzo)
@@ -2907,7 +3169,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     if (done) { localStorage.removeItem('rf_importDone'); banner(done); }
 
     // Aggiornamenti: l'interfaccia arriva da sola dal sito (pacchetto app/<id>.zip) e si applica alla
-    // riapertura; l'APK cambia solo di rado, e allora compare un avviso per scaricarlo.
+    // riapertura; la parte nativa cambia di rado e si aggiorna dal Play Store.
     let local = null;
     try { local = await (await fetch('bundle.json', { cache: 'no-store' })).json(); } catch {}
     let staged = false, hiddenAt = 0, lastCheck = 0;
@@ -2928,16 +3190,6 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
           console.log('[RW] interfaccia nuova pronta, si applica alla riapertura', r.id);
         }
       } catch (e) { console.warn('Aggiornamento interfaccia non riuscito', e); }
-      try {
-        const info = await App.getInfo(), old = LS.get('apkUpd', null);
-        if (old && +old.versionCode <= +info.build) setApkUpd(null); // già aggiornata (vale anche senza rete)
-        const a = await (await fetch(SITE + 'app/android.json?t=' + Date.now(), { cache: 'no-store' })).json();
-        if (+a.versionCode > +info.build) {
-          setApkUpd({ versionCode: +a.versionCode, versionName: a.versionName, url: a.url });
-          if ($('#install').hidden) // non copre un altro avviso già aperto
-            banner(`Version ${a.versionName} of the app is ready.`, { go: 'Download', key: 'skipApk' + a.versionCode, onGo: () => { location.href = a.url; } });
-        } else if (LS.get('apkUpd', null)) setApkUpd(null);
-      } catch {}
     }
     checkUpdates();
     document.addEventListener('visibilitychange', () => {
@@ -2972,10 +3224,7 @@ select{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid
     }
   }
 
-  renderFeed();
-  load();
-  ntfSync();
-  ntfFirstAsk();
+  begin();
 }
 </script>
 </body>

@@ -13,6 +13,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(NotifichePlugin.class); // notifiche (Highlights del lunedì, autori seguiti)
+        registerPlugin(AbbonamentoPlugin.class); // abbonamento con Google Play
         super.onCreate(savedInstanceState);
         paintBackground();
         paintBars();

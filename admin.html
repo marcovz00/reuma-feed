@@ -76,6 +76,27 @@ h3{font:600 17px/1.25 var(--serif);margin:0 0 10px}
 .link{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;margin-top:4px}
 .link input{flex:1 1 320px;min-height:38px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:13px}
 
+/* inviti */
+.inv-new{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin-top:14px}
+.inv-new label span{display:block;margin-bottom:5px;font-size:13px;font-weight:600;color:var(--mute)}
+.inv-new label:first-child{flex:1 1 240px;max-width:360px}
+.inv-new label:first-child .inp{width:100%}
+.inv-new [name=uses]{width:96px}
+.inv-new .btn{min-height:40px;border-radius:20px}
+.made{position:relative;margin-top:14px;padding:14px 16px 14px 20px;border-radius:14px;background:var(--surf)}
+.made::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:4px;border-radius:2px;background:var(--blue)}
+.made p{margin:0 0 6px;font-size:14px}
+.made .btn{background:var(--bg)}
+.made .btn.p{background:var(--ink)}
+#inv-list tbody tr{cursor:default}
+#inv-list td{vertical-align:top}
+#inv-list code{font:600 13.5px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.04em}
+#inv-list small{display:block;color:var(--mute);font-size:12.5px;white-space:normal}
+.lnk{border:0;background:none;padding:0;color:var(--acc);font:inherit;font-weight:600;cursor:pointer}
+.who-in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:16px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;font-size:14px}
+.who-in p{flex:1 1 300px;margin:0}
+.who-in small{display:block;color:var(--mute);font-size:13px}
+
 /* numeri */
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
 .tile{padding:14px 16px;border-radius:14px;background:var(--surf)}
@@ -186,6 +207,7 @@ dialog.panel::backdrop{background:rgb(18 23 38 / .45)}
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20.5 3.5v5h-5"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 19.5l1.3-3.9a7.8 7.8 0 1 1 3 2.8z"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol>
 </svg>
 
@@ -214,7 +236,7 @@ dialog.panel::backdrop{background:rgb(18 23 38 / .45)}
   const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 
   // Sessione: quella dell'app su questo browser (se è di un amministratore) oppure una solo per il pannello
-  const S = { token: null, own: false, email: '', days: 30, admins: false, data: null, users: [], q: '', sort: 'seen', dir: -1, evType: '', events: [], evMore: false, user: null };
+  const S = { token: null, own: false, email: '', days: 30, admins: false, data: null, users: [], q: '', sort: 'seen', dir: -1, evType: '', events: [], evMore: false, user: null, access: null };
   const app = store.get('rf_acct'), own = store.get('rw_admin');
   if (own?.token) { S.token = own.token; S.own = true; S.email = own.email; }
   else if (app?.token && app.user?.admin) { S.token = app.token; S.email = app.user.email; }
@@ -259,6 +281,7 @@ dialog.panel::backdrop{background:rgb(18 23 38 / .45)}
     save: 'Salvati', unsave: 'Tolti dai salvati', search: 'Ricerche nel feed', author_search: 'Ricerche di autori', follow: 'Autori seguiti',
     unfollow: 'Autori non più seguiti', filter: 'Filtri del feed', sources: 'Fonti cambiate', source_add: 'Fonti aggiunte', source_remove: 'Fonti tolte', homonym: 'Omonimi indicati', register: 'Iscrizioni', login: 'Accessi',
     logout: 'Uscite', password: 'Password cambiate', reset: 'Password nuove con il link', reset_request: 'Richieste di password nuova',
+    invite: 'Inviti usati', subscribe: 'Abbonamenti attivati', gift: 'Accesso gratis dal pannello',
     share_off: 'Attività disattivata', share_on: 'Attività riattivata', notify_on: 'Notifiche accese', notify_off: 'Notifiche spente',
   };
   const APP = { android: 'app Android', 'web-app': 'app dalla schermata Home', browser: 'browser' };
@@ -275,6 +298,7 @@ dialog.panel::backdrop{background:rgb(18 23 38 / .45)}
       notify_on: () => `Ha acceso le notifiche: ${T}`, notify_off: () => `Ha spento le notifiche: ${T}`,
       register: () => 'Ha creato l\'account', login: () => 'Ha fatto l\'accesso', logout: () => 'È uscito dall\'account', password: () => 'Ha cambiato la password',
       reset: () => 'Ha scelto una password nuova con il link', reset_request: () => 'Ha chiesto una password nuova' + (e.title === 'email' ? ' <span class="mute">(link mandato per email)</span>' : e.title ? ` <span class="err">(${esc(e.title)})</span>` : ''),
+      invite: () => `Ha usato l'invito ${q}`, subscribe: () => 'Ha attivato l\'abbonamento' + (T ? ` <span class="mute">(${T})</span>` : ''), gift: () => `Accesso gratis dal pannello: ${T}`,
       share_off: () => 'Ha disattivato la condivisione dell\'attività', share_on: () => 'Ha riattivato la condivisione dell\'attività',
     }[e.type];
     return { html: t ? t() : esc(e.type) + (T ? ' ' + q : ''), sub };
@@ -370,6 +394,17 @@ dialog.panel::backdrop{background:rgb(18 23 38 / .45)}
         <button class="btn" type="button" id="reload">${ico('refresh')}Aggiorna</button>
       </div>
       <div id="reqs"></div>
+      <h2>Inviti</h2><p class="sub">Ogni link apre NewsRheum gratis per 3 mesi, dal giorno in cui la persona lo usa. Non chiede la carta e non si rinnova da solo.</p>
+      <form class="inv-new" id="inv-form">
+        <label><span>Per chi (lo vedi solo tu)</span><input class="inp" name="note" maxlength="120" autocomplete="off" placeholder="Es. Dott.ssa Rossi"></label>
+        <label><span>Quante persone</span><input class="inp" name="uses" type="number" min="1" max="500" value="1" required></label>
+        <label><span>Il link si può usare</span><select class="inp" name="days"><option value="30">entro 30 giorni</option><option value="90">entro 90 giorni</option><option value="0">quando vuole</option></select></label>
+        <button class="btn p" type="submit">Crea il link</button>
+      </form>
+      <div id="inv-made"></div>
+      <div id="inv-list"></div>
+      <div class="who-in" id="who-in"></div>
+      <h2>Uso</h2>
       <div class="tiles" id="tiles"></div>
       <div class="charts">
         <div class="card"><h3>Persone attive al giorno</h3><p class="sub">Account che hanno usato l'app almeno una volta nel giorno</p><div class="plot" id="c-act"></div><button class="tbl-t" type="button" data-tbl="act">Mostra come tabella</button><div id="t-act" hidden></div></div>
@@ -389,15 +424,64 @@ dialog.panel::backdrop{background:rgb(18 23 38 / .45)}
     $('#upd').textContent = 'Aggiorno…';
     try {
       const tz = -new Date().getTimezoneOffset();
-      const [o, u] = await Promise.all([api(`admin/overview?days=${S.days}&tz=${tz}${S.admins ? '&admins=1' : ''}`), api('admin/users')]);
-      S.data = o; S.users = u.users;
-      renderOverview(); renderUsers();
+      const [o, u, a] = await Promise.all([api(`admin/overview?days=${S.days}&tz=${tz}${S.admins ? '&admins=1' : ''}`), api('admin/users'), api('admin/access')]);
+      S.data = o; S.users = u.users; S.access = a;
+      renderAccess(); renderOverview(); renderUsers();
       await loadEvents(false);
       $('#upd').textContent = 'Aggiornato alle ' + new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
     } catch (e) {
       if (!S.token) return renderLogin(e.status === 403 ? 'Questo account non è amministratore.' : 'Sessione scaduta: accedi di nuovo.');
       $('#upd').innerHTML = `<span class="err">${esc(e.message)}</span>`;
     }
+  }
+
+  // ---------- inviti e accesso ----------
+  const data = (t, anno) => new Date(t).toLocaleDateString('it-IT', { day: 'numeric', month: anno ? 'long' : 'short', year: anno || new Date(t).getFullYear() !== new Date().getFullYear() ? 'numeric' : undefined });
+  function accText(a) {
+    if (!a) return '—';
+    if (a.why === 'admin') return 'Amministratore';
+    if (a.why === 'play') return a.play.state === 'disdetto' ? `Abbonamento disdetto, fino al ${data(a.until)}` : a.play.state === 'tolleranza' ? 'Abbonamento, pagamento da sistemare' : 'Abbonamento';
+    if (a.why === 'invite') return `Invito, fino al ${data(a.until)}`;
+    if (a.why === 'gift') return a.until ? `Regalo, fino al ${data(a.until)}` : 'Gratis senza scadenza';
+    if (a.why === 'open') return 'Aperto a tutti';
+    return a.ended ? `Finito il ${data(a.ended)}` : 'Nessuno';
+  }
+  const invLink = (code) => SITE + '#invite=' + code;
+  const invState = (i) => (i.revoked ? 'Annullato' : i.uses >= i.max_uses ? 'Usato' : i.expires_at && i.expires_at < Date.now() ? 'Scaduto' : '');
+  function renderAccess() {
+    const A = S.access;
+    $('#inv-list').innerHTML = !A.invites.length ? '' : `<div class="tw"><table><thead><tr><th>Per chi</th><th>Codice</th><th>Chi l'ha usato</th><th>Stato</th><th></th></tr></thead><tbody>${A.invites.map((i) => {
+      const st = invState(i), live = !st;
+      return `<tr><td><span class="em">${esc(i.note || 'Senza nome')}</span><small>creato ${esc(when(i.created_at))}</small></td>
+        <td><code>${esc(i.code)}</code>${live ? `<small><button class="lnk" type="button" data-inv-copy="${esc(i.code)}">Copia il link</button></small>` : ''}</td>
+        <td>${i.who.length ? i.who.map((w) => (w.email ? `<button class="lnk" type="button" data-user="${esc(w.id)}">${esc(w.email)}</button><small>gratis fino al ${esc(data(w.until))}</small>` : '<span class="mute">account eliminato</span>')).join('') : '<span class="mute">Nessuno ancora</span>'}</td>
+        <td>${st || (i.max_uses > 1 ? `${N(i.uses)} su ${N(i.max_uses)}` : 'Da usare')}${live ? `<small>${i.expires_at ? 'da usare entro il ' + esc(data(i.expires_at)) : 'senza scadenza'}</small>` : ''}</td>
+        <td>${i.revoked ? `<button class="lnk" type="button" data-inv-off="${esc(i.code)}" data-on="0">Riattiva</button>` : live ? `<button class="lnk" type="button" data-inv-off="${esc(i.code)}" data-on="1">Annulla</button>` : ''}</td></tr>`;
+    }).join('')}</tbody></table></div>`;
+    $('#who-in').innerHTML = `<p>${A.closed ? '<b>Si entra solo con un invito o l\'abbonamento.</b><small>Chi apre il sito senza accesso vede il primo Highlight della settimana e i titoli degli altri.</small>'
+        : '<b>NewsRheum è aperto a tutti, gratis.</b><small>Chiunque apre il sito legge tutto, anche senza account.</small>'}</p>
+      <label class="chk"><input type="checkbox" id="store"${A.store ? ' checked' : ''}>L'app è su Google Play</label>
+      ${A.closed ? '' : '<label class="chk"><input type="checkbox" id="gift" checked>Regala 3 mesi a chi ha già un account</label>'}
+      <button class="btn" type="button" data-closed="${A.closed ? 0 : 1}">${A.closed ? 'Apri a tutti' : 'Chiudi l\'accesso libero'}</button>
+      <small style="flex-basis:100%">${A.dataAt ? `Ultimo aggiornamento degli articoli: ${esc(when(A.dataAt))}.` : '<span class="err">Gli articoli non sono ancora arrivati al servizio.</span>'}${A.store && !A.playReady ? ' <span class="err">Manca la chiave di Google Play (PLAY_SERVICE_ACCOUNT): gli abbonamenti non si possono controllare.</span>' : ''}</small>`;
+  }
+  function madeHTML(i) {
+    const l = invLink(i.code), testo = `Ciao! Ti invito a provare NewsRheum, l'app con le novità che contano in reumatologia. Hai 3 mesi gratis, senza inserire la carta: apri questo link per iniziare.\n\n${l}`;
+    return `<div class="made"><p><b>Link pronto${i.note ? ' per ' + esc(i.note) : ''}.</b> <span class="mute">${i.max_uses > 1 ? `Lo possono usare ${N(i.max_uses)} persone` : 'Lo può usare una persona'}${i.expires_at ? `, entro il ${esc(data(i.expires_at, true))}` : ''}.</span></p>
+      <div class="link"><input readonly value="${esc(l)}" aria-label="Link d'invito"><button class="btn p" type="button" data-copy>${ico('copy')}Copia</button>
+      <a class="btn" href="https://wa.me/?text=${encodeURIComponent(testo)}" target="_blank" rel="noopener">${ico('chat')}WhatsApp</a>
+      <a class="btn" href="mailto:?subject=${encodeURIComponent('Ti invito a provare NewsRheum')}&body=${encodeURIComponent(testo)}">${ico('mail')}Email</a></div></div>`;
+  }
+  async function newInvite(f) {
+    const b = f.querySelector('button'), d = new FormData(f);
+    b.disabled = true;
+    try {
+      const i = await api('admin/invite', { note: d.get('note'), uses: +d.get('uses'), days: +d.get('days') });
+      $('#inv-made').innerHTML = madeHTML(i);
+      S.access.invites.unshift(i); renderAccess();
+      f.note.value = ''; f.uses.value = 1;
+    } catch (e) { $('#inv-made').innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+    b.disabled = false;
   }
 
   function drawCharts() {
@@ -409,7 +493,8 @@ dialog.panel::backdrop{background:rgb(18 23 38 / .45)}
     const o = S.data, t = o.totals || {};
     $('#reqs').innerHTML = o.requests?.length ? `<div class="alert"><h3>${o.requests.length === 1 ? 'Una richiesta' : o.requests.length + ' richieste'} di password nuova</h3>
       ${o.requests.map((r) => `<div class="req" data-req="${esc(r.user_id)}"><b>${esc(r.email)}</b><small>${esc(when(r.at))}${r.esito === 'email' ? ' · link già mandato per email, non l\'ha ancora usato' : r.esito ? ' · ' + esc(r.esito) : ''}</small><button class="btn${r.esito === 'email' ? '' : ' p'}" type="button" data-reset="${esc(r.user_id)}">${r.esito === 'email' ? 'Crea un link nuovo' : 'Crea il link'}</button></div>`).join('')}</div>` : '';
-    const tiles = [['Account', t.totale], ['Attivi oggi', t.oggi], ['Attivi negli ultimi 7 giorni', t.settimana], ['Attivi negli ultimi 30 giorni', t.mese], [`Nuovi negli ultimi ${S.days === 365 ? '12 mesi' : S.days + ' giorni'}`, t.nuovi]];
+    const con = (f) => S.users.filter((u) => u.access && f(u.access)).length;
+    const tiles = [['Abbonati', con((a) => a.why === 'play')], ['Con accesso gratis', con((a) => a.why === 'invite' || a.why === 'gift')], ['Account', t.totale], ['Attivi oggi', t.oggi], ['Attivi negli ultimi 7 giorni', t.settimana], ['Attivi negli ultimi 30 giorni', t.mese], [`Nuovi negli ultimi ${S.days === 365 ? '12 mesi' : S.days + ' giorni'}`, t.nuovi]];
     $('#tiles').innerHTML = tiles.map(([l, v]) => `<div class="tile"><span>${esc(l)}</span><b>${N(v)}</b></div>`).join('');
     const act = daySeries(o.active, 'u'), nw = daySeries(o.signups, 'n');
     S.series = { act, new: nw };
@@ -431,15 +516,15 @@ dialog.panel::backdrop{background:rgb(18 23 38 / .45)}
     ].map(([h, b]) => `<div class="card"><h3>${h}</h3>${b}</div>`).join('');
   }
 
-  const COLS = [['email', 'Account'], ['created_at', 'Iscritto'], ['seen', 'Ultima attività'], ['device', 'Dispositivo'], ['salvati', 'Salvati', 1], ['autori', 'Autori', 1], ['aperti', 'Articoli aperti (30 g)', 1], ['eventi', 'Azioni (30 g)', 1]];
+  const COLS = [['email', 'Account'], ['acc', 'Accesso'], ['created_at', 'Iscritto'], ['seen', 'Ultima attività'], ['device', 'Dispositivo'], ['salvati', 'Salvati', 1], ['autori', 'Autori', 1], ['aperti', 'Articoli aperti (30 g)', 1], ['eventi', 'Azioni (30 g)', 1]];
   function renderUsers() {
     const q = S.q.toLowerCase();
-    const val = (u, k) => (k === 'seen' ? u.last_seen_at || u.created_at : u[k] ?? 0);
+    const val = (u, k) => (k === 'seen' ? u.last_seen_at || u.created_at : k === 'acc' ? accText(u.access) : u[k] ?? 0);
     const list = S.users.filter((u) => !q || u.email.includes(q)).sort((a, b) => { const x = val(a, S.sort), y = val(b, S.sort); return (x > y ? 1 : x < y ? -1 : 0) * S.dir; });
     $('#ucount').textContent = `${N(list.length)} ${list.length === 1 ? 'account' : 'account'}`;
     $('#users').innerHTML = `<table><thead><tr>${COLS.map(([k, l, num]) => `<th class="${num ? 'num' : ''}"><button type="button" data-sort="${k}"${S.sort === k ? ` aria-sort="${S.dir > 0 ? 'ascending' : 'descending'}"` : ''}>${l}</button></th>`).join('')}</tr></thead>
       <tbody>${list.map((u) => `<tr data-user="${esc(u.id)}"><td><span class="em">${esc(u.email)}</span>${u.admin ? '<span class="tag">admin</span>' : ''}${u.blocked ? '<span class="tag ko">sospeso</span>' : ''}</td>
-        <td>${esc(when(u.created_at))}</td><td>${esc(when(u.last_seen_at))}</td><td>${esc(u.device || '—')}</td>
+        <td>${esc(accText(u.access))}</td><td>${esc(when(u.created_at))}</td><td>${esc(when(u.last_seen_at))}</td><td>${esc(u.device || '—')}</td>
         <td class="num">${N(u.salvati)}</td><td class="num">${N(u.autori)}</td><td class="num">${N(u.aperti)}</td><td class="num">${N(u.eventi)}</td></tr>`).join('') || `<tr><td colspan="${COLS.length}" class="mute">Nessun account${q ? ' con questa email' : ''}.</td></tr>`}</tbody></table>`;
   }
 
@@ -468,6 +553,7 @@ dialog.panel::backdrop{background:rgb(18 23 38 / .45)}
     const tc = Object.fromEntries((U.types || []).map((x) => [x.type, x.n]));
     $('#panel-in').innerHTML = `<div class="panel-hd"><h2 id="p-t">${esc(u.email)}${u.admin ? '<span class="tag">admin</span>' : ''}${u.blocked ? '<span class="tag ko">sospeso</span>' : ''}${p.share === false ? '<span class="tag ko">attività disattivata</span>' : ''}</h2><button class="x" type="button" data-pclose aria-label="Chiudi">${ico('x')}</button></div>
       <div class="facts">
+        <div><span>Accesso</span><b>${esc(accText(U.access))}</b></div>
         <div><span>Iscritto</span><b>${esc(new Date(u.created_at).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }))}</b></div>
         <div><span>Ultima attività</span><b>${esc(when(u.last_seen_at))}</b></div>
         <div><span>Articoli aperti</span><b>${N(tc.open)}</b></div>
@@ -475,6 +561,8 @@ dialog.panel::backdrop{background:rgb(18 23 38 / .45)}
         <div><span>Ricerche</span><b>${N((tc.search || 0) + (tc.author_search || 0))}</b></div>
         <div><span>Aperture dell'app</span><b>${N(tc.app)}</b></div>
       </div>
+      ${u.admin ? '' : `<div class="acts"><button class="btn" type="button" data-gift="3">Regala 3 mesi</button><button class="btn" type="button" data-gift="-1">Gratis senza scadenza</button>
+        ${['invite', 'gift'].includes(U.access?.why) ? '<button class="btn" type="button" data-gift="0">Togli l\'accesso gratis</button>' : ''}</div>`}
       <div class="acts">
         <button class="btn" type="button" data-reset="${esc(u.id)}">Link per password nuova</button>
         ${me ? '' : `<button class="btn" type="button" data-block="${u.blocked ? 0 : 1}">${u.blocked ? 'Riattiva' : 'Sospendi'}</button>
@@ -516,6 +604,14 @@ dialog.panel::backdrop{background:rgb(18 23 38 / .45)}
     if ((x = b('[data-sort]'))) { const k = x.dataset.sort; S.dir = S.sort === k ? -S.dir : k === 'email' ? 1 : -1; S.sort = k; return renderUsers(); }
     if ((x = b('[data-reset]'))) return makeReset(x.dataset.reset, x);
     if ((x = b('[data-copy]'))) { const i = x.parentElement.querySelector('input'); i.select(); try { await navigator.clipboard.writeText(i.value); } catch { document.execCommand('copy'); } x.innerHTML = ico('copy') + 'Copiato'; return; }
+    if ((x = b('[data-inv-copy]'))) { try { await navigator.clipboard.writeText(invLink(x.dataset.invCopy)); x.textContent = 'Copiato'; } catch { prompt('Copia il link:', invLink(x.dataset.invCopy)); } return; }
+    if ((x = b('[data-inv-off]'))) { x.disabled = true; try { await api('admin/invite/revoke', { code: x.dataset.invOff, on: x.dataset.on === '1' }); S.access = await api('admin/access'); $('#inv-made').innerHTML = ''; renderAccess(); } catch (err) { x.disabled = false; alertMsg(x, err.message); } return; }
+    if ((x = b('[data-closed]'))) { // si conferma con un secondo tocco
+      if (!x.classList.contains('p')) { x.classList.add('p'); x.textContent = x.dataset.closed === '1' ? 'Conferma: solo inviti e abbonati' : 'Conferma: tutti leggono gratis'; return; }
+      x.disabled = true;
+      try { S.access = await api('admin/access', { closed: x.dataset.closed === '1', gift: !!$('#gift')?.checked }); loadAll(); } catch (err) { x.disabled = false; alertMsg(x, err.message); }
+      return;
+    }
     if (b('[data-evmore]')) return loadEvents(true);
     if ((x = b('[data-user]'))) return openUser(x.dataset.user);
     if (b('[data-pclose]') || e.target === panel) return panel.close();
@@ -526,6 +622,7 @@ dialog.panel::backdrop{background:rgb(18 23 38 / .45)}
     const U = S.user;
     const act = async (path, body, done) => { try { await api(path, body); await done(); } catch (err) { alertMsg(e.target.closest('button'), err.message); } };
     if ((x = b('[data-block]'))) return act('admin/block', { id: U.id, on: x.dataset.block === '1' }, async () => { await openUser(U.id); loadAll(); });
+    if ((x = b('[data-gift]'))) return act('admin/gift', { id: U.id, months: +x.dataset.gift }, async () => { await openUser(U.id); loadAll(); });
     if ((x = b('[data-admin]'))) return act('admin/admin', { id: U.id, on: x.dataset.admin === '1' }, async () => { await openUser(U.id); loadAll(); });
     if ((x = b('[data-del]'))) {
       if (!x.classList.contains('sure')) { x.classList.add('sure'); x.textContent = 'Conferma: elimina per sempre'; return; }
@@ -534,8 +631,10 @@ dialog.panel::backdrop{background:rgb(18 23 38 / .45)}
   });
   document.addEventListener('change', (e) => {
     if (e.target.id === 'adm') { S.admins = e.target.checked; loadAll(); }
+    if (e.target.id === 'store') api('admin/access', { store: e.target.checked }).then((a) => { S.access = a; renderAccess(); }).catch((err) => { e.target.checked = !e.target.checked; alertMsg(e.target.parentElement, err.message); });
     if (e.target.id === 'evt') { S.evType = e.target.value; loadEvents(false).catch(() => {}); }
   });
+  document.addEventListener('submit', (e) => { if (e.target.id === 'inv-form') { e.preventDefault(); newInvite(e.target); } });
   document.addEventListener('input', (e) => { if (e.target.id === 'uq') { S.q = e.target.value.trim(); renderUsers(); } });
   $('#out').addEventListener('click', async () => { await api('auth/logout', {}).catch(() => {}); localStorage.removeItem('rw_admin'); S.token = null; S.own = false; renderLogin(); });
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(drawCharts, 150); });

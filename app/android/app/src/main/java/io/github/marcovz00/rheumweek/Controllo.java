@@ -76,13 +76,14 @@ public class Controllo extends JobService {
         return c.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }
 
+    // le categorie nelle impostazioni di Android: con gli stessi codici, i nomi nuovi sostituiscono quelli vecchi
     private static void canali(Context c) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return;
         NotificationManager nm = c.getSystemService(NotificationManager.class);
         NotificationChannel hl = new NotificationChannel(CANALE_HL, "Highlights", NotificationManager.IMPORTANCE_DEFAULT);
-        hl.setDescription("I nuovi Highlights del lunedì");
-        NotificationChannel au = new NotificationChannel(CANALE_AU, "Autori seguiti", NotificationManager.IMPORTANCE_DEFAULT);
-        au.setDescription("Articoli nuovi degli autori che segui");
+        hl.setDescription("The new Highlights, every Monday");
+        NotificationChannel au = new NotificationChannel(CANALE_AU, "Followed authors", NotificationManager.IMPORTANCE_DEFAULT);
+        au.setDescription("New articles by the authors you follow");
         nm.createNotificationChannel(hl);
         nm.createNotificationChannel(au);
     }
