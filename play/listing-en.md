@@ -43,11 +43,11 @@ NewsRheum is a news service for healthcare professionals. It is not a medical de
 
 - icon-512.png: app icon
 - feature-1024x500.png: feature graphic. Alt text: NewsRheum logo and a red and blue sound wave
-- phone-1.png … phone-6.png: phone screenshots, 1080 × 1920, with the articles chosen for the tutorial
+- phone-1.png … phone-7.png: phone screenshots, 1080 × 1920, with the articles chosen for the tutorial
   1. Highlights of the week 7–13 December 2026
   2. The feed, with articles from journals
   3. Followed authors and their latest papers
   4. A notification about a new article by a followed author, and the page to choose which authors
-  5. Saved articles
-  6. The Highlights in dark mode
-- Missing for now: the Sources screen (“Your sources, and any you want to add”), to be made again when its new menu is chosen
+  5. The sources, with the journals open and one added by the reader
+  6. Saved articles
+  7. The Highlights in dark mode
